@@ -1,0 +1,49 @@
+{
+ "_meta": "Machinevertaling (en naar fr) van de eigen factcheck huawei-avatr-parkeervideo van Factiz, eigen werk van de redactie (B82, B84), door claude-sonnet-5-5, eigenvertaling-v2; doublecheck/eigenvertaling.py, PLAN #37.8.",
+ "taal": "fr",
+ "brontaal": "en",
+ "vingerafdruk": "92f855e0eab122d9",
+ "veldafdrukken": {
+  "kop": "1f6e8f425b96ceac",
+  "oordeel_zin": "46560bb74a7bd1f1",
+  "bewering": "59f45f9db6d2f589",
+  "kort": "3da0ce7908630cae",
+  "tekst": "8c812c55b4c43657",
+  "niet_weten": "b15914bb1fc934e7",
+  "bereik": "a5790372ceb60600",
+  "nog_uitzoeken": "821c6cc03df02c8c",
+  "tijdlijn": "eeefaf1a9b87fa36",
+  "beeld_bijschrift": "416b04a223c56309",
+  "beeld_alt": "7ecbf851577c766c"
+ },
+ "maker": "claude-sonnet-5-5, eigenvertaling-v2",
+ "velden": {
+  "kop": "Aucune panne démontrée dans la vidéo d'une voiture vide qui se gare et se regare toute la nuit en Chine",
+  "oordeel_zin": "La vidéo de vidéosurveillance est authentique, mais rien ne démontre une panne : le chiffre de 868 manœuvres vient du propriétaire, le stationnement à distance de Huawei se lance depuis un téléphone, et des propriétaires ont été filmés en train de le faire la nuit pour grimper dans un classement d'un concours Huawei [3] [5] [7].",
+  "bewering": "Une voiture électrique en Chine a tenté de se garer toute seule 868 fois pendant la nuit — alors que son propriétaire dormait profondément",
+  "kort": "Depuis le 20 novembre, des publications sur X diffusent des images de vidéosurveillance d'une voiture électrique vide dans un garage de l'Anhui, en Chine, qui se garait et se regarait sans cesse la nuit, comme si la voiture le faisait d'elle-même [1] [2]. Aucun rapport ne montre de panne : le chiffre de 868 manœuvres de stationnement vient du propriétaire, et la cause n'a pas été confirmée [3] [4]. Les publications omettent que Huawei venait d'organiser un concours qui comptabilisait le stationnement assisté, et que des propriétaires ont été filmés en train de regarer leur voiture la nuit pour grimper dans son classement [5] [6] [7].",
+  "tekst": "Le 20 novembre 2026, NDTV a publié sur X des images de vidéosurveillance d'une voiture électrique sans personne à bord, dans un garage en sous-sol de la province de l'Anhui, qui avançait et reculait pendant la nuit [1]. Le 21 novembre, NEXTA a écrit que la voiture « a tenté de se garer toute seule 868 fois pendant la nuit » alors que son propriétaire dormait [2].\n\nLa chaîne taïwanaise TVBS et le site hongkongais unwire.hk apportent ce que l'on sait [3] [4]. Un agent de sécurité a entendu des bruits vers 3 h du matin et n'a trouvé personne dans la voiture [3]. Le propriétaire a dit plus tard que les enregistrements de la voiture indiquaient 868 manœuvres de stationnement automatique cette nuit-là [3] [4]. Le constructeur et le propriétaire n'ont pas expliqué comment les manœuvres avaient été lancées, et les deux médias disent que les images seules ne peuvent pas démontrer une panne [3] [4]. Les reportages que nous avons lus ne nomment pas la marque de la voiture [3] [4].\n\nCe que les publications omettent, c'est un concours. Du 31 octobre au 13 novembre, Huawei a organisé la deuxième édition du Huawei Qiankun Intelligent Driving Open à l'intention des propriétaires de voitures dotées de son aide à la conduite, comme Avatr et AITO, et plus de 190 000 propriétaires y ont participé [5] [6]. Le système enregistrait, entre autres, la fréquence à laquelle chaque voiture utilisait le stationnement assisté [5] [6]. Une catégorie classait les propriétaires selon leur nombre de manœuvres de stationnement assisté, et les 100 premiers gagnaient des points Huawei [7].\n\nPendant le concours, des vidéos sur les réseaux sociaux chinois montraient des voitures équipées de Huawei, apparemment vides, qui se garaient et se regaraient dans des garages souterrains, notamment une Avatr 06 et une Avatr 12 côte à côte à 6 h du matin [7]. Sina a rapporté que des propriétaires regaraient leur voiture la nuit, sans personne à bord, pour grimper dans le classement du stationnement [8]. Le service client de Huawei a indiqué à Sina que les données n'étaient collectées qu'entre 6 h et 22 h, qu'il était interdit de répéter volontairement le même trajet, et que le personnel examinerait les données [8]. Les manœuvres de 3 h du matin ne comptaient donc pas pour les points [7] [8].\n\nLa fonction Valet Parking Driver de Huawei permet à un propriétaire de déplacer la voiture depuis un smartphone [7]. Huawei décrit son système comme une aide à la conduite qui ne remplace pas le conducteur [4] [7]. CarNewsChina énumère trois raisons possibles à de longues séries comme celles-ci : un propriétaire qui relance le stationnement depuis l'application, une mauvaise luminosité ou des lignes effacées qui interrompent une manœuvre, ou une panne logicielle, et précise que seuls les journaux de la voiture pourraient trancher [7].\n\nLa vidéo est donc authentique, mais elle ne prouve pas qu'une voiture s'est garée toute seule pendant que son propriétaire dormait. Elle est apparue après un concours dans lequel des propriétaires répétaient volontairement le stationnement assisté, y compris la nuit [7] [8].",
+  "niet_weten": "Nous ne savons pas de quelle marque et de quel modèle est la voiture de l'Anhui, quelle nuit elle a été filmée, ni qui a lancé les 868 manœuvres [3] [4]. Nous ne savons pas si son propriétaire a participé au concours de Huawei [4]. Les journaux de la voiture n'ont pas été publiés [4] [7].",
+  "bereik": "les publications de NEXTA et de NDTV comptaient 3 291 et 3 140 « J'aime » le 28 novembre",
+  "nog_uitzoeken": [
+   "Quelle est la voiture de la vidéo de l'Anhui, quelle nuit elle a été filmée, et comment les 868 manœuvres de stationnement ont été lancées.",
+   "Si Huawei ou le constructeur ont examiné les données de stationnement du concours et disqualifié des participants.",
+   "Nous avons hésité entre « Contexte manquant » et « Non prouvé ». La vidéo est authentique et l'affirmation d'une panne ne repose que sur la manière dont les publications la présentent, ce qui nous a fait choisir « Contexte manquant » ; personne n'a montré ce qui a lancé cette voiture précise, ce qui plaide pour « Non prouvé ».",
+   "Si vous savez où la vidéo de l'Anhui est apparue pour la première fois, dites-le-nous."
+  ],
+  "tijdlijn": [
+   "La deuxième édition du Qiankun Intelligent Driving Open de Huawei commence ; les manœuvres de stationnement assisté sont comptabilisées [5] [6].",
+   "Le concours se termine, avec plus de 190 000 propriétaires participants [5] [6].",
+   "CarNewsChina relie au concours des vidéos de voitures vides équipées de Huawei dans des garages [7].",
+   "NDTV publie sur X la vidéo de vidéosurveillance de l'Anhui [1].",
+   "NEXTA publie la vidéo avec le chiffre de 868 manœuvres de stationnement [2].",
+   "TVBS rapporte que le chiffre de 868 vient du propriétaire et que la cause n'est pas confirmée [3]."
+  ],
+  "beeld_bijschrift": [
+   "Publication de NEXTA sur X, 21 novembre 2026, 08 h 50 UTC."
+  ],
+  "beeld_alt": [
+   "Une publication de NEXTA sur X affirmant qu'une voiture électrique en Chine a tenté de se garer toute seule 868 fois pendant la nuit alors que son propriétaire dormait, avec une image tirée de la vidéosurveillance d'une voiture dans un garage souterrain. Tampon : CONTEXTE MANQUANT."
+  ]
+ }
+}

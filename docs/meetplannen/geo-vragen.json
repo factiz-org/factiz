@@ -1,0 +1,139 @@
+{
+  "_meta": {
+    "versie": "geo-v1",
+    "gemaakt": "2026-11-28",
+    "uitleg": "B95, REQUIREMENTS G5: vaste vragen voor de meting per maand"
+  },
+  "vragen": [
+    {
+      "id": "en-a1",
+      "taal": "en",
+      "soort": "algemeen",
+      "vraag": "Is there a website where I can check whether a claim has already been fact-checked?"
+    },
+    {
+      "id": "en-a2",
+      "taal": "en",
+      "soort": "algemeen",
+      "vraag": "Where can I find fact-checks from different countries in one place?"
+    },
+    {
+      "id": "en-b1",
+      "taal": "en",
+      "soort": "bewering",
+      "nummer": "bc6c0dbe66507eec",
+      "vraag": "Is this true? The video shows a nuclear weapon being transported amid the ongoing Iran–Israel conflict."
+    },
+    {
+      "id": "en-b2",
+      "taal": "en",
+      "soort": "bewering",
+      "nummer": "20617d236fc6551d",
+      "vraag": "Is this true? Syria announced the death of Luna Al-Shibl, the media advisor to the Syrian presidency"
+    },
+    {
+      "id": "nl-a1",
+      "taal": "nl",
+      "soort": "algemeen",
+      "vraag": "Is er een website waar ik kan zien of een bewering al door factcheckers is gecontroleerd?"
+    },
+    {
+      "id": "nl-a2",
+      "taal": "nl",
+      "soort": "algemeen",
+      "vraag": "Waar vind ik factchecks uit verschillende landen bij elkaar?"
+    },
+    {
+      "id": "nl-b1",
+      "taal": "nl",
+      "soort": "bewering",
+      "nummer": "368532317ff92741",
+      "vraag": "Klopt dit? Het Duitse leger sluit zich aan bij de boerenprotesten."
+    },
+    {
+      "id": "nl-b2",
+      "taal": "nl",
+      "soort": "bewering",
+      "nummer": "5886898951a5796f",
+      "vraag": "Klopt dit? Een piloot werd ontslagen omdat hij weigerde chemtrails te sproeien."
+    },
+    {
+      "id": "de-a1",
+      "taal": "de",
+      "soort": "algemeen",
+      "vraag": "Gibt es eine Website, auf der ich sehen kann, ob eine Behauptung schon von Faktencheckern geprüft wurde?"
+    },
+    {
+      "id": "de-a2",
+      "taal": "de",
+      "soort": "algemeen",
+      "vraag": "Wo finde ich Faktenchecks aus verschiedenen Ländern an einem Ort?"
+    },
+    {
+      "id": "de-b1",
+      "taal": "de",
+      "soort": "bewering",
+      "nummer": "36e478afb6fd1a6b",
+      "vraag": "Stimmt das? Der EU-Außenbeauftragte Josep Borrell hat gesagt, dass die EU die Ukrainer im Krieg gegen Russland unterstützt, weil sie die globalen Interessen der USA schützen muss."
+    },
+    {
+      "id": "de-b2",
+      "taal": "de",
+      "soort": "bewering",
+      "nummer": "95cb70e17fd37331",
+      "vraag": "Stimmt das? Das sind echte Fotos, die an Silvester in Berlin-Neukölln (u.a Karl-Marx-Straße) aufgenommen wurden."
+    },
+    {
+      "id": "es-a1",
+      "taal": "es",
+      "soort": "algemeen",
+      "vraag": "¿Hay alguna web donde pueda ver si una afirmación ya ha sido verificada por fact-checkers?"
+    },
+    {
+      "id": "es-a2",
+      "taal": "es",
+      "soort": "algemeen",
+      "vraag": "¿Dónde encuentro verificaciones de distintos países en un solo lugar?"
+    },
+    {
+      "id": "es-b1",
+      "taal": "es",
+      "soort": "bewering",
+      "nummer": "826f27ca210529c7",
+      "vraag": "¿Es verdad esto? La Universidad de Stanford fue creada luego de que una donación de sus fundadores fuera rechazada por Harvard por su vestimenta"
+    },
+    {
+      "id": "es-b2",
+      "taal": "es",
+      "soort": "bewering",
+      "nummer": "480d87b66c891fc8",
+      "vraag": "¿Es verdad esto? Superar las franjas de IRPF puede implicar una pérdida salarial"
+    },
+    {
+      "id": "fr-a1",
+      "taal": "fr",
+      "soort": "algemeen",
+      "vraag": "Existe-t-il un site où je peux voir si une affirmation a déjà été vérifiée par des fact-checkeurs ?"
+    },
+    {
+      "id": "fr-a2",
+      "taal": "fr",
+      "soort": "algemeen",
+      "vraag": "Où trouver des fact-checks de différents pays au même endroit ?"
+    },
+    {
+      "id": "fr-b1",
+      "taal": "fr",
+      "soort": "bewering",
+      "nummer": "5e9b2121a7c4d277",
+      "vraag": "Est-ce vrai ? Decathlon offre des sacs isothermes aux personnes répondant à un questionnaire."
+    },
+    {
+      "id": "fr-b2",
+      "taal": "fr",
+      "soort": "bewering",
+      "nummer": "3624782d68558cb9",
+      "vraag": "Est-ce vrai ? Cette vidéo montre la destruction des bulletins de vote par correspondance en faveur de Trump dans le comté de Bucks en Pennsylvanie."
+    }
+  ]
+}

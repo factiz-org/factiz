@@ -1,0 +1,49 @@
+{
+ "_meta": "Machinevertaling (en naar pt) van de eigen factcheck huawei-avatr-parkeervideo van Factiz, eigen werk van de redactie (B82, B84), door claude-sonnet-5-5, eigenvertaling-v2; doublecheck/eigenvertaling.py, PLAN #37.8.",
+ "taal": "pt",
+ "brontaal": "en",
+ "vingerafdruk": "92f855e0eab122d9",
+ "veldafdrukken": {
+  "kop": "1f6e8f425b96ceac",
+  "oordeel_zin": "46560bb74a7bd1f1",
+  "bewering": "59f45f9db6d2f589",
+  "kort": "3da0ce7908630cae",
+  "tekst": "8c812c55b4c43657",
+  "niet_weten": "b15914bb1fc934e7",
+  "bereik": "a5790372ceb60600",
+  "nog_uitzoeken": "821c6cc03df02c8c",
+  "tijdlijn": "eeefaf1a9b87fa36",
+  "beeld_bijschrift": "416b04a223c56309",
+  "beeld_alt": "7ecbf851577c766c"
+ },
+ "maker": "claude-sonnet-5-5, eigenvertaling-v2",
+ "velden": {
+  "kop": "Clipe de carro vazio estacionando e reestacionando a noite toda na China não mostra nenhuma falha",
+  "oordeel_zin": "O clipe de câmeras de segurança é real, mas nada mostra uma falha: a contagem de 868 vem do dono, o estacionamento remoto da Huawei é iniciado por um celular, e donos foram filmados fazendo isso à noite para subir no ranking de um concurso da Huawei [3] [5] [7].",
+  "bewering": "Um carro elétrico na China tentou estacionar sozinho 868 vezes durante a noite — enquanto o dono dormia profundamente",
+  "kort": "Desde 20 de novembro, publicações no X compartilham imagens de câmeras de segurança de um carro elétrico vazio em uma garagem em Anhui, na China, que ficava estacionando e reestacionando à noite, como se o carro fizesse isso sozinho [1] [2]. Nenhum relato mostra uma falha: o número de 868 manobras de estacionamento vem do dono, e a causa não foi confirmada [3] [4]. As publicações omitem que a Huawei tinha acabado de realizar um concurso que contava o estacionamento assistido, e que donos foram filmados reestacionando seus carros à noite para subir no ranking [5] [6] [7].",
+  "tekst": "Em 20 de novembro de 2026, a NDTV publicou no X imagens de câmeras de segurança de um carro elétrico sem ninguém dentro, em uma garagem subterrânea na província de Anhui, que se movia para a frente e para trás durante a noite [1]. Em 21 de novembro, a NEXTA escreveu que o carro \"tentou estacionar sozinho 868 vezes durante a noite\" enquanto o dono dormia [2].\n\nA emissora taiwanesa TVBS e o site de Hong Kong unwire.hk acrescentam o que se sabe [3] [4]. Um segurança ouviu barulhos por volta das 3h da manhã e não encontrou ninguém no carro [3]. O dono disse depois que os registros do carro mostravam 868 manobras automáticas de estacionamento naquela noite [3] [4]. A montadora e o dono não explicaram como as manobras foram iniciadas, e os dois veículos de imprensa dizem que as imagens, por si sós, não podem mostrar uma falha [3] [4]. As reportagens que lemos não citam a marca do carro [3] [4].\n\nO que as publicações omitem é um concurso. De 31 de outubro a 13 de novembro, a Huawei realizou a segunda edição do Huawei Qiankun Intelligent Driving Open para donos de carros com seu sistema de assistência à direção, como Avatr e AITO, e mais de 190.000 donos participaram [5] [6]. O sistema registrava, entre outras coisas, com que frequência cada carro usava o estacionamento assistido [5] [6]. Uma categoria classificava os donos pelo número de manobras de estacionamento assistido, e os 100 primeiros ganhavam pontos da Huawei [7].\n\nDurante o concurso, vídeos nas redes sociais chinesas mostraram carros com o sistema da Huawei, aparentemente vazios, estacionando e reestacionando em garagens subterrâneas, entre eles um Avatr 06 e um Avatr 12 lado a lado às 6h da manhã [7]. A Sina informou que donos estavam reestacionando à noite, sem ninguém no carro, para subir no ranking de estacionamento [8]. O atendimento ao cliente da Huawei disse à Sina que os dados eram coletados apenas entre 6h e 22h, que não era permitido percorrer de propósito o mesmo trajeto repetidamente e que a equipe revisaria os dados [8]. Manobras às 3h da manhã, portanto, não pontuavam [7] [8].\n\nA função Valet Parking Driver da Huawei permite que o dono mova o carro a partir de um smartphone [7]. A Huawei descreve seu sistema como uma assistência à direção que não substitui o motorista [4] [7]. A CarNewsChina lista três motivos possíveis para longas sequências como essas: o dono iniciando o estacionamento de novo pelo aplicativo, pouca luz ou faixas apagadas interrompendo uma manobra, ou uma falha de software, e diz que apenas os registros do carro poderiam esclarecer a questão [7].\n\nPortanto, o clipe é real, mas não prova que um carro estacionou sozinho enquanto o dono dormia. Ele apareceu depois de um concurso em que donos repetiam de propósito o estacionamento assistido, inclusive à noite [7] [8].",
+  "niet_weten": "Não sabemos qual é a marca e o modelo do carro em Anhui, em que noite ele foi filmado, nem quem iniciou as 868 manobras [3] [4]. Não sabemos se o dono participou do concurso da Huawei [4]. Os registros do carro não foram publicados [4] [7].",
+  "bereik": "as publicações da NEXTA e da NDTV tinham 3.291 e 3.140 curtidas em 28 de novembro",
+  "nog_uitzoeken": [
+   "Qual é o carro do clipe de Anhui, em que noite foi filmado e como as 868 manobras de estacionamento foram iniciadas.",
+   "Se a Huawei ou a montadora revisaram os dados de estacionamento do concurso e desclassificaram alguém.",
+   "Hesitamos entre Falta de contexto e Não comprovado. O clipe é real e a afirmação de uma falha se apoia apenas na forma como as publicações o apresentam, o que nos levou a escolher Falta de contexto; ninguém mostrou o que iniciou as manobras deste carro em particular, o que aponta para Não comprovado.",
+   "Se você sabe onde o clipe de Anhui apareceu pela primeira vez, por favor nos avise."
+  ],
+  "tijdlijn": [
+   "A segunda edição do Qiankun Intelligent Driving Open da Huawei começa; as manobras de estacionamento assistido são contadas [5] [6].",
+   "O concurso termina, com mais de 190.000 donos participantes [5] [6].",
+   "A CarNewsChina associa ao concurso vídeos de carros vazios com o sistema da Huawei em garagens [7].",
+   "A NDTV publica no X o clipe das câmeras de segurança de Anhui [1].",
+   "A NEXTA publica o clipe com o número de 868 manobras de estacionamento [2].",
+   "A TVBS informa que o número 868 vem do dono e que a causa não foi confirmada [3]."
+  ],
+  "beeld_bijschrift": [
+   "Publicação da NEXTA no X, 21 de novembro de 2026, 08:50 UTC."
+  ],
+  "beeld_alt": [
+   "Uma publicação da NEXTA no X dizendo que um carro elétrico na China tentou estacionar sozinho 868 vezes durante a noite enquanto o dono dormia, com um quadro de imagens de câmeras de segurança de um carro em uma garagem subterrânea. Selo: FALTA DE CONTEXTO."
+  ]
+ }
+}

@@ -1,0 +1,205 @@
+# Een eigen factcheck van Factiz (PLAN #37.10, B82, B84), in het Engels. Concept, geschreven door Claude op het dossier in
+# data/redactie/tesla-optimus-bouwvideo/dossier.md; nog niet nagelezen.
+
+sleutel = "tesla-optimus-bouwvideo"
+status = "gepubliceerd"
+taal = "en"
+adres = "tesla-optimus-construction-videos"
+kop = "The videos of Tesla's Optimus robot doing construction work are not Tesla footage"
+oordeel = "onwaar"
+oordeel_zin = "Tesla has published no video of Optimus laying floors, hammering nails, fixing roofs or hanging doors, and says the robot is not yet ready for open-ended tasks [8] [9] [10]."
+soort = "verzonnen"
+vorm = "video"
+reikwijdte = "internationaal"
+
+bewering = "THIS TESLA ROBOT CAN LAY FLOORING BETTER THAN SOME HUMANS 🧱 while humans usually take their time laying flooring, Tesla Optimus is getting straight to work."
+platform = "X"
+eerst_gezien = "2026-11-16"
+posts = 8
+bereik = "From 699 to 4,485 likes per post on November 28; the most shared clip, of a robot with a hammer, had 4,485 and 4,124 likes in two posts"
+
+kort = """
+Since mid-November, videos on X show Tesla's humanoid robot Optimus laying a laminate floor, driving nails, working on a \
+roof and hanging doors, without any person helping [1] [2] [3] [4]. Tesla has published no such video: its own Optimus \
+account on X posted nothing like it in 2026, and in October Elon Musk said the robot still needs a lot of work before it is \
+useful for open-ended tasks [8] [9]. The clips come from accounts that post a new Optimus story every few days, with \
+details that nobody can check, and none of them names a source for the footage [1] [2] [3] [4] [5] [6] [12]."""
+
+tekst = """
+The videos come in a series. On November 22, an account posted a 30-second clip of a robot that measures, cuts and lays \
+laminate, with the text that the Tesla robot can lay flooring better than some humans [3]. On November 24, another account \
+posted a 15-second clip of a robot driving a nail into a wooden frame, with the words "No stage. No demo floor." [2] That \
+post had 4,485 likes on November 28; a copy of the same clip, posted on November 25 with the words "This is going to change \
+everything", had 4,124 [1] [2].
+
+Other clips show Optimus on a roof in Texas after a hailstorm, on a roof whose owner had been quoted $22,000 by a roofer, \
+and hanging doors in a new apartment complex in Houston [4] [5] [6]. These posts tell a story with exact numbers, such as a \
+$50,000 penalty for every day of delay; Tesla never reported such a job [4] [5] [8]. On November 17, US Senator \
+Ted Cruz quoted the roof clip from Texas with the word "Wow" [7].
+
+Tesla's own Optimus account on X posted nothing of the kind. Its posts in 2026 are job offers, a visit to the Fremont \
+production line, the Tesla Diner and, on November 17, a post on how to vote Tesla shares [8]. No post shows Optimus at a \
+building site, on a roof or in a house [8].
+
+What Tesla said about the robot points the same way. On October 21, Tesla wrote that the robots coming off its new line in \
+Fremont, California, are the first production-quality robots it has made [9] [11]. Musk called it "early production" and \
+said there is still a lot of work to do on the AI and the robot "for it to be truly useful for open-ended tasks" [9]. He \
+expects Tesla to start delivering Optimus to other companies around the end of 2027, first for industrial work [10] [11]. \
+He also said that a new Optimus video could come in a month or two, and that it should show tasks that are not \
+pre-programmed [10]. That video was not out by November 28 [8].
+
+The accounts post such stories often. The account with the roof and door clips posted, on October 25, a clip of Optimus \
+dancing bhangra on a stage in Delhi for a festival that, the post says, paid $90,000 [4] [5] [12]. None of the clips names a company, a \
+Tesla engineer or another source for the footage [1] [2] [3] [4] [5] [6]."""
+
+niet_weten = """
+We do not know who made the videos, or whether they were made with AI or show another robot [1] [2] [3]. We do not know whether the accounts behind them are \
+linked to each other [4] [5] [6]."""
+
+auteur = "Claude (AI)"
+nalezer = "De redactie van Factiz"
+gepubliceerd = "2026-11-28"
+
+
+nog_uitzoeken = [
+  "Who makes these videos, and whether they are made with AI or show another robot.",
+  "Whether the accounts that post them belong to one network.",
+  "What the Optimus video that Musk promised in October will show, once Tesla publishes it.",
+]
+
+[[beeld]]
+rol = "rondgaat"
+bestand = "beeld-1.jpg"
+stempel = true
+bijschrift = "Post on X, November 22, 2026."
+alt = "A post on X saying a Tesla robot can lay flooring better than some humans, with a video of a humanoid robot laying laminate in a room. Stamp: FALSE."
+
+[[tijdlijn]]
+datum = "2026-10-21"
+wat = "Tesla says Optimus is in early production in Fremont; Musk says it is not yet truly useful for open-ended tasks [9]."
+
+[[tijdlijn]]
+datum = "2026-11-16"
+wat = "A clip of Optimus on a roof in Texas after a hailstorm is posted on X [6]."
+
+[[tijdlijn]]
+datum = "2026-11-17"
+wat = "Senator Ted Cruz quotes the roof clip with the word Wow [7]."
+
+[[tijdlijn]]
+datum = "2026-11-22"
+wat = "A clip of a robot laying laminate is posted as Tesla Optimus [3]."
+
+[[tijdlijn]]
+datum = "2026-11-24"
+wat = "A 15-second clip of a robot driving a nail is posted as Optimus [2]."
+
+[[tijdlijn]]
+datum = "2026-11-25"
+wat = "A clip of Optimus hanging doors in Houston is posted, and a copy of the hammer clip gets 4,124 likes [1] [5]."
+
+[[bron]]
+nr = 1
+soort = "bron"
+uitgever = "X"
+titel = "Post with the hammer clip: This is going to change everything"
+datum = "2026-11-25"
+prive = true
+archief = "https://web.archive.org/web/20261128185132/https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fi%2Fstatus%2F2125570593214898215&omit_script=true"
+
+[[bron]]
+nr = 2
+soort = "bron"
+uitgever = "X"
+titel = "Post: Optimus is swinging a hammer on a real frame"
+datum = "2026-11-24"
+prive = true
+archief = "https://web.archive.org/web/20261128185203/https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fi%2Fstatus%2F2125309814397948065&omit_script=true"
+
+[[bron]]
+nr = 3
+soort = "bron"
+uitgever = "X"
+titel = "Post: This Tesla robot can lay flooring better than some humans"
+datum = "2026-11-22"
+prive = true
+archief = "https://web.archive.org/web/20261128185223/https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fi%2Fstatus%2F2124563889492828200&omit_script=true"
+
+[[bron]]
+nr = 4
+soort = "bron"
+uitgever = "X"
+titel = "Post: A roofer quoted $22,000 and said wait until March"
+datum = "2026-11-21"
+prive = true
+archief = "https://web.archive.org/web/20261128185331/https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fi%2Fstatus%2F2124091072280232078&omit_script=true"
+
+[[bron]]
+nr = 5
+soort = "bron"
+uitgever = "X"
+titel = "Post: Houston workers filmed Tesla Optimus hanging doors"
+datum = "2026-11-25"
+prive = true
+archief = "https://web.archive.org/web/20261128185359/https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fi%2Fstatus%2F2125697702436409661&omit_script=true"
+
+[[bron]]
+nr = 6
+soort = "bron"
+uitgever = "X"
+titel = "Post: Tesla Optimus clocked in in Texas"
+datum = "2026-11-16"
+prive = true
+archief = "https://web.archive.org/web/20261128185416/https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fi%2Fstatus%2F2122406497573609776&omit_script=true"
+
+[[bron]]
+nr = 7
+soort = "bron"
+uitgever = "Ted Cruz on X"
+titel = "Post quoting the clip of Optimus on a roof in Texas"
+datum = "2026-11-17"
+url = "https://x.com/tedcruz/status/2122763435532235032"
+
+[[bron]]
+nr = 8
+soort = "bron"
+uitgever = "Tesla Optimus on X"
+titel = "Posts of Tesla's official Optimus account, January to November 2026"
+datum = "2026-11-17"
+url = "https://x.com/Tesla_Optimus"
+
+[[bron]]
+nr = 9
+soort = "nieuws"
+uitgever = "TechCrunch"
+titel = "Tesla starts Optimus robot production in California as profit falls 43%"
+datum = "2026-10-21"
+url = "https://techcrunch.com/2026/10/21/tesla-stars-optimus-robot-production-in-california-as-profit-falls-43/"
+archief = "https://web.archive.org/web/20261113200550/https://techcrunch.com/2026/10/21/tesla-stars-optimus-robot-production-in-california-as-profit-falls-43/"
+
+[[bron]]
+nr = 10
+soort = "nieuws"
+uitgever = "Not a Tesla App"
+titel = "Tesla Officially Begins Optimus Robot Production; Demo Coming Soon"
+datum = "2026-10-22"
+url = "https://www.notateslaapp.com/news/4866/tesla-officially-begins-optimus-robot-production"
+archief = "https://web.archive.org/web/20261115165944/https://www.notateslaapp.com/news/4866/tesla-officially-begins-optimus-robot-production"
+
+[[bron]]
+nr = 11
+soort = "nieuws"
+uitgever = "The Next Web"
+titel = "Tesla's profit falls 43% as it starts building Optimus robots"
+datum = "2026-10-22"
+url = "https://thenextweb.com/news/tesla-q3-optimus-production-profit-cybercab"
+archief = "https://web.archive.org/web/20261117170757/https://thenextweb.com/news/tesla-q3-optimus-production-profit-cybercab"
+
+[[bron]]
+nr = 12
+soort = "bron"
+uitgever = "X"
+titel = "Post: Tesla Optimus tore up a stage in Delhi in 15 seconds"
+datum = "2026-10-25"
+prive = true
+archief = "https://web.archive.org/web/20261128185442/https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fi%2Fstatus%2F2114451941539332148&omit_script=true"

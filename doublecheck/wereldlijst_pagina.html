@@ -117,8 +117,9 @@ sup a { font-family: var(--mono); font-size: 10.5px; text-decoration: none; colo
     <p class="uitleg">Elk overzicht is een pagina zoals hij op factiz.org zou komen, in het Engels: wat er rondgaat in onze
       eigen woorden, en welke redacties het checkten, elk met hun eigen oordeel en een link. Factiz geeft geen eigen oordeel
       en neemt geen zin van een redactie over. De strook onder elke kaart is alleen voor jou: kies goed, twijfel of weg,
-      met een opmerking als je wilt.</p>
-    <p class="tel" id="tel">__N__ overzichten · gecheckt tussen __VENSTER__</p>
+      met een opmerking als je wilt. Onderaan staan de kandidaten van de radar op X: wat veel rondging en nog door niemand
+      gecheckt is. Kies daar welke een eigen check van Factiz worden.</p>
+    <p class="tel" id="tel">__N__ overzichten · gecheckt tussen __VENSTER__ · __R__ kandidaten van de radar</p>
   </header>
   <ul class="filters" id="filters" aria-label="Regio"></ul>
   <p class="melding" id="melding" hidden></p>
@@ -203,8 +204,29 @@ sup a { font-family: var(--mono); font-size: 10.5px; text-decoration: none; colo
     return li;
   }
 
+  // een kandidaat van de radar: onze eigen woorden, tellingen en de posts; nooit de tekst van een note
+  function radarKaart(o) {
+    const feiten = [`${o.posts} posts`, `${o.notes} notes`, o.beeld ? 'image or video' : 'text', o.eerst ? `first seen ${datum(o.eerst)}` : null,
+      (o.talen || []).length ? `also in ${(o.talen || []).map((t) => { try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(t); } catch { return t; } }).join(', ')}` : null].filter(Boolean);
+    const stand = el('span', { class: 'stand', 'aria-live': 'polite' });
+    const knoppen = [['goed', 'Check schrijven'], ['twijfel', 'Twijfel'], ['weg', 'Weg']].map(([k, naam]) => el('button', { type: 'button', 'data-keuze': k, 'aria-pressed': 'false', disabled: '', text: naam }));
+    const notitie = el('input', { class: 'notitie', type: 'text', id: `notitie-${o.sleutel}`, placeholder: 'Opmerking (mag leeg)', 'aria-label': 'Opmerking', disabled: '' });
+    const li = el('li', { class: 'kaart', 'data-regio': 'radar', id: o.sleutel },
+      el('div', { class: 'binnen' },
+        el('div', { class: 'boven' }, el('span', { class: 'regio', text: REGIO.radar }), el('span', { text: feiten.join(' · ') })),
+        el('blockquote', { text: o.onderwerp }),
+        el('div', { class: 'blok' }, el('h3', { text: 'Posts' }), el('ol', { class: 'checks' }, (o.links || []).map((u, i) =>
+          el('li', {}, el('span', { class: 'nr', text: `[${i + 1}]` }), el('a', { href: u, target: '_blank', rel: 'noopener', text: u.replace('https://', '') })))))),
+      el('div', { class: 'redactie' },
+        el('span', { class: 'label', text: 'Kandidaat voor een eigen check · niet op de site' }),
+        o.waarom ? el('p', {}, el('strong', { text: 'Waarom gekozen: ' }), o.waarom) : null,
+        el('div', { class: 'keuze', role: 'group', 'aria-label': 'Keuze' }, knoppen, stand), notitie));
+    kaarten.set(o.sleutel, { knoppen, notitie, stand });
+    return li;
+  }
+
   const lijst = document.getElementById('kaarten');
-  ITEMS.forEach((o) => lijst.append(kaart(o)));
+  ITEMS.forEach((o) => lijst.append(o.regio === 'radar' ? radarKaart(o) : kaart(o)));
 
   // filter op regio, onthouden in de browser (alleen een gemak)
   const filters = document.getElementById('filters');

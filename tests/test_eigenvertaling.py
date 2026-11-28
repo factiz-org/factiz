@@ -49,6 +49,11 @@ def test_an_answer_counts_only_with_the_same_fields_lists_and_source_numbers():
     assert ev.lees_antwoord(json.dumps({**goed, "extra": "x"}), velden) is None                     # een veld erbij
     assert ev.lees_antwoord(json.dumps({**goed, "kop": "The headline — really"}), velden) is None
     assert ev.lees_antwoord("geen json", velden) is None and ev.lees_antwoord(None, velden) is None
+    # een citaat van de post met een lang streepje mag het houden; onze eigen tekst niet (2026-11-28, de Huawei-check)
+    citaat = {"bewering": "A car tried to park 868 times \u2014 while its owner slept", "tekst": "Het klopt niet [1]."}
+    vertaald = {"bewering": "Een auto parkeerde 868 keer \u2014 terwijl de eigenaar sliep", "tekst": "It is false [1]."}
+    assert ev.lees_antwoord(json.dumps(vertaald), citaat) == vertaald
+    assert ev.lees_antwoord(json.dumps({**vertaald, "tekst": "It is false \u2014 really [1]."}), citaat) is None
 
 
 def test_the_plan_asks_only_the_languages_without_a_valid_translation(tmp_path):

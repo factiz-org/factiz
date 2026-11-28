@@ -1,0 +1,49 @@
+{
+ "_meta": "Machinevertaling (en naar es) van de eigen factcheck huawei-avatr-parkeervideo van Factiz, eigen werk van de redactie (B82, B84), door claude-sonnet-5-5, eigenvertaling-v2; doublecheck/eigenvertaling.py, PLAN #37.8.",
+ "taal": "es",
+ "brontaal": "en",
+ "vingerafdruk": "92f855e0eab122d9",
+ "veldafdrukken": {
+  "kop": "1f6e8f425b96ceac",
+  "oordeel_zin": "46560bb74a7bd1f1",
+  "bewering": "59f45f9db6d2f589",
+  "kort": "3da0ce7908630cae",
+  "tekst": "8c812c55b4c43657",
+  "niet_weten": "b15914bb1fc934e7",
+  "bereik": "a5790372ceb60600",
+  "nog_uitzoeken": "821c6cc03df02c8c",
+  "tijdlijn": "eeefaf1a9b87fa36",
+  "beeld_bijschrift": "416b04a223c56309",
+  "beeld_alt": "7ecbf851577c766c"
+ },
+ "maker": "claude-sonnet-5-5, eigenvertaling-v2",
+ "velden": {
+  "kop": "El vídeo de un coche vacío que se aparca una y otra vez durante la noche en China no muestra ningún fallo",
+  "oordeel_zin": "El vídeo de la cámara de seguridad es real, pero nada demuestra un fallo: la cifra de 868 maniobras procede del propietario, el aparcamiento remoto de Huawei se inicia desde un teléfono y se grabó a propietarios haciendo esto de noche para subir en una clasificación de un concurso de Huawei [3] [5] [7].",
+  "bewering": "Un coche eléctrico en China intentó aparcarse solo 868 veces durante la noche, mientras su dueño dormía profundamente",
+  "kort": "Desde el 20 de noviembre, publicaciones en X difunden imágenes de una cámara de seguridad de un coche eléctrico vacío en un garaje de Anhui, China, que se aparcaba y reaparcaba durante la noche, como si el coche lo hiciera por sí solo [1] [2]. Ningún informe muestra un fallo: la cifra de 868 maniobras de aparcamiento procede del propietario y la causa no se ha confirmado [3] [4]. Las publicaciones omiten que Huawei acababa de celebrar un concurso que contaba el aparcamiento asistido y que se grabó a propietarios reaparcando sus coches de noche para subir en su clasificación [5] [6] [7].",
+  "tekst": "El 20 de noviembre de 2026, NDTV publicó en X imágenes de una cámara de seguridad de un coche eléctrico sin nadie dentro en un garaje subterráneo de la provincia de Anhui, que se movía hacia delante y hacia atrás durante la noche [1]. El 21 de noviembre, NEXTA escribió que el coche \"intentó aparcarse solo 868 veces durante la noche\" mientras su dueño dormía [2].\n\nLa cadena taiwanesa TVBS y el sitio de Hong Kong unwire.hk añaden lo que se sabe [3] [4]. Un guardia de seguridad oyó ruidos hacia las 3 de la madrugada y no encontró a nadie en el coche [3]. Más tarde, el propietario dijo que los registros del coche mostraban 868 maniobras de aparcamiento automático esa noche [3] [4]. El fabricante y el propietario no han explicado cómo se iniciaron las maniobras, y ambos medios señalan que las imágenes por sí solas no pueden demostrar un fallo [3] [4]. Los informes que hemos leído no mencionan la marca del coche [3] [4].\n\nLo que las publicaciones omiten es un concurso. Del 31 de octubre al 13 de noviembre, Huawei celebró la segunda Huawei Qiankun Intelligent Driving Open para propietarios de coches con su asistencia a la conducción, como Avatr y AITO, y participaron más de 190.000 propietarios [5] [6]. El sistema registraba, entre otras cosas, cuántas veces usaba cada coche el aparcamiento asistido [5] [6]. Una categoría clasificaba a los propietarios por el número de maniobras de aparcamiento asistido, y los 100 primeros ganaban puntos de Huawei [7].\n\nDurante el concurso, vídeos en las redes sociales chinas mostraron coches equipados con Huawei, aparentemente vacíos, aparcando y reaparcando en garajes subterráneos, entre ellos un Avatr 06 y un Avatr 12 uno junto al otro a las 6 de la mañana [7]. Sina informó de que los propietarios reaparcaban de noche sin nadie dentro del coche para subir en la clasificación de aparcamiento [8]. El servicio de atención al cliente de Huawei dijo a Sina que los datos solo se recopilaban entre las 6:00 y las 22:00, que no estaba permitido recorrer a propósito la misma ruta una y otra vez y que el personal revisaría los datos [8]. Por lo tanto, las maniobras a las 3 de la madrugada no puntuaban [7] [8].\n\nLa función Valet Parking Driver de Huawei permite al propietario mover el coche desde un teléfono inteligente [7]. Huawei describe su sistema como una asistencia a la conducción que no sustituye al conductor [4] [7]. CarNewsChina enumera tres posibles razones de secuencias largas como estas: un propietario que reinicia el aparcamiento desde la aplicación, mala iluminación o líneas desgastadas que interrumpen una maniobra, o un fallo de software, y afirma que solo los registros del coche podrían aclararlo [7].\n\nAsí pues, el vídeo es real, pero no prueba que un coche se aparcara solo mientras su dueño dormía. Apareció después de un concurso en el que los propietarios repetían deliberadamente el aparcamiento asistido, también de noche [7] [8].",
+  "niet_weten": "No sabemos qué marca y modelo es el coche de Anhui, en qué noche se grabó ni quién inició las 868 maniobras [3] [4]. No sabemos si su propietario participó en el concurso de Huawei [4]. Los registros del coche no se han publicado [4] [7].",
+  "bereik": "las publicaciones de NEXTA y NDTV tenían 3291 y 3140 «me gusta» el 28 de noviembre",
+  "nog_uitzoeken": [
+   "Qué coche aparece en el vídeo de Anhui, en qué noche se grabó y cómo se iniciaron las 868 maniobras de aparcamiento.",
+   "Si Huawei o el fabricante revisaron los datos de aparcamiento del concurso y descalificaron a alguien.",
+   "Dudamos entre Falta contexto y No demostrado. El vídeo es real y la afirmación de un fallo se apoya solo en cómo la presentan las publicaciones, lo que nos llevó a elegir Falta contexto; nadie ha demostrado qué puso en marcha a este coche en concreto, lo que apunta a No demostrado.",
+   "Si sabes dónde apareció por primera vez el vídeo de Anhui, cuéntanoslo."
+  ],
+  "tijdlijn": [
+   "Comienza la segunda Qiankun Intelligent Driving Open de Huawei; se cuentan las maniobras de aparcamiento asistido [5] [6].",
+   "Termina el concurso, con más de 190.000 propietarios participantes [5] [6].",
+   "CarNewsChina relaciona con el concurso los vídeos de coches vacíos equipados con Huawei en garajes [7].",
+   "NDTV publica en X el vídeo de la cámara de seguridad de Anhui [1].",
+   "NEXTA publica el vídeo con la cifra de 868 maniobras de aparcamiento [2].",
+   "TVBS informa de que la cifra de 868 procede del propietario y de que la causa no está confirmada [3]."
+  ],
+  "beeld_bijschrift": [
+   "Publicación en X de NEXTA, 21 de noviembre de 2026, 8:50 UTC."
+  ],
+  "beeld_alt": [
+   "Una publicación en X de NEXTA que dice que un coche eléctrico en China intentó aparcarse solo 868 veces durante la noche mientras su dueño dormía, con una captura de imágenes de una cámara de seguridad de un coche en un garaje subterráneo. Sello: FALTA CONTEXTO."
+  ]
+ }
+}

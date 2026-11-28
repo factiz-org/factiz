@@ -1,0 +1,48 @@
+{
+ "_meta": "Machinevertaling (en naar nl) van de eigen factcheck tesla-optimus-bouwvideo van Factiz, eigen werk van de redactie (B82, B84), door claude-sonnet-5-5, eigenvertaling-v2; doublecheck/eigenvertaling.py, PLAN #37.8.",
+ "taal": "nl",
+ "brontaal": "en",
+ "vingerafdruk": "49cd9519e439e138",
+ "veldafdrukken": {
+  "kop": "60b9d4abc8c2765d",
+  "oordeel_zin": "483fd03a9c4eedcb",
+  "bewering": "733289d53844ad2f",
+  "kort": "76bd7aaecfe43aea",
+  "tekst": "7976e501b50bc510",
+  "niet_weten": "8f1fa05cfee94c14",
+  "bereik": "1b7be5338a1996eb",
+  "nog_uitzoeken": "90b438e73a179e27",
+  "tijdlijn": "7325544fd262047c",
+  "beeld_bijschrift": "7567d1a69122abbb",
+  "beeld_alt": "053a967833d1a314"
+ },
+ "maker": "claude-sonnet-5-5, eigenvertaling-v2",
+ "velden": {
+  "kop": "De video's van de Optimus-robot van Tesla die bouwwerk doet zijn geen beeldmateriaal van Tesla",
+  "oordeel_zin": "Tesla heeft geen video gepubliceerd van Optimus die vloeren legt, spijkers inslaat, daken repareert of deuren ophangt, en zegt dat de robot nog niet klaar is voor open taken [8] [9] [10].",
+  "bewering": "DEZE TESLA-ROBOT KAN VLOEREN LEGGEN BETER DAN SOMMIGE MENSEN 🧱 terwijl mensen er meestal de tijd voor nemen om vloeren te leggen, gaat Tesla Optimus direct aan de slag.",
+  "kort": "Sinds half november tonen video's op X de humanoïde robot Optimus van Tesla die een laminaatvloer legt, spijkers inslaat, aan een dak werkt en deuren ophangt, zonder dat iemand helpt [1] [2] [3] [4]. Tesla heeft zo'n video niet gepubliceerd: het eigen Optimus-account van Tesla op X plaatste in 2026 niets van dien aard, en in oktober zei Elon Musk dat de robot nog veel werk nodig heeft voordat hij nuttig is voor open taken [8] [9]. De clips komen van accounts die om de paar dagen een nieuw Optimus-verhaal plaatsen, met details die niemand kan controleren, en geen van hen noemt een bron voor de beelden [1] [2] [3] [4] [5] [6] [12].",
+  "tekst": "De video's verschijnen in een reeks. Op 22 november plaatste een account een clip van 30 seconden van een robot die laminaat opmeet, zaagt en legt, met de tekst dat de Tesla-robot beter vloeren kan leggen dan sommige mensen [3]. Op 24 november plaatste een ander account een clip van 15 seconden van een robot die een spijker in een houten frame slaat, met de woorden \"Geen podium. Geen demovloer.\" [2] Dat bericht had op 28 november 4.485 likes; een kopie van dezelfde clip, geplaatst op 25 november met de woorden \"Dit gaat alles veranderen\", had er 4.124 [1] [2].\n\nAndere clips tonen Optimus op een dak in Texas na een hagelstorm, op een dak waarvan de eigenaar van een dakdekker een offerte van $22.000 had gekregen, en bij het ophangen van deuren in een nieuw appartementencomplex in Houston [4] [5] [6]. Deze berichten vertellen een verhaal met exacte bedragen, zoals een boete van $50.000 voor elke dag vertraging; Tesla heeft nooit over zo'n klus bericht [4] [5] [8]. Op 17 november citeerde de Amerikaanse senator Ted Cruz de dakclip uit Texas met het woord \"Wow\" [7].\n\nHet eigen Optimus-account van Tesla op X plaatste niets van dien aard. De berichten uit 2026 gaan over vacatures, een bezoek aan de productielijn in Fremont, de Tesla Diner en, op 17 november, een bericht over hoe je met Tesla-aandelen kunt stemmen [8]. Geen enkel bericht toont Optimus op een bouwplaats, op een dak of in een huis [8].\n\nWat Tesla over de robot heeft gezegd wijst dezelfde kant op. Op 21 oktober schreef Tesla dat de robots die van de nieuwe lijn in Fremont, Californië, komen de eerste robots van productiekwaliteit zijn die het heeft gemaakt [9] [11]. Musk noemde het \"vroege productie\" en zei dat er nog veel werk te doen is aan de AI en de robot \"om echt nuttig te zijn voor open taken\" [9]. Hij verwacht dat Tesla rond eind 2027 begint met het leveren van Optimus aan andere bedrijven, eerst voor industrieel werk [10] [11]. Ook zei hij dat er over een of twee maanden een nieuwe Optimus-video kan komen, die taken moet laten zien die niet vooraf geprogrammeerd zijn [10]. Die video was er op 28 november nog niet [8].\n\nDe accounts plaatsen zulke verhalen vaak. Het account met de dak- en deurclips plaatste op 25 oktober een clip van Optimus die bhangra danst op een podium in Delhi voor een festival dat volgens het bericht $90.000 betaalde [4] [5] [12]. Geen van de clips noemt een bedrijf, een Tesla-ingenieur of een andere bron voor de beelden [1] [2] [3] [4] [5] [6].",
+  "niet_weten": "We weten niet wie de video's heeft gemaakt, of ze met AI zijn gemaakt of een andere robot tonen [1] [2] [3]. We weten niet of de accounts erachter met elkaar verbonden zijn [4] [5] [6].",
+  "bereik": "Van 699 tot 4.485 likes per bericht op 28 november; de meest gedeelde clip, van een robot met een hamer, had 4.485 en 4.124 likes in twee berichten",
+  "nog_uitzoeken": [
+   "Wie deze video's maakt, en of ze met AI zijn gemaakt of een andere robot tonen.",
+   "Of de accounts die ze plaatsen tot één netwerk behoren.",
+   "Wat de Optimus-video die Musk in oktober beloofde zal tonen, zodra Tesla hem publiceert."
+  ],
+  "tijdlijn": [
+   "Tesla zegt dat Optimus in Fremont in vroege productie is; Musk zegt dat hij nog niet echt nuttig is voor open taken [9].",
+   "Een clip van Optimus op een dak in Texas na een hagelstorm wordt op X geplaatst [6].",
+   "Senator Ted Cruz citeert de dakclip met het woord Wow [7].",
+   "Een clip van een robot die laminaat legt wordt geplaatst als Tesla Optimus [3].",
+   "Een clip van 15 seconden van een robot die een spijker inslaat wordt geplaatst als Optimus [2].",
+   "Een clip van Optimus die deuren ophangt in Houston wordt geplaatst, en een kopie van de hamerclip krijgt 4.124 likes [1] [5]."
+  ],
+  "beeld_bijschrift": [
+   "Bericht op X, 22 november 2026."
+  ],
+  "beeld_alt": [
+   "Een bericht op X waarin staat dat een Tesla-robot beter vloeren kan leggen dan sommige mensen, met een video van een humanoïde robot die laminaat legt in een kamer. Stempel: ONWAAR."
+  ]
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "_meta": "Machinevertaling (en naar id) van de eigen factcheck huawei-avatr-parkeervideo van Factiz, eigen werk van de redactie (B82, B84), door claude-sonnet-5-5, eigenvertaling-v2; doublecheck/eigenvertaling.py, PLAN #37.8.",
+ "taal": "id",
+ "brontaal": "en",
+ "vingerafdruk": "92f855e0eab122d9",
+ "veldafdrukken": {
+  "kop": "1f6e8f425b96ceac",
+  "oordeel_zin": "46560bb74a7bd1f1",
+  "bewering": "59f45f9db6d2f589",
+  "kort": "3da0ce7908630cae",
+  "tekst": "8c812c55b4c43657",
+  "niet_weten": "b15914bb1fc934e7",
+  "bereik": "a5790372ceb60600",
+  "nog_uitzoeken": "821c6cc03df02c8c",
+  "tijdlijn": "eeefaf1a9b87fa36",
+  "beeld_bijschrift": "416b04a223c56309",
+  "beeld_alt": "7ecbf851577c766c"
+ },
+ "maker": "claude-sonnet-5-5, eigenvertaling-v2",
+ "velden": {
+  "kop": "Tidak ada bukti kerusakan dalam rekaman mobil kosong yang parkir ulang sepanjang malam di China",
+  "oordeel_zin": "Rekaman CCTV itu asli, tetapi tidak ada yang menunjukkan adanya kerusakan: angka 868 berasal dari pemilik mobil, parkir jarak jauh Huawei dijalankan dari ponsel, dan para pemilik terekam melakukan hal ini pada malam hari untuk naik peringkat dalam kontes Huawei [3] [5] [7].",
+  "bewering": "Sebuah mobil listrik di China mencoba memarkir dirinya sendiri sebanyak 868 kali semalaman — sementara pemiliknya tertidur lelap",
+  "kort": "Sejak 20 November, unggahan di X membagikan rekaman CCTV sebuah mobil listrik kosong di garasi di Anhui, China, yang terus parkir dan parkir ulang pada malam hari, seolah-olah mobil itu bergerak sendiri [1] [2]. Tidak ada laporan yang menunjukkan adanya kerusakan: angka 868 kali parkir berasal dari pemilik mobil, dan penyebabnya belum dikonfirmasi [3] [4]. Unggahan-unggahan itu tidak menyebutkan bahwa Huawei baru saja menggelar kontes yang menghitung parkir berbantuan, dan bahwa para pemilik terekam memarkir ulang mobil mereka pada malam hari untuk naik peringkat [5] [6] [7].",
+  "tekst": "Pada 20 November 2026, NDTV mengunggah rekaman CCTV di X yang memperlihatkan sebuah mobil listrik tanpa pengawasan di garasi basemen di provinsi Anhui bergerak maju mundur sepanjang malam [1]. Pada 21 November, NEXTA menulis bahwa mobil itu \"mencoba memarkir sendiri 868 kali semalaman\" saat pemiliknya tidur [2].\n\nStasiun televisi Taiwan TVBS dan situs Hong Kong unwire.hk menambahkan apa yang diketahui [3] [4]. Seorang petugas keamanan mendengar suara sekitar pukul 03.00 dan tidak menemukan siapa pun di dalam mobil [3]. Pemilik kemudian mengatakan bahwa catatan mobil menunjukkan 868 kali parkir otomatis pada malam itu [3] [4]. Pabrikan mobil dan pemilik belum menjelaskan bagaimana proses parkir itu dimulai, dan kedua media mengatakan bahwa rekaman saja tidak dapat menunjukkan adanya kerusakan [3] [4]. Laporan yang kami baca tidak menyebutkan merek mobil tersebut [3] [4].\n\nYang tidak disebutkan dalam unggahan-unggahan itu adalah sebuah kontes. Dari 31 Oktober hingga 13 November, Huawei menggelar Huawei Qiankun Intelligent Driving Open edisi kedua bagi pemilik mobil dengan sistem bantuan pengemudi Huawei, seperti Avatr dan AITO, dan lebih dari 190.000 pemilik ikut serta [5] [6]. Sistem itu mencatat, antara lain, seberapa sering setiap mobil menggunakan parkir berbantuan [5] [6]. Satu kategori memberi peringkat kepada pemilik berdasarkan jumlah parkir berbantuan, dan 100 teratas memenangkan poin Huawei [7].\n\nSelama kontes, video di media sosial China memperlihatkan mobil berperlengkapan Huawei yang tampak kosong sedang parkir dan parkir ulang di garasi bawah tanah, termasuk sebuah Avatr 06 dan sebuah Avatr 12 berdampingan pada pukul 06.00 [7]. Sina melaporkan bahwa para pemilik memarkir ulang mobil pada malam hari tanpa ada orang di dalamnya untuk naik dalam peringkat parkir [8]. Layanan pelanggan Huawei mengatakan kepada Sina bahwa data hanya dikumpulkan antara pukul 06.00 dan 22.00, bahwa mengemudi di rute yang sama berulang kali dengan sengaja tidak diperbolehkan, dan bahwa staf akan memeriksa data tersebut [8]. Parkir pada pukul 03.00 karena itu tidak mendapat poin [7] [8].\n\nFungsi Valet Parking Driver dari Huawei memungkinkan pemilik memindahkan mobil dari ponsel pintar [7]. Huawei menggambarkan sistemnya sebagai bantuan pengemudi yang tidak menggantikan pengemudi [4] [7]. CarNewsChina menyebut tiga kemungkinan penyebab rangkaian panjang seperti ini: pemilik memulai kembali parkir dari aplikasi, cahaya yang buruk atau garis yang memudar yang mengganggu satu manuver, atau kerusakan perangkat lunak, dan mengatakan hanya log mobil yang dapat memastikannya [7].\n\nJadi rekaman itu asli, tetapi bukan bukti bahwa sebuah mobil memarkir dirinya sendiri saat pemiliknya tidur. Rekaman itu muncul setelah sebuah kontes yang para pemiliknya sengaja mengulang parkir berbantuan, termasuk pada malam hari [7] [8].",
+  "niet_weten": "Kami tidak tahu merek dan model mobil di Anhui itu, pada malam apa rekaman itu diambil, atau siapa yang memulai 868 kali parkir tersebut [3] [4]. Kami tidak tahu apakah pemiliknya ikut dalam kontes Huawei [4]. Log mobil itu belum dipublikasikan [4] [7].",
+  "bereik": "unggahan NEXTA dan NDTV mendapat masing-masing 3.291 dan 3.140 suka pada 28 November",
+  "nog_uitzoeken": [
+   "Mobil apa yang ada dalam rekaman dari Anhui, pada malam apa rekaman itu diambil, dan bagaimana 868 kali parkir itu dimulai.",
+   "Apakah Huawei atau pabrikan mobil memeriksa data parkir dari kontes dan mendiskualifikasi seseorang.",
+   "Kami ragu antara Kurang Konteks dan Belum Terbukti. Rekaman itu asli dan klaim adanya kerusakan hanya bertumpu pada cara unggahan-unggahan itu menyajikannya, sehingga kami memilih Kurang Konteks; belum ada yang menunjukkan apa yang memulai parkir mobil khusus ini, yang mengarah ke Belum Terbukti.",
+   "Jika Anda tahu di mana rekaman dari Anhui itu pertama kali muncul, mohon beri tahu kami."
+  ],
+  "tijdlijn": [
+   "Huawei Qiankun Intelligent Driving Open edisi kedua dimulai; parkir berbantuan dihitung [5] [6].",
+   "Kontes berakhir, dengan lebih dari 190.000 pemilik ikut serta [5] [6].",
+   "CarNewsChina mengaitkan video mobil berperlengkapan Huawei yang kosong di garasi dengan kontes tersebut [7].",
+   "NDTV mengunggah rekaman CCTV dari Anhui di X [1].",
+   "NEXTA mengunggah rekaman itu dengan angka 868 kali parkir [2].",
+   "TVBS melaporkan bahwa angka 868 berasal dari pemilik dan bahwa penyebabnya belum dikonfirmasi [3]."
+  ],
+  "beeld_bijschrift": [
+   "Unggahan di X oleh NEXTA, 21 November 2026, pukul 08.50 UTC."
+  ],
+  "beeld_alt": [
+   "Sebuah unggahan di X oleh NEXTA yang menyatakan bahwa sebuah mobil listrik di China mencoba memarkir dirinya sendiri 868 kali semalaman saat pemiliknya tidur, dengan cuplikan gambar dari rekaman CCTV sebuah mobil di garasi bawah tanah. Cap: KURANG KONTEKS."
+  ]
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "_meta": "Machinevertaling (en naar tr) van de eigen factcheck huawei-avatr-parkeervideo van Factiz, eigen werk van de redactie (B82, B84), door claude-sonnet-5-5, eigenvertaling-v2; doublecheck/eigenvertaling.py, PLAN #37.8.",
+ "taal": "tr",
+ "brontaal": "en",
+ "vingerafdruk": "92f855e0eab122d9",
+ "veldafdrukken": {
+  "kop": "1f6e8f425b96ceac",
+  "oordeel_zin": "46560bb74a7bd1f1",
+  "bewering": "59f45f9db6d2f589",
+  "kort": "3da0ce7908630cae",
+  "tekst": "8c812c55b4c43657",
+  "niet_weten": "b15914bb1fc934e7",
+  "bereik": "a5790372ceb60600",
+  "nog_uitzoeken": "821c6cc03df02c8c",
+  "tijdlijn": "eeefaf1a9b87fa36",
+  "beeld_bijschrift": "416b04a223c56309",
+  "beeld_alt": "7ecbf851577c766c"
+ },
+ "maker": "claude-sonnet-5-5, eigenvertaling-v2",
+ "velden": {
+  "kop": "Çin'de bir gece boyunca defalarca yeniden park eden boş araba klibinde arıza görünmüyor",
+  "oordeel_zin": "Güvenlik kamerası klibi gerçek, ancak hiçbir şey bir arızayı göstermiyor: 868 sayısı araç sahibinden geliyor, Huawei'nin uzaktan park özelliği bir telefondan başlatılıyor ve sahiplerin geceleri Huawei yarışmasının sıralamasında yükselmek için bunu yaparken görüntülendiği biliniyor [3] [5] [7].",
+  "bewering": "Çin'de bir elektrikli araba, sahibi deliksiz uyurken bir gece boyunca 868 kez kendi kendine park etmeye çalıştı",
+  "kort": "20 Kasım'dan bu yana X'teki gönderiler, Çin'in Anhui eyaletindeki bir garajda boş bir elektrikli arabanın geceleyin sürekli park edip yeniden park etmesini, sanki araba bunu kendi başına yapıyormuş gibi gösteren güvenlik kamerası görüntülerini paylaşıyor [1] [2]. Hiçbir haber bir arıza olduğunu göstermiyor: 868 park denemesi sayısı araç sahibinden geliyor ve nedeni doğrulanmış değil [3] [4]. Gönderiler, Huawei'nin kısa süre önce yardımlı parkı sayan bir yarışma düzenlediğini ve sahiplerin sıralamada yükselmek için arabalarını geceleri yeniden park ederken görüntülendiğini atlıyor [5] [6] [7].",
+  "tekst": "20 Kasım 2026'da NDTV, X'te Anhui eyaletindeki bir bodrum garajında başında kimse olmayan bir elektrikli arabanın gece boyunca ileri geri hareket ettiğini gösteren güvenlik kamerası görüntülerini paylaştı [1]. 21 Kasım'da NEXTA, arabanın sahibi uyurken \"bir gece boyunca 868 kez kendi kendine park etmeye çalıştığını\" yazdı [2].\n\nTayvanlı yayın kuruluşu TVBS ile Hong Kong sitesi unwire.hk bilinenleri aktarıyor [3] [4]. Bir güvenlik görevlisi saat 03.00 civarında sesler duydu ve arabanın içinde kimse olmadığını gördü [3]. Araç sahibi daha sonra arabanın kayıtlarında o gece 868 otomatik park denemesi göründüğünü söyledi [3] [4]. Araç üreticisi ve sahibi, denemelerin nasıl başlatıldığını açıklamadı; iki kaynak da yalnızca görüntülere bakarak bir arıza olduğunun söylenemeyeceğini belirtiyor [3] [4]. İncelediğimiz haberler arabanın markasını belirtmiyor [3] [4].\n\nGönderilerin atladığı şey bir yarışma. 31 Ekim ile 13 Kasım arasında Huawei, Avatr ve AITO gibi sürücü destek sistemine sahip araçların sahipleri için ikinci Huawei Qiankun Intelligent Driving Open'ı düzenledi ve 190.000'den fazla sahip katıldı [5] [6]. Sistem, diğer şeylerin yanı sıra her arabanın yardımlı parkı ne sıklıkla kullandığını kaydetti [5] [6]. Bir kategoride sahipler yardımlı park denemesi sayısına göre sıralandı ve ilk 100 kişi Huawei puanı kazandı [7].\n\nYarışma sırasında Çin sosyal medyasında, Huawei donanımlı görünürde boş arabaların yeraltı garajlarında park edip yeniden park ettiğini gösteren videolar dolaştı; bunların arasında sabah saat 06.00'da yan yana duran bir Avatr 06 ile bir Avatr 12 de vardı [7]. Sina, sahiplerin park sıralamasında yükselmek için geceleri arabada kimse yokken yeniden park ettiğini bildirdi [8]. Huawei müşteri hizmetleri Sina'ya, verilerin yalnızca 06.00 ile 22.00 arasında toplandığını, aynı güzergahın bilerek tekrar tekrar sürülmesine izin verilmediğini ve personelin verileri inceleyeceğini söyledi [8]. Bu nedenle saat 03.00'teki denemeler puan getirmedi [7] [8].\n\nHuawei'nin Valet Parking Driver işlevi, sahibinin arabayı akıllı telefondan hareket ettirmesini sağlıyor [7]. Huawei sistemini, sürücünün yerini almayan bir sürücü destek sistemi olarak tanımlıyor [4] [7]. CarNewsChina, bunun gibi uzun dizilerin üç olası nedenini sıralıyor: sahibinin parkı uygulamadan yeniden başlatması, zayıf ışığın veya silinmiş çizgilerin bir manevrayı yarıda kesmesi ya da bir yazılım arızası; konuyu yalnızca arabanın kayıtlarının çözebileceğini ekliyor [7].\n\nDolayısıyla klip gerçek, ancak sahibi uyurken bir arabanın kendi kendine park ettiğinin kanıtı değil. Klip, sahiplerin yardımlı parkı geceleri de dahil bilerek tekrarladığı bir yarışmanın ardından ortaya çıktı [7] [8].",
+  "niet_weten": "Anhui'deki arabanın hangi marka ve model olduğunu, hangi gece görüntülendiğini veya 868 denemeyi kimin başlattığını bilmiyoruz [3] [4]. Sahibinin Huawei yarışmasına katılıp katılmadığını bilmiyoruz [4]. Arabanın kayıtları yayımlanmadı [4] [7].",
+  "bereik": "NEXTA ve NDTV'nin gönderileri 28 Kasım'da sırasıyla 3.291 ve 3.140 beğeni aldı",
+  "nog_uitzoeken": [
+   "Anhui'deki klipte hangi arabanın olduğu, hangi gece görüntülendiği ve 868 park denemesinin nasıl başlatıldığı.",
+   "Huawei'nin veya araç üreticisinin yarışmadaki park verilerini inceleyip incelemediği ve herhangi birini diskalifiye edip etmediği.",
+   "Bağlam eksik ile Kanıtlanmamış arasında kararsız kaldık. Klip gerçek ve arıza iddiası yalnızca gönderilerin sunuş biçimine dayanıyor; bu bizi Bağlam eksik'e yöneltti. Bu belirli arabayı neyin başlattığını kimse göstermedi; bu ise Kanıtlanmamış'a işaret ediyor.",
+   "Anhui'deki klibin ilk olarak nerede ortaya çıktığını biliyorsanız, lütfen bize bildirin."
+  ],
+  "tijdlijn": [
+   "Huawei'nin ikinci Qiankun Intelligent Driving Open'ı başlıyor; yardımlı park denemeleri sayılıyor [5] [6].",
+   "Yarışma, 190.000'den fazla sahibin katılımıyla sona eriyor [5] [6].",
+   "CarNewsChina, garajlardaki boş Huawei donanımlı arabaların videolarını yarışmayla ilişkilendiriyor [7].",
+   "NDTV, Anhui'deki güvenlik kamerası klibini X'te paylaşıyor [1].",
+   "NEXTA, klibi 868 park denemesi sayısıyla paylaşıyor [2].",
+   "TVBS, 868 sayısının araç sahibinden geldiğini ve nedenin doğrulanmadığını bildiriyor [3]."
+  ],
+  "beeld_bijschrift": [
+   "NEXTA'nın X'te paylaştığı gönderi, 21 Kasım 2026, 08.50 UTC."
+  ],
+  "beeld_alt": [
+   "NEXTA'nın X'teki, Çin'de bir elektrikli arabanın sahibi uyurken bir gece boyunca 868 kez kendi kendine park etmeye çalıştığını söyleyen gönderisi; yeraltı garajındaki bir arabanın güvenlik kamerası görüntüsünden bir kare içeriyor. Damga: BAĞLAM EKSİK."
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "_meta": "Machinevertaling (en naar pt) van de eigen factcheck tesla-optimus-bouwvideo van Factiz, eigen werk van de redactie (B82, B84), door claude-sonnet-5-5, eigenvertaling-v2; doublecheck/eigenvertaling.py, PLAN #37.8.",
+ "taal": "pt",
+ "brontaal": "en",
+ "vingerafdruk": "49cd9519e439e138",
+ "veldafdrukken": {
+  "kop": "60b9d4abc8c2765d",
+  "oordeel_zin": "483fd03a9c4eedcb",
+  "bewering": "733289d53844ad2f",
+  "kort": "76bd7aaecfe43aea",
+  "tekst": "7976e501b50bc510",
+  "niet_weten": "8f1fa05cfee94c14",
+  "bereik": "1b7be5338a1996eb",
+  "nog_uitzoeken": "90b438e73a179e27",
+  "tijdlijn": "7325544fd262047c",
+  "beeld_bijschrift": "7567d1a69122abbb",
+  "beeld_alt": "053a967833d1a314"
+ },
+ "maker": "claude-sonnet-5-5, eigenvertaling-v2",
+ "velden": {
+  "kop": "Os vídeos do robô Optimus, da Tesla, fazendo trabalho de construção não são imagens da Tesla",
+  "oordeel_zin": "A Tesla não publicou nenhum vídeo do Optimus assentando piso, martelando pregos, consertando telhados ou instalando portas, e diz que o robô ainda não está pronto para tarefas abertas [8] [9] [10].",
+  "bewering": "ESSE ROBÔ DA TESLA CONSEGUE ASSENTAR PISO MELHOR DO QUE ALGUNS HUMANOS 🧱 enquanto os humanos geralmente levam o tempo deles para assentar piso, o Tesla Optimus vai direto ao trabalho.",
+  "kort": "Desde meados de novembro, vídeos no X mostram o robô humanoide Optimus, da Tesla, assentando piso laminado, cravando pregos, trabalhando em um telhado e instalando portas, sem nenhuma pessoa ajudando [1] [2] [3] [4]. A Tesla não publicou nenhum vídeo desse tipo: a própria conta do Optimus no X não postou nada parecido em 2026, e em outubro Elon Musk disse que o robô ainda precisa de muito trabalho antes de ser útil para tarefas abertas [8] [9]. Os clipes vêm de contas que postam uma nova história sobre o Optimus a cada poucos dias, com detalhes que ninguém consegue verificar, e nenhuma delas cita uma fonte para as imagens [1] [2] [3] [4] [5] [6] [12].",
+  "tekst": "Os vídeos aparecem em série. Em 22 de novembro, uma conta postou um clipe de 30 segundos de um robô que mede, corta e assenta laminado, com o texto de que o robô da Tesla consegue assentar piso melhor do que alguns humanos [3]. Em 24 de novembro, outra conta postou um clipe de 15 segundos de um robô cravando um prego em uma estrutura de madeira, com as palavras \"Sem palco. Sem piso de demonstração.\" [2] Esse post tinha 4.485 curtidas em 28 de novembro; uma cópia do mesmo clipe, postada em 25 de novembro com as palavras \"Isso vai mudar tudo\", tinha 4.124 [1] [2].\n\nOutros clipes mostram o Optimus em um telhado no Texas depois de uma tempestade de granizo, em um telhado cujo dono tinha recebido de um telhadista um orçamento de US$ 22.000, e instalando portas em um novo complexo de apartamentos em Houston [4] [5] [6]. Esses posts contam uma história com números exatos, como uma multa de US$ 50.000 por cada dia de atraso; a Tesla nunca informou um trabalho assim [4] [5] [8]. Em 17 de novembro, o senador americano Ted Cruz citou o clipe do telhado no Texas com a palavra \"Uau\" [7].\n\nA própria conta do Optimus no X não postou nada do tipo. Seus posts em 2026 são ofertas de emprego, uma visita à linha de produção de Fremont, o Tesla Diner e, em 17 de novembro, um post sobre como votar com ações da Tesla [8]. Nenhum post mostra o Optimus em um canteiro de obras, em um telhado ou em uma casa [8].\n\nO que a Tesla disse sobre o robô aponta na mesma direção. Em 21 de outubro, a Tesla escreveu que os robôs que saem de sua nova linha em Fremont, na Califórnia, são os primeiros robôs com qualidade de produção que ela fabricou [9] [11]. Musk chamou de \"produção inicial\" e disse que ainda há muito trabalho a fazer na IA e no robô \"para ser realmente útil em tarefas abertas\" [9]. Ele espera que a Tesla comece a entregar o Optimus a outras empresas por volta do fim de 2027, primeiro para trabalho industrial [10] [11]. Ele também disse que um novo vídeo do Optimus pode sair em um ou dois meses, e que ele deve mostrar tarefas que não são pré-programadas [10]. Esse vídeo não tinha saído até 28 de novembro [8].\n\nAs contas postam histórias assim com frequência. A conta dos clipes do telhado e das portas postou, em 25 de outubro, um clipe do Optimus dançando bhangra em um palco em Délhi, em um festival que, segundo o post, pagou US$ 90.000 [4] [5] [12]. Nenhum dos clipes cita uma empresa, um engenheiro da Tesla ou outra fonte para as imagens [1] [2] [3] [4] [5] [6].",
+  "niet_weten": "Não sabemos quem fez os vídeos, nem se foram feitos com IA ou mostram outro robô [1] [2] [3]. Não sabemos se as contas por trás deles estão ligadas entre si [4] [5] [6].",
+  "bereik": "De 699 a 4.485 curtidas por post em 28 de novembro; o clipe mais compartilhado, de um robô com um martelo, teve 4.485 e 4.124 curtidas em dois posts",
+  "nog_uitzoeken": [
+   "Quem faz esses vídeos, e se são feitos com IA ou mostram outro robô.",
+   "Se as contas que os postam pertencem a uma mesma rede.",
+   "O que o vídeo do Optimus prometido por Musk em outubro vai mostrar, quando a Tesla o publicar."
+  ],
+  "tijdlijn": [
+   "A Tesla diz que o Optimus está em produção inicial em Fremont; Musk diz que ele ainda não é realmente útil para tarefas abertas [9].",
+   "Um clipe do Optimus em um telhado no Texas depois de uma tempestade de granizo é postado no X [6].",
+   "O senador Ted Cruz cita o clipe do telhado com a palavra Uau [7].",
+   "Um clipe de um robô assentando laminado é postado como Tesla Optimus [3].",
+   "Um clipe de 15 segundos de um robô cravando um prego é postado como Optimus [2].",
+   "Um clipe do Optimus instalando portas em Houston é postado, e uma cópia do clipe do martelo recebe 4.124 curtidas [1] [5]."
+  ],
+  "beeld_bijschrift": [
+   "Post no X, 22 de novembro de 2026."
+  ],
+  "beeld_alt": [
+   "Um post no X dizendo que um robô da Tesla consegue assentar piso melhor do que alguns humanos, com um vídeo de um robô humanoide assentando laminado em um cômodo. Carimbo: FALSO."
+  ]
+ }
+}

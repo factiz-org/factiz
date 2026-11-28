@@ -1,0 +1,734 @@
+{
+ "week": "2026-11-28",
+ "toelichting": "De wereldlijst van 2026-11-21 tot en met 2026-11-28: wat in die week wereldwijd rondging, gecheckt door de redacties; goed is gepubliceerd, twijfel staat als concept.",
+ "akkoord": "2026-11-28, PO: \"wereldlijst ben ik doorgelopen\"",
+ "overzichten": [
+  {
+   "sleutel": "latvian-mp-ukrainian-flag-ai-video",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "europa",
+   "landen": [
+    "LV"
+   ],
+   "talen": [
+    "lv"
+   ],
+   "soort": "video",
+   "bewering": "A video shows Latvian MP Julija Stepaņenko removing the Ukrainian flag from the Saeima chamber and putting a Latvian flag in its place.",
+   "rondgang": "The video was first posted on TikTok and then spread on Facebook, where commenters praised the supposed act. [1] [2]",
+   "kern": [
+    "The video was made with artificial intelligence and the scene never took place. [1] [2]",
+    "It came from a TikTok account that openly labels its videos as AI-generated. [1]",
+    "It may have been inspired by a Saeima sitting on 17 November 2026, when Stepaņenko brought in a Latvian flag and the Speaker said the Ukrainian flag would stay on the tribune. [1]"
+   ],
+   "post": null,
+   "waarom": "AI-made footage about support for Ukraine in a NATO and EU member state, checked in two countries; part of the steady stream of fake political videos about the war.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "Re:Baltica (Re:Check)",
+     "land": "LV",
+     "taal": "lv",
+     "oordeel": "Nav taisnība",
+     "oordeel_en": "Not true",
+     "datum": "2026-11-24",
+     "titel": "Stepaņenko neiznesa Ukrainas karogu no Saeimas sēžu zāles",
+     "url": "https://rebaltica.lv/2026/11/stepanenko-neiznesa-ukrainas-karogu-no-saeimas-sezu-zales/",
+     "schaal": "onwaar"
+    },
+    {
+     "nr": 2,
+     "redactie": "Facta",
+     "land": "IT",
+     "taal": "it",
+     "oordeel": "falso",
+     "oordeel_en": "false",
+     "datum": "2026-11-27",
+     "titel": "Questo video di una deputata lettone che porta via la bandiera ucraina dal parlamento è falso",
+     "url": "https://www.facta.news/antibufale/deputata-lettone-bandiera-ucraina-parlamento",
+     "schaal": "onwaar"
+    }
+   ]
+  },
+  {
+   "sleutel": "paris-protests-shop-putin-portrait-ai-image",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "europa",
+   "landen": [
+    "FR",
+    "IT"
+   ],
+   "talen": [
+    "en",
+    "it"
+   ],
+   "soort": "image",
+   "bewering": "An image shows that during protests in Paris every shop was wrecked except one that displayed a photo of Vladimir Putin.",
+   "rondgang": "It circulated on Instagram with English text on the image and an Italian caption arguing that European leaders like Putin would have prevented the unrest. [1]",
+   "kern": [
+    "The image was generated with artificial intelligence and does not show a real location. [1]",
+    "No credible media outlet published the photo or the story, and there is no evidence that a shop with a Putin image was spared. [1]",
+    "The protests it refers to were against the rising cost of living in Paris. [1]"
+   ],
+   "post": null,
+   "waarom": "A recurring pro-Kremlin trope (the shop spared because of Putin) attached to unrest in France and aimed at audiences in other EU countries.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "Facta",
+     "land": "IT",
+     "taal": "it",
+     "oordeel": "notizia falsa",
+     "oordeel_en": "false news",
+     "datum": "2026-11-24",
+     "titel": "Non è vero che durante le proteste a Parigi l’unico negozio non vandalizzato aveva esposta la foto di Putin",
+     "url": "https://www.facta.news/antibufale/proteste-in-francia-negozio-non-vandalizzato-con-foto-di-putin",
+     "schaal": "onwaar"
+    }
+   ]
+  },
+  {
+   "sleutel": "indra-rig-spain-election-29n",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "europa",
+   "landen": [
+    "ES"
+   ],
+   "talen": [
+    "es"
+   ],
+   "soort": "text",
+   "bewering": "Posts claim that the Indra system will be used to rig Spain's general election of 29 November 2026.",
+   "rondgang": "The claim spread mainly on X in the days before the Spanish general election of 29 November 2026. [1]",
+   "kern": [
+    "Indra does not count votes; members of each polling station count the paper ballots by hand when polls close. [1]",
+    "Indra was contracted by the Interior Ministry to receive and distribute provisional results, while the official count and proclamation come from the electoral boards. [1]"
+   ],
+   "post": null,
+   "waarom": "Election-fraud narrative on the eve of a national election in a large EU country; the same Indra claim returns at every Spanish election.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "Maldita.es",
+     "land": "ES",
+     "taal": "es",
+     "oordeel": "Falso",
+     "oordeel_en": "False",
+     "datum": "2026-11-28",
+     "titel": "Indra no realiza el recuento de votos en las elecciones del 29N, solo transmite datos provisionales",
+     "url": "https://maldita.es/desinfo/20261128/el-sistema-de-indra-activara-el-fraude-electoral-en-las-elecciones-del-29-de-noviembre/",
+     "schaal": "onwaar"
+    }
+   ]
+  },
+  {
+   "sleutel": "london-anti-immigration-march-ai-video",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "europa",
+   "landen": [
+    "GB"
+   ],
+   "talen": [
+    "en"
+   ],
+   "soort": "video",
+   "bewering": "A video shows a huge crowd marching across Westminster Bridge in London to demand tighter border controls.",
+   "rondgang": "It was shared on Facebook with overlaid text asking whether Britain is losing control of its borders. [1]",
+   "kern": [
+    "Google's SynthID detector found a watermark in both the images and the audio showing that Google AI tools were used. [1]",
+    "The clip shows typical AI errors such as distorted flags and garbled writing on them. [1]",
+    "It appears to be based on imagery from a real 'Unite the Kingdom' protest in London in September 2025. [1]"
+   ],
+   "post": null,
+   "waarom": "AI-made protest footage on migration, a theme that drives fakes across Europe, inflating the size of a street movement.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "Full Fact",
+     "land": "GB",
+     "taal": "en",
+     "oordeel": "Altered",
+     "oordeel_en": "Altered",
+     "datum": "2026-11-26",
+     "titel": "Video of large anti-immigration protest in London was made or edited with AI",
+     "url": "https://fullfact.org/immigration/video-large-immigration-protest-london-ai/",
+     "schaal": "onwaar"
+    }
+   ]
+  },
+  {
+   "sleutel": "co2-lowest-level-ever-claim",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "europa",
+   "landen": [
+    "DE"
+   ],
+   "talen": [
+    "de"
+   ],
+   "soort": "text",
+   "bewering": "A post claims Earth is in the third-coldest climate phase of its history and that carbon dioxide in the atmosphere is at its lowest level ever.",
+   "rondgang": "It was shared as a photo post on Facebook in German. [1]",
+   "kern": [
+    "There is no established scientific ranking of past climate phases by global temperature. [1]",
+    "Carbon dioxide is not at a historic low: ice-core data show 170 to 300 ppm over the past 800,000 years, while NOAA measured about 430 ppm at Mauna Loa in late November 2026. [1]",
+    "The claim returns regularly; dpa rated similar claims about historically low CO2 as false in 2025. [1]"
+   ],
+   "post": null,
+   "waarom": "A climate-denial talking point that keeps returning in many languages; checked by a wire agency.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "dpa-Faktencheck",
+     "land": "DE",
+     "taal": "de",
+     "oordeel": "falsch",
+     "oordeel_en": "false",
+     "datum": "2026-11-27",
+     "titel": "Die Erde war schon deutlich kälter und CO2-ärmer als heute",
+     "url": "https://dpa-factchecking.com/germany/261125-99-386116/",
+     "schaal": "onwaar"
+    }
+   ]
+  },
+  {
+   "sleutel": "us-can-arrest-moraes-any-moment",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "amerikas",
+   "landen": [
+    "BR",
+    "US"
+   ],
+   "talen": [
+    "pt"
+   ],
+   "soort": "video",
+   "bewering": "Posts say the United States government, according to a State Department official and the US Embassy, can arrest Brazilian Supreme Court justice Alexandre de Moraes at any moment.",
+   "rondgang": "The claim spread on Instagram and Facebook in Brazil in late November 2026, with hundreds of interactions by 26 November [1].",
+   "kern": [
+    "Moraes has no open arrest warrant in Brazil, is not wanted by Interpol, and the Brazilian constitution bars extraditing native-born Brazilians for ordinary crimes [1].",
+    "The posts reused audio from July 2025 about remarks by former State Department official Darren Beattie on US sanctions against Moraes [1].",
+    "Aos Fatos found no recent reference to Moraes on State Department, White House or Treasury channels [1]."
+   ],
+   "post": null,
+   "waarom": "US pressure on Brazil's judiciary is a recurring cross-border narrative involving the Trump administration, sanctions and the Bolsonaro case.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "Aos Fatos",
+     "land": "BR",
+     "taal": "pt",
+     "oordeel": "falso",
+     "oordeel_en": "false",
+     "datum": "2026-11-26",
+     "titel": "É falso que governo Trump pode prender Moraes a qualquer momento",
+     "url": "https://www.aosfatos.org/noticias/trump-prender-moraes/",
+     "schaal": "onwaar"
+    }
+   ]
+  },
+  {
+   "sleutel": "us-marines-venezuelan-troops-beach-training",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "amerikas",
+   "landen": [
+    "VE",
+    "US"
+   ],
+   "talen": [
+    "es"
+   ],
+   "soort": "video",
+   "bewering": "A video shows US Marines and Venezuelan soldiers training together on a beach in Venezuela.",
+   "rondgang": "The video circulated as an Instagram reel from 22 November 2026 [1].",
+   "kern": [
+    "The footage comes from a TikTok post by the account @socomathlete and was recorded in the United States, not Venezuela [1].",
+    "The images show no Venezuelan military personnel, and the post gave no unit, location or date [1]."
+   ],
+   "post": null,
+   "waarom": "Relations between the US and Venezuela are a major geopolitical story, and fake footage of military cooperation feeds narratives on both sides.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "Cotejo.info",
+     "land": "VE",
+     "taal": "es",
+     "oordeel": "Falso",
+     "oordeel_en": "False",
+     "datum": "2026-11-25",
+     "titel": "Es falso que marines estadounidenses y militares venezolanos entrenaran juntos en una playa de Venezuela",
+     "url": "https://cotejo.info/2026/11/falso-marines-estadounidenses-militares-venezolanos-entrenamiento/",
+     "schaal": "onwaar"
+    }
+   ]
+  },
+  {
+   "sleutel": "china-stem-cell-diabetes-cure",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "amerikas",
+   "landen": [
+    "CO",
+    "CN"
+   ],
+   "talen": [
+    "es"
+   ],
+   "soort": "text",
+   "bewering": "Posts say Chinese scientists have found a definitive stem cell cure for type 1 and type 2 diabetes that lets the body make its own insulin.",
+   "rondgang": "The posts spread on Facebook from October 2026, with some pages reaching between several hundred thousand and 2.7 million views [1].",
+   "kern": [
+    "The studies behind the claim describe only a few patients, such as single-patient pilot studies from 2024 and a 2026 Lancet study with three type 1 patients [1].",
+    "In the 2026 study one patient lost her graft after stopping immunosuppressants [1].",
+    "A US clearance for an experimental Chinese treatment allows safety trials only, not commercial use, so no cure is approved or available [1]."
+   ],
+   "post": null,
+   "waarom": "A health narrative that keeps returning across Latin America in 2026 and gives false hope to people with diabetes.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "Colombiacheck",
+     "land": "CO",
+     "taal": "es",
+     "oordeel": "Cuestionable",
+     "oordeel_en": "Questionable",
+     "datum": "2026-11-23",
+     "titel": "Avances con células madre en China no equivalen a cura de la diabetes",
+     "url": "https://colombiacheck.com/chequeos/avances-con-celulas-madre-en-china-no-equivalen-a-cura-de-la-diabetes",
+     "schaal": "onbewezen"
+    }
+   ]
+  },
+  {
+   "sleutel": "bolsonaro-death-hoax-hospital",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "amerikas",
+   "landen": [
+    "BR"
+   ],
+   "talen": [
+    "pt"
+   ],
+   "soort": "image",
+   "bewering": "Posts announce that former Brazilian president Jair Bolsonaro died on 21 November 2026 while in a Brasília hospital.",
+   "rondgang": "The posts were shared at least 2,000 times on Facebook by 23 November 2026 and also circulated on WhatsApp [1].",
+   "kern": [
+    "Bolsonaro was hospitalised at the DF Star hospital with an abdominal condition, and the latest medical bulletin described him as clinically stable [1].",
+    "On 22 November his medical bulletin said he remained under treatment with no discharge date set [1]."
+   ],
+   "post": null,
+   "waarom": "A death hoax about a former head of state who is followed internationally, spreading while he was in hospital.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "Aos Fatos",
+     "land": "BR",
+     "taal": "pt",
+     "oordeel": "falso",
+     "oordeel_en": "false",
+     "datum": "2026-11-23",
+     "titel": "É falso que ex-presidente Jair Bolsonaro morreu",
+     "url": "https://www.aosfatos.org/noticias/e-falso-jair-bolsonaro-morreu/",
+     "schaal": "onwaar"
+    }
+   ]
+  },
+  {
+   "sleutel": "argentina-pigeon-meat-crisis",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "amerikas",
+   "landen": [
+    "AR"
+   ],
+   "talen": [
+    "es"
+   ],
+   "soort": "video",
+   "bewering": "Posts say butcher shops in Argentina have started selling pigeon meat because the economic crisis means people can no longer afford beef.",
+   "rondgang": "The narrative spread on X, Facebook and Instagram in late November 2026 after a Crónica TV report, with about 4,100 mentions on X in a few days [1] [2].",
+   "kern": [
+    "The TV report showed one shop in Misiones province offering pigeon, and there is no evidence of the same elsewhere in the country [1] [2].",
+    "According to industry data cited by Chequeado, a kilo of chicken costs less than the two pigeons on offer, so pigeon is not a cheaper option [1].",
+    "Official data show meat consumption per person, including beef, rose from 2024 to 2025 [2]."
+   ],
+   "post": null,
+   "waarom": "A narrative about Argentina's economy under Milei, picked up by a fact-checker in another country (Mexico).",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "Chequeado",
+     "land": "AR",
+     "taal": "es",
+     "oordeel": "Engañoso",
+     "oordeel_en": "Misleading",
+     "datum": "2026-11-24",
+     "titel": "Los datos detrás de la narrativa engañosa sobre la venta de \"carne de paloma\" en Argentina",
+     "url": "https://chequeado.com/ultimas-noticias/los-datos-detras-de-la-narrativa-enganosa-sobre-la-venta-de-carne-de-paloma-en-argentina/",
+     "schaal": "misleidend"
+    },
+    {
+     "nr": 2,
+     "redactie": "El Sabueso (Animal Político)",
+     "land": "MX",
+     "taal": "es",
+     "oordeel": "narrativa engañosa",
+     "oordeel_en": "misleading narrative",
+     "datum": "2026-11-25",
+     "titel": "Carne de paloma en Argentina: Así se difundió esta narrativa engañosa",
+     "url": "https://grupoanimal.mx/explicaciones/carne-paloma-argentina-narrativa-enganosa",
+     "schaal": "misleidend"
+    }
+   ]
+  },
+  {
+   "sleutel": "jazan-refinery-houthi-attack-bangkok-fire-video",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "midden-oosten",
+   "landen": [
+    "SA",
+    "YE",
+    "TH"
+   ],
+   "talen": [
+    "ar"
+   ],
+   "soort": "video",
+   "bewering": "A video shows the Aramco refinery in Jazan, southern Saudi Arabia, on fire after a Houthi attack.",
+   "rondgang": "The clip spread on Facebook after the Houthi attack on the Jazan refinery reported on 26 November 2026 [1].",
+   "kern": [
+    "The video shows a fire at an oil facility in Bangkok, the capital of Thailand, not in Jazan [1].",
+    "According to the Saudi Press Agency, the Houthi attack on the Jazan refinery killed one worker and caused a fire [1]."
+   ],
+   "post": null,
+   "waarom": "Houthi strikes on Saudi oil infrastructure affect the region and energy markets; AFP Arabic debunked a series of old or unrelated videos about these attacks this week.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "AFP Fact Check (Arabic)",
+     "land": "FR",
+     "taal": "ar",
+     "oordeel": "خطأ",
+     "oordeel_en": "False",
+     "datum": "2026-11-27",
+     "titel": "هذا الفيديو يُظهر حريقاً في بانكوك ولا علاقة له باستهداف مصفاة جازان في جنوب السعوديّة",
+     "url": "https://factcheckarabic.afp.com/doc.afp.com.D8TV3CQ",
+     "schaal": "onwaar"
+    }
+   ]
+  },
+  {
+   "sleutel": "tebboune-video-algerian-soldiers-niger",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "afrika",
+   "landen": [
+    "DZ",
+    "NE"
+   ],
+   "talen": [
+    "ar"
+   ],
+   "soort": "video",
+   "bewering": "A video shows Algerian President Abdelmadjid Tebboune mourning Algerian soldiers killed in Niger.",
+   "rondgang": "The video circulated on Facebook and other social media in November 2026, weeks after Algeria decided to send troops to Niger [1] [2].",
+   "kern": [
+    "The footage comes from remarks Tebboune made on 29 August 2026 after visiting people injured in wildfires in Algeria [1] [2].",
+    "Algeria's parliament approved sending troops to Niger on 25 October 2026 to protect energy facilities [1].",
+    "In the remarks Tebboune spoke about criminal hands behind the fires, not about soldiers in Niger [1] [2]."
+   ],
+   "post": null,
+   "waarom": "Algeria's first troop deployment abroad in decades, into the Sahel and Niger, a region contested by Russia, France and armed groups.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "AFP Fact Check (Arabic)",
+     "land": "FR",
+     "taal": "ar",
+     "oordeel": "خطأ",
+     "oordeel_en": "False",
+     "datum": "2026-11-23",
+     "titel": "هذا التصريح أدلى به الرئيس الجزائري بعد زيارته لمصابي حرائق الغابات ولا علاقة له بإرسال قواتٍ إلى النيجر",
+     "url": "https://factcheckarabic.afp.com/doc.afp.com.D8CP7ZQ",
+     "schaal": "onwaar"
+    },
+    {
+     "nr": 2,
+     "redactie": "Misbar",
+     "land": "QA",
+     "taal": "en",
+     "oordeel": "Misleading",
+     "oordeel_en": "Misleading",
+     "datum": "2026-11-21",
+     "titel": "The Video Does Not Show Abdelmadjid Tebboune Commenting on the Killing of Algerian Soldiers in Niger",
+     "url": "https://www.misbar.com/en/factcheck/2026/11/21/video-does-not-show-abdelmadjid-tebboune-commenting-killing-algerian-soldiers-niger",
+     "schaal": "misleidend"
+    }
+   ]
+  },
+  {
+   "sleutel": "ruto-putin-golf-doctored-photo",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "afrika",
+   "landen": [
+    "KE",
+    "RU"
+   ],
+   "talen": [
+    "en"
+   ],
+   "soort": "image",
+   "bewering": "A photo shows Kenyan President William Ruto and Russian President Vladimir Putin playing golf together.",
+   "rondgang": "The image was shared on Facebook with a caption about the two leaders sharing a golf moment [1].",
+   "kern": [
+    "The original photo shows Brazilian surgeon Olímpio Neto and singer Israel Novaes beside a golf cart, with the faces replaced by those of Ruto and Putin [1].",
+    "Ruto and Putin did meet in Moscow on 29 October 2026 during the third Russia-Africa summit, but the golf photo is not genuine [1]."
+   ],
+   "post": null,
+   "waarom": "Russia's push for influence in Africa after the Russia-Africa summit; a fabricated image of closeness between a Kenyan president and Putin.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "Africa Check",
+     "land": "ZA",
+     "taal": "en",
+     "oordeel": "Doctored",
+     "oordeel_en": "Doctored",
+     "datum": "2026-11-27",
+     "titel": "Doctored photo falsely shows Kenyan president William Ruto and Russian counterpart Vladimir Putin playing golf",
+     "url": "https://africacheck.org/fact-checks/meta-programme-fact-checks/doctored-photo-falsely-shows-kenyan-president-william-ruto",
+     "schaal": "misleidend"
+    }
+   ]
+  },
+  {
+   "sleutel": "narail-fire-hindu-homes-bangladesh",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "zuid-azie",
+   "landen": [
+    "BD",
+    "IN"
+   ],
+   "talen": [
+    "en"
+   ],
+   "soort": "video",
+   "bewering": "Videos show Hindu homes being deliberately burned in Narail, Bangladesh, as part of an attack on the Hindu minority in November 2026.",
+   "rondgang": "Indian social media accounts shared the footage with an anti-Hindu framing, among them a post by CNN News18 editor Rahul Shivshankar [1]. A Facebook page called Chapra BJP 82 Assembly posted four fire videos on 23 November 2026 that drew more than 25,000 views [2].",
+   "kern": [
+    "The houses burned in Bendarchar village in Kalia, Narail, after the deaths of two BNP leaders, and some of them belonged to Awami League members. [1]",
+    "Residents, police and local officials said no Hindu houses were attacked, and the state news agency BSS carried a police statement rejecting the communal angle. [1]",
+    "Other videos shared as burning Hindu homes, one of them captioned as Narail, showed older or unrelated fires in India and in a Dhaka slum. [2]"
+   ],
+   "post": null,
+   "waarom": "A recurring cross-border narrative of anti-Hindu violence in Bangladesh, pushed from India, that strains India-Bangladesh relations.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "The Quint WebQoof",
+     "land": "IN",
+     "taal": "en",
+     "oordeel": "False",
+     "oordeel_en": "False",
+     "datum": "2026-11-23",
+     "titel": "Video of Houses on Fire in Bangladesh Shared With Misleading Communal Angle",
+     "url": "https://www.thequint.com/news/webqoof/bangladesh-narail-kalia-fire-false-communal-angle-fact-check",
+     "schaal": "onwaar"
+    },
+    {
+     "nr": 2,
+     "redactie": "Dismislab",
+     "land": "BD",
+     "taal": "en",
+     "oordeel": "False Claim",
+     "oordeel_en": "False claim",
+     "datum": "2026-11-25",
+     "titel": "Old fire videos shared as arson attacks on Hindu homes in Bangladesh",
+     "url": "https://en.dismislab.com/hindu-homes-fire-video-claim/",
+     "schaal": "onwaar"
+    }
+   ]
+  },
+  {
+   "sleutel": "nitin-nabin-china-pakistan-sco-deepfake",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "zuid-azie",
+   "landen": [
+    "IN",
+    "PK",
+    "CN"
+   ],
+   "talen": [
+    "en"
+   ],
+   "soort": "video",
+   "bewering": "A video shows BJP president Nitin Nabin admitting that China pressured India into inviting Pakistan to the SCO summit.",
+   "rondgang": "The clip circulated on X and other social media in India in late November 2026 [1] [2].",
+   "kern": [
+    "The footage comes from a speech by Nabin that the news agency ANI posted on X on 22 November 2026, in which he does not mention China, Pakistan or the SCO. [1] [2]",
+    "The audio was replaced with an AI-generated voice, according to the detection tools both newsrooms used. [1] [2]",
+    "The BJP said on its official Facebook account that the video is a deepfake. [2]"
+   ],
+   "post": null,
+   "waarom": "An AI audio deepfake that puts words about China, Pakistan and the SCO in the mouth of India's ruling party leader.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "BOOM",
+     "land": "IN",
+     "taal": "en",
+     "oordeel": "False",
+     "oordeel_en": "False",
+     "datum": "2026-11-23",
+     "titel": "BJP Chief Nitin Nabin Did Not Say China Forced India To Invite Pakistan To SCO Summit",
+     "url": "https://www.boomlive.in/fact-check/bjp-chief-nitin-nabin-did-not-say-china-forced-india-to-invite-pakistan-to-sco-summit-32531",
+     "schaal": "onwaar"
+    },
+    {
+     "nr": 2,
+     "redactie": "The Quint WebQoof",
+     "land": "IN",
+     "taal": "en",
+     "oordeel": "False",
+     "oordeel_en": "False",
+     "datum": "2026-11-26",
+     "titel": "Did Nitin Nabin Say India Invited Pak to SCO Summit Under China’s Pressure? No!",
+     "url": "https://www.thequint.com/news/webqoof/nitin-nabin-didnt-say-india-invited-pak-to-sco-under-pressure-from-china-fact-check",
+     "schaal": "onwaar"
+    }
+   ]
+  },
+  {
+   "sleutel": "taiwan-ballot-marking-us-midterm-rumour",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "oost-azie",
+   "landen": [
+    "TW",
+    "US"
+   ],
+   "talen": [
+    "zh"
+   ],
+   "soort": "text",
+   "bewering": "A message warns Taiwanese voters to check that poll workers have not written on their ballots, saying such ballots are void for opposition votes but valid for the ruling DPP.",
+   "rondgang": "It spread on social media and LINE ahead of Taiwan's local elections and referendum of 28 November 2026, first as image cards in simplified Chinese and then as plain text [1] [2]. Earlier reports to Cofacts date it to late October 2026 [2].",
+   "kern": [
+    "The warning is a translated version of a rumour about US midterm voting that AP had already called false. [1] [2]",
+    "In some US jurisdictions poll workers mark ballots without voiding them, while in Taiwan any writing or symbol on a ballot makes it invalid. [1] [2]",
+    "Poll workers do not know which party a voter chooses, and a soiled ballot is void whichever party it is for. [2]"
+   ],
+   "post": null,
+   "waarom": "A US election-fraud rumour recycled in simplified Chinese to cast doubt on Taiwan's vote on election day.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "Taiwan FactCheck Center",
+     "land": "TW",
+     "taal": "zh",
+     "oordeel": "錯誤",
+     "oordeel_en": "False",
+     "datum": "2026-11-25",
+     "titel": "網傳「確保選務人員沒有在選票上寫字」是美國期中選舉謠言，與台灣九合一選舉無關",
+     "url": "https://tfc-taiwan.org.tw/fact-check-reports/us-midterm-election-ballot-marking-rumor/",
+     "schaal": "onwaar"
+    },
+    {
+     "nr": 2,
+     "redactie": "MyGoPen",
+     "land": "TW",
+     "taal": "zh",
+     "oordeel": "誤導",
+     "oordeel_en": "Misleading",
+     "datum": "2026-11-26",
+     "titel": "【誤導】可靠的好朋友提醒？注意選票被做記號的訊息？不符台灣選舉實務！改編自美國期中選舉謠言",
+     "url": "https://www.mygopen.com/2026/11/ballots.html",
+     "schaal": "misleidend"
+    }
+   ]
+  },
+  {
+   "sleutel": "trump-standee-baste-duterte-photo",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "oost-azie",
+   "landen": [
+    "PH",
+    "US"
+   ],
+   "talen": [
+    "en"
+   ],
+   "soort": "image",
+   "bewering": "A news graphic shows US President Donald Trump paying a courtesy call on Davao City mayor Sebastian Duterte.",
+   "rondgang": "A Facebook page first posted the graphic on 22 October 2026, and at least 11 copies spread on Facebook from 18 November with more than 11,000 reactions [1].",
+   "kern": [
+    "The original photo, published by Duterte's official Facebook page, shows US Ambassador Lee Lipton after a courtesy call, and the figure of Trump was added digitally. [1]",
+    "Trump was in Manila for the 49th ASEAN Summit and met President Ferdinand Marcos Jr. on 18 November. [1]"
+   ],
+   "post": null,
+   "waarom": "A doctored image that ties a US president on an ASEAN visit to the Duterte family, a recurring theme in Philippine disinformation.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "VERA Files",
+     "land": "PH",
+     "taal": "en",
+     "oordeel": "Fake",
+     "oordeel_en": "Fake",
+     "datum": "2026-11-27",
+     "titel": "FACT CHECK: Photo of Trump standee during US envoy visit to Baste Duterte FAKE",
+     "url": "https://verafiles.org/articles/fact-check-photo-of-trump-standee-during-us-envoy-visit-to-baste-duterte-fake",
+     "schaal": "onwaar"
+    }
+   ]
+  },
+  {
+   "sleutel": "takaichi-no-guarantee-peace-quote",
+   "status": "gepubliceerd",
+   "taal": "en",
+   "regio": "oost-azie",
+   "landen": [
+    "JP"
+   ],
+   "talen": [
+    "ja"
+   ],
+   "soort": "quote",
+   "bewering": "Japanese Prime Minister Sanae Takaichi said she does not guarantee peace from tomorrow.",
+   "rondgang": "A Threads post on 23 November 2026 spread the quote in Japanese and had about 13,000 likes by the next day [1].",
+   "kern": [
+    "Takaichi used the words in an address to Self-Defense Forces commanders on 2 September 2026, but her full sentence said that the peace up to yesterday does not guarantee peace from tomorrow. [1]",
+    "The post left out the first part of the sentence, which changes its meaning. [1]"
+   ],
+   "post": null,
+   "waarom": "A clipped quote that recasts a Japanese leader's remarks on security and defence as a threat to peace.",
+   "checks": [
+    {
+     "nr": 1,
+     "redactie": "Japan Fact-check Center",
+     "land": "JP",
+     "taal": "ja",
+     "oordeel": "不正確",
+     "oordeel_en": "Inaccurate",
+     "datum": "2026-11-25",
+     "titel": "高市首相が「明日からの平和を保証しません」と発言? 発言の一部を切り取り【ファクトチェック】",
+     "url": "https://www.factcheckcenter.jp/fact-check/politics/takaichi-peace-guarantee-quote/",
+     "schaal": "onwaar"
+    }
+   ]
+  }
+ ]
+}

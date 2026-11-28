@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>org.factiz.geometing</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>-c</string>
+    <string>cd "/path/to/factiz" &amp;&amp; mkdir -p data/geometing &amp;&amp; .venv/bin/python -m doublecheck.geometing draaien &gt;&gt; data/geometing/launchd.log 2&gt;&amp;1 &amp;&amp; .venv/bin/python -m doublecheck.geometing tellen &gt;&gt; data/geometing/launchd.log 2&gt;&amp;1</string>
+  </array>
+  <!-- De eerste van elke maand om 10:00 (B95, REQUIREMENTS G5; PO 2026-11-28: "Ja eens"): de twintig vaste vragen van
+       docs/meetplannen/geo-vragen.json aan Claude en Gemini, en de telling in data/geometing/<maand>.md; grens $3.
+       Sliep de Mac om 10:00, dan draait het zodra hij wakker wordt; de ronde is hervatbaar. Aanzetten:
+       sed "s|/path/to/factiz|$PWD|" deploy/org.factiz.geometing.plist > ~/Library/LaunchAgents/org.factiz.geometing.plist && launchctl load ~/Library/LaunchAgents/org.factiz.geometing.plist -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Day</key>
+    <integer>1</integer>
+    <key>Hour</key>
+    <integer>10</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>LowPriorityIO</key>
+  <true/>
+  <key>Nice</key>
+  <integer>10</integer>
+</dict>
+</plist>

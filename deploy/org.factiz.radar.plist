@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+  <!-- UIT sinds 2026-11-28 (PO: "wil je voor mij de radar run en de wereldlijst samenvoegen tot 1 run?"): de radar is
+       stap 0 van de maandagronde, docs/wereldlijst/RONDE.md. Dit bestand blijft voor een losse run. -->
   <key>Label</key>
   <string>org.factiz.radar</string>
   <key>ProgramArguments</key>

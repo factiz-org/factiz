@@ -1,0 +1,48 @@
+{
+ "_meta": "Machinevertaling (en naar fr) van de eigen factcheck tesla-optimus-bouwvideo van Factiz, eigen werk van de redactie (B82, B84), door claude-sonnet-5-5, eigenvertaling-v2; doublecheck/eigenvertaling.py, PLAN #37.8.",
+ "taal": "fr",
+ "brontaal": "en",
+ "vingerafdruk": "49cd9519e439e138",
+ "veldafdrukken": {
+  "kop": "60b9d4abc8c2765d",
+  "oordeel_zin": "483fd03a9c4eedcb",
+  "bewering": "733289d53844ad2f",
+  "kort": "76bd7aaecfe43aea",
+  "tekst": "7976e501b50bc510",
+  "niet_weten": "8f1fa05cfee94c14",
+  "bereik": "1b7be5338a1996eb",
+  "nog_uitzoeken": "90b438e73a179e27",
+  "tijdlijn": "7325544fd262047c",
+  "beeld_bijschrift": "7567d1a69122abbb",
+  "beeld_alt": "053a967833d1a314"
+ },
+ "maker": "claude-sonnet-5-5, eigenvertaling-v2",
+ "velden": {
+  "kop": "Les vidéos du robot Optimus de Tesla effectuant des travaux de construction ne sont pas des images de Tesla",
+  "oordeel_zin": "Tesla n'a publié aucune vidéo d'Optimus posant des sols, enfonçant des clous, réparant des toits ou posant des portes, et affirme que le robot n'est pas encore prêt pour des tâches ouvertes [8] [9] [10].",
+  "bewering": "CE ROBOT TESLA PEUT POSER UN REVÊTEMENT DE SOL MIEUX QUE CERTAINS HUMAINS 🧱 alors que les humains prennent généralement leur temps pour poser un revêtement de sol, Tesla Optimus se met directement au travail.",
+  "kort": "Depuis la mi-novembre, des vidéos sur X montrent le robot humanoïde Optimus de Tesla en train de poser un sol stratifié, d'enfoncer des clous, de travailler sur un toit et de poser des portes, sans l'aide de personne [1] [2] [3] [4]. Tesla n'a publié aucune vidéo de ce genre : son propre compte Optimus sur X n'a rien publié de tel en 2026, et en octobre Elon Musk a déclaré que le robot nécessitait encore beaucoup de travail avant d'être utile pour des tâches ouvertes [8] [9]. Les extraits proviennent de comptes qui publient une nouvelle histoire sur Optimus tous les quelques jours, avec des détails que personne ne peut vérifier, et aucun d'entre eux ne cite de source pour les images [1] [2] [3] [4] [5] [6] [12].",
+  "tekst": "Les vidéos se présentent en série. Le 22 novembre, un compte a publié un extrait de 30 secondes montrant un robot qui mesure, découpe et pose du stratifié, avec le texte indiquant que le robot Tesla peut poser un revêtement de sol mieux que certains humains [3]. Le 24 novembre, un autre compte a publié un extrait de 15 secondes montrant un robot enfonçant un clou dans une ossature en bois, accompagné des mots « Pas de scène. Pas de sol de démonstration. » [2] Cette publication comptait 4 485 mentions « j'aime » le 28 novembre ; une copie du même extrait, publiée le 25 novembre avec les mots « Ceci va tout changer », en comptait 4 124 [1] [2].\n\nD'autres extraits montrent Optimus sur un toit au Texas après un orage de grêle, sur un toit dont le propriétaire s'était vu proposer un devis de 22 000 dollars par un couvreur, et posant des portes dans un nouvel ensemble d'appartements à Houston [4] [5] [6]. Ces publications racontent une histoire avec des chiffres précis, comme une pénalité de 50 000 dollars par jour de retard ; Tesla n'a jamais fait état d'un tel chantier [4] [5] [8]. Le 17 novembre, le sénateur américain Ted Cruz a repris l'extrait du toit au Texas avec le mot « Wow » [7].\n\nLe propre compte Optimus de Tesla sur X n'a rien publié de tel. Ses publications de 2026 sont des offres d'emploi, une visite de la ligne de production de Fremont, le Tesla Diner et, le 17 novembre, une publication sur la façon de voter avec les actions Tesla [8]. Aucune publication ne montre Optimus sur un chantier, sur un toit ou dans une maison [8].\n\nCe que Tesla a dit du robot va dans le même sens. Le 21 octobre, Tesla a écrit que les robots sortant de sa nouvelle ligne de Fremont, en Californie, sont les premiers robots de qualité production qu'elle ait fabriqués [9] [11]. Musk a parlé de « production précoce » et a dit qu'il restait beaucoup de travail à faire sur l'IA et sur le robot « pour qu'il soit vraiment utile pour des tâches ouvertes » [9]. Il s'attend à ce que Tesla commence à livrer Optimus à d'autres entreprises vers la fin de 2027, d'abord pour des travaux industriels [10] [11]. Il a aussi dit qu'une nouvelle vidéo d'Optimus pourrait sortir dans un mois ou deux, et qu'elle devrait montrer des tâches qui ne sont pas préprogrammées [10]. Cette vidéo n'était pas sortie au 28 novembre [8].\n\nCes comptes publient souvent de telles histoires. Le compte des extraits du toit et des portes a publié, le 25 octobre, un extrait d'Optimus dansant le bhangra sur une scène à Delhi pour un festival qui, selon la publication, a payé 90 000 dollars [4] [5] [12]. Aucun des extraits ne nomme une entreprise, un ingénieur de Tesla ou une autre source pour les images [1] [2] [3] [4] [5] [6].",
+  "niet_weten": "Nous ne savons pas qui a réalisé les vidéos, ni si elles ont été créées avec l'IA ou si elles montrent un autre robot [1] [2] [3]. Nous ne savons pas si les comptes qui les ont publiées sont liés entre eux [4] [5] [6].",
+  "bereik": "De 699 à 4 485 mentions « j'aime » par publication au 28 novembre ; l'extrait le plus partagé, celui d'un robot avec un marteau, avait 4 485 et 4 124 mentions « j'aime » dans deux publications",
+  "nog_uitzoeken": [
+   "Qui réalise ces vidéos, et si elles sont créées avec l'IA ou montrent un autre robot.",
+   "Si les comptes qui les publient appartiennent à un même réseau.",
+   "Ce que montrera la vidéo d'Optimus promise par Musk en octobre, une fois que Tesla l'aura publiée."
+  ],
+  "tijdlijn": [
+   "Tesla indique qu'Optimus est en production précoce à Fremont ; Musk dit qu'il n'est pas encore vraiment utile pour des tâches ouvertes [9].",
+   "Un extrait d'Optimus sur un toit au Texas après un orage de grêle est publié sur X [6].",
+   "Le sénateur Ted Cruz reprend l'extrait du toit avec le mot Wow [7].",
+   "Un extrait d'un robot posant du stratifié est publié comme étant Tesla Optimus [3].",
+   "Un extrait de 15 secondes d'un robot enfonçant un clou est publié comme étant Optimus [2].",
+   "Un extrait d'Optimus posant des portes à Houston est publié, et une copie de l'extrait du marteau obtient 4 124 mentions « j'aime » [1] [5]."
+  ],
+  "beeld_bijschrift": [
+   "Publication sur X, 22 novembre 2026."
+  ],
+  "beeld_alt": [
+   "Une publication sur X affirmant qu'un robot Tesla peut poser un revêtement de sol mieux que certains humains, avec une vidéo d'un robot humanoïde posant du stratifié dans une pièce. Tampon : FAUX."
+  ]
+ }
+}

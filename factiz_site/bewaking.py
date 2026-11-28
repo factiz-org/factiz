@@ -100,7 +100,8 @@ def _haal(pad: str) -> tuple[int, float, str]:  # pragma: no cover - het net
         return 0, time.monotonic() - begin, type(fout).__name__
 
 
-def nakijken(paden: list[str], stand: int, rijen: list[tuple] | None, vorige: dict | None, haal=_haal) -> dict:
+def nakijken(paden: list[str], stand: int, rijen: list[tuple] | None, vorige: dict | None, haal=_haal,
+             dag: str | None = None) -> dict:
     """Eén ronde: elk adres goed en op tijd, robots.txt bij de stand, en geen nieuwe storing sinds de vorige ronde."""
     with ThreadPoolExecutor(4) as pool:
         antwoorden = dict(zip(paden, pool.map(haal, paden)))
@@ -117,10 +118,14 @@ def nakijken(paden: list[str], stand: int, rijen: list[tuple] | None, vorige: di
             problemen.append(fout)
     per_dag = storingen(rijen) if rijen is not None else None
     if per_dag is not None:
-        dag = datetime.now(timezone.utc).date().isoformat()
-        eerder = ((vorige or {}).get("storingen") or {}).get(dag, 0)
-        if per_dag.get(dag, 0) > eerder:
-            problemen.append(f"{per_dag[dag] - eerder} nieuwe storing(en) vandaag, {per_dag[dag]} samen")
+        # elke dag sinds de vorige ronde, niet alleen vandaag: een storing na de ronde van gisteren telt ook (2026-11-27)
+        dag = dag or datetime.now(timezone.utc).date().isoformat()
+        sinds = str((vorige or {}).get("tijd") or dag)[:10]
+        eerder = (vorige or {}).get("storingen") or {}
+        for d in sorted(per_dag):
+            if d >= sinds and per_dag[d] > eerder.get(d, 0):
+                wanneer = "vandaag" if d == dag else f"op {d}"
+                problemen.append(f"{per_dag[d] - eerder.get(d, 0)} nieuwe storing(en) {wanneer}, {per_dag[d]} samen")
     tijden = sorted(d for _, d, _ in antwoorden.values())
     return {"tijd": datetime.now(timezone.utc).isoformat(timespec="seconds"), "goed": not problemen,
             "problemen": problemen, "gevraagd": len(paden), "stand": stand,

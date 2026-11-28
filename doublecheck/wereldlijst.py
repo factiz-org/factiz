@@ -43,7 +43,8 @@ REGIO = ("europa", "amerikas", "midden-oosten", "afrika", "zuid-azie", "oost-azi
 ERKEND = frozenset({"factcheck.afp.com", "factual.afp.com", "factuel.afp.com", "checamos.afp.com", "faktencheck.afp.com",
                     "factcheckarabic.afp.com", "reuters.com", "apnews.com", "dpa-factchecking.com", "verifica.efe.com",
                     "facta.news", "demagog.org.pl", "aosfatos.org", "boomlive.in", "thequint.com", "verafiles.org",
-                    "france24.com", "open.online"})
+                    "france24.com", "open.online",
+                    "cotejo.info"})   # IFCN actief (data/bronnen/extern/ifcn, 2026-07-17); ronde van 2026-11-28
 _SLEUTEL = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 _DATUM = re.compile(r"\d{4}-\d{2}-\d{2}")
 _NR = re.compile(r"\[(\d+)\]")
@@ -100,7 +101,11 @@ DELEN = {
         "voorbeeld": '"redactie": "BOOM", "land": "IN", "taal": "en"'},
 }
 REGIO_EN = {"europa": "Europe", "amerikas": "Americas", "midden-oosten": "Middle East", "afrika": "Africa",
-            "zuid-azie": "South Asia", "oost-azie": "East Asia"}
+            "zuid-azie": "South Asia", "oost-azie": "East Asia", "radar": "Radar on X"}
+# een kandidaat van de radar (PO 2026-11-28: radar en wereldlijst als één ronde): alleen onze eigen woorden, tellingen en
+# links naar posts; nooit de tekst van een Community Note en geen link naar een note (CLAUDE.md, radarlijst)
+RADAR_VELDEN = {"sleutel", "onderwerp", "posts", "notes", "beeld", "talen", "eerst", "links", "waarom"}
+RADAR_LINK = re.compile(r"https://x\.com/i/status/\d+")
 MAANDEN = ("januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november",
            "december")
 AKKOORD = re.compile(r'\d{4}-\d{2}-\d{2}, PO: ".+"')
@@ -282,6 +287,30 @@ def voorstellen(tot: str, map_: Path = OVERZICHT) -> list[dict]:
     return sorted(uit, key=lambda o: REGIO.index(o["regio"]) if o.get("regio") in REGIO else len(REGIO))
 
 
+def radar_kandidaten(tot: str, map_: Path = OVERZICHT) -> list[dict]:
+    """De kandidaten van de radar voor een eigen check, uit `radar.json` van de week, als kaarten in de regio *radar*."""
+    pad = Path(map_) / tot / "radar.json"
+    if not pad.exists():
+        return []
+    uit = []
+    for r in json.loads(pad.read_text(encoding="utf-8")):
+        if set(r) - RADAR_VELDEN or not str(r.get("sleutel", "")).startswith("radar-") or not r.get("onderwerp"):
+            raise Weigering(f"radar: {r.get('sleutel')}: alleen {sorted(RADAR_VELDEN)}, een sleutel radar-… en een onderwerp")
+        if not all(RADAR_LINK.fullmatch(u) for u in r.get("links") or []):
+            raise Weigering(f"radar: {r['sleutel']}: alleen links naar een post (x.com/i/status/…)")
+        uit.append({**r, "regio": "radar"})
+    return uit
+
+
+def radar_gekozen(keuzes: dict[str, str]) -> dict[str, list[str]]:
+    """Welke radarkandidaten de PO koos (goed) of in twijfel liet; die gaan naar het onderzoek van een eigen check."""
+    uit: dict[str, list[str]] = {"goed": [], "twijfel": []}
+    for sleutel, keuze in keuzes.items():
+        if sleutel.startswith("radar-") and keuze in uit:
+            uit[keuze].append(sleutel)
+    return uit
+
+
 def _datum_nl(dag: str) -> tuple[int, str, int]:
     d = date.fromisoformat(dag)
     return d.day, MAANDEN[d.month - 1], d.year
@@ -355,10 +384,12 @@ def pagina(tot: str, map_: Path = OVERZICHT) -> Path:
     (d1, m1, j1), (d2, m2, j2) = _datum_nl(van), _datum_nl(tot_)
     tussen = f"{d1} en {d2} {m2} {j2}" if (m1, j1) == (m2, j2) else f"{d1} {m1} en {d2} {m2} {j2}"
     weeknr = (date.fromisoformat(tot) - timedelta(days=1)).isocalendar()[1]
+    n = len(items)
+    items = items + radar_kandidaten(tot, map_)
     data = json.dumps(items, ensure_ascii=False).replace("<", "\\u003c")
     html = (PAGINA.read_text(encoding="utf-8").replace("__DATA__", data).replace("__REGIO__", json.dumps(REGIO_EN))
-            .replace("__N__", str(len(items))).replace("__TITEL__", f"Wereldlijst week {weeknr}")
-            .replace("__KOP__", f"{len(items)} overzichten van wat wereldwijd rondging, week {weeknr}")
+            .replace("__N__", str(n)).replace("__R__", str(len(items) - n)).replace("__TITEL__", f"Wereldlijst week {weeknr}")
+            .replace("__KOP__", f"{n} overzichten van wat wereldwijd rondging, week {weeknr}")
             .replace("__VENSTER__", f"{tussen}"))
     pad = Path(map_) / tot / "overzichten.html"
     pad.write_text(html, encoding="utf-8")

@@ -1,0 +1,184 @@
+# Een eigen factcheck van Factiz (PLAN #37.4, #37.10, B82, B84), in het Engels. Concept van Claude op het dossier in
+# data/redactie/grom-merkury-benghazi/dossier.md; de redactie leest na.
+
+sleutel = "grom-merkury-benghazi"
+status = "gepubliceerd"
+taal = "en"
+adres = "polish-grom-benghazi-corvette"
+kop = "Polish special forces did not strike the Russian corvette Merkury in Benghazi: Ukraine claimed the attack"
+oordeel = "onwaar"
+oordeel_zin = "The Security Service of Ukraine and President Zelensky said Ukrainian naval drones sank the Merkury, and no report or statement we found links Poland or its GROM unit to the attack [2] [3] [4] [5]."
+soort = "verzonnen"
+reikwijdte = "internationaal"
+
+bewering = "Polish special forces unit \"Grom\" carried out a retaliatory strike against the Russian missile corvette \"Merkury\" (Project 20380, Steregushchiy-class) in the Libyan port of Benghazi."
+platform = "X"
+eerst_gezien = "2026-11-22"
+posts = 2
+bereik = "173 likes and 39 replies on the first post on November 28"
+
+kort = """
+Polish special forces did not strike the Russian corvette Merkury in Benghazi, Libya; Ukraine says it did [1] [2] [5]. On \
+November 23, the Security Service of Ukraine (SBU) said seven Ukrainian-made naval drones sank the ship in port, and \
+President Volodymyr Zelensky confirmed the operation [2] [4] [5]. None of the reports and statements we found mention \
+Poland or its special forces unit GROM [2] [4] [5] [6] [7]."""
+
+tekst = """
+On November 22, an account on X posted that the Polish special forces unit GROM had carried out a retaliatory strike on \
+the Russian missile corvette Merkury in the Libyan port of Benghazi, on the night of November 21 to 22 [1]. The post \
+came with videos and photos; the same account posted it twice [1].
+
+The attack itself is real. Libya's eastern government, based in Benghazi, said on November 22 that an explosion had hit a \
+Russian ship docked in the port and that a drone attack was suspected [6]. It said the ship had stopped to refuel and take \
+on supplies under a cooperation agreement with Russia, and it condemned the attack as a violation of Libya's sovereignty \
+[6] [7]. The satellite imagery company Vantor identified the ship as the corvette Merkury, and a Vantor image published by \
+AP shows the ship capsized at the pier [4] [7]. Naval News assessed that the ship was destroyed [8].
+
+On November 23, the SBU wrote on Telegram that Ukraine's Defense Forces and the SBU had hit two Russian targets near \
+Benghazi: the Merkury in port and the cargo ship Angara at sea [2] [3]. According to the SBU, seven Ukrainian-made \
+unmanned boats were launched from a mother ship, and the corvette sank with its Ka-27 helicopter on board [2] [3]. The \
+same day, Zelensky called it "an exemplary Ukrainian operation" and said: "Our warriors deployed seven Ukrainian-made naval \
+drones." [4] [5] The SBU statement names Ukraine, Russia and Libya, and no other country [2].
+
+Before Ukraine claimed the attack, AP reported, citing unnamed sources, that several Ukrainian sea drones had been launched \
+from a base used by Ukrainian forces in western Libya [7]. On November 22, Al Jazeera reported that no one had yet claimed \
+the attack [7]. Russia's Kremlin spokesman Dmitry Peskov said Russia had taken note of Zelensky's statement [4].
+
+We found no report, no statement from Libya, Russia or Ukraine, and no imagery that links Poland or GROM to the attack \
+[2] [4] [5] [6] [7]. A Romanian news site repeated the GROM claim on November 23 in almost the same words as the post, \
+without naming a source for it; for the attack itself, it cites only AP and Ukrainian sea drones [9]. Another post on X \
+said Britain had destroyed the ship [10].
+
+Reports on casualties differ. Reuters, citing two medical sources, reported injuries and no deaths on November 22, while \
+local sources told Al Jazeera that Libyan and Russian nationals had been killed [6] [7]."""
+
+niet_weten = """
+We do not know who wrote the GROM claim first, or where the videos and photos in the post were filmed [1]. How many people \
+were killed or injured in Benghazi is not settled [6] [7]. The SBU claim comes from the side that carried out the attack, \
+and Russia has not said publicly what happened to the ship [2] [4]."""
+
+auteur = "Claude (AI)"
+nalezer = "De redactie van Factiz"
+gepubliceerd = "2026-11-28"
+
+
+nog_uitzoeken = [
+  "Who first made the claim about GROM, and in which language.",
+  "Whether the Polish Ministry of National Defence or the Special Forces Command said anything about the claim.",
+  "How many people were killed and injured in Benghazi, and what Russia says about the loss of the Merkury.",
+]
+
+[[beeld]]
+rol = "rondgaat"
+bestand = "beeld-1.jpg"
+stempel = true
+bijschrift = "Post on X, November 22, 2026, 15:06 UTC."
+alt = "A post on X saying the Polish special forces unit Grom struck the Russian corvette Merkury in the port of Benghazi, with videos and photos. Stamp: FALSE."
+
+[[tijdlijn]]
+datum = "2026-11-22"
+wat = "At night, an explosion hits the Russian corvette Merkury, docked in Benghazi; Libya's eastern government suspects a drone attack [6] [7]."
+
+[[tijdlijn]]
+datum = "2026-11-22"
+tijd = "15:06 UTC"
+wat = "An account on X posts that the Polish unit GROM struck the Merkury [1]."
+
+[[tijdlijn]]
+datum = "2026-11-22"
+wat = "A Vantor satellite image shows the Merkury capsized at the pier [4]."
+
+[[tijdlijn]]
+datum = "2026-11-23"
+wat = "The SBU says seven Ukrainian-made naval drones sank the Merkury and hit the cargo ship Angara [2] [3]."
+
+[[tijdlijn]]
+datum = "2026-11-23"
+wat = "Zelensky confirms the operation: seven Ukrainian-made naval drones [4] [5]."
+
+[[tijdlijn]]
+datum = "2026-11-23"
+wat = "A Romanian news site repeats the GROM claim without a source [9]."
+
+[[bron]]
+nr = 1
+soort = "bron"
+uitgever = "X"
+titel = "Post claiming the Polish unit Grom struck the corvette Merkury in Benghazi"
+datum = "2026-11-22"
+prive = true
+archief = "https://web.archive.org/web/20261128185014/https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fi%2Fstatus%2F2124519800739180725&omit_script=true"
+
+[[bron]]
+nr = 2
+soort = "bron"
+uitgever = "Security Service of Ukraine (SBU) on Telegram"
+titel = "Statement on the strike on the corvette Merkury and the cargo ship Angara near Benghazi"
+datum = "2026-11-23"
+url = "https://t.me/SBUkr/19118"
+
+[[bron]]
+nr = 3
+soort = "nieuws"
+uitgever = "Kyiv Post"
+titel = "SBU Says Naval Drones Destroyed Russian Corvette in Benghazi, Struck Cargo Ship at Sea"
+datum = "2026-11-23"
+url = "https://www.kyivpost.com/post/90913"
+
+[[bron]]
+nr = 4
+soort = "nieuws"
+uitgever = "ABC News"
+titel = "Ukrainian naval drones sank Russia's Merkury warship in Libya, Zelenskyy confirms"
+datum = "2026-11-23"
+url = "https://abcnews.com/International/ukrainian-naval-drones-sank-russias-merkury-warship-libya/story?id=138369738"
+
+[[bron]]
+nr = 5
+soort = "nieuws"
+uitgever = "TVN24"
+titel = "Atak na rosyjski okręt u wybrzeży Libii. Wołodymyr Zełenski o szczegółach"
+datum = "2026-11-23"
+url = "https://tvn24.pl/swiat/atak-na-rosyjski-okret-u-wybrzezy-libii-wolodymyr-zelenski-o-szczegolach-st9352622"
+
+[[bron]]
+nr = 6
+soort = "nieuws"
+uitgever = "Reuters (via The Moscow Times)"
+titel = "Libya's Eastern Government Suspects Drone Attack Caused Explosion on Russian Ship at Benghazi Port"
+datum = "2026-11-22"
+url = "https://www.themoscowtimes.com/2026/11/22/libyas-eastern-government-suspects-drone-attack-caused-explosion-on-russian-ship-at-benghazi-port-a94344"
+
+[[bron]]
+nr = 7
+soort = "nieuws"
+uitgever = "Al Jazeera"
+titel = "Russian vessel hit by suspected Ukrainian drone at Libya's Benghazi port"
+datum = "2026-11-22"
+url = "https://www.aljazeera.com/news/2026/11/22/suspected-drone-strike-hits-russian-vessel-in-libya"
+
+[[bron]]
+nr = 8
+soort = "nieuws"
+uitgever = "Naval News"
+titel = "Russian Warship Explosion in Libya Destroys Corvette Merkury"
+datum = "2026-11-22"
+url = "https://www.navalnews.com/naval-news/2026/11/russian-warship-destroyed-in-huge-explosion-in-libya/"
+archief = "http://web.archive.org/web/20261124122407/https://www.navalnews.com/naval-news/2026/11/russian-warship-destroyed-in-huge-explosion-in-libya/"
+
+[[bron]]
+nr = 9
+soort = "nieuws"
+uitgever = "News Recorder"
+titel = "Corveta rusă Merkury atacată în Libia"
+datum = "2026-11-23"
+url = "https://www.newsrecorder.ro/corveta-rusa-merkury/"
+
+[[bron]]
+nr = 10
+soort = "bron"
+uitgever = "X"
+titel = "Post claiming Britain destroyed the corvette Merkury in Benghazi"
+datum = "2026-11-23"
+prive = true
+archief = "https://web.archive.org/web/20261128185108/https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fi%2Fstatus%2F2124711060586553438&omit_script=true"

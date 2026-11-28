@@ -227,8 +227,8 @@ taak 3.3. `ingest` vereist `GOOGLE_FACTCHECK_API_KEY` in `.env`)*
   note over beeld of video gaat, en de dichtste check in het archief, in `data/radar/lijst/<dag>.md` (Nederlands) en
   `<dag>-<taal>.md`, hoogstens 40 onderwerpen, met voorop wat nog niemand checkte, in meer talen rondgaat en beeld heeft
   (`rangorde_radar`), en `<dag>-talen.md` met wat in de meeste talen tegelijk rondgaat; lokaal met bge-m3, een
-  notetekst nooit naar een externe dienst of de site; een tip zonder wie hem stuurde; elke zondag om 22:00 met
-  `deploy/org.factiz.radar.plist`; `--tot` maakt de lijst van een eerdere week uit dezelfde export; $0)*
+  notetekst nooit naar een externe dienst of de site; een tip zonder wie hem stuurde; sinds 2026-11-28 stap 0 van de
+  maandagronde met de wereldlijst (`docs/wereldlijst/RONDE.md`), zijn kandidaten onderaan dezelfde keuzepagina; `--tot` maakt de lijst van een eerdere week uit dezelfde export; $0)*
 - De eigen checks vertaald (#37.8, B85): `python -m doublecheck.eigenvertaling plan|indienen [--proef N]|ophalen [--wacht M]`
   *(Sonnet via de Batch API, per check en taal één bestand `content/redactie/<sleutel>/vertalingen/<taal>.json` met de
   vingerafdruk van de tekst; een antwoord telt alleen met dezelfde velden, lijsten en bronnummers, zonder lang streepje en
@@ -292,6 +292,11 @@ taak 3.3. `ingest` vereist `GOOGLE_FACTCHECK_API_KEY` in `.env`)*
   doublecheck.sitevertaling teksten|themas|dossiers|korter [--taal pt,ru]` *(Sonnet 5.5, direct, grens $5 per keer;
   `nagelezen: false`; een nieuwe taal mag ontbreken en valt dan terug op het Engels)*; een nieuwe vaste tekst in de tien
   talen met `aanvullen` *(alleen de sleutels die een taal mist, de rest blijft zoals het is; de vijf van B74 met de hand)*
+- Noemen AI-assistenten Factiz (B95, REQUIREMENTS G5): `python -m doublecheck.geometing set|draaien [--maand JJJJ-MM] [--proef N]|tellen`
+  *(twintig vaste vragen in vijf talen in `docs/meetplannen/geo-vragen.json`, `set` weigert als ze er zijn; Claude met
+  webzoeken en Gemini met Google Search; per antwoord of Factiz genoemd wordt en of er een link naar factiz.org bij staat;
+  hervatbaar, grens $3 per maand; uitvoer in `data/geometing/<maand>.jsonl` en `.md`; de eerste van de maand om 10:00 met
+  `deploy/org.factiz.geometing.plist`)*
 - Bewaking van factiz.org (#34.2bv): `python -m factiz_site.bewaking [--n 12] [--zonder-d1] [--melding]` *(de vaste
   pagina's, robots.txt bij de stand en nieuwe factchecks en deelplaatjes, niet uit de cache, als robot; de storingen die de
   Worker telt (500 of hoger, `telStoring`) uit `factiz-tellingen`, alleen lezen; één regel in `data/bewaking/log.jsonl`;
@@ -873,7 +878,7 @@ taak 3.3. `ingest` vereist `GOOGLE_FACTCHECK_API_KEY` in `.env`)*
 - De wereldlijst vertaald (PLAN #37.12 punt 5): `python -m doublecheck.wereldvertaling plan|indienen|ophalen` *(Sonnet,
   per overzicht en taal `content/wereldlijst/vertalingen/<sleutel>/<taal>.json`; één grens van $5 per week met de eigen checks)*
 - De wereldlijst (B90, B91, PLAN #37.12): `python -m doublecheck.wereldlijst controleren|ronde|schalen|nakijken|pagina|akkoord`
-  *(elke maandag om 6:00 de ingeplande taak `wereldlijst-ronde` volgens `docs/wereldlijst/RONDE.md`: vier opdrachten in
+  *(elke maandag om 6:00 de ingeplande taak `wereldlijst-ronde` volgens `docs/wereldlijst/RONDE.md`, met de radar als stap 0: vier opdrachten in
   `data/overzicht/<dag>/`, vier onderzoekers, de schaal, nakijken en de keuzepagina voor de PO; na haar keuze `akkoord
   --tot <dag> --keuzes <json> --akkoord '<datum>, PO: "…"'` naar `content/wereldlijst/<dag>.json`)* *(elke week een bestand
   `content/wereldlijst/<dag>.json` met de overzichten en het akkoord van de PO: de bewering in eigen woorden, waar ze

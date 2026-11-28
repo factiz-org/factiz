@@ -1,0 +1,48 @@
+{
+ "_meta": "Machinevertaling (en naar de) van de eigen factcheck tesla-optimus-bouwvideo van Factiz, eigen werk van de redactie (B82, B84), door claude-sonnet-5-5, eigenvertaling-v2; doublecheck/eigenvertaling.py, PLAN #37.8.",
+ "taal": "de",
+ "brontaal": "en",
+ "vingerafdruk": "49cd9519e439e138",
+ "veldafdrukken": {
+  "kop": "60b9d4abc8c2765d",
+  "oordeel_zin": "483fd03a9c4eedcb",
+  "bewering": "733289d53844ad2f",
+  "kort": "76bd7aaecfe43aea",
+  "tekst": "7976e501b50bc510",
+  "niet_weten": "8f1fa05cfee94c14",
+  "bereik": "1b7be5338a1996eb",
+  "nog_uitzoeken": "90b438e73a179e27",
+  "tijdlijn": "7325544fd262047c",
+  "beeld_bijschrift": "7567d1a69122abbb",
+  "beeld_alt": "053a967833d1a314"
+ },
+ "maker": "claude-sonnet-5-5, eigenvertaling-v2",
+ "velden": {
+  "kop": "Die Videos von Teslas Roboter Optimus bei Bauarbeiten stammen nicht von Tesla",
+  "oordeel_zin": "Tesla hat kein Video veröffentlicht, in dem Optimus Böden verlegt, Nägel einschlägt, Dächer repariert oder Türen einhängt, und erklärt, der Roboter sei für offene Aufgaben noch nicht bereit [8] [9] [10].",
+  "bewering": "DIESER TESLA-ROBOTER KANN BODENBELÄGE BESSER VERLEGEN ALS MANCHE MENSCHEN 🧱 während Menschen sich beim Verlegen von Bodenbelägen normalerweise Zeit lassen, legt Tesla Optimus direkt los.",
+  "kort": "Seit Mitte November zeigen Videos auf X Teslas humanoiden Roboter Optimus dabei, wie er Laminat verlegt, Nägel einschlägt, auf einem Dach arbeitet und Türen einhängt, ohne dass ihm eine Person hilft [1] [2] [3] [4]. Tesla hat kein solches Video veröffentlicht: Der eigene Optimus-Account von Tesla auf X hat 2026 nichts Derartiges gepostet, und im Oktober sagte Elon Musk, der Roboter brauche noch viel Arbeit, bevor er für offene Aufgaben nützlich sei [8] [9]. Die Clips stammen von Accounts, die alle paar Tage eine neue Optimus-Geschichte posten, mit Details, die niemand überprüfen kann, und keiner nennt eine Quelle für das Material [1] [2] [3] [4] [5] [6] [12].",
+  "tekst": "Die Videos erscheinen als Serie. Am 22. November postete ein Account einen 30 Sekunden langen Clip eines Roboters, der Laminat misst, zuschneidet und verlegt, mit dem Text, der Tesla-Roboter könne Bodenbeläge besser verlegen als manche Menschen [3]. Am 24. November postete ein anderer Account einen 15 Sekunden langen Clip eines Roboters, der einen Nagel in einen Holzrahmen schlägt, mit den Worten „Keine Bühne. Kein Demo-Boden.\" [2] Dieser Beitrag hatte am 28. November 4.485 Likes; eine Kopie desselben Clips, die am 25. November mit den Worten „Das wird alles verändern\" gepostet wurde, hatte 4.124 [1] [2].\n\nWeitere Clips zeigen Optimus auf einem Dach in Texas nach einem Hagelsturm, auf einem Dach, für das der Eigentümer von einem Dachdecker einen Preis von 22.000 Dollar genannt bekommen hatte, und beim Einhängen von Türen in einem neuen Apartmentkomplex in Houston [4] [5] [6]. Diese Beiträge erzählen eine Geschichte mit genauen Zahlen, etwa einer Vertragsstrafe von 50.000 Dollar für jeden Tag Verzug; Tesla hat nie über einen solchen Auftrag berichtet [4] [5] [8]. Am 17. November zitierte der US-Senator Ted Cruz den Dach-Clip aus Texas mit dem Wort „Wow\" [7].\n\nTeslas eigener Optimus-Account auf X hat nichts dergleichen gepostet. Seine Beiträge im Jahr 2026 sind Stellenangebote, ein Besuch an der Produktionslinie in Fremont, der Tesla Diner und, am 17. November, ein Beitrag dazu, wie man mit Tesla-Aktien abstimmt [8]. Kein Beitrag zeigt Optimus auf einer Baustelle, auf einem Dach oder in einem Haus [8].\n\nWas Tesla über den Roboter gesagt hat, weist in dieselbe Richtung. Am 21. Oktober schrieb Tesla, die Roboter, die von der neuen Linie in Fremont, Kalifornien, laufen, seien die ersten Roboter in Produktionsqualität, die das Unternehmen gebaut hat [9] [11]. Musk nannte es „frühe Produktion\" und sagte, bei der KI und beim Roboter sei noch viel Arbeit nötig, „damit er für offene Aufgaben wirklich nützlich ist\" [9]. Er erwartet, dass Tesla etwa Ende 2027 beginnt, Optimus an andere Unternehmen zu liefern, zunächst für industrielle Arbeiten [10] [11]. Er sagte außerdem, in ein oder zwei Monaten könne ein neues Optimus-Video erscheinen, das Aufgaben zeigen solle, die nicht vorprogrammiert sind [10]. Dieses Video war am 28. November nicht erschienen [8].\n\nDie Accounts posten solche Geschichten oft. Der Account mit den Dach- und Türclips postete am 25. Oktober einen Clip, in dem Optimus auf einer Bühne in Delhi Bhangra tanzt, für ein Festival, das laut dem Beitrag 90.000 Dollar gezahlt haben soll [4] [5] [12]. Keiner der Clips nennt ein Unternehmen, einen Tesla-Ingenieur oder eine andere Quelle für das Material [1] [2] [3] [4] [5] [6].",
+  "niet_weten": "Wir wissen nicht, wer die Videos gemacht hat oder ob sie mit KI erstellt wurden oder einen anderen Roboter zeigen [1] [2] [3]. Wir wissen nicht, ob die Accounts dahinter miteinander verbunden sind [4] [5] [6].",
+  "bereik": "Von 699 bis 4.485 Likes pro Beitrag am 28. November; der am häufigsten geteilte Clip, mit einem Roboter mit Hammer, hatte in zwei Beiträgen 4.485 und 4.124 Likes",
+  "nog_uitzoeken": [
+   "Wer diese Videos erstellt und ob sie mit KI gemacht wurden oder einen anderen Roboter zeigen.",
+   "Ob die Accounts, die sie posten, zu einem Netzwerk gehören.",
+   "Was das Optimus-Video zeigen wird, das Musk im Oktober angekündigt hat, sobald Tesla es veröffentlicht."
+  ],
+  "tijdlijn": [
+   "Tesla sagt, Optimus befinde sich in Fremont in der frühen Produktion; Musk sagt, er sei für offene Aufgaben noch nicht wirklich nützlich [9].",
+   "Ein Clip von Optimus auf einem Dach in Texas nach einem Hagelsturm wird auf X gepostet [6].",
+   "Senator Ted Cruz zitiert den Dach-Clip mit dem Wort Wow [7].",
+   "Ein Clip eines Roboters, der Laminat verlegt, wird als Tesla Optimus gepostet [3].",
+   "Ein 15 Sekunden langer Clip eines Roboters, der einen Nagel einschlägt, wird als Optimus gepostet [2].",
+   "Ein Clip von Optimus beim Einhängen von Türen in Houston wird gepostet, und eine Kopie des Hammer-Clips erhält 4.124 Likes [1] [5]."
+  ],
+  "beeld_bijschrift": [
+   "Beitrag auf X, 22. November 2026."
+  ],
+  "beeld_alt": [
+   "Ein Beitrag auf X, in dem steht, ein Tesla-Roboter könne Bodenbeläge besser verlegen als manche Menschen, mit einem Video eines humanoiden Roboters, der in einem Raum Laminat verlegt. Stempel: FALSCH."
+  ]
+ }
+}

@@ -1,0 +1,168 @@
+# Een eigen factcheck van Factiz (PLAN #37.10, B82, B84, B89), in het Engels, uit de Engelse radar van 26 november
+# (onderwerp 5, keuze van 28 november). Geschreven door Claude op het dossier in
+# data/redactie/huawei-avatr-parkeervideo/dossier.md; concept, nog niet nagelezen.
+
+sleutel = "huawei-avatr-parkeervideo"
+status = "gepubliceerd"
+taal = "en"
+adres = "empty-car-parking-868-times-china"
+kop = "No fault shown in the clip of an empty car re-parking all night in China"
+oordeel = "context"
+oordeel_zin = "The CCTV clip is real, but nothing shows a fault: the 868 count comes from the owner, Huawei's remote parking is started from a phone, and owners were filmed doing this at night to climb a Huawei contest ranking [3] [5] [7]."
+soort = "context"
+vorm = "video"
+reikwijdte = "internationaal"
+
+bewering = "An electric car in China tried to park itself 868 times overnight — while its owner was fast asleep"
+platform = "X"
+eerst_gezien = "2026-11-21"
+posts = 3
+bereik = "the posts by NEXTA and NDTV had 3,291 and 3,140 likes on November 28"
+
+kort = """
+Since November 20, posts on X have shared CCTV footage of an empty electric car in a garage in Anhui, China, that \
+kept parking and re-parking at night, as if the car did it on its own [1] [2]. No report shows a fault: the figure of \
+868 parking runs comes from the owner, and the cause has not been confirmed [3] [4]. The posts leave out that Huawei \
+had just run a contest that counted assisted parking, and that owners were filmed re-parking their cars at night to \
+climb its ranking [5] [6] [7]."""
+
+tekst = """
+On November 20, 2026, NDTV posted CCTV footage on X of an unattended electric car in a basement garage in Anhui \
+province that moved back and forth overnight [1]. On November 21, NEXTA wrote that the car "tried to park itself 868 \
+times overnight" while its owner was asleep [2].
+
+The Taiwanese broadcaster TVBS and the Hong Kong site unwire.hk add what is known [3] [4]. A security guard heard \
+noises at about 3 a.m. and found no one in the car [3]. The owner later said the car's records showed 868 automatic \
+parking runs that night [3] [4]. The carmaker and the owner have not explained how the runs were started, and both \
+outlets say the footage alone cannot show a fault [3] [4]. The reports we read do not name the brand of the car [3] [4].
+
+What the posts leave out is a contest. From October 31 to November 13, Huawei held the second Huawei Qiankun \
+Intelligent Driving Open for owners of cars with its driver assistance, such as Avatr and AITO, and more than 190,000 \
+owners took part [5] [6]. The system recorded, among other things, how often each car used assisted parking [5] [6]. \
+One category ranked owners by the number of assisted parking runs, and the top 100 won Huawei points [7].
+
+During the contest, videos on Chinese social media showed apparently empty Huawei-equipped cars parking and \
+re-parking in underground garages, including an Avatr 06 and an Avatr 12 side by side at 6 a.m. [7]. Sina reported \
+that owners were re-parking at night with no one in the car to climb the parking ranking [8]. Huawei customer service \
+told Sina that data were collected only between 6 a.m. and 10 p.m., that driving the same route again and again on \
+purpose was not allowed, and that staff would review the data [8]. Runs at 3 a.m. therefore did not score [7] [8].
+
+Huawei's Valet Parking Driver function lets an owner move the car from a smartphone [7]. Huawei describes its system \
+as driver assistance that does not replace the driver [4] [7]. CarNewsChina lists three possible reasons for long \
+sequences like these: an owner starting the parking again from the app, poor light or faded lines interrupting a \
+manoeuvre, or a software fault, and says only the car's logs could settle it [7].
+
+So the clip is real, but it is no proof that a car parked itself while its owner slept. It appeared after a contest \
+in which owners deliberately repeated assisted parking, at night too [7] [8]."""
+
+niet_weten = """
+We do not know which brand and model the car in Anhui is, on which night it was filmed, or who started the 868 \
+runs [3] [4]. We do not know whether its owner took part in the Huawei contest [4]. The car's logs have not been \
+published [4] [7]."""
+
+auteur = "Claude (AI)"
+nalezer = "De redactie van Factiz"
+gepubliceerd = "2026-11-28"
+
+
+nog_uitzoeken = [
+  "Which car is in the clip from Anhui, on which night it was filmed, and how the 868 parking runs were started.",
+  "Whether Huawei or the carmaker reviewed the parking data from the contest and disqualified anyone.",
+  "We hesitated between Missing context and Unproven. The clip is real and the claim of a fault rests only on how the posts present it, which made us choose Missing context; nobody has shown what started this particular car, which points to Unproven.",
+  "If you know where the clip from Anhui first appeared, please tell us.",
+]
+
+[[beeld]]
+rol = "rondgaat"
+bestand = "beeld-1.jpg"
+stempel = true
+bijschrift = "Post on X by NEXTA, November 21, 2026, 08:50 UTC."
+alt = "A post on X by NEXTA saying an electric car in China tried to park itself 868 times overnight while its owner was asleep, with a still from CCTV footage of a car in an underground garage. Stamp: MISSING CONTEXT."
+
+[[tijdlijn]]
+datum = "2026-10-31"
+wat = "Huawei's second Qiankun Intelligent Driving Open begins; assisted parking runs are counted [5] [6]."
+
+[[tijdlijn]]
+datum = "2026-11-13"
+wat = "The contest ends, with more than 190,000 owners taking part [5] [6]."
+
+[[tijdlijn]]
+datum = "2026-11-19"
+wat = "CarNewsChina links videos of empty Huawei-equipped cars in garages to the contest [7]."
+
+[[tijdlijn]]
+datum = "2026-11-20"
+wat = "NDTV posts the CCTV clip from Anhui on X [1]."
+
+[[tijdlijn]]
+datum = "2026-11-21"
+wat = "NEXTA posts the clip with the figure of 868 parking runs [2]."
+
+[[tijdlijn]]
+datum = "2026-11-22"
+wat = "TVBS reports that the 868 figure comes from the owner and that the cause is not confirmed [3]."
+
+[[bron]]
+nr = 1
+soort = "bron"
+uitgever = "NDTV on X"
+titel = "Post with CCTV footage of an unattended electric car re-parking overnight in a garage in Anhui"
+datum = "2026-11-20"
+url = "https://x.com/ndtv/status/2123840059912945832"
+
+[[bron]]
+nr = 2
+soort = "bron"
+uitgever = "NEXTA on X"
+titel = "Post: an electric car in China tried to park itself 868 times overnight"
+datum = "2026-11-21"
+url = "https://x.com/nexta_tv/status/2124062761814794706"
+
+[[bron]]
+nr = 3
+soort = "nieuws"
+uitgever = "TVBS News"
+titel = "半夜地下室傳怪聲！無人電動車自動停車868次　保全靠近看傻 (Strange noises in a basement at night: an empty electric car parks itself 868 times)"
+datum = "2026-11-22"
+url = "https://news.tvbs.com.tw/china/4054386"
+
+[[bron]]
+nr = 4
+soort = "nieuws"
+uitgever = "unwire.hk"
+titel = "無人電動車凌晨反覆泊車 一晚啟動達 868 次 連保安都嚇親 (Empty electric car parks again and again before dawn, started 868 times in one night)"
+datum = "2026-11-23"
+url = "https://unwire.hk/2026/11/23/anhui-ev-868-auto-parking-overnight/life-tech/auto/"
+
+[[bron]]
+nr = 5
+soort = "nieuws"
+uitgever = "Phoenix New Media (ifeng.com), Wangtongshe"
+titel = "第二届华为乾崑智驾公开赛于2026年11月13日收官，超19万车主参与 (The second Huawei Qiankun Intelligent Driving Open ended on November 13, 2026, with more than 190,000 owners)"
+datum = "2026-11-13"
+url = "https://auto.ifeng.com/c/8y107UVMENY"
+
+[[bron]]
+nr = 6
+soort = "nieuws"
+uitgever = "Ziniu News (Yangtse Evening Post)"
+titel = "超19万车主报名参与，第二届华为乾崑智驾公开赛正式收官 (More than 190,000 owners signed up; the second Huawei Qiankun Intelligent Driving Open has ended)"
+datum = "2026-11-14"
+url = "https://www.yzwb.net/news/ch/202611/t20261114_412263.html"
+
+[[bron]]
+nr = 7
+soort = "nieuws"
+uitgever = "CarNewsChina"
+titel = "China's 'ghost EVs': Empty Huawei-powered cars are doing night laps in garages"
+datum = "2026-11-19"
+url = "https://carnewschina.com/?p=268903"
+
+[[bron]]
+nr = 8
+soort = "nieuws"
+uitgever = "Sina News (Sina Tech Video)"
+titel = "27 分钟泊车 24 次？车主深夜地库无人刷榜，华为回应将审核 (24 parking runs in 27 minutes? Owners climb the ranking in empty garages at night; Huawei says it will review)"
+datum = "2026-11-23"
+url = "https://www.sina.cn/weibo/detail/5368510789978625.html"

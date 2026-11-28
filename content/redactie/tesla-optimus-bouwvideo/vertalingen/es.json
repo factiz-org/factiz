@@ -1,0 +1,48 @@
+{
+ "_meta": "Machinevertaling (en naar es) van de eigen factcheck tesla-optimus-bouwvideo van Factiz, eigen werk van de redactie (B82, B84), door claude-sonnet-5-5, eigenvertaling-v2; doublecheck/eigenvertaling.py, PLAN #37.8.",
+ "taal": "es",
+ "brontaal": "en",
+ "vingerafdruk": "49cd9519e439e138",
+ "veldafdrukken": {
+  "kop": "60b9d4abc8c2765d",
+  "oordeel_zin": "483fd03a9c4eedcb",
+  "bewering": "733289d53844ad2f",
+  "kort": "76bd7aaecfe43aea",
+  "tekst": "7976e501b50bc510",
+  "niet_weten": "8f1fa05cfee94c14",
+  "bereik": "1b7be5338a1996eb",
+  "nog_uitzoeken": "90b438e73a179e27",
+  "tijdlijn": "7325544fd262047c",
+  "beeld_bijschrift": "7567d1a69122abbb",
+  "beeld_alt": "053a967833d1a314"
+ },
+ "maker": "claude-sonnet-5-5, eigenvertaling-v2",
+ "velden": {
+  "kop": "Los vídeos del robot Optimus de Tesla haciendo trabajos de construcción no son imágenes de Tesla",
+  "oordeel_zin": "Tesla no ha publicado ningún vídeo de Optimus colocando suelos, clavando clavos, arreglando tejados o colgando puertas, y dice que el robot aún no está listo para tareas abiertas [8] [9] [10].",
+  "bewering": "ESTE ROBOT DE TESLA PUEDE COLOCAR SUELOS MEJOR QUE ALGUNOS HUMANOS 🧱 mientras los humanos suelen tomarse su tiempo para colocar el suelo, Tesla Optimus se pone directamente a trabajar.",
+  "kort": "Desde mediados de noviembre, vídeos en X muestran al robot humanoide Optimus de Tesla colocando un suelo laminado, clavando clavos, trabajando en un tejado y colgando puertas, sin que ninguna persona le ayude [1] [2] [3] [4]. Tesla no ha publicado ningún vídeo así: su propia cuenta de Optimus en X no publicó nada parecido en 2026, y en octubre Elon Musk dijo que el robot aún necesita mucho trabajo antes de ser útil para tareas abiertas [8] [9]. Los clips proceden de cuentas que publican una nueva historia sobre Optimus cada pocos días, con detalles que nadie puede comprobar, y ninguna de ellas menciona una fuente de las imágenes [1] [2] [3] [4] [5] [6] [12].",
+  "tekst": "Los vídeos aparecen en serie. El 22 de noviembre, una cuenta publicó un clip de 30 segundos de un robot que mide, corta y coloca laminado, con el texto de que el robot de Tesla puede colocar suelos mejor que algunos humanos [3]. El 24 de noviembre, otra cuenta publicó un clip de 15 segundos de un robot clavando un clavo en un armazón de madera, con las palabras \"Sin escenario. Sin suelo de demostración.\" [2] Esa publicación tenía 4.485 me gusta el 28 de noviembre; una copia del mismo clip, publicada el 25 de noviembre con las palabras \"Esto lo va a cambiar todo\", tenía 4.124 [1] [2].\n\nOtros clips muestran a Optimus en un tejado en Texas después de una granizada, en un tejado cuyo propietario había recibido un presupuesto de 22.000 dólares de un tejador, y colgando puertas en un nuevo complejo de apartamentos en Houston [4] [5] [6]. Estas publicaciones cuentan una historia con cifras exactas, como una penalización de 50.000 dólares por cada día de retraso; Tesla nunca informó de un trabajo así [4] [5] [8]. El 17 de noviembre, el senador estadounidense Ted Cruz citó el clip del tejado en Texas con la palabra \"Wow\" [7].\n\nLa propia cuenta de Optimus de Tesla en X no publicó nada parecido. Sus publicaciones de 2026 son ofertas de empleo, una visita a la línea de producción de Fremont, el Tesla Diner y, el 17 de noviembre, una publicación sobre cómo votar las acciones de Tesla [8]. Ninguna publicación muestra a Optimus en una obra, en un tejado o en una casa [8].\n\nLo que Tesla ha dicho sobre el robot apunta en la misma dirección. El 21 de octubre, Tesla escribió que los robots que salen de su nueva línea en Fremont, California, son los primeros robots con calidad de producción que ha fabricado [9] [11]. Musk lo llamó \"producción temprana\" y dijo que aún queda mucho trabajo por hacer en la IA y en el robot \"para que sea realmente útil en tareas abiertas\" [9]. Espera que Tesla empiece a entregar Optimus a otras empresas hacia finales de 2027, primero para trabajo industrial [10] [11]. También dijo que un nuevo vídeo de Optimus podría llegar en un mes o dos, y que debería mostrar tareas que no están preprogramadas [10]. Ese vídeo no había salido el 28 de noviembre [8].\n\nLas cuentas publican a menudo este tipo de historias. La cuenta de los clips del tejado y las puertas publicó, el 25 de octubre, un clip de Optimus bailando bhangra en un escenario en Delhi para un festival que, según la publicación, pagó 90.000 dólares [4] [5] [12]. Ninguno de los clips menciona una empresa, un ingeniero de Tesla u otra fuente de las imágenes [1] [2] [3] [4] [5] [6].",
+  "niet_weten": "No sabemos quién hizo los vídeos, ni si fueron creados con IA o muestran otro robot [1] [2] [3]. No sabemos si las cuentas que hay detrás están vinculadas entre sí [4] [5] [6].",
+  "bereik": "De 699 a 4.485 me gusta por publicación el 28 de noviembre; el clip más compartido, de un robot con un martillo, tuvo 4.485 y 4.124 me gusta en dos publicaciones",
+  "nog_uitzoeken": [
+   "Quién hace estos vídeos, y si están creados con IA o muestran otro robot.",
+   "Si las cuentas que los publican pertenecen a una misma red.",
+   "Qué mostrará el vídeo de Optimus que Musk prometió en octubre, cuando Tesla lo publique."
+  ],
+  "tijdlijn": [
+   "Tesla dice que Optimus está en producción temprana en Fremont; Musk dice que aún no es realmente útil para tareas abiertas [9].",
+   "Se publica en X un clip de Optimus en un tejado en Texas después de una granizada [6].",
+   "El senador Ted Cruz cita el clip del tejado con la palabra Wow [7].",
+   "Se publica como Tesla Optimus un clip de un robot colocando laminado [3].",
+   "Se publica como Optimus un clip de 15 segundos de un robot clavando un clavo [2].",
+   "Se publica un clip de Optimus colgando puertas en Houston, y una copia del clip del martillo recibe 4.124 me gusta [1] [5]."
+  ],
+  "beeld_bijschrift": [
+   "Publicación en X, 22 de noviembre de 2026."
+  ],
+  "beeld_alt": [
+   "Una publicación en X que dice que un robot de Tesla puede colocar suelos mejor que algunos humanos, con un vídeo de un robot humanoide colocando laminado en una habitación. Sello: FALSO."
+  ]
+ }
+}

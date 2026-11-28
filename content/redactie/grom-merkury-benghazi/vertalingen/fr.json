@@ -1,0 +1,48 @@
+{
+ "_meta": "Machinevertaling (en naar fr) van de eigen factcheck grom-merkury-benghazi van Factiz, eigen werk van de redactie (B82, B84), door claude-sonnet-5-5, eigenvertaling-v2; doublecheck/eigenvertaling.py, PLAN #37.8.",
+ "taal": "fr",
+ "brontaal": "en",
+ "vingerafdruk": "8624120d70cd7133",
+ "veldafdrukken": {
+  "kop": "897252627e40a152",
+  "oordeel_zin": "ea0131cc88be84c6",
+  "bewering": "65d10a79bd4344c2",
+  "kort": "0dceb16ef9c26145",
+  "tekst": "3c0b0e59db5afa56",
+  "niet_weten": "4d3ea030072db6fa",
+  "bereik": "e89f786865cf0cda",
+  "nog_uitzoeken": "688895127c44656d",
+  "tijdlijn": "7bbc1db53fc46aa7",
+  "beeld_bijschrift": "628317993a72e1b5",
+  "beeld_alt": "ba335bffdbe9edc1"
+ },
+ "maker": "claude-sonnet-5-5, eigenvertaling-v2",
+ "velden": {
+  "kop": "Les forces spéciales polonaises n'ont pas frappé la corvette russe Merkury à Benghazi : l'Ukraine a revendiqué l'attaque",
+  "oordeel_zin": "Le Service de sécurité d'Ukraine et le président Zelensky ont déclaré que des drones navals ukrainiens avaient coulé le Merkury, et aucun rapport ni aucune déclaration que nous avons trouvés ne lie la Pologne ou son unité GROM à l'attaque [2] [3] [4] [5].",
+  "bewering": "L'unité des forces spéciales polonaises \"Grom\" a mené une frappe de représailles contre la corvette lance-missiles russe \"Merkury\" (projet 20380, classe Steregouchtchi) dans le port libyen de Benghazi.",
+  "kort": "Les forces spéciales polonaises n'ont pas frappé la corvette russe Merkury à Benghazi, en Libye ; l'Ukraine affirme l'avoir fait [1] [2] [5]. Le 23 novembre, le Service de sécurité d'Ukraine (SBU) a déclaré que sept drones navals de fabrication ukrainienne avaient coulé le navire au port, et le président Volodymyr Zelensky a confirmé l'opération [2] [4] [5]. Aucun des rapports et des déclarations que nous avons trouvés ne mentionne la Pologne ni son unité de forces spéciales GROM [2] [4] [5] [6] [7].",
+  "tekst": "Le 22 novembre, un compte sur X a publié que l'unité de forces spéciales polonaises GROM avait mené une frappe de représailles contre la corvette lance-missiles russe Merkury dans le port libyen de Benghazi, dans la nuit du 21 au 22 novembre [1]. La publication était accompagnée de vidéos et de photos ; le même compte l'a publiée deux fois [1].\n\nL'attaque elle-même est réelle. Le gouvernement de l'est de la Libye, basé à Benghazi, a déclaré le 22 novembre qu'une explosion avait touché un navire russe amarré dans le port et qu'une attaque de drone était soupçonnée [6]. Il a indiqué que le navire avait fait escale pour se ravitailler en carburant et en vivres dans le cadre d'un accord de coopération avec la Russie, et il a condamné l'attaque comme une violation de la souveraineté de la Libye [6] [7]. La société d'imagerie satellite Vantor a identifié le navire comme étant la corvette Merkury, et une image de Vantor publiée par l'AP montre le navire chaviré le long du quai [4] [7]. Naval News a estimé que le navire était détruit [8].\n\nLe 23 novembre, le SBU a écrit sur Telegram que les forces de défense ukrainiennes et le SBU avaient touché deux cibles russes près de Benghazi : le Merkury dans le port et le cargo Angara en mer [2] [3]. Selon le SBU, sept bateaux sans équipage de fabrication ukrainienne ont été lancés depuis un navire-mère, et la corvette a coulé avec son hélicoptère Ka-27 à bord [2] [3]. Le même jour, Zelensky a qualifié l'opération d'\"opération ukrainienne exemplaire\" et a déclaré : \"Nos soldats ont déployé sept drones navals de fabrication ukrainienne.\" [4] [5] Le communiqué du SBU nomme l'Ukraine, la Russie et la Libye, et aucun autre pays [2].\n\nAvant que l'Ukraine ne revendique l'attaque, l'AP a rapporté, citant des sources non nommées, que plusieurs drones marins ukrainiens avaient été lancés depuis une base utilisée par les forces ukrainiennes dans l'ouest de la Libye [7]. Le 22 novembre, Al Jazeera a indiqué que personne n'avait encore revendiqué l'attaque [7]. Le porte-parole du Kremlin, Dmitri Peskov, a déclaré que la Russie avait pris note de la déclaration de Zelensky [4].\n\nNous n'avons trouvé aucun rapport, aucune déclaration de la Libye, de la Russie ou de l'Ukraine, et aucune image qui lie la Pologne ou le GROM à l'attaque [2] [4] [5] [6] [7]. Un site d'information roumain a repris l'affirmation sur le GROM le 23 novembre dans des termes presque identiques à ceux de la publication, sans nommer de source ; pour l'attaque elle-même, il cite uniquement l'AP et des drones marins ukrainiens [9]. Une autre publication sur X affirmait que la Grande-Bretagne avait détruit le navire [10].\n\nLes informations sur les victimes divergent. Reuters, citant deux sources médicales, a fait état de blessés et d'aucun mort le 22 novembre, tandis que des sources locales ont déclaré à Al Jazeera que des ressortissants libyens et russes avaient été tués [6] [7].",
+  "niet_weten": "Nous ne savons pas qui a formulé en premier l'affirmation sur le GROM, ni où les vidéos et les photos de la publication ont été filmées [1]. Le nombre de personnes tuées ou blessées à Benghazi n'est pas établi [6] [7]. L'affirmation du SBU vient du camp qui a mené l'attaque, et la Russie n'a pas dit publiquement ce qu'il était advenu du navire [2] [4].",
+  "bereik": "173 mentions J'aime et 39 réponses sur la première publication le 28 novembre",
+  "nog_uitzoeken": [
+   "Qui a formulé le premier l'affirmation sur le GROM, et dans quelle langue.",
+   "Si le ministère polonais de la Défense nationale ou le Commandement des forces spéciales ont dit quoi que ce soit sur cette affirmation.",
+   "Combien de personnes ont été tuées et blessées à Benghazi, et ce que dit la Russie de la perte du Merkury."
+  ],
+  "tijdlijn": [
+   "Dans la nuit, une explosion touche la corvette russe Merkury, amarrée à Benghazi ; le gouvernement de l'est de la Libye soupçonne une attaque de drone [6] [7].",
+   "Un compte sur X publie que l'unité polonaise GROM a frappé le Merkury [1].",
+   "Une image satellite de Vantor montre le Merkury chaviré le long du quai [4].",
+   "Le SBU déclare que sept drones navals de fabrication ukrainienne ont coulé le Merkury et touché le cargo Angara [2] [3].",
+   "Zelensky confirme l'opération : sept drones navals de fabrication ukrainienne [4] [5].",
+   "Un site d'information roumain reprend l'affirmation sur le GROM sans source [9]."
+  ],
+  "beeld_bijschrift": [
+   "Publication sur X, 22 novembre 2026, 15 h 06 UTC."
+  ],
+  "beeld_alt": [
+   "Une publication sur X affirmant que l'unité de forces spéciales polonaises Grom a frappé la corvette russe Merkury dans le port de Benghazi, avec des vidéos et des photos. Tampon : FAUX."
+  ]
+ }
+}

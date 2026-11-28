@@ -136,3 +136,44 @@ def test_checking_the_proposals_finds_what_breaks_the_rules_before_the_page_goes
     assert "goed: twee voorstellen met deze sleutel" in fouten
     assert any(f.startswith("zonder-bron: zin zonder bron") for f in fouten)
     assert not [f for f in fouten if f.startswith("goed:") and "twee" not in f]
+
+
+def _radar(nr, **anders):
+    return {"sleutel": f"radar-{nr}", "onderwerp": "Claims that a nationwide flight stop was a cyberattack.",
+            "posts": 16, "notes": 25, "beeld": True, "talen": ["es", "pt"], "eerst": "2026-11-14",
+            "links": ["https://x.com/i/status/2121356124142334214"], "waarom": "Big reach, in seven languages.", **anders}
+
+
+def test_the_radar_candidates_stand_on_the_same_page_after_the_overviews(tmp_path):
+    # PO 2026-11-28: de radar en de wereldlijst als één ronde, met één keuzepagina
+    week = tmp_path / "2026-11-30"
+    week.mkdir()
+    (week / "europa.json").write_text(json.dumps([_voorstel("crimea-x")]), encoding="utf-8")
+    (week / "radar.json").write_text(json.dumps([_radar(1), _radar(2)]), encoding="utf-8")
+    html = wl.pagina("2026-11-30", tmp_path).read_text(encoding="utf-8")
+    assert "radar-1" in html and "radar-2" in html and html.index("crimea-x") < html.index("radar-1")
+    assert "x.com/i/status/2121356124142334214" in html
+
+
+def test_a_radar_candidate_carries_only_our_own_words_and_links_to_posts(tmp_path):
+    # nooit de tekst van een Community Note op een pagina buiten de Mac, en geen link naar een note
+    week = tmp_path / "2026-11-30"
+    week.mkdir()
+    (week / "europa.json").write_text(json.dumps([_voorstel("crimea-x")]), encoding="utf-8")
+    for fout in (_radar(1, note="The FAA said ..."), _radar(1, links=["https://x.com/i/birdwatch/n/2121394415381963103"]),
+                 _radar(1, sleutel="flights")):
+        (week / "radar.json").write_text(json.dumps([fout]), encoding="utf-8")
+        with pytest.raises(wl.Weigering):
+            wl.pagina("2026-11-30", tmp_path)
+
+
+def test_the_week_file_takes_only_the_overviews_and_leaves_the_radar_choices_alone(tmp_path):
+    week = tmp_path / "overzicht" / "2026-11-30"
+    week.mkdir(parents=True)
+    (week / "europa.json").write_text(json.dumps([_voorstel("goed-een")]), encoding="utf-8")
+    (week / "radar.json").write_text(json.dumps([_radar(1)]), encoding="utf-8")
+    pad = wl.akkoord("2026-11-30", {"goed-een": "goed", "radar-1": "goed"}, '2026-12-01, PO: "Gekozen"',
+                     tmp_path / "overzicht", tmp_path / "wereldlijst", register={})
+    assert [o["sleutel"] for o in json.loads(pad.read_text(encoding="utf-8"))["overzichten"]] == ["goed-een"]
+    assert wl.radar_gekozen({"goed-een": "goed", "radar-1": "goed", "radar-2": "weg", "radar-3": "twijfel"}) == \
+        {"goed": ["radar-1"], "twijfel": ["radar-3"]}

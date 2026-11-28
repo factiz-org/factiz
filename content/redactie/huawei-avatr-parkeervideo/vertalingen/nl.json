@@ -1,0 +1,49 @@
+{
+ "_meta": "Machinevertaling (en naar nl) van de eigen factcheck huawei-avatr-parkeervideo van Factiz, eigen werk van de redactie (B82, B84), door claude-sonnet-5-5, eigenvertaling-v2; doublecheck/eigenvertaling.py, PLAN #37.8.",
+ "taal": "nl",
+ "brontaal": "en",
+ "vingerafdruk": "92f855e0eab122d9",
+ "veldafdrukken": {
+  "kop": "1f6e8f425b96ceac",
+  "oordeel_zin": "46560bb74a7bd1f1",
+  "bewering": "59f45f9db6d2f589",
+  "kort": "3da0ce7908630cae",
+  "tekst": "8c812c55b4c43657",
+  "niet_weten": "b15914bb1fc934e7",
+  "bereik": "a5790372ceb60600",
+  "nog_uitzoeken": "821c6cc03df02c8c",
+  "tijdlijn": "eeefaf1a9b87fa36",
+  "beeld_bijschrift": "416b04a223c56309",
+  "beeld_alt": "7ecbf851577c766c"
+ },
+ "maker": "claude-sonnet-5-5, eigenvertaling-v2",
+ "velden": {
+  "kop": "Geen storing aangetoond in clip van lege auto in China die de hele nacht opnieuw parkeert",
+  "oordeel_zin": "De bewakingsclip is echt, maar nergens blijkt een storing: het aantal van 868 komt van de eigenaar, het parkeren op afstand van Huawei wordt gestart vanaf een telefoon, en eigenaren werden 's nachts gefilmd terwijl ze dit deden om hoger te komen in een wedstrijdranglijst van Huawei [3] [5] [7].",
+  "bewering": "Een elektrische auto in China probeerde 's nachts 868 keer zelf te parkeren — terwijl de eigenaar diep in slaap was",
+  "kort": "Sinds 20 november circuleren op X berichten met bewakingsbeelden van een lege elektrische auto in een garage in Anhui, China, die 's nachts steeds parkeerde en opnieuw parkeerde, alsof de auto dat uit zichzelf deed [1] [2]. Geen enkel bericht toont een storing aan: het aantal van 868 parkeerrondes komt van de eigenaar en de oorzaak is niet bevestigd [3] [4]. De berichten laten weg dat Huawei net een wedstrijd had gehouden waarin geassisteerd parkeren werd geteld, en dat eigenaren werden gefilmd terwijl ze 's nachts hun auto opnieuw parkeerden om hoger in de ranglijst te komen [5] [6] [7].",
+  "tekst": "Op 20 november 2026 plaatste NDTV op X bewakingsbeelden van een onbemande elektrische auto in een ondergrondse garage in de provincie Anhui, die 's nachts heen en weer reed [1]. Op 21 november schreef NEXTA dat de auto \"'s nachts 868 keer zelf probeerde te parkeren\" terwijl de eigenaar sliep [2].\n\nDe Taiwanese omroep TVBS en de Hongkongse site unwire.hk vullen aan wat er bekend is [3] [4]. Een bewaker hoorde rond 03.00 uur geluiden en zag niemand in de auto [3]. De eigenaar zei later dat de gegevens van de auto die nacht 868 automatische parkeerrondes lieten zien [3] [4]. De autofabrikant en de eigenaar hebben niet uitgelegd hoe de rondes werden gestart, en beide media zeggen dat de beelden alleen geen storing kunnen aantonen [3] [4]. De berichten die wij lazen noemen het merk van de auto niet [3] [4].\n\nWat de berichten weglaten, is een wedstrijd. Van 31 oktober tot 13 november hield Huawei de tweede Huawei Qiankun Intelligent Driving Open voor eigenaren van auto's met zijn rijhulpsysteem, zoals Avatr en AITO, en meer dan 190.000 eigenaren deden mee [5] [6]. Het systeem registreerde onder meer hoe vaak elke auto geassisteerd parkeren gebruikte [5] [6]. In één categorie werden eigenaren gerangschikt op het aantal geassisteerde parkeerrondes, en de top 100 won Huawei-punten [7].\n\nTijdens de wedstrijd toonden video's op Chinese sociale media ogenschijnlijk lege auto's met Huawei-systeem die in ondergrondse garages parkeerden en opnieuw parkeerden, onder meer een Avatr 06 en een Avatr 12 naast elkaar om 06.00 uur [7]. Sina meldde dat eigenaren 's nachts opnieuw parkeerden zonder iemand in de auto, om hoger in de parkeerranglijst te komen [8]. De klantenservice van Huawei zei tegen Sina dat gegevens alleen tussen 06.00 en 22.00 uur werden verzameld, dat het opzettelijk steeds opnieuw dezelfde route rijden niet was toegestaan en dat medewerkers de gegevens zouden controleren [8]. Rondes om 03.00 uur telden dus niet mee [7] [8].\n\nMet de functie Valet Parking Driver van Huawei kan een eigenaar de auto vanaf een smartphone verplaatsen [7]. Huawei beschrijft zijn systeem als rijhulp die de bestuurder niet vervangt [4] [7]. CarNewsChina noemt drie mogelijke redenen voor lange reeksen als deze: een eigenaar die het parkeren vanuit de app opnieuw start, slecht licht of vervaagde lijnen die een manoeuvre onderbreken, of een softwarefout, en zegt dat alleen de logboeken van de auto uitsluitsel kunnen geven [7].\n\nDe clip is dus echt, maar het is geen bewijs dat een auto zelf parkeerde terwijl de eigenaar sliep. Hij verscheen na een wedstrijd waarin eigenaren bewust geassisteerd parkeren herhaalden, ook 's nachts [7] [8].",
+  "niet_weten": "We weten niet welk merk en model de auto in Anhui is, op welke nacht hij werd gefilmd, of wie de 868 rondes heeft gestart [3] [4]. We weten niet of de eigenaar aan de Huawei-wedstrijd meedeed [4]. De logboeken van de auto zijn niet gepubliceerd [4] [7].",
+  "bereik": "de berichten van NEXTA en NDTV hadden op 28 november 3.291 en 3.140 likes",
+  "nog_uitzoeken": [
+   "Welke auto in de clip uit Anhui staat, op welke nacht hij werd gefilmd en hoe de 868 parkeerrondes werden gestart.",
+   "Of Huawei of de autofabrikant de parkeergegevens uit de wedstrijd heeft gecontroleerd en deelnemers heeft gediskwalificeerd.",
+   "We twijfelden tussen Ontbrekende context en Onbewezen. De clip is echt en de bewering van een storing rust alleen op hoe de berichten het voorstellen, waarom we kozen voor Ontbrekende context; niemand heeft aangetoond wat deze specifieke auto in gang zette, wat naar Onbewezen wijst.",
+   "Weet u waar de clip uit Anhui voor het eerst verscheen, laat het ons dan weten."
+  ],
+  "tijdlijn": [
+   "De tweede Qiankun Intelligent Driving Open van Huawei begint; geassisteerde parkeerrondes worden geteld [5] [6].",
+   "De wedstrijd eindigt, met meer dan 190.000 deelnemende eigenaren [5] [6].",
+   "CarNewsChina koppelt video's van lege auto's met Huawei-systeem in garages aan de wedstrijd [7].",
+   "NDTV plaatst de bewakingsclip uit Anhui op X [1].",
+   "NEXTA plaatst de clip met het aantal van 868 parkeerrondes [2].",
+   "TVBS meldt dat het aantal van 868 van de eigenaar komt en dat de oorzaak niet is bevestigd [3]."
+  ],
+  "beeld_bijschrift": [
+   "Bericht op X van NEXTA, 21 november 2026, 08.50 uur UTC."
+  ],
+  "beeld_alt": [
+   "Een bericht op X van NEXTA waarin staat dat een elektrische auto in China 's nachts 868 keer zelf probeerde te parkeren terwijl de eigenaar sliep, met een still uit bewakingsbeelden van een auto in een ondergrondse garage. Stempel: ONTBREKENDE CONTEXT."
+  ]
+ }
+}

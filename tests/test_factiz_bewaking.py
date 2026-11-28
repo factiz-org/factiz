@@ -74,6 +74,18 @@ def test_a_new_server_error_since_the_last_round_is_trouble_and_an_old_one_is_no
     assert tweede["goed"] is True                                     # dezelfde drie: geen nieuwe melding
 
 
+def test_errors_that_came_yesterday_after_the_last_round_are_still_reported():
+    # 27 november 2026: 1.198 storingen na de ronde van 9:13; de ronde van de 28e keek alleen naar de 28e en zei goed
+    gisteren, vandaag = "2026-11-27", "2026-11-28"
+    vorige = {"tijd": "2026-11-27T08:13:45+00:00", "storingen": {gisteren: 0}}
+    rijen = [(gisteren, "storing", "en", 1198)]
+    r = bw.nakijken(["/"], 0, rijen, vorige, haal=_haal({}), dag=vandaag)
+    assert r["problemen"] == ["1198 nieuwe storing(en) op 2026-11-27, 1198 samen"]
+    # een dag van vóór de vorige ronde is oud nieuws
+    oud = bw.nakijken(["/"], 0, [("2026-11-01", "storing", "en", 9)], vorige, haal=_haal({}), dag=vandaag)
+    assert oud["goed"] is True
+
+
 def test_the_worker_counts_a_server_error_without_anything_of_the_visitor():
     midden = (SITE / "middleware.js").read_text(encoding="utf-8")
     assert "if (antwoord.status >= 500) telStoring(context.url);" in midden and "telStoring(context.url);\n    throw fout;" in midden

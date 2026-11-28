@@ -31,7 +31,7 @@
   // DB: de uitgave, per release een eigen database. TELLINGEN: de anonieme tellingen (PO 2026-11-16: "Yes, counting D1";
   // dezelfde tabel als factiz_site/tellen.py, B78), blijft over releases heen; lezen met `python -m factiz_site.tellen --d1`.
   "d1_databases": [
-    { "binding": "DB", "database_name": "factiz-2026-11-23f", "database_id": "aad20eb0-df44-4e2b-9adf-d9ce629b1533" },
+    { "binding": "DB", "database_name": "factiz-2026-11-28b", "database_id": "352f4319-dd14-41d1-a5a4-08715d379532" },
     { "binding": "TELLINGEN", "database_name": "factiz-tellingen", "database_id": "eb27ad4d-8b89-482c-adc2-31944946ebdd" }
   ],
   // wat alleen de Worker zelf leest (het geheugen, de lettertypen) gaat niet als bestand naar buiten

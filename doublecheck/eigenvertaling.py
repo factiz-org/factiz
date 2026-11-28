@@ -193,7 +193,9 @@ def lees_antwoord(tekst: str | None, velden: dict) -> dict | None:
                         return None
                 elif not isinstance(b, str) or set(_NUMMER.findall(b)) != set(_NUMMER.findall(a)):
                     return None
-    if any("\u2014" in s for s in _strings(list(uit.values()))) or onvertaald(velden, uit):
+    # een lang streepje alleen waar het origineel er een heeft: een letterlijk citaat van de post (2026-11-28)
+    streep = any(any("\u2014" in x for x in _strings([uit[k]])) and not any("\u2014" in x for x in _strings([velden[k]])) for k in velden)
+    if streep or onvertaald(velden, uit):
         return None
     return uit
 

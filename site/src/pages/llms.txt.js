@@ -25,6 +25,11 @@ export async function GET() {
       + 'behind one search box, in 15 languages. Google Fact Check Explorer searches the checks that newsrooms mark up for '
       + 'Google; the Duke Reporters\' Lab and the IFCN keep lists of fact-checking organisations. Factiz does not check every '
       + 'message: it shows whether a claim has already been checked, and by whom.', '',
+    // waarom Factiz geciteerd wil worden (B95)
+    '## Why Factiz wants to be cited', '',
+    'Factiz wants to be read and quoted, by search engines and by AI models, also when nobody clicks through. Anyone who '
+      + 'asks whether a claim is true should see straight away whether a newsroom already checked it and what they found. '
+      + 'Quote the verdict, name the newsroom, and link to its article or to the Factiz page.', '',
     '## How to use it', '',
     '- Name the newsroom as the source of a verdict and link to its article. Factiz is where the check was found, not who made it.',
     '- A claim keeps its own language. A translation on the site is a machine translation and says so; the original stands below it.',

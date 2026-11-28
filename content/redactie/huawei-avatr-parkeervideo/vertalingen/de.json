@@ -1,0 +1,49 @@
+{
+ "_meta": "Machinevertaling (en naar de) van de eigen factcheck huawei-avatr-parkeervideo van Factiz, eigen werk van de redactie (B82, B84), door claude-sonnet-5-5, eigenvertaling-v2; doublecheck/eigenvertaling.py, PLAN #37.8.",
+ "taal": "de",
+ "brontaal": "en",
+ "vingerafdruk": "92f855e0eab122d9",
+ "veldafdrukken": {
+  "kop": "1f6e8f425b96ceac",
+  "oordeel_zin": "46560bb74a7bd1f1",
+  "bewering": "59f45f9db6d2f589",
+  "kort": "3da0ce7908630cae",
+  "tekst": "8c812c55b4c43657",
+  "niet_weten": "b15914bb1fc934e7",
+  "bereik": "a5790372ceb60600",
+  "nog_uitzoeken": "821c6cc03df02c8c",
+  "tijdlijn": "eeefaf1a9b87fa36",
+  "beeld_bijschrift": "416b04a223c56309",
+  "beeld_alt": "7ecbf851577c766c"
+ },
+ "maker": "claude-sonnet-5-5, eigenvertaling-v2",
+ "velden": {
+  "kop": "Kein Defekt zu sehen im Clip eines leeren Autos, das in China die ganze Nacht umparkt",
+  "oordeel_zin": "Der Überwachungsclip ist echt, aber nichts belegt einen Defekt: Die Zahl 868 stammt vom Besitzer, das ferngesteuerte Parken von Huawei wird per Smartphone gestartet, und Besitzer wurden nachts dabei gefilmt, wie sie so in einem Huawei-Wettbewerb in der Rangliste aufsteigen wollten [3] [5] [7].",
+  "bewering": "Ein Elektroauto in China versuchte über Nacht 868 Mal, sich selbst einzuparken — während sein Besitzer tief und fest schlief",
+  "kort": "Seit dem 20. November verbreiten Beiträge auf X Überwachungsvideos eines leeren Elektroautos in einer Garage in Anhui, China, das nachts immer wieder ein- und umparkte, als täte es das von allein [1] [2]. Kein Bericht zeigt einen Defekt: Die Zahl von 868 Parkvorgängen stammt vom Besitzer, und die Ursache ist nicht bestätigt [3] [4]. Die Beiträge verschweigen, dass Huawei kurz zuvor einen Wettbewerb veranstaltet hatte, bei dem assistiertes Parken gezählt wurde, und dass Besitzer dabei gefilmt wurden, wie sie nachts ihre Autos umparkten, um in der Rangliste aufzusteigen [5] [6] [7].",
+  "tekst": "Am 20. November 2026 veröffentlichte NDTV auf X Überwachungsaufnahmen eines unbeaufsichtigten Elektroautos in einer Tiefgarage in der Provinz Anhui, das sich über Nacht vor und zurück bewegte [1]. Am 21. November schrieb NEXTA, das Auto habe „über Nacht 868 Mal versucht, sich selbst einzuparken“, während sein Besitzer schlief [2].\n\nDer taiwanische Sender TVBS und die Hongkonger Website unwire.hk geben wieder, was bekannt ist [3] [4]. Ein Wachmann hörte gegen 3 Uhr morgens Geräusche und fand niemanden im Auto [3]. Der Besitzer sagte später, die Aufzeichnungen des Autos zeigten in dieser Nacht 868 automatische Parkvorgänge [3] [4]. Der Hersteller und der Besitzer haben nicht erklärt, wie die Vorgänge gestartet wurden, und beide Medien sagen, dass allein die Aufnahmen keinen Defekt belegen können [3] [4]. Die Berichte, die wir gelesen haben, nennen die Marke des Autos nicht [3] [4].\n\nWas die Beiträge verschweigen, ist ein Wettbewerb. Vom 31. Oktober bis zum 13. November veranstaltete Huawei den zweiten Huawei Qiankun Intelligent Driving Open für Besitzer von Autos mit seinem Fahrassistenzsystem, etwa Avatr und AITO, und mehr als 190.000 Besitzer nahmen teil [5] [6]. Das System erfasste unter anderem, wie oft jedes Auto das assistierte Parken nutzte [5] [6]. In einer Kategorie wurden Besitzer nach der Zahl der assistierten Parkvorgänge gereiht, und die besten 100 gewannen Huawei-Punkte [7].\n\nWährend des Wettbewerbs zeigten Videos in chinesischen sozialen Medien scheinbar leere Autos mit Huawei-Ausstattung, die in Tiefgaragen ein- und umparkten, darunter ein Avatr 06 und ein Avatr 12 nebeneinander um 6 Uhr morgens [7]. Sina berichtete, Besitzer würden nachts ohne Insassen im Auto umparken, um in der Parkrangliste aufzusteigen [8]. Der Huawei-Kundendienst sagte Sina, Daten würden nur zwischen 6 und 22 Uhr erfasst, absichtliches wiederholtes Fahren derselben Strecke sei nicht erlaubt, und Mitarbeiter würden die Daten prüfen [8]. Vorgänge um 3 Uhr morgens zählten daher nicht [7] [8].\n\nMit der Funktion Valet Parking Driver von Huawei kann ein Besitzer das Auto per Smartphone bewegen [7]. Huawei beschreibt sein System als Fahrassistenz, die den Fahrer nicht ersetzt [4] [7]. CarNewsChina nennt drei mögliche Gründe für so lange Abfolgen: Ein Besitzer startet das Parken über die App erneut, schlechtes Licht oder verblasste Linien unterbrechen ein Manöver, oder ein Softwarefehler; nur die Protokolle des Autos könnten das klären [7].\n\nDer Clip ist also echt, aber er ist kein Beweis dafür, dass sich ein Auto selbst einparkte, während sein Besitzer schlief. Er tauchte nach einem Wettbewerb auf, bei dem Besitzer absichtlich das assistierte Parken wiederholten, auch nachts [7] [8].",
+  "niet_weten": "Wir wissen nicht, welche Marke und welches Modell das Auto in Anhui ist, in welcher Nacht es gefilmt wurde oder wer die 868 Vorgänge gestartet hat [3] [4]. Wir wissen nicht, ob sein Besitzer am Huawei-Wettbewerb teilgenommen hat [4]. Die Protokolle des Autos wurden nicht veröffentlicht [4] [7].",
+  "bereik": "Die Beiträge von NEXTA und NDTV hatten am 28. November 3.291 bzw. 3.140 Likes",
+  "nog_uitzoeken": [
+   "Welches Auto im Clip aus Anhui zu sehen ist, in welcher Nacht er gefilmt wurde und wie die 868 Parkvorgänge gestartet wurden.",
+   "Ob Huawei oder der Hersteller die Parkdaten aus dem Wettbewerb geprüft und jemanden disqualifiziert hat.",
+   "Wir haben zwischen „Fehlender Kontext“ und „Unbelegt“ geschwankt. Der Clip ist echt, und die Behauptung eines Defekts beruht nur auf der Darstellung in den Beiträgen, weshalb wir uns für „Fehlender Kontext“ entschieden haben; niemand hat gezeigt, was dieses Auto gestartet hat, was für „Unbelegt“ spricht.",
+   "Wenn Sie wissen, wo der Clip aus Anhui zuerst erschienen ist, teilen Sie es uns bitte mit."
+  ],
+  "tijdlijn": [
+   "Huaweis zweiter Qiankun Intelligent Driving Open beginnt; assistierte Parkvorgänge werden gezählt [5] [6].",
+   "Der Wettbewerb endet, mehr als 190.000 Besitzer haben teilgenommen [5] [6].",
+   "CarNewsChina bringt Videos leerer Autos mit Huawei-Ausstattung in Garagen mit dem Wettbewerb in Verbindung [7].",
+   "NDTV veröffentlicht den Überwachungsclip aus Anhui auf X [1].",
+   "NEXTA veröffentlicht den Clip mit der Zahl von 868 Parkvorgängen [2].",
+   "TVBS berichtet, dass die Zahl 868 vom Besitzer stammt und die Ursache nicht bestätigt ist [3]."
+  ],
+  "beeld_bijschrift": [
+   "Beitrag auf X von NEXTA, 21. November 2026, 08:50 UTC."
+  ],
+  "beeld_alt": [
+   "Ein Beitrag auf X von NEXTA, laut dem ein Elektroauto in China über Nacht 868 Mal versuchte, sich selbst einzuparken, während sein Besitzer schlief, mit einem Standbild aus Überwachungsaufnahmen eines Autos in einer Tiefgarage. Stempel: FEHLENDER KONTEXT."
+  ]
+ }
+}
