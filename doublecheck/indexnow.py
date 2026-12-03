@@ -13,7 +13,7 @@ import urllib.request
 
 from factiz_site import db as fdb
 from factiz_site import i18n
-from factiz_site.bewaking import stand_uit  # noqa: F401  de stand uit site/wrangler.jsonc, één regel voor beide
+from factiz_site.bewaking import stand_uit, talen_uit  # noqa: F401  de stand uit site/wrangler.jsonc, één regel voor beide
 
 HOST = "factiz.org"
 SITE = f"https://{HOST}"
@@ -26,13 +26,13 @@ def _open(bestand) -> sqlite3.Connection:
     return sqlite3.connect(f"file:{bestand}?mode=ro", uri=True)
 
 
-def _vindbaar(c: sqlite3.Connection, stand: int) -> set[tuple[str, str]]:
+def _vindbaar(c: sqlite3.Connection, stand: int, open_talen: tuple[str, ...] = ()) -> set[tuple[str, str]]:
     """(taal, nummer) van elke factcheck die in deze stand vindbaar is, met dezelfde regel als de sitemaps."""
     uit = set()
     # de vorige uitgave kan een ouder schema hebben: de regel volgt haar nummer (`_sitemap_waar`)
     schema = int(dict(c.execute("SELECT sleutel, waarde FROM meta"))["schema"])
     for taal in i18n.TALEN:
-        waar, args = fdb.Publicatie._sitemap_waar(taal, stand, schema)
+        waar, args = fdb.Publicatie._sitemap_waar(taal, 3 if stand == 2 and taal in open_talen else stand, schema)
         uit |= {(taal, n) for (n,) in c.execute(f"SELECT p.nummer FROM pagina p WHERE {waar}", args)}
     return uit
 
@@ -50,7 +50,7 @@ def _radar(c: sqlite3.Connection) -> dict[str, str]:
     return uit
 
 
-def nieuwe_adressen(vorige, nieuwe, stand: int) -> list[str]:
+def nieuwe_adressen(vorige, nieuwe, stand: int, open_talen: tuple[str, ...] = ()) -> list[str]:
     """De adressen die sinds de vorige uitgave nieuw of anders zijn: een factcheck die erbij kwam of een check, een datum
     erbij kreeg, of een taal waarin ze nu pas vindbaar is. Alleen waar ze in deze stand vindbaar is. En een eigen check van
     Factiz Radar die erbij kwam of veranderde, in elke taal waarin zoekmachines haar zien, met de Radar en haar maand in
@@ -60,7 +60,7 @@ def nieuwe_adressen(vorige, nieuwe, stand: int) -> list[str]:
         staat = lambda c: {n: (d, k) for n, d, k in c.execute("SELECT nummer, laatste_datum, checks FROM pagina")}
         oud, nieuw = staat(oud_c), staat(nieuw_c)
         anders = {n for n, w in nieuw.items() if oud.get(n) != w}
-        was, wordt = _vindbaar(oud_c, stand), _vindbaar(nieuw_c, stand)
+        was, wordt = _vindbaar(oud_c, stand, open_talen), _vindbaar(nieuw_c, stand, open_talen)
         radar_was, radar_wordt = _radar(oud_c), _radar(nieuw_c)
     finally:
         oud_c.close()
@@ -93,11 +93,11 @@ def meld(adressen: list[str], stuur=_stuur) -> dict:
     return {"gemeld": len(adressen), "antwoorden": antwoorden}
 
 
-def melden(stand: int, vorige, nieuwe, stuur=_stuur) -> dict:
+def melden(stand: int, vorige, nieuwe, stuur=_stuur, open_talen: tuple[str, ...] = ()) -> dict:
     """De stap van `uitrol live`: in stand 0 nooit, en zonder de vorige uitgave ook niet (dan zou alles nieuw lijken)."""
     if not stand:
         return {"gemeld": 0, "reden": "dicht"}
     if not vorige:
         return {"gemeld": 0, "reden": "geen vorige uitgave om mee te vergelijken"}
-    adressen = nieuwe_adressen(vorige, nieuwe, stand)
+    adressen = nieuwe_adressen(vorige, nieuwe, stand, open_talen)
     return meld(adressen, stuur) if adressen else {"gemeld": 0, "antwoorden": []}

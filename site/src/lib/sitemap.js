@@ -4,7 +4,7 @@
 // een lijst niet, want dat vindt een crawler zelf.
 import { haal } from './platform.js';
 import { BASIS, TALEN, pad } from './talen.js';
-import { NAAMPAGINAS_VINDBAAR } from './vindbaar.js';
+import { NAAMPAGINAS_VINDBAAR, standVoor } from './vindbaar.js';
 
 const XML = { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' };
 const NS = 'http://www.sitemaps.org/schemas/sitemap/0.9';
@@ -21,7 +21,7 @@ export async function index(stand) {
   const kaarten = [];
   for (const taal of TALEN) {
     kaarten.push(`${taal}-vast.xml`);
-    const t = await haal(`/api/${taal}/sitemap?stand=${stand}`);
+    const t = await haal(`/api/${taal}/sitemap?stand=${standVoor(taal, stand)}`);
     for (let d = 1; d <= (t?.delen ?? 0); d++) kaarten.push(`${taal}-factchecks-${d}.xml`);
   }
   const regels = kaarten.map((k) => `<sitemap><loc>${BASIS}/sitemaps/${k}</loc></sitemap>`);
@@ -75,6 +75,6 @@ export async function kaart(bestand, stand) {
   const m = /^([a-z]+)-(vast|factchecks-([1-9][0-9]*))\.xml$/.exec(bestand ?? '');
   if (!m || !TALEN.includes(m[1])) return null;
   if (m[2] === 'vast') return urlset(await vast(m[1]));
-  const d = await haal(`/api/${m[1]}/sitemap?stand=${stand}&deel=${Number(m[3]) - 1}`);
+  const d = await haal(`/api/${m[1]}/sitemap?stand=${standVoor(m[1], stand)}&deel=${Number(m[3]) - 1}`);
   return d ? urlset(d.regels) : null;
 }

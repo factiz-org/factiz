@@ -4,6 +4,8 @@ import { defineMiddleware } from 'astro:middleware';
 import { paginacache, perVerzoek } from '#gegevens';
 import { metCache } from './lib/paginacache.js';
 import { INDEXNOW_SLEUTEL, indexnowSleutel, metKoppen, naarHoofdadres, securityTxt, weigerMethode } from './lib/koppen.js';
+import { isDruk } from './lib/bundel.js';
+import { storingspagina } from './lib/storing.js';
 import { stand } from './lib/vindbaar.js';
 import { tel, telStoring } from './lib/platform.js';
 
@@ -23,6 +25,8 @@ export const onRequest = defineMiddleware((context, next) => perVerzoek(async ()
     return antwoord;
   } catch (fout) {
     telStoring(context.url);
-    throw fout;
+    // alleen de soort fout: een melding van de database kan een woord van de bezoeker bevatten (B78)
+    console.error(isDruk(fout) ? 'database druk' : (fout?.name ?? 'fout'));
+    return metKoppen(storingspagina(context.url));
   }
 }));

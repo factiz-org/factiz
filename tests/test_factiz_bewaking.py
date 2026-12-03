@@ -88,7 +88,7 @@ def test_errors_that_came_yesterday_after_the_last_round_are_still_reported():
 
 def test_the_worker_counts_a_server_error_without_anything_of_the_visitor():
     midden = (SITE / "middleware.js").read_text(encoding="utf-8")
-    assert "if (antwoord.status >= 500) telStoring(context.url);" in midden and "telStoring(context.url);\n    throw fout;" in midden
+    assert "if (antwoord.status >= 500) telStoring(context.url);" in midden and midden.count("telStoring(context.url)") == 2
     platform = (SITE / "lib" / "platform.js").read_text(encoding="utf-8")
     functie = platform[platform.index("export function telStoring"):platform.index("export function tel(")]
     assert "telBezoek('storing', taal)" in functie and "headers" not in functie and "search" not in functie

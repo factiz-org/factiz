@@ -284,10 +284,12 @@ def live(release: str, akkoord_tekst: str) -> dict:  # pragma: no cover - het ac
 
     def melden(s):
         # IndexNow (PLAN #34.2bt): alleen in een open stand, en alleen wat sinds de vorige uitgave nieuw of anders is
-        st = indexnow.stand_uit(CONFIG.read_text(encoding="utf-8"))
+        config = CONFIG.read_text(encoding="utf-8")
+        st = indexnow.stand_uit(config)
         vorige = PUBLICATIE / s["stappen"]["binding"]["vorige"]["naam"].removeprefix("factiz-") / "publicatie.db"
         print(f"8. IndexNow ({f'stand {st}' if st else 'dicht, niets gemeld'}) ...", flush=True)
-        return indexnow.melden(st, vorige if vorige.exists() else None, klaar["bron"])
+        return indexnow.melden(st, vorige if vorige.exists() else None, klaar["bron"],
+                               open_talen=indexnow.talen_uit(config))
 
     stand = voer_uit({"aanmaken": aanmaken, "importeren": importeren, "nakijken": nakijken, "binding": binding,
                       "worker": worker, "uitrollen": uitrollen, "controle": controle, "melden": melden},

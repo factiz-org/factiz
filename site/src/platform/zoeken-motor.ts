@@ -3,6 +3,7 @@
 // `ingangen`, `doorsturen`, `aanvulling`, `verbeter`, de kenmerken en afkortingen in de vraag). Python rekent bij het
 // openen; een Worker begint vaak opnieuw, dus hier wordt elk stuk pas gerekend als een vraag het nodig heeft, één keer per
 // uitgave (`pub.eens`), en de schrijfwijzen van een naam alleen voor het woord dat gevraagd wordt.
+import { isDruk } from '../lib/bundel.js';
 import { type Db, type Waarde, eerste, rijen } from './db.ts';
 import { TALEN } from './i18n.ts';
 import { MET_VERTALING, PER_BLAD, RIJ, type Bewering, type Filters, type Publicatie, type Telling } from './publicatie.ts';
@@ -168,7 +169,9 @@ function waar(filters: Filters): [string[], Waarde[]] | null {
 async function probeer<T>(f: () => Promise<T>): Promise<T | null> {
   try {
     return await f();
-  } catch {
+  } catch (fout) {
+    // een database die het te druk heeft is geen leeg antwoord (PLAN #37.19): dan liever opnieuw dan stil iets missen
+    if (isDruk(fout)) throw fout;
     return null;
   }
 }
@@ -840,18 +843,29 @@ export class Zoeker {
     const kandidaten: [number, number, string, Groep][] = [];
     const gezien = new Set<string>();
     let opvallend = 0;
+    const apart: [number, string, string][] = [];
     for (let plek = 0; plek < delen.length; plek++) {
       const term = delen[plek][0];
       const kern = Array.from(indexvorm(term)).filter((t) => isalnum(t)).join('');
       if (lengte(kern) < 3 || gezien.has(kern)) continue;
       gezien.add(kern);
+      apart.push([plek, term, kern]);
+    }
+    // een gewoon woord staat als zodanig al in te veel beweringen: de tabel `woord` zegt dat in één vraag, zonder het te
+    // tellen in het register, en met zijn andere vormen erbij wordt het alleen meer (PLAN #37.19). Niet bij een afkorting:
+    // die zoekt iets anders dan het woord zelf. De rest tegelijk, dus samen in één keer naar de database.
+    const doc = new Map((await rijen<{ term: string; doc: number }>(this.db,
+      'SELECT term, doc FROM woord WHERE term IN (SELECT value FROM json_each(?)) AND doc > ?',
+      JSON.stringify(apart.map(([, , kern]) => kern)), grens)).map((r) => [r.term, r.doc]));
+    await Promise.all(apart.map(async ([plek, term, kern]) => {
+      if (doc.has(kern) && stripTekens(indexvorm(term), RANDTEKENS) === kern && !(await this.afkorting(term))) return;
       const groep = await this.groep(term, false);
       const r = await probeer(() => eerste<{ n: number }>(this.db, 'SELECT count(*) AS n FROM zoek WHERE zoek MATCH ?', groep.match));
-      if (r === null) continue;
+      if (r === null) return;
       const df = r.n;
       if (df <= grens) opvallend++;
       if (df > 0 && df <= grens) kandidaten.push([df, plek, term, groep]);
-    }
+    }));
     const gekozen = [...kandidaten].sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, BERICHT_TERMEN).sort((a, b) => a[1] - b[1]);
     const delenUit: Deel[] = gekozen.map(([, , term]) => [stripTekens(term, RANDTEKENS) || term, false]);
     const markeer = gekozen.flatMap(([, , , groep]) => groep.markeer);
@@ -859,9 +873,11 @@ export class Zoeker {
     if (gekozen.length < 2) return niets;
     const gewicht = new Map<string, number>();
     const aantal = new Map<string, number>();
-    for (const [df, , , groep] of gekozen) {
+    const gevonden = await Promise.all(gekozen.map(([, , , groep]) =>
+      rijen<{ nummer: string }>(this.db, 'SELECT nummer FROM zoek WHERE zoek MATCH ?', groep.match)));
+    for (const [i, [df]] of gekozen.entries()) {
       const w = logPython(n / df);
-      for (const { nummer } of await rijen<{ nummer: string }>(this.db, 'SELECT nummer FROM zoek WHERE zoek MATCH ?', groep.match)) {
+      for (const { nummer } of gevonden[i]) {
         gewicht.set(nummer, (gewicht.get(nummer) ?? 0) + w);
         aantal.set(nummer, (aantal.get(nummer) ?? 0) + 1);
       }

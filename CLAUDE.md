@@ -997,6 +997,11 @@ taak 3.3. `ingest` vereist `GOOGLE_FACTCHECK_API_KEY` in `.env`)*
   onder `na_import`); tot dan wacht wat erna komt, één fout zet haar brontaal uit, twee de doeltaal. Na een import:
   `publiceren bouwen`, `weergave indienen` en `ophalen`, en opnieuw `publiceren bouwen`)*
 
+- De vertalingen nagekeken (PLAN #37.15): `python -m doublecheck.vertaalcontrole plan|indienen [--n N]|ophalen [--wacht M]|lezen --taal ru|tellen`
+  *(Sonnet legt de Haiku-vertalingen van de internationale checks in hi, tr, ru, uk, zh en ja naast het origineel, samen in
+  één vraag via de Batch API; wat het afkeurt blijft voorlopig; een taal gaat open na een leesproef van 100 in
+  `docs/steekproeven/37.15-nakijken.json` met hoogstens 2 fout; alleen de nagekeken tekst telt (`sha`); grens $130)*
+
 - De vormen van de wereldkaart (#34.2am): `python -m doublecheck.wereldkaart` *(uit Natural Earth 1:110m, versie 5.1.2,
   publiek domein, in `data/extern/naturalearth/` buiten git; projecteert met Equal Earth, vereenvoudigt, laat Antarctica
   weg en schrijft `site/src/kaart/wereld.json` met de herkomst; daarna de site opnieuw bouwen)*

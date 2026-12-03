@@ -46,6 +46,12 @@ def stand_uit(config: str) -> int:
     return int(m.group(1)) if m and m.group(1) in ("1", "2", "3") else 0
 
 
+def talen_uit(config: str) -> tuple[str, ...]:
+    """De talen van `FACTIZ_TALEN_OPEN` in site/wrangler.jsonc, alleen in stand 2 (`site/src/lib/vindbaar.js`)."""
+    m = re.search(r'"FACTIZ_TALEN_OPEN"\s*:\s*"([^"]*)"', config or "")
+    return tuple(t.strip() for t in m.group(1).split(",") if t.strip()) if m and stand_uit(config) == 2 else ()
+
+
 def uitgave_uit(config: str) -> str | None:
     """De uitgave die de Worker leest: de naam van de database `factiz-<uitgave>` in de binding DB."""
     m = re.search(r'"binding":\s*"DB",\s*"database_name":\s*"factiz-([0-9a-z-]+)"', config or "")

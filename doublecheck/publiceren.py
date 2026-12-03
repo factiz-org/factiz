@@ -1293,6 +1293,10 @@ def main() -> None:  # pragma: no cover - CLI
         extra["voorlopig_maker"] = {taal: weergave.maker(taal) for taal in extra["voorlopig"]}
         print("voorlopige vertalingen (B93):", {t: len(v) for t, v in extra["voorlopig"].items()})
         extra["vertaalmaker"] = {taal: weergave.maker(taal) for taal in weergave.DOELTALEN}
+        from doublecheck import opnieuwvertalen
+
+        # een taal die opnieuw vertaald is, heeft twee makers: Engels met Haiku, de rest met Sonnet (37.15)
+        extra["vertaalmaker"] |= {t: opnieuwvertalen.MAKER for t in opnieuwvertalen.TALEN if t in extra["vertalingen"]}
         print("vertalingen voor weergave:", "; ".join(f"{t}: {w}" for t, w in waarom_per_taal.items()))
         from doublecheck import dossiers as ds
 

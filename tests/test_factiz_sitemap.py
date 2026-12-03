@@ -210,3 +210,22 @@ def test_the_site_turns_a_left_out_name_into_a_sticker_piece_and_leaves_other_te
     assert json.loads(uit.stdout) == [[["naam weggelaten", True], [", 12, werd aangevallen", False]],
                                       [["Zelensky kocht een villa", False]],
                                       [["Was ", False], ["name withheld", True], [" attacked?", False]]]
+
+
+def test_in_step_two_an_open_language_offers_its_own_text_and_no_other_language_does():
+    """`FACTIZ_TALEN_OPEN` (PLAN #37.15): alleen in stand 2, alleen de genoemde talen, en nooit een afgeschermde pagina."""
+    import json
+    import os
+    import subprocess
+    from pathlib import Path
+
+    wortel = Path(__file__).resolve().parent.parent
+    script = ("import('./site/src/lib/vindbaar.js').then((m) => { const v = { talen: ['en', 'nl', 'hi'], x_default: 'en', "
+              "kern: true, afgeschermd: false }; console.log(JSON.stringify([m.openTalen(2), m.openTalen(1), m.openTalen(3), "
+              "m.aanbodFactcheck('en', v, ['en', 'nl', 'hi'], 2), m.aanbodFactcheck('hi', v, ['en', 'nl', 'hi'], 2), "
+              "m.aanbodFactcheck('en', { ...v, talen: ['en', 'nl'] }, ['en', 'nl', 'hi'], 2), "
+              "m.aanbodFactcheck('en', v, ['en', 'nl', 'hi'], 1), m.aanbodFactcheck('en', { ...v, afgeschermd: true }, ['en'], 2), "
+              "m.standVoor('hi', 2), m.standVoor('nl', 2), m.standVoor('hi', 1), m.standVoor('hi', 0)])) })")
+    uit = subprocess.run(["node", "--input-type=module", "-e", script], cwd=wortel, capture_output=True, text=True, check=True,
+                         env={**os.environ, "FACTIZ_TALEN_OPEN": "hi, ru"})
+    assert json.loads(uit.stdout) == [["hi", "ru"], [], [], ["en", "hi"], ["hi"], ["en"], ["en"], [], 3, 2, 1, 0]

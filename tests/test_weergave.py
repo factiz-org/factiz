@@ -13,7 +13,7 @@ def test_the_request_asks_only_for_the_languages_the_claim_is_not_in_and_gives_t
     assert "Dutch (nl), German (de), French (fr)" in vraag and "Spanish" not in vraag
     assert wg.doelen("nl") == ["de", "es", "fr"] and wg.doelen("hi") == ["nl", "de", "es", "fr"]
     assert wg.doelen("und") == []                                         # zonder taal geen vertaling
-    lang = wg.verzoek("x" * 5000, "en")["messages"][0]["content"]
+    lang = wg.verzoek("x" * 9000, "en")["messages"][0]["content"]
     assert lang.count("x") == wg.MAX_TEKENS
     assert "add nothing" in v["system"].lower() and "leave nothing out" in v["system"]
 
@@ -91,7 +91,7 @@ def test_the_check_shows_the_original_and_every_translation_and_asks_a_verdict_p
     # de vraag noemt soorten verschillen, geen voorbeelden uit de gelezen paren
     assert "negation" in v["system"] and "rank" in v["system"]
     assert not any(woord in v["system"] for woord in ("Legion", "Russia", "Donbas", "Kashi", "Atishi", "bond"))
-    assert wg.controleverzoek("x" * 5000, "en", {"nl": "y"})["messages"][0]["content"].count("x") == wg.MAX_TEKENS
+    assert wg.controleverzoek("x" * 9000, "en", {"nl": "y"})["messages"][0]["content"].count("x") == wg.MAX_TEKENS
     assert wg.controleverzoek("a", "en", {"nl": "b"}, model="sonnet")["model"] == "claude-sonnet-5-5"
 
 
@@ -604,3 +604,18 @@ def test_with_sonnet_the_sixth_question_turns_thinking_off_the_way_sonnet_accept
     assert v["model"] == "claude-sonnet-5-5" and v["thinking"] == {"type": "between_tools"}
     assert v["output_config"]["effort"] == "low"
     assert wg.verzoek("x", "km", ["hi"], versie=wg.VERSIE_V6)["thinking"] == {"type": "disabled"}
+
+
+def test_the_wide_check_sample_takes_every_read_error_and_a_fixed_number_of_good_ones():
+    blad = {"labels": {"nl": {f"{i:04d}": "trouw" for i in range(50)} | {"9999": "betekenisfout"}},
+            "bronproeven": {"nl": {"en": {"8888": "onzeker"}}},
+            "methoden": {wg.METHODE["ru"]: {"labels": {"ru": {"0001": "klein", "0002": "onzeker"}}}}}
+    greep = wg.breedgreep(blad, ("nl", "ru"), n=20)
+    assert len(greep["nl"]) == 22 and greep["nl"]["9999"] == "betekenisfout" and greep["nl"]["8888"] == "onzeker"
+    assert greep["ru"] == {"0001": "klein", "0002": "onzeker"}
+    assert greep == wg.breedgreep(blad, ("nl", "ru"), n=20)
+
+
+def test_the_wide_check_asks_about_every_language_it_is_given():
+    v = wg.controleverzoek("Un cabo", "es", {"ru": "Капрал", "nl": "Een korporaal"}, talen=("nl", "ru"))
+    assert v["output_config"]["format"]["schema"]["properties"]["checks"]["items"]["properties"]["lang"]["enum"] == ["nl", "ru"]

@@ -2788,6 +2788,48 @@ een proef van vier weken zonder te publiceren.
     2. Hetzelfde, eerst alleen de 54.782 internationale checks: ~$150; regionaal later.
     3. Alles opnieuw met Sonnet: ~$775.
   - *Daarna, bij elke keuze:* per doeltaal een leesproef van 100 (`weergave.poort_na`), pas dan op de site.
+  - *Besloten (PO 2026-12-03: "Nieuwe volgorde"), in plaats van het schema van #34.2bn.* Proef eerst (`weergave controle
+    breed`, $1,08, 286 beweringen, alle talen samen in één vraag): Sonnet meldde 32 van de 51 gelezen fouten en 3 van de 235
+    goede; Turks, Hindi, Russisch, Oekraïens, Chinees en Japans samen 25 van 31, Portugees en Arabisch 0 van 6, Indonesisch 2
+    van 5. De schatting van $150 voor alle talen klopte niet: $206 zonder het opnieuw vertalen.
+    1. *December:* die zes nakijken voor de 54.736 internationale checks (`python -m doublecheck.vertaalcontrole`), grens
+       $130; per taal een leesproef van 100 uit wat doorgelaten is, hoogstens 2 fout, dan vallen de banners weg. Wat Sonnet
+       afkeurt, blijft voorlopig (B93).
+    2. *Januari:* Arabisch en Portugees opnieuw vertalen volgens #34.2bn (Engels met Haiku, de rest met Sonnet), ~$150.
+    3. *Februari:* Indonesisch opnieuw vertalen en de regionale checks van de zes nakijken, ~$170.
+    *Uitslag december (2026-12-03):* 54.736 checks nagekeken, $121,43; Sonnet keurde 2,7% (hi) tot 6,4% (ja) af. Leesproef
+       van 100 per taal, fout: Hindi 1, Russisch 1, Oekraïens 3, Japans 3, Turks 4, Chinees 5; samen 17 van 600, tegen 35
+       van 600 in november. Hindi open zonder brontaal Portugees (49.691 checks), Russisch open zonder brontaal Engels
+       (21.999; het Engels is 29.852 checks en vraagt een eigen proef van 100 zonder fout). De andere vier blijven
+       voorlopig en gaan via #34.2bn. Tien van de 100 Chinese teksten waren in
+       vereenvoudigde tekens: bij een nieuwe ronde daarop filteren.
+    *Tweede leesproef, zonder API-kosten (PO 2026-12-03: "Ja, versoepel die regel"; en over de kosten: "vind het voor een
+       uitgave van 120 dollar zonde als we ze alsnog niet kunnen gebruiken"):* 11 van de 17 fouten zaten in 18% van de
+       vertalingen (`vertaalcontrole.verdacht`); zonder die groep 100 nieuwe gelezen: Japans 1 fout en Turks 2 (open),
+       Oekraïens 3 (dicht). Een brontaal gaat nu pas dicht bij twee fouten of bij één op minder dan dertig gelezen. Open:
+       hi 49691, tr 43851, ru 51850, ja 42483. Chinees en Oekraïens naar januari of later.
+    *Live (2026-12-03, PO: "Mag live en haal je ook de noindex eraf voor google?", "Alleen de vier nieuwe"):* uitgave
+       2026-12-03b; `FACTIZ_TALEN_OPEN` = hi, ru, tr, ja naast stand 2 (Worker 3cd726e7), 186.000 pagina's erbij in de
+       sitemaps. Rond 17 december in Search Console kijken wat Google ermee doet; dan beslist de PO over de andere talen.
+       *Arabisch naar voren (PO: "Ja, Arabisch"):* `opnieuwvertalen`, proef 1 fout op 100, grens $48. Klaar: 52.801 van 53.107 vertaald voor $39,81, leesproef 1
+       fout op 100, dus open (52.799); Haiku schreef bij 5% van de Engelse checks een woord half in een ander schrift, dat
+       vertaalde Sonnet alsnog. Een bewering langer dan 1.200 tekens werd tot dan afgekapt (201 checks); hersteld, en die
+       oude vertalingen vallen in de volgende uitgave weg.
+    Januari en februari elk met een eigen ja. Een taal die haar leesproef niet haalt, gaat daarna via #34.2bn.
+- [ ] **37.19 Storingen: de database heeft het even te druk** *(PO 2026-12-03: een klant kreeg bij het zoeken op een bericht
+  een lege foutpagina, "bij herladen werkte het weer")*. Nagebootst met acht zoekvragen op een bericht tegelijk: D1 antwoordt
+  "D1 DB is overloaded. Too many resources consumed within a 10 second window". Wat het erger maakte, en wat er nu anders is:
+  1. *Een bericht kostte tot 80 keer heen en weer naar de database (54 warm).* Een gewoon woord telt nu één vraag aan de
+     tabel `woord`, en de rest gaat tegelijk: 31 en 17, met dezelfde uitslag. Sinds #37.16 staat elke vertaling in het
+     register, dus elk van die tellingen werd zwaarder.
+  2. *Een geweigerde batch ging daarna vraag voor vraag opnieuw,* dus twaalf keer zoveel op het slechtste moment. Nu wacht
+     de Worker even en stelt dezelfde batch opnieuw, hoogstens drie keer (`lib/bundel.js`, `metHerkansing`).
+  3. *De bezoeker zag een lege pagina:* de foutpagina van Astro struikelde zelf over het formulier. Nu een pagina in de taal
+     van de bezoeker met 503 en `Retry-After` (`lib/storing.js`), zonder de database.
+  De pieken van 27 november (1.198), 1 december (4.050) en 2 december (1.467) passen hierbij (dagen met veel robots), maar
+  van die dagen is geen foutmelding bewaard. *Live 2026-12-03* met 2026-12-03c (Worker 1fff2e5c):
+  een bericht duurt 0,5 tot 1,6 s (was 1,6 tot 3), en acht tegelijk gaf 24 van de 24 keer een antwoord (was 18 van de 24).
+  Een week de storingen volgen (tot 10 december).
 - [x] **37.16 Zoeken in de eigen taal** *Gedaan 2026-11-23, live met 2026-11-23e en Worker 7bee57e3.* *(PO 2026-11-23: "Ja, bouw het"; met als les: "Let op dat je geen dingen creeert
   die later legacy codebase problemen geven, hoe de architectuur simpel en robuust")*. Wie in het Japans, Portugees of Hindi
   zoekt, vond alleen wat oorspronkelijk in die taal is: de vertalingen stonden niet in het zoekregister, omdat de woordenlijst
@@ -2865,6 +2907,18 @@ een proef van vier weken zonder te publiceren.
     de aanvragen.
 - **Etappepoort:** twaalf maanden achter elkaar gemiddeld vier eigen factchecks per maand, elk nagelezen, met het
   logboek van correcties; dan de aanvraag bij het EFCSN (€700).
+- [ ] **37.18 Inzicht uit de metingen, over drie maanden (rond 1 maart 2027)** *(PO 2026-11-29: "Misschien gewoon nog even
+  wachten, en dit op de roadmap zetten tot we over drie maanden meer data hebben en nu alleen de echte basics zetten in GA?")*
+  Aanleiding: Google Analytics telde in 28 dagen 4 gebruikers en 41 paginaweergaven, vooral eigen tests, want het meet alleen
+  wie ja zegt (B88); de eigen anonieme telling ziet 37.000 tot 65.000 bezoeken per dag (met robots). De meting zelf werkt
+  (getest op 2026-11-29: na ja komt het bezoek binnen in realtime). *Nu gedaan (2026-11-29):* `click` (een klik naar een andere
+  site, uit de verbeterde meting) en `search` (een getypte zoekvraag) zijn belangrijke gebeurtenissen; de zoekvraag staat in
+  de vaste dimensie *Zoekterm*; Search Console was al gekoppeld (2026-11-22). *Over drie maanden:* een vast overzicht van wat
+  er te weten valt, uit de eigen telling (`factiz_site.tellen`, ook `--zoekvragen`), Search Console (zoekvragen, vertoningen,
+  klikken per pagina), de maandelijkse AI-meting (`geometing`, G5) en GA voor zover er genoeg ja-stemmers zijn: welke
+  beweringen gezocht worden en niets vinden, welke factchecks gelezen worden, waar bezoekers vandaan komen (ook
+  AI-assistenten), en of ze doorklikken naar de redactie. Dan pas besluiten of GA meer inrichting verdient (een kanaalgroep
+  voor AI-assistenten, verkenningen). Let op: GA bewaart de gegevens twee maanden, dus verkenningen kijken nooit verder terug.
 
 ## Etappe 36 — Westerse bronnen *(PO 2026-11-17: "Wat je ziet is dat de meest recente checks allemaal Sri Lanka etc zijn, en we missen dus verschikkelijk onze 'westerse' input. Belangrijkse is dus het aanboren van nieuwe bronnen, en er vanuitgaande dat we snopes etc niet mogen gebruiken moeten we dus een plan smeden om deze op een andere manier te bemachtigen: co-creatie, partnersships, slim omzetten van community notes etc. Daar moeten we een ronde voor gaan optuigen."; nog niet begonnen)*
 

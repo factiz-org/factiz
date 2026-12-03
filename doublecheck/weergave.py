@@ -37,6 +37,7 @@ MAP = WORTEL / "data" / "vertalingen"
 ANTWOORDEN = MAP / "antwoorden.jsonl"
 BATCHES = MAP / "batches.jsonl"
 LABELS = WORTEL / "docs" / "steekproeven" / "33.5-vertalingen.json"
+NAKIJKLABELS = WORTEL / "docs" / "steekproeven" / "37.15-nakijken.json"
 VERSIE = "weergave-v1"
 VIER = ("nl", "de", "es", "fr")                # de doeltalen voor elke bewering
 # de tien talen die de site er in B79 bij kreeg (PLAN #34.2be, fase 2): de sitetalen zonder de vijf van B74
@@ -50,7 +51,8 @@ GRENS = 20.00           # dollar, voor de vier talen en het Engels samen (PO 202
 GRENS_NIEUW = 39.00     # dollar, voor de tien nieuwe talen (PO 2026-11-15: "$39.91 promotional credit available, als het
                         # je lukt hierbinnen te blijven zou dat heel fijn zijn")
 MARGE = 1.15            # een schatting uit een kleine proef kan ernaast zitten: de grens houdt er rekening mee
-MAX_TEKENS = 1200       # van een bewering in de vraag
+MAX_TEKENS = 8000       # van een bewering in de vraag; tot 2026-12-03 was het 1200
+AFGEKAPT = 1200         # een vertaling van toen van een langere bewering is afgekapt en komt niet op de site (37.15)
 PORTIE = 20_000         # vragen per batch
 ZAAD = 3360
 PROEF_N = 100
@@ -239,7 +241,7 @@ def verzoek(tekst: str, taal: str, gevraagd: list[str] | None = None, model: str
          "messages": [{"role": "user", "content": vraag}],
          "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": schema}}}
     if versie in (VERSIE_NIEUW, VERSIE_V4, VERSIE_V5, VERSIE_V6):
-        v.update(max_tokens=min(16000, 1000 + 1000 * len(gevraagd)), thinking={"type": "disabled"})
+        v.update(max_tokens=min(16000, (1000 + len(tekst or "")) * len(gevraagd) + 1000), thinking={"type": "disabled"})
     if versie == VERSIE_V4:
         v["system"] = _SYSTEEM_V4
     elif versie == VERSIE_V5:
@@ -474,6 +476,7 @@ def vrijgegeven(antwoorden: list[dict], poort_van, controle: dict[str, dict[str,
                and a["nummer"] not in houd
                and (controle is None or doorgelaten(controle, a["nummer"], taal))
                and (taal, a["nummer"]) not in fout
+               and len((originelen or {}).get(a["nummer"], "")) <= AFGEKAPT
                and not (originelen is not None and gemengd(a["vertalingen"][taal], taal, originelen.get(a["nummer"], "")))}
         if per:
             uit[taal] = per
@@ -494,6 +497,8 @@ def voorlopige_vertalingen(antwoorden: list[dict], geldig: dict[str, dict[str, s
                     or (taal, nr) in fout or (a.get("bron") or "und") == taal):
                 continue
             tekst = a["vertalingen"][taal]
+            if len(originelen.get(nr, "")) > AFGEKAPT:
+                continue
             if not gemengd(tekst, taal, originelen.get(nr, "")):
                 per[nr] = tekst
         if per:
@@ -524,9 +529,20 @@ def geldige_vertalingen() -> tuple[dict[str, dict[str, str]], dict[str, str]]:  
         def poort_van(taal):
             return stand[taal][:3]
         wacht = {taal: s[3] for taal, s in stand.items()}
-    originelen = {nr: tekst for nr, (tekst, _) in _paginas().items()}
-    return (vrijgegeven(antwoorden, poort_van, controle or None, fout, wacht, None if controle else METHODE, originelen),
-            {taal: poort_van(taal)[1] for taal in DOELTALEN})
+    from doublecheck import vertaalcontrole as vc
+
+    paginas = _paginas()
+    originelen = {nr: tekst for nr, (tekst, _) in paginas.items()}
+    uit = vrijgegeven(antwoorden, poort_van, controle or None, fout, wacht, None if controle else METHODE, originelen)
+    waarom = {taal: poort_van(taal)[1] for taal in DOELTALEN}
+    from doublecheck import opnieuwvertalen as ov
+
+    nagekeken, waarom_na = vc.geldig(antwoorden, paginas)    # wat Sonnet doorliet in een taal met een open poort (37.15)
+    opnieuw, waarom_op = ov.geldig(paginas)                  # en wat opnieuw vertaald is
+    nagekeken, waarom_na = {**nagekeken, **opnieuw}, {**waarom_na, **waarom_op}
+    for taal, per in nagekeken.items():
+        uit[taal] = {**per, **uit.get(taal, {})}
+    return uit, {taal: waarom[taal] + (f"; {waarom_na[taal]}" if taal in waarom_na else "") for taal in waarom}
 
 
 def samengevoegd(antwoorden: list[dict]) -> dict[str, dict]:
@@ -566,12 +582,13 @@ def vraagt_tweede(versie: str) -> bool:
 
 
 def controleverzoek(tekst: str, taal: str, vertalingen: dict[str, str], versie: str = CONTROLE_VERSIE,
-                    model: str = "haiku", tweede: str | None = None) -> dict:
+                    model: str = "haiku", tweede: str | None = None, talen: tuple[str, ...] = VIER) -> dict:
     """Eén vraag over één bewering: zegt elke vertaling die er ligt hetzelfde als het origineel? `tweede` is een
-    eerdere Engelse lezing van hetzelfde origineel; alleen een versie die erom vraagt, krijgt haar te zien."""
+    eerdere Engelse lezing van hetzelfde origineel; alleen een versie die erom vraagt, krijgt haar te zien. `talen` zijn
+    de doeltalen in de vraag: de vier van stap 4 van 33.5, of de brede ronde van 37.15."""
     from doublecheck.modellen import MODELLEN
 
-    talen = [t for t in VIER if vertalingen.get(t)]       # de controle is gemeten op de vier (stap 4 van 33.5)
+    talen = [t for t in talen if vertalingen.get(t)]
     schema = {"type": "object", "additionalProperties": False, "required": ["checks"], "properties": {
         "checks": {"type": "array", "items": {
             "type": "object", "additionalProperties": False, "required": ["lang", "note", "verdict"],
@@ -585,7 +602,7 @@ def controleverzoek(tekst: str, taal: str, vertalingen: dict[str, str], versie: 
             raise Weigering(f"{versie} vergelijkt met een tweede lezing, en die is er voor deze bewering niet")
         kop = f"A (English):\n{tweede}\n\n"
     vraag = kop + "\n\n".join(f"{NAAM[t]} ({t}):\n{vertalingen[t]}" for t in talen)
-    return {"model": MODELLEN[model]["id"], "max_tokens": 2000, "system": _CONTROLE[versie]["systeem"],
+    return {"model": MODELLEN[model]["id"], "max_tokens": max(2000, 500 * len(talen)), "system": _CONTROLE[versie]["systeem"],
             "messages": [{"role": "user", "content": vraag}],
             "output_config": {"effort": _CONTROLE[versie]["effort"],
                               "format": {"type": "json_schema", "schema": schema}}}
@@ -624,6 +641,9 @@ def bekend_fout(pad: str | Path = LABELS) -> frozenset[tuple[str, str]]:
                  (deel.get("buiten_de_greep") or {}).get("labels") or {}, (deel.get("na_import") or {}).get("labels") or {},
                  {taal: {nr: w for per in bronnen.values() for nr, w in per.items()}
                   for taal, bronnen in (deel.get("bronproeven") or {}).items()})]
+        if Path(pad) == LABELS and NAKIJKLABELS.exists():        # en bij het nakijken (PLAN #37.15)
+            na = json.loads(NAKIJKLABELS.read_text(encoding="utf-8"))
+            lagen += [na.get("labels") or {}, {t: d.get("labels") or {} for t, d in (na.get("rest") or {}).items()}]
         return frozenset((taal, nr) for laag in lagen for taal, per in laag.items() for nr, w in per.items() if w in FOUT)
     except (OSError, json.JSONDecodeError, AttributeError, TypeError):
         return frozenset()
@@ -872,6 +892,109 @@ def _controletellen() -> None:  # pragma: no cover - bestanden
             print(f"  gemist  {taal} {nr}: {(oordelen.get(nr) or {}).get(taal)}")
         for taal, nr in u["gemeld"]:
             print(f"  gemeld  {taal} {nr} [{rijen[nr]['bron']}]: {rijen[nr]['oordelen'][taal]['wat']}")
+
+
+BREED = tuple(t for t in DOELTALEN if t not in ("en", "fa"))   # wat in 37.15 nagekeken wordt: het Perzisch is al open
+BREED_PROEF = MAP / "controle-breed-proef.jsonl"
+BREED_N = 20            # goede paren per doeltaal in de proef
+GRENS_BREED = 3.00      # dollar (PO 2026-12-03: "Ja, start de proef", van hoogstens $3)
+
+
+def breedgreep(blad: dict, talen: tuple[str, ...] = BREED, n: int = BREED_N, zaad: int = 3715) -> dict[str, dict[str, str]]:
+    """De paren van de proef van 37.15 per doeltaal: elke fout die ik met de methode van nu las, en `n` goede."""
+    uit: dict[str, dict[str, str]] = {}
+    for taal in talen:
+        m = METHODE[taal]
+        deel = blad if m == EERSTE else (blad.get("methoden") or {}).get(m) or {}
+        labels = dict((deel.get("labels") or {}).get(taal) or {})
+        for per in ((deel.get("bronproeven") or {}).get(taal) or {}).values():
+            labels.update(per)
+        fout = {nr: w for nr, w in labels.items() if w in FOUT}
+        goed = sorted(nr for nr, w in labels.items() if w not in FOUT)
+        keuze = random.Random(f"{zaad}-{taal}").sample(goed, min(n, len(goed)))
+        uit[taal] = {**fout, **{nr: labels[nr] for nr in keuze}}
+    return uit
+
+
+def _controle_breed(versie: str, wacht: int) -> None:  # pragma: no cover - de Batch API
+    """De proef van 37.15: Sonnet kijkt alle vertalingen van een bewering samen na, zoals de volle ronde dat zou doen."""
+    import time
+
+    import anthropic
+
+    from doublecheck.modellen import MODELLEN
+    from doublecheck.varianten import laad_sleutel
+
+    greep = breedgreep(json.loads(LABELS.read_text(encoding="utf-8")))
+    per_methode: dict[str, dict[str, str]] = {}
+    bron_van: dict[str, str] = {}
+    for a in sorted(_jsonl(ANTWOORDEN), key=_ronde):
+        for t, tekst in (a.get("vertalingen") or {}).items():
+            if t in BREED and methode(a) == METHODE[t]:
+                per_methode.setdefault(a["nummer"], {})[t] = tekst
+                bron_van[a["nummer"]] = a.get("bron")
+    paginas, tweede, prijs = _paginas(), _tweede(), MODELLEN["sonnet"]
+    nummers = sorted({nr for per in greep.values() for nr in per} & set(paginas) & set(per_methode))
+    if not any(r["versie"] == versie for r in _jsonl(BREED_PROEF)):
+        verzoeken = [{"custom_id": nr, "params": controleverzoek(*paginas[nr], per_methode[nr], versie, "sonnet",
+                                                               tweede.get(nr), BREED)} for nr in nummers]
+        # een ruime schatting: drie tekens per token in, 60 tokens uit per taal
+        schatting = sum(len(json.dumps(v["params"], ensure_ascii=False)) / 2.2 * prijs["in"]
+                        + 60 * len(per_methode[v["custom_id"]]) * prijs["uit"] for v in verzoeken) / 1e6
+        print(f"{len(verzoeken)} beweringen, geschat ${schatting:.2f}")
+        if schatting > GRENS_BREED:
+            raise Weigering(f"geweigerd: geschat ${schatting:.2f} is meer dan ${GRENS_BREED:.2f}")
+        laad_sleutel()
+        client = anthropic.Anthropic(max_retries=6)
+        lopend = MAP / f"controle-breed-{versie}.batch"
+        if not lopend.exists():
+            lopend.write_text(client.messages.batches.create(requests=verzoeken).id, encoding="utf-8")
+        batch_id, einde = lopend.read_text(encoding="utf-8").strip(), time.time() + 60 * wacht
+        while client.messages.batches.retrieve(batch_id).processing_status != "ended":
+            if time.time() > einde:
+                print(f"batch {batch_id} loopt nog; draai dit commando opnieuw")
+                return
+            time.sleep(20)
+        rijen = []
+        for r in client.messages.batches.results(batch_id):
+            rij = {"nummer": r.custom_id, "versie": versie, "oordelen": {}, "kosten": 0.0, "tokens": [0, 0]}
+            if r.result.type == "succeeded":
+                msg = r.result.message
+                rij["tokens"] = [msg.usage.input_tokens, msg.usage.output_tokens]
+                rij["kosten"] = (rij["tokens"][0] * prijs["in"] + rij["tokens"][1] * prijs["uit"]) / 1e6
+                tekst = None if msg.stop_reason == "max_tokens" else "".join(
+                    getattr(b, "text", "") or "" for b in msg.content)
+                rij["oordelen"] = lees_controle(tekst, list(per_methode[r.custom_id]))
+            rijen.append(rij)
+        _schrijf(BREED_PROEF, rijen)
+        lopend.unlink()
+    _breed_tellen(versie, greep, per_methode)
+
+
+def _breed_tellen(versie: str, greep: dict, vertalingen: dict) -> None:  # pragma: no cover - bestanden
+    rijen = {r["nummer"]: r for r in _jsonl(BREED_PROEF) if r["versie"] == versie}
+    s = Counter()
+    for taal, per in greep.items():
+        c = Counter()
+        for nr, label in per.items():
+            if nr not in rijen:
+                c["ontbreekt"] += 1
+                continue
+            o = (rijen[nr]["oordelen"].get(taal) or {})
+            kant = "fout" if label in FOUT else "goed"
+            c[kant] += 1
+            c[kant + "_weg"] += o.get("oordeel") not in DOOR
+            if kant == "fout" and o.get("oordeel") in DOOR or kant == "goed" and o.get("oordeel") not in DOOR:
+                print(f"  {'gemist' if kant == 'fout' else 'gemeld'} {taal} {nr} ({label}): {o.get('wat')}")
+        s += c
+        print(f"{taal}: {c['fout_weg']} van de {c['fout']} fouten gemeld; {c['goed_weg']} van de {c['goed']} goede weg; "
+              f"{c['ontbreekt']} niet in de vraag")
+    kosten = sum(r["kosten"] for r in rijen.values())
+    n = sum(len(r["oordelen"]) for r in rijen.values())
+    alle = [o["oordeel"] for r in rijen.values() for o in r["oordelen"].values()]
+    print(f"samen {s['fout_weg']} van {s['fout']} fouten gemeld, {s['goed_weg']} van {s['goed']} goede weg; {n} oordelen, "
+          f"{dict(Counter(alle))}; ${kosten:.3f}, ${kosten / max(1, len(rijen)):.5f} per bewering, "
+          f"${1000 * kosten / max(1, n):.4f} per 1.000 vertalingen")
 
 
 def _controle_indienen(versie: str) -> None:  # pragma: no cover - de Batch API
@@ -1282,7 +1405,7 @@ def _ophalen(wacht: int) -> None:  # pragma: no cover - de Batch API
 def main() -> None:  # pragma: no cover - CLI
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("stap", choices=["proef", "plan", "indienen", "ophalen", "lezen", "tellen", "controle"])
-    p.add_argument("deel", nargs="?", choices=["proef", "tellen", "indienen", "ophalen"])
+    p.add_argument("deel", nargs="?", choices=["proef", "breed", "tellen", "indienen", "ophalen"])
     p.add_argument("--n", type=int, default=40)
     p.add_argument("--wacht", type=int, default=0)
     p.add_argument("--taal", choices=DOELTALEN)
@@ -1300,6 +1423,8 @@ def main() -> None:  # pragma: no cover - CLI
         if a.stap == "controle":
             if a.deel == "proef":
                 return _controleproef(a.versie, a.model, a.wacht)
+            if a.deel == "breed":
+                return _controle_breed("controle-v2", a.wacht)
             if a.deel == "tellen":
                 return _controletellen()
             if a.deel == "indienen":
