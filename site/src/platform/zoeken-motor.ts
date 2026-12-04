@@ -43,7 +43,11 @@ type Bron = [string, string[], Waarde[], string | null, Waarde[]];
 type Keuze = { bron: Bron | null; deels: boolean; verbeterd: string | null; delen: Deel[]; markeer: string[];
   gelezen: (Kenmerk & { woord: string })[]; bericht: boolean };
 export type Zoekuitslag = { rijen: Bewering[]; totaal: number; deels: boolean; facetten: Telling; zonder_filters: number;
-  termen: string[]; markeer: string[]; verbeterd: string | null; gelezen: (Kenmerk & { woord: string })[]; bericht: boolean };
+  termen: string[]; markeer: string[]; verbeterd: string | null; gelezen: (Kenmerk & { woord: string })[]; bericht: boolean;
+  dossier: Wat | null };
+
+const DOSSIER_DEEL = 0.4;          // zoveel van de treffers in één dossier, dan is dat dossier een ingang (#37.21)
+const DOSSIER_MIN = 2;
 
 // --- de natuurlijke logaritme zoals Python hem geeft --------------------------------------------------------------------
 // `Math.log` zit soms één bit naast de juiste afronding; de libm van macOS (Python) niet. Het gewicht van een woord in een
@@ -214,7 +218,7 @@ function paginaVan(a: Adressen, adres: string): number {
   }
   return lo < a.hoog.length && a.hoog[lo] === h && a.laag[lo] === l ? a.pagina[lo] : -1;
 }
-type Ingangen = { ingang: Map<string, Wat[]>; naamIngang: Map<string, Wat>; deel: Map<string, Wat[]>;
+type Ingangen = { ingang: Map<string, Wat[]>; naamIngang: Map<string, Wat>; dossierIngang: Map<string, Wat>; deel: Map<string, Wat[]>;
   suggestie: [string[], Wat][] };
 type Schrijfgroepen = { groepen: string[][]; perVorm: Map<string, number[]> };
 
@@ -255,6 +259,7 @@ export class Zoeker {
     return this.pub.eens('zoeken:ingangen', async () => {
       const ingang = new Map<string, Wat[]>();
       const naamIngang = new Map<string, Wat>();
+      const dossierIngang = new Map<string, Wat>();
       const zet = (tekst: string, wat: Wat) => {
         const s = sleutel(tekst);
         if (!s) return;
@@ -271,6 +276,7 @@ export class Zoeker {
       }
       for (const d of await this.pub.dossiers()) {
         const wat: Wat = { soort: 'dossier', sleutel: d.sleutel, naam: d.naam, aantal: d.stand.factchecks };
+        dossierIngang.set(d.sleutel, wat);
         for (const taal of TALEN) zet(d.naam[taal], wat);
       }
       for (const [redactie, n] of await this.pub.redacties()) {
@@ -312,7 +318,7 @@ export class Zoeker {
           suggestie.push([[...set], wat]);
         }
       }
-      return { ingang, naamIngang, deel, suggestie };
+      return { ingang, naamIngang, dossierIngang, deel, suggestie };
     });
   }
 
@@ -958,7 +964,7 @@ export class Zoeker {
     const termen = k.delen.map(([t]) => t);
     if (!k.bron) {
       return { rijen: [], totaal: 0, deels: false, facetten: {}, zonder_filters: 0, termen, markeer: [], verbeterd: null,
-               gelezen: [], bericht: k.bericht };
+               gelezen: [], bericht: k.bericht, dossier: null };
     }
     // het blad, de kolommen en de nummers voor de filters tegelijk: ze wachten niet op elkaar (#37.16)
     const [{ rijen: r, totaal }, kol, nummers] = await Promise.all([this.uitBron(k.bron, blad, vertaal, sorteer, filters),
@@ -968,7 +974,37 @@ export class Zoeker {
     let zonder = 0;
     for (let i = 0; i < kol.n; i++) zonder += treffers[i];
     return { rijen: r, totaal, deels: k.deels, termen, markeer: k.markeer, zonder_filters: zonder,
-             facetten: await this.pub.telFacetten(treffers, filters), verbeterd: k.verbeterd, gelezen: k.gelezen, bericht: k.bericht };
+             facetten: await this.pub.telFacetten(treffers, filters), verbeterd: k.verbeterd, gelezen: k.gelezen, bericht: k.bericht,
+             dossier: k.deels ? null : await this.dossierVan(treffers, zonder) };
+  }
+
+  // Het dossier waarin het grootste deel van de gevonden factchecks zit (`dossier_van`, #37.21).
+  private async dossierVan(treffers: Uint8Array, totaal: number): Promise<Wat | null> {
+    if (totaal < DOSSIER_MIN) return null;
+    let beste: [number, string] = [0, ''];
+    const leden = await this.dossierleden();
+    for (const s of [...leden.keys()].sort(vergelijk)) {
+      let n = 0;
+      for (const i of leden.get(s)!) n += treffers[i];
+      if (n > beste[0]) beste = [n, s];
+    }
+    return beste[0] >= Math.max(DOSSIER_MIN, DOSSIER_DEEL * totaal) ? (await this.ingangen()).dossierIngang.get(beste[1])! : null;
+  }
+
+  // Per dossier de plekken van zijn factchecks, één keer uit de database.
+  private dossierleden(): Promise<Map<string, number[]>> {
+    return this.pub.eens('zoeken:dossierleden', async () => {
+      const [{ dossierIngang }, kol, items] = await Promise.all([this.ingangen(), this.pub.kolommen(),
+        rijen<{ dossier: string; pagina: string }>(this.db, "SELECT dossier, pagina FROM dossier_item WHERE soort = 'factcheck'")]);
+      const leden = new Map<string, number[]>();
+      for (const { dossier, pagina } of items) {
+        const plek = kol.plek.get(pagina);
+        if (!dossierIngang.has(dossier) || plek === undefined) continue;
+        if (!leden.has(dossier)) leden.set(dossier, []);
+        leden.get(dossier)!.push(plek);
+      }
+      return leden;
+    });
   }
 
   // Hoeveel factchecks een vraag vindt, zonder filters en zonder een deel van de woorden (`tel`).

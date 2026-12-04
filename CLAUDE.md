@@ -1002,6 +1002,12 @@ taak 3.3. `ingest` vereist `GOOGLE_FACTCHECK_API_KEY` in `.env`)*
   één vraag via de Batch API; wat het afkeurt blijft voorlopig; een taal gaat open na een leesproef van 100 in
   `docs/steekproeven/37.15-nakijken.json` met hoogstens 2 fout; alleen de nagekeken tekst telt (`sha`); grens $130)*
 
+- Een taal opnieuw vertaald (PLAN #37.15): `python -m doublecheck.opnieuwvertalen proef|plan|indienen|ophalen [--wacht M]|lezen|tellen --taal ar`
+  *(Engels met Haiku, de rest met Sonnet, `weergave-v6`; eerst een proef van 100, dan de ronde, dan een leesproef van 100 in
+  `docs/steekproeven/37.15-opnieuw.json`)* en, als die het niet haalt, `python -m doublecheck.tiencontrole
+  proef|plan|indienen|ophalen|lezen --taal nl` *(Sonnet kijkt tien vertalingen per vraag na en noemt alleen wat niet klopt;
+  alleen wat goed is mag open, na een tweede en laatste leesproef)*
+
 - De vormen van de wereldkaart (#34.2am): `python -m doublecheck.wereldkaart` *(uit Natural Earth 1:110m, versie 5.1.2,
   publiek domein, in `data/extern/naturalearth/` buiten git; projecteert met Equal Earth, vereenvoudigt, laat Antarctica
   weg en schrijft `site/src/kaart/wereld.json` met de herkomst; daarna de site opnieuw bouwen)*

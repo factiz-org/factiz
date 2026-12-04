@@ -236,9 +236,12 @@ def test_a_question_that_is_a_theme_a_dossier_or_a_newsroom_offers_that_way_in(s
     assert ingangen("oorlog en conflict") == [{"soort": "thema", "thema": "war", "naam": "Oorlog en conflict", "aantal": 1}]
     # elke ingang draagt haar adres op de site (#34.2ac)
     assert [i["href"] for i in _zoek(client, "oorlog en conflict", "nl").json()["ingangen"]] == ["/nl/themes/war/"]
-    assert ingangen("snopes") == [{"soort": "redactie", "redactie": "Snopes", "naam": "Snopes", "aantal": 4}]
+    assert ingangen("snopes")[0] == {"soort": "redactie", "redactie": "Snopes", "naam": "Snopes", "aantal": 4}
     assert [(i["soort"], i["sleutel"]) for i in ingangen("Zelensky koopt luxe met westers geld")] == [("dossier", "zelensky-luxury")]
-    assert ingangen("bought") == []
+    # alles wat "bought" vindt zit in één dossier: dan is dat dossier een ingang (#37.21), na de eerste en nooit twee keer
+    assert [(i["soort"], i["sleutel"]) for i in ingangen("bought")] == [("dossier", "zelensky-luxury")]
+    assert [i["soort"] for i in ingangen("snopes")] == ["redactie", "dossier"]
+    assert ingangen("oorlog") == []
 
 
 def test_a_question_that_is_a_name_offers_the_page_of_that_name(met_namen):

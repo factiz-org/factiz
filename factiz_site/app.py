@@ -550,6 +550,13 @@ VASTE_INGANGEN = {
 }
 
 
+def met_dossier(ingangen: list[dict], dossier: dict | None, taal: str) -> list[dict]:
+    """De ingangen met het dossier waarin de meeste treffers zitten erbij, na de eerste (#37.21); één keer."""
+    if dossier is None or any(i["soort"] == "dossier" and i["sleutel"] == dossier["sleutel"] for i in ingangen):
+        return ingangen
+    return [*ingangen[:1], dict(dossier, naam=dossier["naam"][taal]), *ingangen[1:]]
+
+
 def vaste_ingangen(vraag: str, taal: str) -> list[dict]:
     """De vaste pagina's die bij een vraag naar de site zelf horen: de hele vraag is hun naam of een van hun woorden."""
     sleutel = db.sleutel(vraag)
@@ -1797,6 +1804,7 @@ def maak_app(pad: str | Path | None = None, tellingen: str | Path | None = None)
             aanvulling = await run_in_threadpool(lambda: pub.aanvulling(ruw.lstrip()))
             uit = await run_in_threadpool(lambda: pub.zoek_ruim(vraag, 1, taal)) if len(vraag) >= 2 else {
                 "rijen": [], "totaal": 0, "deels": False, "facetten": {}, "termen": [], "markeer": []}
+            ingangen = met_dossier(ingangen, uit.get("dossier"), taal)
             totaal = 0 if uit["deels"] else uit["totaal"]
             zoekvragen = []
             if totaal:
@@ -1893,7 +1901,8 @@ def maak_app(pad: str | Path | None = None, tellingen: str | Path | None = None)
                 "zonder_filters": (i18n.tekst(taal, "zoek_zonder", aantal=i18n.tekst(
                     taal, "zoek_een" if zonder == 1 else "zoek_meer", n=i18n.getal(taal, zonder)))
                     if zonder > totaal and not totaal else ""),
-                "ingangen": [dict(i, href=ingang_href(taal, i)) for i in vaste_ingangen(vraag, taal) + pub.ingangen(vraag, taal)]
+                "ingangen": [dict(i, href=ingang_href(taal, i)) for i in met_dossier(
+                    vaste_ingangen(vraag, taal) + pub.ingangen(vraag, taal), uit["dossier"], taal)]
                 if blad == 1 else [],
                 "gelezen": [gelezen(g) for g in uit["gelezen"]], "letterlijk": letterlijk, "doorsturen": doorsturen,
                 # niets gevonden: wat erin zit en wie nog ontbreekt (#34.2az), zodat niemand denkt dat niemand het checkte

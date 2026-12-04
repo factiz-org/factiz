@@ -134,7 +134,7 @@ def test_the_open_languages_come_from_the_config_only_in_step_two_and_only_they_
     assert ix.talen_uit('"FACTIZ_VINDBAAR": "2", "FACTIZ_TALEN_OPEN": "hi, ru"') == ("hi", "ru")
     assert ix.talen_uit('"FACTIZ_VINDBAAR": "1", "FACTIZ_TALEN_OPEN": "hi"') == () and ix.talen_uit('"FACTIZ_VINDBAAR": "2"') == ()
     # wat factiz.org open heeft (PO 2026-12-03: "Alleen de vier nieuwe", "Ja, Arabisch in Google"); een andere lijst is een eigen besluit
-    assert ix.talen_uit((WORTEL / "site" / "wrangler.jsonc").read_text(encoding="utf-8")) == ("hi", "ru", "tr", "ja", "ar")
+    assert ix.talen_uit((WORTEL / "site" / "wrangler.jsonc").read_text(encoding="utf-8")) == ("hi", "ru", "tr", "ja", "ar", "nl")
     _, nieuwe, _ = twee
     c = ix._open(nieuwe)
     smal, breed, alles = ix._vindbaar(c, 2), ix._vindbaar(c, 2, ("nl",)), ix._vindbaar(c, 3)

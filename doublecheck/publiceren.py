@@ -501,9 +501,66 @@ def begrippen(teksten: list[str], df: Counter, n: int, uit: set[str], maximum: i
     return [vorm[k].most_common(1)[0][0] for k in gekozen[:maximum]]
 
 
-def _begrippen_erin(pub: sqlite3.Connection, dossiers: list[dict]) -> int:
-    """Rekent de begrippen van elk dossier in de uitgave, per taal van de site, uit de bewering in die taal of haar
-    vertaling, tegen het hele archief in dezelfde taal. Zonder model."""
+NAAM_MIN = 3              # een naam in minstens zoveel factchecks van het dossier, en minstens BEGRIP_VERRIJKING keer vaker
+HOOFDNAAM = 0.15          # een naam in zoveel van het dossier staat vooraan
+MAX_NAMEN = 6             # dan in het archief, staat onder Verkennen (#37.22)
+
+
+def lees_begrippen(pad: Path) -> dict[str, dict[str, list[str]]]:
+    """De gekozen begrippen per dossier en taal (`content/dossiers/begrippen.json`)."""
+    uit = json.loads(pad.read_text(encoding="utf-8"))["begrippen"]
+    for s, per in uit.items():
+        for taal, lijst in per.items():
+            if taal not in SITETALEN or not all(isinstance(b, str) and 1 <= len(b) <= 40 and b == " ".join(b.split()) for b in lijst):
+                raise Weigering(f"begrippen van {s} ({taal}): een taal van de site en korte tekst van één regel")
+    return uit
+
+
+def dossiernamen(pub: sqlite3.Connection, sleutel: str, taal: str) -> tuple[list[str], list[str]]:
+    """De personen en organisaties die bij het dossier horen, met hun volledige naam in de taal, de vaakste eerst: de
+    hoofdnamen (in minstens `HOOFDNAAM` van de factchecks) en de rest."""
+    n_dossier, n_alles = (pub.execute(q, a).fetchone()[0] for q, a in (
+        ("SELECT COUNT(*) FROM dossier_item WHERE dossier = ? AND soort = 'factcheck'", (sleutel,)),
+        ("SELECT COUNT(*) FROM pagina", ())))
+    uit: list[tuple[str, float]] = []
+    for naam, hier, overal in pub.execute(
+            f"SELECT n.naam_{taal}, COUNT(*) AS k, n.paginas FROM dossier_item i JOIN pagina_naam p ON p.pagina = i.pagina "
+            "JOIN naam n ON n.nummer = p.naam WHERE i.dossier = ? AND i.soort = 'factcheck' AND n.soort <> 'plaats' "
+            "GROUP BY n.nummer ORDER BY k DESC, n.nummer", (sleutel,)):
+        if hier >= NAAM_MIN and (hier / n_dossier) / (overal / n_alles) >= BEGRIP_VERRIJKING:
+            uit.append((naam, hier / n_dossier))
+    uit = uit[:MAX_NAMEN]
+    return [n for n, a in uit if a >= HOOFDNAAM], [n for n, a in uit if a < HOOFDNAAM]
+
+
+def _vindt(pub: sqlite3.Connection, begrip: str) -> int:
+    """Hoeveel factchecks elk woord van het begrip hebben (hoogstens twee geteld)."""
+    woorden = re.findall(r"[\w'’-]+", begrip)
+    match = " ".join('"' + w.replace('"', '""') + '"' for w in woorden)
+    if not match:
+        return 0
+    tabel = "zoek3" if re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", begrip) else "zoek"
+    try:
+        return pub.execute(f"SELECT COUNT(*) FROM (SELECT 1 FROM {tabel} WHERE {tabel} MATCH ? LIMIT 2)", (match,)).fetchone()[0]
+    except sqlite3.OperationalError:
+        return 0
+
+
+def samengestelde_begrippen(gekozen: list[str], namen: list[str], gerekend: list[str], hoofd: list[str] = ()) -> list[str]:
+    """De begrippen onder Verkennen: de hoofdnamen, wat gekozen is, dan de andere namen (volledig, en niet wat er al staat),
+    en alleen als er niets gekozen is wat de telling vond (#37.22)."""
+    uit: list[str] = []
+    for b in [*hoofd, *gekozen, *namen, *([] if gekozen else gerekend)]:
+        if b and b.casefold() not in {u.casefold() for u in uit}:
+            uit.append(b)
+    return uit[:MAX_BEGRIPPEN + 4]
+
+
+def _begrippen_erin(pub: sqlite3.Connection, dossiers: list[dict],
+                    gekozen: dict[str, dict[str, list[str]]] | None = None) -> int:
+    """De begrippen van elk dossier per taal van de site (SPECS E9.S7 AC9): wat een mens koos en iets vindt, de namen die bij
+    het dossier horen, en zonder keuze wat de telling vindt: de bewering in die taal of haar vertaling, tegen het hele
+    archief in dezelfde taal. Zonder model."""
     sleutels = [r[0] for r in pub.execute("SELECT sleutel FROM dossier")]
     if not sleutels:
         return 0
@@ -512,12 +569,14 @@ def _begrippen_erin(pub: sqlite3.Connection, dossiers: list[dict]) -> int:
     for nr, red in pub.execute("SELECT pagina, redactie FROM check_"):
         redacties.setdefault(nr, set()).add(red)
     rijen = 0
-    for taal in BEGRIPTALEN:
+    for taal in SITETALEN:
         tekst = dict(pub.execute("SELECT nummer, bewering FROM pagina WHERE taal = ?", (taal,)))
         tekst.update(pub.execute("SELECT pagina, tekst FROM vertaling WHERE taal = ?", (taal,)))
         per_dossier = {}
         kandidaten: set[str] = set()
         for s in sleutels:
+            if taal not in BEGRIPTALEN or ((gekozen or {}).get(s) or {}).get(taal):
+                continue          # een taal zonder spaties kan niet geteld worden, en een gekozen lijst gaat voor
             alle = [r[0] for r in pub.execute("SELECT pagina FROM dossier_item WHERE dossier = ? AND soort = 'factcheck'", (s,))]
             paginas = [nr for nr in alle if tekst.get(nr)]
             if len(paginas) < max(BEGRIP_MIN, BEGRIP_DEKKING * len(alle)):
@@ -539,11 +598,16 @@ def _begrippen_erin(pub: sqlite3.Connection, dossiers: list[dict]) -> int:
         for (red, k), a in per_red.items():
             if n_red[red] >= 40 and a / n_red[red] > BEGRIP_STIJL:
                 stijl.setdefault(k, set()).add(red)
-        for s, (teksten, wie) in per_dossier.items():
-            d = per.get(s, {})
-            uit = {w.casefold() for w in _woorden((d.get("naam") or {}).get(taal, ""), taal) if len(w) >= 4}
-            uit |= {w.casefold() for w in ((d.get("voorstel") or {}).get("woorden") or []) if len(w) >= 4}
-            lijst = begrippen(teksten, df, len(tekst), uit, taal=taal, redacties=wie, stijl=stijl)
+        for s in sleutels:
+            d, gerekend = per.get(s, {}), []
+            keuze = [b for b in ((gekozen or {}).get(s) or {}).get(taal, []) if _vindt(pub, b) >= 2]
+            if s in per_dossier:
+                teksten, wie = per_dossier[s]
+                uit = {w.casefold() for w in _woorden((d.get("naam") or {}).get(taal, ""), taal) if len(w) >= 4}
+                uit |= {w.casefold() for w in ((d.get("voorstel") or {}).get("woorden") or []) if len(w) >= 4}
+                gerekend = begrippen(teksten, df, len(tekst), uit, taal=taal, redacties=wie, stijl=stijl)
+            hoofd, namen = dossiernamen(pub, s, taal) if keuze else ([], [])
+            lijst = samengestelde_begrippen(keuze, namen, gerekend, hoofd)
             pub.executemany("INSERT INTO dossier_begrip VALUES (?, ?, ?, ?)", [(s, taal, i, b) for i, b in enumerate(lijst)])
             rijen += len(lijst)
     return rijen
@@ -743,6 +807,7 @@ def bouw(conn: sqlite3.Connection, uit: Path, *, register: dict[str, str] | None
          oordelen: dict[str, str] | None = None, glossen: dict[str, dict] | None = None,
          lijkt_op: dict[str, list[str]] | None = None, waarom: dict | None = None,
          zelfde: dict[str, list[str]] | None = None,
+         gekozen_begrippen: dict[str, dict[str, list[str]]] | None = None,
          naamvormen: dict[str, list[str]] | None = None, hoofdletters: dict[tuple[str, str], dict] | None = None,
          hoofdletters_concept: bool = False, soortwoorden: dict[str, str] | None = None,
          eigen: list[dict] | None = None, zoekvragen: dict[str, dict] | None = None, feed: frozenset[str] | None = None,
@@ -1018,8 +1083,8 @@ def bouw(conn: sqlite3.Connection, uit: Path, *, register: dict[str, str] | None
                 per_taal[taal] = per_taal.get(taal, 0) + 1
     pub.executemany("INSERT INTO samenvatting VALUES (?, ?, ?, ?, ?, ?)", rijen_samen)
     in_dossiers = _dossiers_erin(pub, dossiers or [], concepten, samen, per_thema)
-    in_begrippen = _begrippen_erin(pub, dossiers or [])
     in_namen = _namen_erin(pub, namen, samen, namen_niet, namen_concept, naamvormen)
+    in_begrippen = _begrippen_erin(pub, dossiers or [], gekozen_begrippen)
     in_eigen = _eigen_erin(pub, eigen or [], concepten, datum[:10])
     n_woorden = _woorden_erin(pub)
     getal = controlegetal(pub)
@@ -1296,12 +1361,14 @@ def main() -> None:  # pragma: no cover - CLI
         from doublecheck import opnieuwvertalen
 
         # een taal die opnieuw vertaald is, heeft twee makers: Engels met Haiku, de rest met Sonnet (37.15)
-        extra["vertaalmaker"] |= {t: opnieuwvertalen.MAKER for t in opnieuwvertalen.TALEN if t in extra["vertalingen"]}
+        extra["vertaalmaker"] |= {t: m for t, m in opnieuwvertalen.MAKERS.items()
+                                  if opnieuwvertalen.is_open(t)}
         print("vertalingen voor weergave:", "; ".join(f"{t}: {w}" for t, w in waarom_per_taal.items()))
         from doublecheck import dossiers as ds
 
         # zonder thema's in de uitgave wordt het thema van een dossier niet getoetst en ook niet getoond
         extra["dossiers"] = ds.lees_alle(ds.MAP, extra.get("themas"))
+        extra["gekozen_begrippen"] = lees_begrippen(ds.MAP / "begrippen.json")
         from doublecheck import redactie
 
         from doublecheck import eigenvertaling, redactiebeeld

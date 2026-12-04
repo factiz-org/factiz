@@ -1011,10 +1011,11 @@ checkte en wat eruit kwam.
   als*, met een telling die de site zelf rekent. *(PO 2026-11-11: "als mensen
   een claim aanklikken wil ik ook dat ze de andere variaties van dit bericht
   zien: 'komt ook voor als'".)*
-- AC9: in de zijbalk van een dossier staan onder *Verkennen* de begrippen die in zijn factchecks
-  veel vaker voorkomen dan in het hele archief, elk als zoekvraag naar het archief, in de taal van de
-  site. De site rekent ze uit de uitgave, nooit een model en nooit getypt; geen woord uit de naam van
-  het dossier. *(PO 2026-11-19: "Door begrippen te tonen die in dossier voorkomen in de sidebar kun je
+- AC9 *(gewijzigd 2026-12-04, PO: "dit zijn eigenlijk geen van alle nuttige termen"; PLAN #37.22)*: in de zijbalk van een
+  dossier staan onder *Verkennen* eerst de namen die in minstens 15% van de factchecks staan, dan de begrippen die een mens koos (`content/dossiers/begrippen.json`), alleen wat
+  minstens twee factchecks vindt, en dan de andere personen en organisaties die bij het dossier horen, met hun volledige naam; elk
+  als zoekvraag naar het archief, in de taal van de site. Alleen een dossier zonder keuze krijgt wat de telling vindt: de
+  woorden die er veel vaker voorkomen dan in het hele archief. *(PO 2026-11-19: "Door begrippen te tonen die in dossier voorkomen in de sidebar kun je
   onderwerpen verder verkennen.")*
 - AC10: een dossier heeft per jaar hoogstens 25 beweringen (een instelling, `MAX_PER_JAAR`): die het
   vaakst rondgingen, gemeten aan hoe vaak en door hoeveel redacties ze in het archief gecheckt zijn, één
@@ -1161,6 +1162,9 @@ en me terugbrengt waar ik was.
 - AC8: na een zoekvraag houdt de geschiedenis van het tabblad de vraag vast, nooit het adres. Terug van een factcheck
   geeft dezelfde vraag, dezelfde filters, dezelfde rijen en dezelfde plek. Een pagina die uit een formulier kwam,
   vraagt bij terug of herladen nooit om het formulier opnieuw te sturen.
+- AC10 *(PO 2026-12-04: "Komt het dossier dan ook boven in search?", "Ja, bouw dat"; PLAN #37.21)*: zit minstens 40% van de
+  gevonden factchecks, en minstens twee, in één dossier, dan staat dat dossier bij de ingangen van de uitslag en van de
+  suggesties, na de eerste en nooit twee keer. Niet als maar een deel van de vraag gevonden is.
 - AC9: gemeten op de uitgave vóór en na: de randproef en de zoekproef blijven gelijk of worden beter, met nieuwe
   gevallen voor AC2 tot AC6; de suggesties zijn klaar binnen 100 ms; de zoekvraag wordt nergens bewaard *(E9.S6
   AC3)*.

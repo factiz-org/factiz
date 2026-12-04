@@ -1,0 +1,354 @@
+# Een dossier van het platform (PLAN #33.6, SPECS E9.S7). Een mens schrijft dit bestand; de factchecks die erbij
+# horen staan in factchecks.json en komen daar alleen na goedkeuring. `python -m doublecheck.dossiers` leest en keurt.
+# Gekozen door de PO op 2026-12-03 ("Great Reset en WEF"), na de zoekcijfers; de tekst is een concept van Claude.
+
+soort = "verhaal"
+status = "akkoord"
+akkoord = '2026-12-04, PO: "Akkoord"'
+thema = "politics"
+onderdeel = "policy"
+verwant = ["gates-vaccins-chips"]
+
+[naam]
+nl = "Het verhaal over de Great Reset en het Wereld Economisch Forum"
+en = "The story of the Great Reset and the World Economic Forum"
+de = "Die Erzählung über den Great Reset und das Weltwirtschaftsforum"
+es = "El relato sobre el Gran Reinicio y el Foro Económico Mundial"
+fr = "Le récit sur la grande réinitialisation et le Forum économique mondial"
+pt = "A história do Great Reset e do Fórum Econômico Mundial"
+ru = "История о «Великой перезагрузке» и Всемирном экономическом форуме"
+uk = "Історія про «Великий перезапуск» і Всесвітній економічний форум"
+id = "Kisah Great Reset dan World Economic Forum"
+tr = "Büyük Sıfırlama'nın ve Dünya Ekonomik Forumu'nun hikâyesi"
+zh = "大重置與世界經濟論壇的來龍去脈"
+ja = "グレート・リセットと世界経済フォーラムをめぐる話"
+hi = "ग्रेट रीसेट और वर्ल्ड इकोनॉमिक फोरम की कहानी"
+ar = "قصة إعادة الضبط الكبرى والمنتدى الاقتصادي العالمي"
+fa = "ماجرای «بازنشانی بزرگ» و مجمع جهانی اقتصاد"
+
+[inleiding]
+nl = """
+In juni 2020 begon het Wereld Economisch Forum (WEF) een plan voor herstel na de pandemie en noemde het The Great Reset. Online werd dat een ander verhaal: dat een elite de pandemie gebruikt of verzon om bezit af te schaffen ("You'll own nothing"), de eigen auto te verbieden, mensen te volgen, insecten te laten eten of de wereldbevolking te verkleinen. Vaak gaat het om een verzonnen citaat van oprichter Klaus Schwab, een oude video of een verdraaid rapport. Dit dossier zet de versies die redacties hebben nagetrokken op een tijdlijn. Elke factcheck zegt wat die redactie vond; Factiz voegt geen eigen oordeel toe. In de lijst staan alleen factchecks die we mogen overnemen, dus ze is niet volledig.
+"""
+en = """
+In June 2020 the World Economic Forum (WEF) launched a plan for recovery after the pandemic and called it The Great Reset. Online it became a different story: that an elite is using or invented the pandemic to abolish property ("You'll own nothing"), ban private cars, track people, make them eat insects or reduce the world population. Often it comes down to an invented quote from founder Klaus Schwab, an old video or a twisted report. This dossier puts the versions that newsrooms checked on a timeline. Each fact-check says what that newsroom found; Factiz adds no verdict of its own. The list holds only fact-checks we may republish, so it is not complete.
+"""
+de = """
+Im Juni 2020 startete das Weltwirtschaftsforum (WEF) einen Plan für den Aufschwung nach der Pandemie und nannte ihn The Great Reset. Im Netz wurde daraus eine andere Erzählung: Eine Elite nutze oder erfinde die Pandemie, um Eigentum abzuschaffen ("You'll own nothing"), private Autos zu verbieten, Menschen zu überwachen, sie Insekten essen zu lassen oder die Weltbevölkerung zu verkleinern. Oft geht es um ein erfundenes Zitat des Gründers Klaus Schwab, ein altes Video oder einen verdrehten Bericht. Dieses Dossier ordnet die Fassungen, die Redaktionen geprüft haben, auf einer Zeitleiste. Jeder Faktencheck sagt, was die jeweilige Redaktion herausfand; Factiz fügt kein eigenes Urteil hinzu. Die Liste enthält nur Faktenchecks, die wir übernehmen dürfen, und ist daher nicht vollständig.
+"""
+es = """
+En junio de 2020 el Foro Económico Mundial (FEM) lanzó un plan de recuperación tras la pandemia y lo llamó The Great Reset, el Gran Reinicio. En internet se convirtió en otro relato: que una élite usa o inventó la pandemia para abolir la propiedad («No tendrás nada»), prohibir los coches privados, vigilar a la gente, hacerla comer insectos o reducir la población mundial. A menudo se trata de una cita inventada del fundador Klaus Schwab, un vídeo antiguo o un informe tergiversado. Este dosier ordena en una cronología las versiones que las redacciones han verificado. Cada verificación dice lo que encontró esa redacción; Factiz no añade un veredicto propio. La lista solo contiene verificaciones que podemos reproducir, así que no es completa.
+"""
+fr = """
+En juin 2020, le Forum économique mondial (WEF) a lancé un plan de relance après la pandémie et l’a appelé The Great Reset, la grande réinitialisation. En ligne, c’est devenu un autre récit : une élite utiliserait ou aurait inventé la pandémie pour abolir la propriété (« You’ll own nothing »), interdire les voitures privées, surveiller les gens, leur faire manger des insectes ou réduire la population mondiale. Il s’agit souvent d’une citation inventée du fondateur Klaus Schwab, d’une vieille vidéo ou d’un rapport déformé. Ce dossier place sur une chronologie les versions que des rédactions ont vérifiées. Chaque vérification dit ce que cette rédaction a trouvé ; Factiz n’ajoute aucun verdict. La liste ne contient que les vérifications que nous pouvons reprendre, elle n’est donc pas complète.
+"""
+pt = '''
+Em junho de 2020, o Fórum Econômico Mundial (WEF) lançou um plano de recuperação após a pandemia e o chamou de The Great Reset. Na internet, ele virou outra história: a de que uma elite está usando ou inventou a pandemia para abolir a propriedade ("Você não terá nada"), proibir carros particulares, rastrear pessoas, fazê-las comer insetos ou reduzir a população mundial. Muitas vezes tudo se resume a uma citação inventada do fundador Klaus Schwab, a um vídeo antigo ou a um relatório distorcido. Este dossiê coloca em uma linha do tempo as versões que as agências checaram. Cada checagem diz o que aquela agência encontrou; o Factiz não acrescenta nenhum veredito próprio. A lista contém apenas checagens que podemos republicar, por isso não está completa.'''
+ru = '''
+В июне 2020 года Всемирный экономический форум (ВЭФ) представил план восстановления после пандемии и назвал его «Великая перезагрузка». В интернете эта история превратилась в другую: будто бы некая элита использует пандемию или даже придумала её, чтобы отменить собственность («У вас ничего не будет»), запретить личные автомобили, следить за людьми, заставить их питаться насекомыми или сократить население мира. Часто всё сводится к выдуманной цитате основателя форума Клауса Шваба, старому видео или искажённому докладу. В этом досье версии, которые проверили редакции, расположены на временной шкале. Каждый фактчек говорит о том, что нашла эта редакция; Factiz не добавляет собственного вердикта. В списке только фактчеки, которые нам разрешено republish, поэтому он неполный.'''
+uk = '''
+У червні 2020 року Всесвітній економічний форум (WEF) запропонував план відновлення після пандемії і назвав його «Великий перезапуск». В інтернеті з нього зробили іншу історію: нібито еліта використовує пандемію або сама її вигадала, щоб скасувати право власності («У вас нічого не буде»), заборонити приватні автомобілі, стежити за людьми, змусити їх їсти комах або скоротити населення світу. Часто все зводиться до вигаданої цитати засновника Клауса Шваба, старого відео або перекрученої доповіді. У цьому досьє на часовій шкалі зібрано версії, які перевіряли редакції. Кожен фактчек показує, що знайшла ця редакція; Factiz не додає власного вердикту. У списку лише ті фактчеки, які ми можемо повторно публікувати, тому він неповний.'''
+id = '''
+Pada Juni 2020, World Economic Forum (WEF) meluncurkan rencana pemulihan setelah pandemi dan menamainya The Great Reset. Di internet, rencana itu berubah menjadi cerita lain: bahwa sebuah elite memakai atau mengarang pandemi untuk menghapus hak milik ("You'll own nothing"), melarang mobil pribadi, melacak orang, memaksa mereka makan serangga, atau mengurangi populasi dunia. Sering kali semuanya bermuara pada kutipan karangan dari pendiri Klaus Schwab, video lama, atau laporan yang diputarbalikkan. Dosir ini menempatkan versi-versi yang diperiksa oleh redaksi dalam satu lini masa. Setiap cek fakta menyatakan apa yang ditemukan redaksi tersebut; Factiz tidak menambahkan kesimpulan sendiri. Daftar ini hanya memuat cek fakta yang boleh kami terbitkan ulang, jadi tidak lengkap.'''
+tr = '''
+Haziran 2020'de Dünya Ekonomik Forumu (WEF), pandemi sonrası toparlanma için bir plan başlattı ve adını Büyük Sıfırlama koydu. İnternette ise başka bir hikâyeye dönüştü: Bir elit kesimin pandemiyi kullandığı ya da uydurduğu, mülkiyeti kaldırmak ("Hiçbir şeye sahip olmayacaksın"), özel araçları yasaklamak, insanları izlemek, onlara böcek yedirmek veya dünya nüfusunu azaltmak istediği söyleniyor. Çoğu zaman bu, kurucu Klaus Schwab'a atfedilen uydurma bir sözden, eski bir videodan veya çarpıtılmış bir rapordan ibaret. Bu dosya, doğrulama kuruluşlarının incelediği versiyonları bir zaman çizelgesinde topluyor. Her doğrulama, o doğrulama kuruluşunun ne bulduğunu söyler; Factiz kendi kararını eklemez. Liste yalnızca yeniden yayımlama iznimiz olan doğrulamaları içerir, bu yüzden eksiksiz değildir.'''
+zh = '''
+2020 年 6 月,世界經濟論壇(WEF)提出一項疫後復甦計畫,名為「大重置」(The Great Reset)。在網路上,它卻變成了另一種說法:有一群菁英利用或編造了這場疫情,要廢除財產(「你將一無所有」)、禁止私家車、追蹤人民、逼人吃昆蟲,或減少世界人口。這些說法往往來自捏造的創辦人克勞斯·施瓦布(Klaus Schwab)語錄、舊影片,或被扭曲的報告。這個專題把各查核機構查核過的各種版本放在時間軸上。每篇查核報告都說明該查核機構的發現,Factiz 不另外加上自己的查核結果。清單只收錄我們可以轉載的查核報告,所以並不完整。'''
+ja = '''
+2020年6月、世界経済フォーラム(WEF)はパンデミック後の回復に向けた計画を発表し、「グレート・リセット」と名付けました。ところがネット上では別の話になりました。エリートがパンデミックを利用した、あるいは作り出して、財産を廃止し(「あなたは何も所有しなくなる」)、自家用車を禁止し、人々を追跡し、昆虫を食べさせ、世界の人口を減らそうとしている、という話です。多くの場合、創設者クラウス・シュワブの発言とされる作り話、古い動画、ゆがめられた報告書が元になっています。この特集では、ファクトチェック機関が検証した各種の説を年表にまとめました。それぞれのファクトチェック記事には、そのファクトチェック機関が確認した内容が書かれています。Factizが独自に判定を加えることはありません。一覧に載せているのは、転載が認められているファクトチェック記事だけなので、すべてを網羅しているわけではありません。'''
+hi = '''
+जून 2020 में वर्ल्ड इकोनॉमिक फोरम (WEF) ने महामारी के बाद की रिकवरी के लिए एक योजना शुरू की और उसे द ग्रेट रीसेट नाम दिया। ऑनलाइन यह एक अलग कहानी बन गई: कि कोई एलीट वर्ग महामारी का इस्तेमाल कर रहा है या उसे गढ़ा है, ताकि संपत्ति खत्म की जा सके ("You'll own nothing"), निजी कारों पर रोक लगाई जा सके, लोगों पर नज़र रखी जा सके, उन्हें कीड़े खिलाए जा सकें या दुनिया की आबादी घटाई जा सके। अक्सर इसके पीछे संस्थापक क्लाउस श्वाब का गढ़ा हुआ कोई उद्धरण, कोई पुराना वीडियो या तोड़ी-मरोड़ी गई कोई रिपोर्ट होती है। इस डोज़ियर में उन संस्करणों को टाइमलाइन पर रखा गया है, जिन्हें न्यूज़रूम ने जांचा। हर फैक्ट चेक बताता है कि उस न्यूज़रूम ने क्या पाया; Factiz अपना कोई निष्कर्ष नहीं जोड़ता। इस सूची में सिर्फ वे फैक्ट चेक हैं जिन्हें हम दोबारा प्रकाशित कर सकते हैं, इसलिए यह पूरी नहीं है।'''
+ar = '''
+في يونيو 2020 أطلق المنتدى الاقتصادي العالمي (WEF) خطة للتعافي بعد الجائحة وسماها «إعادة الضبط الكبرى». وعلى الإنترنت تحولت إلى قصة أخرى: أن نخبة تستغل الجائحة أو اختلقتها لإلغاء الملكية («لن تملك شيئًا») وحظر السيارات الخاصة وتتبع الناس وإجبارهم على أكل الحشرات أو تقليص سكان العالم. وغالبًا يعود الأمر إلى اقتباس مختلق منسوب إلى المؤسس كلاوس شواب، أو فيديو قديم، أو تقرير جرى تحريف معناه. يضع هذا الملف على خط زمني النسخ التي دققتها منصات. يبيّن كل تدقيق ما توصلت إليه تلك المنصة، ولا تضيف Factiz أي حكم من عندها. تضم القائمة فقط التدقيقات التي يجوز لنا إعادة نشرها، ولذلك فهي غير كاملة.'''
+fa = '''
+در ژوئن ۲۰۲۰ مجمع جهانی اقتصاد (WEF) طرحی برای بازسازی پس از همه‌گیری ارائه کرد و آن را «بازنشانی بزرگ» نامید. در فضای آنلاین، این ماجرا شکلی دیگر پیدا کرد: اینکه یک نخبگان از همه‌گیری استفاده می‌کنند یا آن را ساخته‌اند تا مالکیت را لغو کنند («مالک هیچ چیز نخواهید بود»)، خودروهای شخصی را ممنوع کنند، مردم را ردیابی کنند، آنها را به خوردن حشرات وادار کنند یا جمعیت جهان را کاهش دهند. اغلب ماجرا به نقل‌قولی ساختگی از بنیان‌گذار مجمع، کلاوس شواب، یک ویدیوی قدیمی یا گزارشی تحریف‌شده برمی‌گردد. این پرونده نسخه‌هایی را که رسانه‌های راستی‌آزمایی بررسی کرده‌اند روی یک خط زمانی می‌گذارد. هر راستی‌آزمایی می‌گوید آن رسانه راستی‌آزمایی به چه نتیجه‌ای رسیده است؛ Factiz نتیجه‌گیری خودش را اضافه نمی‌کند. این فهرست فقط شامل راستی‌آزمایی‌هایی است که اجازه بازنشر آنها را داریم، بنابراین کامل نیست.'''
+
+[nagelezen]
+nl = false
+en = false
+de = false
+es = false
+fr = false
+pt = false
+ru = false
+uk = false
+id = false
+tr = false
+zh = false
+ja = false
+hi = false
+ar = false
+fa = false
+
+# De items op de tijdlijn die geen factcheck zijn. Elk is op 2026-12-03 bij de bron gelezen (door een helper van Claude, met een
+# citaat), nagelopen door Claude; de titels zijn van Claude, niet nagelezen. De pagina's van het WEF zelf waren niet te openen.
+
+[[item]]
+soort = "besluit"
+datum = "2015-09-25"
+bron = "UN News"
+url = "https://news.un.org/en/story/2015/09/509732"
+[item.titel]
+nl = "De Algemene Vergadering van de VN, met 193 leden, neemt Agenda 2030 voor duurzame ontwikkeling aan, met nieuwe werelddoelen"
+en = "The 193-member UN General Assembly adopts the 2030 Agenda for Sustainable Development, with a set of new Global Goals"
+de = "Die UN-Generalversammlung mit 193 Mitgliedern verabschiedet die Agenda 2030 für nachhaltige Entwicklung mit neuen globalen Zielen"
+es = "La Asamblea General de la ONU, de 193 miembros, aprueba la Agenda 2030 para el Desarrollo Sostenible, con nuevos objetivos mundiales"
+fr = "L’Assemblée générale de l’ONU, forte de 193 membres, adopte le Programme de développement durable à l’horizon 2030, avec de nouveaux objectifs mondiaux"
+pt = "A Assembleia Geral da ONU, com 193 membros, adota a Agenda 2030 para o Desenvolvimento Sustentável, com um conjunto de novos Objetivos Globais"
+ru = "Генеральная Ассамблея ООН из 193 стран-членов принимает Повестку дня в области устойчивого развития на период до 2030 года с набором новых Целей в области устойчивого развития"
+uk = "Генеральна Асамблея ООН, до якої входять 193 держави, ухвалює Порядок денний сталого розвитку до 2030 року з новим набором Глобальних цілей"
+id = "Majelis Umum PBB yang beranggotakan 193 negara mengadopsi Agenda 2030 untuk Pembangunan Berkelanjutan, dengan serangkaian Tujuan Global yang baru"
+tr = "193 üyeli BM Genel Kurulu, yeni Küresel Hedefler içeren 2030 Sürdürülebilir Kalkınma Gündemi'ni kabul eder"
+zh = "聯合國 193 個會員國的大會通過《2030 永續發展議程》,並訂出一套新的全球目標"
+ja = "193の加盟国からなる国連総会が、新しい「グローバル目標」を含む「持続可能な開発のための2030アジェンダ」を採択する"
+hi = "193 सदस्यों वाली संयुक्त राष्ट्र महासभा सतत विकास के लिए 2030 एजेंडा अपनाती है, जिसमें नए वैश्विक लक्ष्यों का एक समूह है"
+ar = "تعتمد الجمعية العامة للأمم المتحدة المؤلفة من 193 عضوًا خطة التنمية المستدامة 2030 مع مجموعة من الأهداف العالمية الجديدة"
+fa = "مجمع عمومی ۱۹۳ عضوی سازمان ملل، دستور کار ۲۰۳۰ برای توسعه پایدار را همراه با مجموعه‌ای از اهداف جهانی جدید تصویب می‌کند"
+
+[[item]]
+soort = "pers"
+datum = "2017-01-11"
+bron = "European Digital Rights (EDRi)"
+url = "https://edri.org/our-work/enditorial-happiness-owning-nothing-no-privacy/"
+[item.titel]
+nl = "EDRi schrijft dat Ida Auken in 2016 op de site van het WEF een denkbeeldig 2030 zonder bezit beschreef, en daar later bij zette dat het geen utopie of droom was"
+en = "EDRi writes that Ida Auken described a hypothetical 2030 without ownership on the WEF site in 2016, and later added that it was not a utopia or dream"
+de = "EDRi schreibt, Ida Auken habe 2016 auf der WEF-Website ein gedachtes 2030 ohne Besitz beschrieben und später ergänzt, es sei weder Utopie noch Traum"
+es = "EDRi escribe que Ida Auken describió en 2016 en la web del WEF un 2030 hipotético sin propiedad y añadió después que no era una utopía ni un sueño"
+fr = "EDRi écrit qu’Ida Auken a décrit en 2016, sur le site du WEF, un 2030 hypothétique sans propriété, puis précisé que ce n’était ni une utopie ni un rêve"
+pt = "A EDRi escreve que Ida Auken descreveu, em 2016, no site do WEF, um 2030 hipotético sem propriedade, e depois acrescentou que não era uma utopia nem um sonho"
+ru = "EDRi пишет, что Ида Аукен в 2016 году описала на сайте ВЭФ гипотетический 2030 год без собственности, а позже добавила, что это не утопия и не мечта"
+uk = "EDRi пише, що у 2016 році Іда Аукен описала на сайті WEF гіпотетичний 2030 рік без власності, а згодом додала, що це не утопія і не мрія"
+id = "EDRi menulis bahwa Ida Auken pada 2016 menggambarkan tahun 2030 hipotetis tanpa hak milik di situs WEF, dan kemudian menambahkan bahwa itu bukan utopia atau impian"
+tr = "EDRi, Ida Auken'in 2016'da WEF sitesinde mülkiyetin olmadığı varsayımsal bir 2030'u anlattığını, daha sonra bunun bir ütopya ya da hayal olmadığını eklediğini yazar"
+zh = "EDRi 指出,伊達·奧肯(Ida Auken)2016 年在 WEF 網站上描寫了一個沒有所有權的假想 2030 年,後來她又補充說,那不是烏托邦或夢想"
+ja = "EDRiによると、イダ・アウケンは2016年にWEFのサイトで、所有のない2030年という仮定の世界を描き、後から、それはユートピアでも夢でもないと付け加えた"
+hi = "EDRi लिखता है कि इडा औकेन ने 2016 में WEF की साइट पर संपत्ति के बिना एक काल्पनिक 2030 का वर्णन किया था, और बाद में जोड़ा कि यह कोई आदर्श दुनिया या सपना नहीं था"
+ar = "تكتب EDRi أن إيدا أوكن وصفت في عام 2016 على موقع المنتدى الاقتصادي العالمي عام 2030 افتراضيًا بلا ملكية، ثم أضافت لاحقًا أن ذلك ليس مدينة فاضلة ولا حلمًا"
+fa = "EDRi می‌نویسد که ایدا آوکن در سال ۲۰۱۶ در سایت مجمع جهانی اقتصاد سال ۲۰۳۰ فرضی بدون مالکیت را توصیف کرده و بعدها افزوده است که این یک آرمان‌شهر یا رویا نبوده است"
+
+[[item]]
+soort = "besluit"
+datum = "2020-06-03"
+bron = "Clarence House"
+url = "https://www.royal.uk/clarencehouse/thegreatreset"
+[item.titel]
+nl = "Clarence House kondigt aan dat prins Charles met het WEF een wereldwijd initiatief begint, The Great Reset"
+en = "Clarence House announces that Prince Charles, with the WEF, launches a global initiative, The Great Reset"
+de = "Clarence House teilt mit, dass Prinz Charles mit dem WEF eine globale Initiative startet, The Great Reset"
+es = "Clarence House anuncia que el príncipe Carlos lanza con el WEF una iniciativa mundial, The Great Reset"
+fr = "Clarence House annonce que le prince Charles lance avec le WEF une initiative mondiale, The Great Reset"
+pt = "A Clarence House anuncia que o príncipe Charles, com o WEF, lança uma iniciativa global, The Great Reset"
+ru = "Clarence House объявляет, что принц Чарльз вместе с ВЭФ запускает глобальную инициативу «Великая перезагрузка»"
+uk = "Clarence House оголошує, що принц Чарльз разом із WEF запускає глобальну ініціативу «Великий перезапуск»"
+id = "Clarence House mengumumkan bahwa Pangeran Charles bersama WEF meluncurkan inisiatif global, The Great Reset"
+tr = "Clarence House, Prens Charles'ın WEF ile birlikte Büyük Sıfırlama adlı küresel bir girişim başlattığını duyurur"
+zh = "克拉倫斯府宣布,查爾斯王子與 WEF 共同發起一項全球倡議,名為「大重置」"
+ja = "クラレンス・ハウスが、チャールズ皇太子がWEFとともに世界的な取り組み「グレート・リセット」を始めると発表する"
+hi = "क्लेरेंस हाउस घोषणा करता है कि प्रिंस चार्ल्स, WEF के साथ मिलकर, एक वैश्विक पहल द ग्रेट रीसेट शुरू कर रहे हैं"
+ar = "تعلن كلارنس هاوس أن الأمير تشارلز يطلق مع المنتدى الاقتصادي العالمي مبادرة عالمية باسم «إعادة الضبط الكبرى»"
+fa = "کلارنس هاوس اعلام می‌کند که شاهزاده چارلز همراه با مجمع جهانی اقتصاد ابتکاری جهانی به نام «بازنشانی بزرگ» را راه‌اندازی می‌کند"
+
+[[item]]
+soort = "pers"
+datum = "2020-11-26"
+bron = "Global News"
+url = "https://globalnews.ca/news/7473149/the-great-reset-conspiracy-theory-tory-twitter/"
+[item.titel]
+nl = "Global News meldt dat het Canadese Kamerlid Pierre Poilievre een petitie tegen een 'reset' door elites plaatste en ontkende dat die op complottheorieën inspeelt"
+en = "Global News reports that Canadian MP Pierre Poilievre posted a petition against a 'reset' by elites and denied that it appeals to conspiracy theories"
+de = "Global News berichtet, der kanadische Abgeordnete Pierre Poilievre habe eine Petition gegen einen 'Reset' durch Eliten gestartet und bestritten, Verschwörungstheorien zu bedienen"
+es = "Global News informa de que el diputado canadiense Pierre Poilievre publicó una petición contra un 'reinicio' de las élites y negó apelar a teorías conspirativas"
+fr = "Global News rapporte que le député canadien Pierre Poilievre a lancé une pétition contre un 'reset' des élites et nié faire appel aux théories du complot"
+pt = "A Global News informa que o deputado canadense Pierre Poilievre publicou uma petição contra um \"reset\" feito por elites e negou que ela apele a teorias da conspiração"
+ru = "Global News сообщает, что канадский депутат Пьер Польевр опубликовал петицию против «перезагрузки» со стороны элит и отверг утверждения, что она опирается на теории заговора"
+uk = "Global News повідомляє, що канадський депутат П'єр Польєвр опублікував петицію проти «перезапуску» з боку еліт і заперечив, що вона апелює до теорій змови"
+id = "Global News melaporkan bahwa anggota parlemen Kanada Pierre Poilievre mengunggah petisi menentang 'reset' oleh kaum elite dan membantah bahwa petisi itu menarik minat penganut teori konspirasi"
+tr = "Global News, Kanadalı milletvekili Pierre Poilievre'nin elitlerin yapacağı bir 'sıfırlama'ya karşı bir dilekçe paylaştığını ve bunun komplo teorilerine seslenmediğini söylediğini bildirir"
+zh = "Global News 報導,加拿大國會議員皮耶·波利耶維爾(Pierre Poilievre)發布了一份反對菁英「重置」的連署,並否認這是在迎合陰謀論"
+ja = "Global Newsによると、カナダのピエール・ポワリエーブル下院議員が、エリートによる「リセット」に反対する請願を投稿し、陰謀論に訴えるものではないと否定した"
+hi = "ग्लोबल न्यूज़ के अनुसार कनाडा के सांसद पियरे पोलिएव ने एलीट वर्ग के 'रीसेट' के खिलाफ एक याचिका पोस्ट की और इस बात से इनकार किया कि यह साजिश के सिद्धांतों की अपील करती है"
+ar = "تنقل Global News أن النائب الكندي بيار بوالييفر نشر عريضة ضد «إعادة ضبط» تقوم بها النخب، ونفى أنها تستند إلى نظريات المؤامرة"
+fa = "Global News گزارش می‌دهد که پیر پوالیِور، نماینده پارلمان کانادا، طوماری علیه «بازنشانی» از سوی نخبگان منتشر کرده و رد کرده است که این کار به نظریه‌های توطئه متوسل می‌شود"
+
+[[item]]
+soort = "onderzoek"
+datum = "2021-03-29"
+bron = "Institute for Strategic Dialogue, via Vision of Humanity"
+url = "https://www.visionofhumanity.org/the-spread-of-the-great-reset-conspiracy-in-the-netherlands/"
+[item.titel]
+nl = "ISD telt 1.983 berichten over de Great Reset op Nederlandstalige pagina's en openbare groepen van Facebook, van juni 2020 tot en met 2 februari 2021, met een sterke stijging in januari 2021"
+en = "ISD counts 1,983 posts about the Great Reset on Dutch-language Facebook pages and groups from June 2020 to 2 February 2021"
+de = "Das ISD zählt 1.983 Beiträge über den Great Reset auf niederländischsprachigen Facebook-Seiten und in Gruppen, von Juni 2020 bis 2. Februar 2021, mit einem Anstieg im Januar 2021"
+es = "El ISD cuenta 1.983 publicaciones sobre el Gran Reinicio en páginas y grupos públicos de Facebook en neerlandés, de junio de 2020 al 2 de febrero de 2021, con una fuerte subida en enero de 2021"
+fr = "L’ISD compte 1 983 publications sur la grande réinitialisation sur des pages et groupes publics Facebook en néerlandais, de juin 2020 au 2 février 2021, avec une forte hausse en janvier 2021"
+pt = "O ISD contabiliza 1.983 publicações sobre o Great Reset em páginas e grupos de Facebook em holandês, de junho de 2020 a 2 de fevereiro de 2021"
+ru = "ISD насчитал 1983 публикации о «Великой перезагрузке» на нидерландскоязычных страницах и в группах Facebook с июня 2020 года по 2 февраля 2021 года"
+uk = "ISD нараховує 1983 дописи про «Великий перезапуск» на нідерландомовних сторінках і в групах Facebook з червня 2020 року до 2 лютого 2021 року"
+id = "ISD menghitung 1.983 unggahan tentang Great Reset di halaman dan grup Facebook berbahasa Belanda dari Juni 2020 hingga 2 Februari 2021"
+tr = "ISD, Haziran 2020 ile 2 Şubat 2021 arasında Felemenkçe Facebook sayfalarında ve gruplarında Büyük Sıfırlama hakkında 1.983 paylaşım sayar"
+zh = "ISD 統計,2020 年 6 月至 2021 年 2 月 2 日,荷語 Facebook 專頁和社團中有 1,983 則關於大重置的貼文"
+ja = "ISDは、2020年6月から2021年2月2日までに、オランダ語のFacebookページとグループで、グレート・リセットに関する投稿を1,983件数えた"
+hi = "ISD जून 2020 से 2 फरवरी 2021 तक डच भाषा के फेसबुक पेजों और ग्रुपों में ग्रेट रीसेट के बारे में 1,983 पोस्ट गिनता है"
+ar = "تحصي ISD وجود 1983 منشورًا عن إعادة الضبط الكبرى في صفحات ومجموعات فيسبوك الناطقة بالهولندية من يونيو 2020 إلى 2 فبراير 2021"
+fa = "ISD از ژوئن ۲۰۲۰ تا ۲ فوریه ۲۰۲۱ تعداد ۱۹۸۳ پست درباره «بازنشانی بزرگ» را در صفحه‌ها و گروه‌های فیسبوک هلندی‌زبان می‌شمارد"
+
+[[item]]
+soort = "onderzoek"
+datum = "2022-05-19"
+bron = "Institute for Strategic Dialogue"
+url = "https://www.isdglobal.org/digital-dispatch/the-great-reset-conspiracy-in-australia/"
+[item.titel]
+nl = "ISD beschrijft hoe het verhaal over de Great Reset in de Australische politiek kwam; een motie van senator Pauline Hanson werd met 2 tegen 37 verworpen"
+en = "ISD describes how the Great Reset narrative entered Australian politics; a motion by senator Pauline Hanson lost 2 to 37"
+de = "Das ISD beschreibt, wie die Erzählung vom Great Reset in die australische Politik kam; ein Antrag der Senatorin Pauline Hanson wurde mit 2 zu 37 abgelehnt"
+es = "El ISD describe cómo el relato del Gran Reinicio llegó a la política australiana; una moción de la senadora Pauline Hanson fue rechazada por 2 a 37"
+fr = "L’ISD décrit comment le récit de la grande réinitialisation est entré dans la politique australienne ; une motion de la sénatrice Pauline Hanson a été rejetée par 37 voix contre 2"
+pt = "O ISD descreve como a narrativa do Great Reset entrou na política australiana; uma moção da senadora Pauline Hanson perdeu por 2 a 37"
+ru = "ISD описывает, как рассказ о «Великой перезагрузке» попал в политику Австралии; предложение сенатора Полин Хэнсон провалилось со счётом 2 против 37"
+uk = "ISD описує, як розповідь про «Великий перезапуск» потрапила в австралійську політику; пропозиція сенаторки Полін Генсон не пройшла: 2 голоси проти 37"
+id = "ISD menjelaskan bagaimana narasi Great Reset masuk ke politik Australia; mosi senator Pauline Hanson kalah 2 banding 37"
+tr = "ISD, Büyük Sıfırlama anlatısının Avustralya siyasetine nasıl girdiğini anlatır; Senatör Pauline Hanson'ın önergesi 2'ye karşı 37 oyla reddedildi"
+zh = "ISD 說明大重置的敘事如何進入澳洲政壇;參議員寶琳·漢森(Pauline Hanson)提出的動議以 2 比 37 遭否決"
+ja = "ISDは、グレート・リセットの物語がオーストラリアの政治にどう入り込んだかを説明している。ポーリン・ハンソン上院議員の動議は2対37で否決された"
+hi = "ISD बताता है कि ग्रेट रीसेट की कहानी ऑस्ट्रेलिया की राजनीति में कैसे पहुंची; सीनेटर पॉलीन हैनसन का एक प्रस्ताव 2 के मुकाबले 37 वोट से गिर गया"
+ar = "تصف ISD كيف دخلت رواية إعادة الضبط الكبرى السياسة الأسترالية؛ وقد خسر اقتراح قدمته السيناتورة بولين هانسون بنتيجة 2 مقابل 37"
+fa = "ISD توضیح می‌دهد که روایت «بازنشانی بزرگ» چگونه وارد سیاست استرالیا شد؛ پیشنهاد سناتور پائولین هانسون با ۲ رأی موافق در برابر ۳۷ رأی مخالف رد شد"
+
+[[item]]
+soort = "pers"
+datum = "2023-01-16"
+bron = "Associated Press, via CBS News"
+url = "https://www.cbsnews.com/news/davos-2023-conspiracy-theories-thrive-online/"
+[item.titel]
+nl = "AP meldt dat de Great Reset op steeds gewonere plekken online en in conservatieve talkshows staat voor wat sceptici een herinrichting van de samenleving noemen die rechten afneemt"
+en = "AP reports that online and on conservative talk shows, the Great Reset stands for what skeptics call a reorganization of society that takes away rights"
+de = "AP berichtet, der Great Reset stehe an immer gewöhnlicheren Orten im Netz und in konservativen Talkshows für das, was Skeptiker einen Umbau der Gesellschaft nennen, der Rechte nimmt"
+es = "AP informa de que, en espacios cada vez más habituales de internet, el Gran Reinicio designa lo que los escépticos llaman una reorganización de la sociedad que quita derechos"
+fr = "AP rapporte que, en ligne et dans des talk-shows conservateurs, la grande réinitialisation désigne ce que des sceptiques appellent une réorganisation qui supprime des droits"
+pt = "A AP informa que, na internet e em programas de debate conservadores, o Great Reset representa o que os céticos chamam de reorganização da sociedade que tira direitos"
+ru = "AP сообщает, что в интернете и на консервативных ток-шоу «Великая перезагрузка» означает то, что скептики называют перестройкой общества с лишением прав"
+uk = "AP повідомляє, що в інтернеті та на консервативних ток-шоу «Великий перезапуск» означає те, що скептики називають перебудовою суспільства, яка відбирає права"
+id = "AP melaporkan bahwa di internet dan acara bincang-bincang konservatif, Great Reset dianggap sebagai apa yang disebut kaum skeptis penataan ulang masyarakat yang merenggut hak-hak"
+tr = "AP, internette ve muhafazakâr tartışma programlarında Büyük Sıfırlama'nın, şüphecilerin hakları ellerinden alan bir toplumsal yeniden düzenleme olarak adlandırdığı şeyi ifade ettiğini bildirir"
+zh = "美聯社報導,在網路上和保守派談話節目中,大重置代表懷疑者所說的一種會奪走權利的社會重組"
+ja = "APによると、ネット上や保守系のトーク番組では、グレート・リセットは、懐疑派が権利を奪う社会の再編と呼ぶものを意味している"
+hi = "AP के अनुसार ऑनलाइन और रूढ़िवादी टॉक शो में ग्रेट रीसेट उस चीज़ का नाम बन गया है जिसे संशयवादी समाज का ऐसा पुनर्गठन कहते हैं जो अधिकार छीन लेता है"
+ar = "تنقل AP أن إعادة الضبط الكبرى تعني على الإنترنت وفي البرامج الحوارية المحافظة ما يسميه المشككون إعادة تنظيم للمجتمع تسلب الحقوق"
+fa = "AP گزارش می‌دهد که در فضای آنلاین و در برنامه‌های گفت‌وگوی محافظه‌کار، «بازنشانی بزرگ» نماد چیزی است که منتقدان آن را بازسازماندهی جامعه می‌نامند که حقوق مردم را می‌گیرد"
+
+[[item]]
+soort = "onderzoek"
+datum = "2023-03-13"
+bron = "International Journal of Communication"
+url = "https://ijoc.org/index.php/ijoc/article/view/20128"
+[item.titel]
+nl = "Christensen en Au concluderen in een wetenschappelijk artikel dat verhalen over de Great Reset oude complotpatronen gebruiken en ook een nieuwer vertoog tegen instellingen"
+en = "Christensen and Au conclude that Great Reset narratives use traditional conspiracy tropes and a newer anti-institutional discourse"
+de = "Christensen und Au kommen in einem Fachartikel zu dem Schluss, dass Erzählungen über den Great Reset alte Muster und einen neueren Diskurs gegen Institutionen nutzen"
+es = "Christensen y Au concluyen en un artículo académico que los relatos del Gran Reinicio usan tópicos conspirativos y un discurso más nuevo contra las instituciones"
+fr = "Christensen et Au concluent dans un article scientifique que ces récits reprennent des motifs complotistes anciens et un discours plus récent contre les institutions"
+pt = "Christensen e Au concluem que as narrativas sobre o Great Reset usam velhos clichês de conspiração e um discurso antiinstitucional mais recente"
+ru = "Кристенсен и Ау приходят к выводу, что рассказы о «Великой перезагрузке» используют традиционные приёмы теорий заговора и новый антиинституциональный дискурс"
+uk = "Крістенсен і Ау доходять висновку, що розповіді про «Великий перезапуск» використовують традиційні тропи теорій змови та новіший антиінституційний дискурс"
+id = "Christensen dan Au menyimpulkan bahwa narasi Great Reset memakai kiasan konspirasi tradisional dan wacana antilembaga yang lebih baru"
+tr = "Christensen ve Au, Büyük Sıfırlama anlatılarının geleneksel komplo kalıplarını ve daha yeni bir kurum karşıtı söylemi kullandığı sonucuna varır"
+zh = "Christensen 和 Au 的結論是,大重置的敘事使用了傳統的陰謀論套路,以及較新的反體制論述"
+ja = "クリステンセンとアウは、グレート・リセットの物語には、従来の陰謀論の型と、より新しい反制度的な言説が使われていると結論づける"
+hi = "क्रिस्टेंसन और ऑ इस निष्कर्ष पर पहुंचते हैं कि ग्रेट रीसेट की कहानियां साजिश के पारंपरिक तरीकों और संस्थाओं के खिलाफ एक नए विमर्श का इस्तेमाल करती हैं"
+ar = "يستنتج كريستنسن وآو أن روايات إعادة الضبط الكبرى تستخدم أنماط المؤامرة التقليدية وخطابًا أحدث معاديًا للمؤسسات"
+fa = "کریستنسن و آئو نتیجه می‌گیرند که روایت‌های «بازنشانی بزرگ» از کلیشه‌های سنتی توطئه و گفتمانی تازه‌تر علیه نهادها استفاده می‌کنند"
+
+[[item]]
+soort = "rapport"
+datum = "2023-05-25"
+bron = "AIVD"
+url = "https://zoek.officielebekendmakingen.nl/blg-1093400.pdf"
+[item.titel]
+nl = "De AIVD noemt de Great Reset een WEF-voorstel voor een eerlijkere wereldeconomie, en beschrijft hoe het in het verhaal over een kwaadaardige elite wordt gezien als een groot geheim plan"
+en = "The Dutch intelligence service AIVD calls the Great Reset a WEF proposal, which the narrative of an evil elite sees as a big secret plan"
+de = "Der niederländische Geheimdienst AIVD nennt den Great Reset einen WEF-Vorschlag und beschreibt, wie die Erzählung von einer bösartigen Elite darin einen großen Geheimplan sieht"
+es = "El servicio de inteligencia neerlandés AIVD llama al Gran Reinicio una propuesta del WEF, que el relato de una élite malvada ve como un gran plan secreto"
+fr = "Le renseignement néerlandais AIVD décrit la grande réinitialisation comme une proposition du WEF, vue comme un grand plan secret dans le récit d’une élite malveillante"
+pt = "O serviço de inteligência holandês AIVD chama o Great Reset de proposta do WEF, que a narrativa de uma elite malvada vê como um grande plano secreto"
+ru = "Нидерландская спецслужба AIVD называет «Великую перезагрузку» предложением ВЭФ, в котором рассказ о злой элите видит большой тайный план"
+uk = "Нідерландська розвідувальна служба AIVD називає «Великий перезапуск» пропозицією WEF, яку розповідь про злу еліту подає як великий таємний план"
+id = "Dinas intelijen Belanda AIVD menyebut Great Reset sebagai usulan WEF, yang oleh narasi elite jahat dipandang sebagai rencana rahasia besar"
+tr = "Hollanda istihbarat servisi AIVD, Büyük Sıfırlama'yı bir WEF önerisi olarak tanımlar; kötü bir elit anlatısı ise bunu büyük bir gizli plan olarak görür"
+zh = "荷蘭情報機關 AIVD 稱大重置是 WEF 的一項提案,邪惡菁英的敘事則把它看成一個重大的秘密計畫"
+ja = "オランダの情報機関AIVDは、グレート・リセットはWEFの提案であり、悪いエリートという物語はそれを大きな秘密計画と見なしていると述べる"
+hi = "डच खुफिया सेवा AIVD ग्रेट रीसेट को WEF का एक प्रस्ताव बताती है, जिसे बुरे एलीट वर्ग की कहानी एक बड़ी गुप्त योजना के रूप में देखती है"
+ar = "يصف جهاز الاستخبارات الهولندي AIVD إعادة الضبط الكبرى بأنها اقتراح من المنتدى الاقتصادي العالمي، ترى فيه رواية النخبة الشريرة خطة سرية كبرى"
+fa = "سازمان اطلاعات هلند (AIVD) «بازنشانی بزرگ» را پیشنهادی از سوی مجمع جهانی اقتصاد می‌نامد که روایت نخبگان شرور آن را یک نقشه مخفی بزرگ می‌بیند"
+
+[[item]]
+soort = "pers"
+datum = "2025-04-23"
+bron = "AFP, via Arab News"
+url = "https://www.arabnews.com/node/2598106"
+[item.titel]
+nl = "AFP meldt dat Klaus Schwab met onmiddellijke ingang uit het bestuur van het WEF is gestapt en dat er een onafhankelijk onderzoek komt naar beschuldigingen, die Schwab ontkent"
+en = "AFP reports that Klaus Schwab stepped down from the WEF board and that there will be an independent investigation into allegations, which Schwab denies"
+de = "AFP berichtet, Klaus Schwab sei mit sofortiger Wirkung aus dem WEF-Vorstand ausgeschieden, und es gebe eine unabhängige Untersuchung zu Vorwürfen, die Schwab bestreitet"
+es = "AFP informa de que Klaus Schwab dejó el consejo del WEF con efecto inmediato y de que habrá una investigación independiente sobre acusaciones que Schwab niega"
+fr = "L’AFP rapporte que Klaus Schwab a quitté le conseil du WEF avec effet immédiat et qu’une enquête indépendante portera sur des accusations que Schwab nie"
+pt = "A AFP informa que Klaus Schwab deixou o conselho do WEF e que haverá uma investigação independente sobre acusações, que Schwab nega"
+ru = "AFP сообщает, что Клаус Шваб покинул совет ВЭФ и что будет проведено независимое расследование обвинений, которые Шваб отвергает"
+uk = "AFP повідомляє, що Клаус Шваб залишив раду WEF і що буде незалежне розслідування звинувачень, які Шваб заперечує"
+id = "AFP melaporkan bahwa Klaus Schwab mundur dari dewan WEF dan bahwa akan ada penyelidikan independen atas tuduhan yang dibantah Schwab"
+tr = "AFP, Klaus Schwab'ın WEF yönetim kurulundan ayrıldığını ve Schwab'ın reddettiği iddialar hakkında bağımsız bir soruşturma yapılacağını bildirir"
+zh = "法新社報導,克勞斯·施瓦布已卸任 WEF 董事會職務,並將對相關指控展開獨立調查,施瓦布否認這些指控"
+ja = "AFPによると、クラウス・シュワブがWEFの理事会を退き、本人が否定している疑惑について独立した調査が行われる"
+hi = "AFP के अनुसार क्लाउस श्वाब WEF बोर्ड से हट गए हैं और आरोपों की स्वतंत्र जांच होगी, जिन्हें श्वाब नकारते हैं"
+ar = "تنقل AFP أن كلاوس شواب تنحى عن مجلس إدارة المنتدى الاقتصادي العالمي، وأنه سيجري تحقيق مستقل في اتهامات ينفيها شواب"
+fa = "AFP گزارش می‌دهد که کلاوس شواب از هیئت مدیره مجمع جهانی اقتصاد کنار رفته و درباره اتهام‌ها بررسی مستقل انجام خواهد شد؛ شواب این اتهام‌ها را رد می‌کند"
+
+[[item]]
+soort = "pers"
+datum = "2025-08-15"
+bron = "Bloomberg, via SWI swissinfo.ch"
+url = "https://www.swissinfo.ch/eng/world-economic-forum-clears-schwab%2c-names-fink-as-co-chair/89843055"
+[item.titel]
+nl = "Bloomberg meldt dat het bestuur van het WEF na onderzoek door een advocatenkantoor geen bewijs van wezenlijk wangedrag door Klaus Schwab vond"
+en = "Bloomberg reports that the WEF board found no evidence of material wrongdoing by Klaus Schwab after a review by a law firm"
+de = "Bloomberg berichtet, der WEF-Vorstand habe nach einer Prüfung durch eine Kanzlei keine Belege für wesentliches Fehlverhalten von Klaus Schwab gefunden"
+es = "Bloomberg informa de que el consejo del WEF no halló pruebas de una conducta indebida sustancial de Klaus Schwab tras la revisión de un bufete"
+fr = "Bloomberg rapporte que le conseil du WEF n’a trouvé aucune preuve de faute matérielle de Klaus Schwab après l’examen d’un cabinet d’avocats"
+pt = "A Bloomberg informa que o conselho do WEF não encontrou provas de irregularidades relevantes por parte de Klaus Schwab após uma revisão feita por um escritório de advocacia"
+ru = "Bloomberg сообщает, что совет ВЭФ после проверки юридической фирмой не нашёл доказательств существенных нарушений со стороны Клауса Шваба"
+uk = "Bloomberg повідомляє, що рада WEF після перевірки юридичною фірмою не знайшла доказів суттєвих порушень з боку Клауса Шваба"
+id = "Bloomberg melaporkan bahwa dewan WEF tidak menemukan bukti pelanggaran material oleh Klaus Schwab setelah peninjauan oleh sebuah firma hukum"
+tr = "Bloomberg, WEF yönetim kurulunun bir hukuk bürosunun incelemesinin ardından Klaus Schwab'ın maddi bir usulsüzlüğüne dair kanıt bulmadığını bildirir"
+zh = "彭博社報導,WEF 董事會在律師事務所審查後,沒有發現克勞斯·施瓦布有重大不當行為的證據"
+ja = "Bloombergによると、WEFの理事会は、法律事務所による調査の後、クラウス・シュワブに重大な不正行為があった証拠は見つからなかったとした"
+hi = "ब्लूमबर्ग के अनुसार एक लॉ फर्म की समीक्षा के बाद WEF बोर्ड को क्लाउस श्वाब के किसी गंभीर गलत काम का कोई सबूत नहीं मिला"
+ar = "تنقل Bloomberg أن مجلس إدارة المنتدى الاقتصادي العالمي لم يجد دليلًا على مخالفات جوهرية من كلاوس شواب بعد مراجعة أجرتها شركة محاماة"
+fa = "Bloomberg گزارش می‌دهد که هیئت مدیره مجمع جهانی اقتصاد پس از بررسی یک دفتر حقوقی، شواهدی از تخلف مهم از سوی کلاوس شواب پیدا نکرد"
+
+[[item]]
+soort = "rapport"
+datum = "2026-09-07"
+bron = "WODC, Erasmus University Rotterdam, Leiden University"
+url = "https://www.tweedekamer.nl/downloads/document?id=2026D41351"
+[item.titel]
+nl = "Een literatuuronderzoek voor het WODC over 221 publicaties noemt verhalen als de Great Reset een voorbeeld van superconspiracies, die elementen van meerdere complotten samenvoegen"
+en = "A literature review for the Dutch WODC names narratives such as the Great Reset as super conspiracies, which combine elements of several"
+de = "Eine Literaturstudie über 221 Publikationen für das niederländische WODC nennt Erzählungen wie den Great Reset Superverschwörungen, die Elemente mehrerer verbinden"
+es = "Una revisión de 221 publicaciones para el WODC neerlandés cita relatos como el Gran Reinicio como superconspiraciones, que combinan elementos de varias"
+fr = "Une revue de 221 publications pour le WODC néerlandais cite des récits comme la grande réinitialisation comme superconspirations, qui en combinent plusieurs"
+pt = "Uma revisão de literatura para o WODC holandês cita narrativas como o Great Reset como supERconspirações, que combinam elementos de várias"
+ru = "Обзор литературы для нидерландского WODC называет рассказы вроде «Великой перезагрузки» суперзаговорами, которые объединяют элементы нескольких теорий"
+uk = "В огляді літератури для нідерландського WODC такі розповіді, як «Великий перезапуск», названо суперзмовами, що поєднують елементи кількох теорій"
+id = "Tinjauan pustaka untuk WODC Belanda menyebut narasi seperti Great Reset sebagai superkonspirasi, yang menggabungkan unsur dari beberapa konspirasi"
+tr = "Hollanda WODC için hazırlanan bir literatür taraması, Büyük Sıfırlama gibi anlatıları, birkaçının unsurlarını birleştiren süper komplolar olarak adlandırır"
+zh = "荷蘭 WODC 的一份文獻回顧把大重置等敘事稱為超級陰謀論,也就是結合了多種陰謀論的元素"
+ja = "オランダのWODCのための文献調査は、グレート・リセットのような物語を、複数の要素を組み合わせた「スーパー陰謀論」としている"
+hi = "डच WODC के लिए किया गया एक साहित्य सर्वेक्षण ग्रेट रीसेट जैसी कहानियों को सुपर साजिश कहता है, जो कई कहानियों के तत्वों को जोड़ती हैं"
+ar = "تصنف مراجعة للأدبيات أعدها مركز WODC الهولندي روايات مثل إعادة الضبط الكبرى ضمن المؤامرات الكبرى، وهي تجمع عناصر من عدة روايات"
+fa = "یک مرور پیشینه برای WODC هلند روایت‌هایی مانند «بازنشانی بزرگ» را ابرتوطئه می‌نامد که عناصر چند توطئه را با هم ترکیب می‌کنند"
+
+[voorstel]
+woorden = ["great reset", "world economic forum", "weltwirtschaftsforum", "foro económico mundial", "forum économique mondial", "wereld economisch forum", "fórum econômico mundial", "fórum econômico", "klaus schwab", "schwab", "gran reinicio", "grande reset", "gran reset", "grande réinitialisation", "davos", "wef", "you will own nothing", "own nothing", "agenda 2030", "agenda 21", "новый мировой порядок", "великая перезагрузка", "всемирный экономический форум", "Шваб", "विश्व आर्थिक मंच", "क्लाउस श्वाब", "المنتدى الاقتصادي العالمي", "كلاوس شواب", "مجمع اقتصادی جهانی", "世界經濟論壇", "世界经济论坛", "世界経済フォーラム", "グレートリセット", "大重置", "Światowe Forum Ekonomiczne", "wielki reset", "Dünya Ekonomik Forumu", "Büyük Sıfırlama", "Forum Ekonomi Dunia", "Det Store Reset", "Young Global Leaders", "15 minute cities", "fifteen minute city"]
+omschrijving = """
+Claims that the World Economic Forum, its founder Klaus Schwab, Davos or 'the Great Reset' pursue a hidden plan: using or planning the pandemic, abolishing property ('you will own nothing'), replacing meat with insects, surveillance or digital ID and money, climate lockdowns, reducing the population, controlling governments; also invented quotes by or false photos and videos of Schwab or the forum, and Agenda 2030 or Agenda 21 when presented as such a secret plan. NOT: ordinary news about the Davos meeting (a politician's speech, statistics, rankings, attendance), claims only about Bill Gates, vaccines or the UN without the forum or the reset, Soros or Rothschild without them, checks about who shared something, and claims that cannot be checked.
+"""

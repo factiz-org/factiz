@@ -2795,8 +2795,17 @@ een proef van vier weken zonder te publiceren.
     1. *December:* die zes nakijken voor de 54.736 internationale checks (`python -m doublecheck.vertaalcontrole`), grens
        $130; per taal een leesproef van 100 uit wat doorgelaten is, hoogstens 2 fout, dan vallen de banners weg. Wat Sonnet
        afkeurt, blijft voorlopig (B93).
-    2. *Januari:* Arabisch en Portugees opnieuw vertalen volgens #34.2bn (Engels met Haiku, de rest met Sonnet), ~$150.
-    3. *Februari:* Indonesisch opnieuw vertalen en de regionale checks van de zes nakijken, ~$170.
+    2. *Januari, elk met een eigen ja, internationale checks, ~$40 tot $50 per taal (`opnieuwvertalen`, proef eerst; het
+       Arabisch ging al in december):* Portugees, Indonesisch, Oekraïens, Chinees (met een filter op vereenvoudigde tekens)
+       en **Duits, alleen uit het Engels, met Sonnet** (PO 2026-12-03: "Ok, zet Duits op de roadmap voor januari"): Haiku had
+       in de proef van 2026-12-03 5 fouten op 100 (de handen binden en losmaken omgedraaid). **Nederlands uit het Engels idem:** Haiku had 0 in de proef
+       maar 3 fouten en 1 twijfel in de leesproef na de volle ronde (48.615 vertalingen, $3,83), dus dicht. *Daarna nagekeken met
+       tien per vraag (PO 2026-12-03: "Ja, Nederlands"; `tiencontrole`, $13,99):* Sonnet keurde 80% goed, de leesproef
+       van 100 daaruit had 1 fout, dus **Nederlands open** (38984 vertalingen uit het Engels); de rest blijft
+       voorlopig. Zo'n nakijkronde kost ~$0,0003 per bewering, een derde van die per zes talen; voor januari overwegen. Alles samen
+       past niet in één maandtegoed, dus verdeeld over januari en februari. De 201 lange beweringen die afgekapt waren,
+       gaan mee.
+    3. *Februari:* wat in januari niet paste, en de regionale checks van de talen die open zijn.
     *Uitslag december (2026-12-03):* 54.736 checks nagekeken, $121,43; Sonnet keurde 2,7% (hi) tot 6,4% (ja) af. Leesproef
        van 100 per taal, fout: Hindi 1, Russisch 1, Oekraïens 3, Japans 3, Turks 4, Chinees 5; samen 17 van 600, tegen 35
        van 600 in november. Hindi open zonder brontaal Portugees (49.691 checks), Russisch open zonder brontaal Engels
@@ -2830,6 +2839,24 @@ een proef van vier weken zonder te publiceren.
   van die dagen is geen foutmelding bewaard. *Live 2026-12-03* met 2026-12-03c (Worker 1fff2e5c):
   een bericht duurt 0,5 tot 1,6 s (was 1,6 tot 3), en acht tegelijk gaf 24 van de 24 keer een antwoord (was 18 van de 24).
   Een week de storingen volgen (tot 10 december).
+- [ ] **37.20 Dossiers uit wat mensen zoeken** *(PO 2026-12-03 bij de zoekcijfers: "we kunnen deze resulaten goed gebruiken om
+  dossiers samen te stellen"; gekozen: "Great Reset en WEF")*. De export staat buiten git in `data/searchconsole/`.
+  1. *De Great Reset en het WEF* (`content/dossiers/great-reset-wef`, concept): 345 kandidaten, door Haiku gelezen ($0,013) en
+     allemaal nagelopen door Claude (op de bewering, niet op het artikel): 215 ja, 76 twijfel in tien groepen voor de PO.
+     Akkoord (2026-12-04, PO: "Akkoord", en "Ja, allebei" voor vier checks en de slagzin in de inleiding): 274 factchecks, 34 versies, twaalf bronnen (het WEF zelf was niet te openen), vijftien talen.
+  2. *Daarna:* nepwinacties van bekende merken; en een onderdeel *Heeft Bill Gates het coronavirus gepatenteerd?* in het
+     Gates-dossier.
+- [ ] **37.21 Het dossier boven in het zoeken, en de redactie mailen** *(PO 2026-12-04)*. Een dossier kwam alleen boven bij woorden
+  uit zijn naam; bij *klaus schwab*, *wef* of *gates patent* niet. Nu ook als minstens 40% van de treffers erin zit (SPECS
+  E9.S14 AC10): waar een dossier bij hoort 46 tot 100%, bij brede woorden hooguit 5%. Zonder extra vraag aan de database per
+  zoekopdracht: de leden van de dossiers staan in het geheugen. Daarbij *Mail de redactie* in de voet.
+- [ ] **37.22 Verkennen op een dossier: nuttige termen** *(PO 2026-12-04: "Klaus met achternaam", "Noah Harari en Yuval Noah zijn
+  dezelfde persoon", "deze hele verkennen werkt heel slecht")*. De telling gaf losse woorden (beveelt, verklaart) en sloot de
+  woorden uit de naam van het dossier uit. Nu gekozen begrippen per dossier in vijftien talen (Nederlands en Engels door
+  Claude, de rest met de machine, $0,18, niet nagelezen) en de namen uit Wikidata (SPECS E9.S7 AC9).
+- [ ] **37.23 Het dossier over aardbevingsbeelden weer weg** *(PO 2026-12-04: "deze hadden we ooit verwijderd, maar die is weer
+  teruggekomen, ik denk dat hij weg moet")*. Afgewezen op 2026-11-15, op 2026-11-19 door een te ruime lezing van "Alle andere
+  dossiers zijn ook akkoord" toch in de uitgave; nu weer concept, voor #33.11. De factchecks blijven in het archief.
 - [x] **37.16 Zoeken in de eigen taal** *Gedaan 2026-11-23, live met 2026-11-23e en Worker 7bee57e3.* *(PO 2026-11-23: "Ja, bouw het"; met als les: "Let op dat je geen dingen creeert
   die later legacy codebase problemen geven, hoe de architectuur simpel en robuust")*. Wie in het Japans, Portugees of Hindi
   zoekt, vond alleen wat oorspronkelijk in die taal is: de vertalingen stonden niet in het zoekregister, omdat de woordenlijst

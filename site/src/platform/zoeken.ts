@@ -31,6 +31,13 @@ export function vasteIngangen(vraag: string, taal: string): Wat[] {
     ? [{ soort: 'pagina', pagina, naam: tekst(taal, naamsleutel), aantal: null, href: pad(taal, pagina) }] : []));
 }
 
+// De ingangen met het dossier waarin de meeste treffers zitten erbij, na de eerste (`app.met_dossier`, #37.21); één keer.
+function metDossier(ingangen: Wat[], dossier: Wat | null | undefined, taal: string): Wat[] {
+  if (!dossier || ingangen.some((i) => i.soort === 'dossier' && i.sleutel === dossier.sleutel)) return ingangen;
+  const naam = typeof dossier.naam === 'object' ? dossier.naam[taal] : dossier.naam;
+  return [...ingangen.slice(0, 1), { ...dossier, naam }, ...ingangen.slice(1)];
+}
+
 // Het adres van een ingang op de site (`app.ingang_href`).
 export function ingangHref(taal: string, i: Wat): string {
   if (i.href) return i.href;
@@ -122,7 +129,7 @@ export const ingangen: Record<string, Ingang> = {
       : totaal === 1 ? 'zoek_bericht_een' : 'zoek_bericht_meer';
     const rijen_ = [];
     for (const r of uit.rijen) rijen_.push(await rij(r));
-    const vast = blad === 1 ? [...vasteIngangen(vraag, taal), ...ingangenVan] : [];
+    const vast = blad === 1 ? metDossier([...vasteIngangen(vraag, taal), ...ingangenVan], uit.dossier, taal) : [];
     const gelezenUit = [];
     for (const g of uit.gelezen) gelezenUit.push(await gelezen(g));
     return { status: 200, body: {
@@ -154,11 +161,12 @@ export const ingangen: Record<string, Ingang> = {
     let ingangen_ = [...vasteIngangen(vraag, taal), ...gevonden];
     // het woord dat je typt, afgemaakt (op de vraag zoals getypt, dus niets na een spatie), en de vraag zelf: tegelijk,
     // zodat hun vragen aan de database samen gaan (#37.16)
-    type Uit = Pick<Zoekuitslag, 'rijen' | 'totaal' | 'deels' | 'facetten' | 'markeer'> & { verbeterd?: string | null };
+    type Uit = Pick<Zoekuitslag, 'rijen' | 'totaal' | 'deels' | 'facetten' | 'markeer'> & { verbeterd?: string | null; dossier?: Wat | null };
     const [afgemaakt, uit] = await Promise.all([z.aanvulling(lstrip(ruw)),
       lengte(vraag) >= 2 ? z.zoekRuim(vraag, 1, taal)
         : Promise.resolve<Uit>({ rijen: [], totaal: 0, deels: false, facetten: {}, markeer: [] })]) as [
       Awaited<ReturnType<typeof z.aanvulling>>, Uit];
+    ingangen_ = metDossier(ingangen_, uit.dossier, taal);
     const aanvulling = afgemaakt?.tekst ?? null;
     const totaal = uit.deels ? 0 : uit.totaal;
     const zoekvragen: Record<string, unknown>[] = [];

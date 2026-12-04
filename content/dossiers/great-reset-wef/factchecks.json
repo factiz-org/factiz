@@ -1,0 +1,934 @@
+{
+ "toelichting": "De factchecks die Claude en de PO bij dit dossier goedkeurden: Claude las elke kaart, de PO besliste over zijn twijfel (PLAN #33.6, SPECS E9.S7 AC3). Geschreven door `python -m doublecheck.dossiers goedkeuren`; de hele lezing staat in docs/steekproeven/33.6-dossier-great-reset-wef.json.",
+ "goedgekeurd_door": "Claude en PO",
+ "datum": "2026-12-04",
+ "factchecks": [
+  {
+   "nummer": "300bcf9254490086"
+  },
+  {
+   "nummer": "0b2d35846652a7b5"
+  },
+  {
+   "nummer": "65f51cabc2394520"
+  },
+  {
+   "nummer": "cfcec5ab75380657"
+  },
+  {
+   "nummer": "145154cd6aad093f"
+  },
+  {
+   "nummer": "590480c93b9dd8c8"
+  },
+  {
+   "nummer": "cc0839e49bc9d29f"
+  },
+  {
+   "nummer": "c6b145b22833bd82"
+  },
+  {
+   "nummer": "6cd21b006cf5dfaf"
+  },
+  {
+   "nummer": "23176ec172fc8c74"
+  },
+  {
+   "nummer": "3a646b352d04fd8c"
+  },
+  {
+   "nummer": "e418c2c956f16e73"
+  },
+  {
+   "nummer": "23d50f7b80f90ec8"
+  },
+  {
+   "nummer": "74bde670e2fc7493"
+  },
+  {
+   "nummer": "35ac2caca5b38841"
+  },
+  {
+   "nummer": "580d189533937b63",
+   "versie": "v-4-billion-useless-eaters"
+  },
+  {
+   "nummer": "13f7bb0e4b89c6b1"
+  },
+  {
+   "nummer": "d50805d1f9fb6d70"
+  },
+  {
+   "nummer": "c3ff0271cb829629",
+   "versie": "you-will-own-nothing"
+  },
+  {
+   "nummer": "838f8ffbf37c135a"
+  },
+  {
+   "nummer": "5f776fde506ac6af"
+  },
+  {
+   "nummer": "0bc4a00d8a614354"
+  },
+  {
+   "nummer": "ab33c972cec17d5a"
+  },
+  {
+   "nummer": "c7fc2433a75726f1"
+  },
+  {
+   "nummer": "1f4a6f9c7deeaaad"
+  },
+  {
+   "nummer": "91a5acdb81bed890"
+  },
+  {
+   "nummer": "f012c7ffcf3af8c6",
+   "versie": "v-4-billion-useless-eaters"
+  },
+  {
+   "nummer": "14a938df3560b02e",
+   "versie": "v-4-billion-useless-eaters"
+  },
+  {
+   "nummer": "983a7f2ed1a1c7b0"
+  },
+  {
+   "nummer": "20af9d89ef305ee1"
+  },
+  {
+   "nummer": "50ea1aa0d2a81625"
+  },
+  {
+   "nummer": "5b9a717461ef45a7"
+  },
+  {
+   "nummer": "f163af048ef9aa29"
+  },
+  {
+   "nummer": "6cd48922e183d1f6"
+  },
+  {
+   "nummer": "0ed328ee8ff76f3a",
+   "versie": "children-microchip-implants"
+  },
+  {
+   "nummer": "eeefe36fd31fdb43",
+   "versie": "children-microchip-implants"
+  },
+  {
+   "nummer": "b22291ad927c0729",
+   "versie": "v-4-billion-useless-eaters"
+  },
+  {
+   "nummer": "ac44b6638c8fb422"
+  },
+  {
+   "nummer": "e314a6bfc12b8282"
+  },
+  {
+   "nummer": "3b8d026912fb17ee",
+   "versie": "g20-summit-attendance"
+  },
+  {
+   "nummer": "ad08601e11e0a23e"
+  },
+  {
+   "nummer": "f01833818beff891",
+   "versie": "european-chips-act"
+  },
+  {
+   "nummer": "9e00c1cdb27c4b8f",
+   "versie": "european-chips-act"
+  },
+  {
+   "nummer": "124a7c4aeaa46a13",
+   "versie": "slaughter-pets-climate"
+  },
+  {
+   "nummer": "df4c3089c8af2904",
+   "versie": "slaughter-pets-climate"
+  },
+  {
+   "nummer": "98f421b1d6d356fc",
+   "versie": "slaughter-pets-climate"
+  },
+  {
+   "nummer": "87a7e867576759e7",
+   "versie": "slaughter-pets-climate"
+  },
+  {
+   "nummer": "a8a0103a7fb7af89",
+   "versie": "slaughter-pets-climate"
+  },
+  {
+   "nummer": "564caafeabcf4b86",
+   "versie": "slaughter-pets-climate"
+  },
+  {
+   "nummer": "8cd809108832b012"
+  },
+  {
+   "nummer": "ad8c30c2c553de2f"
+  },
+  {
+   "nummer": "fd5b364336dd02ca",
+   "versie": "abolish-christmas"
+  },
+  {
+   "nummer": "3cf75088c6a95e54"
+  },
+  {
+   "nummer": "72548bd92fec3d92",
+   "versie": "hidden-camera-pocket-remark"
+  },
+  {
+   "nummer": "17144d5563fe8f47"
+  },
+  {
+   "nummer": "580dcabd99d662da"
+  },
+  {
+   "nummer": "0318d1220dcb2a49"
+  },
+  {
+   "nummer": "67187993695f9b05",
+   "versie": "one-child-policy-whites"
+  },
+  {
+   "nummer": "7e501ecbfe63c9c2",
+   "versie": "one-child-policy-whites"
+  },
+  {
+   "nummer": "d33fb5a3756cf5b2",
+   "versie": "water-rationing"
+  },
+  {
+   "nummer": "068ee454ba58d233",
+   "versie": "water-rationing"
+  },
+  {
+   "nummer": "08e5fb643e061f72",
+   "versie": "water-rationing"
+  },
+  {
+   "nummer": "15defbf9875dcd14",
+   "versie": "hidden-camera-pocket-remark"
+  },
+  {
+   "nummer": "55890c9ac6dc9bf7"
+  },
+  {
+   "nummer": "591f402a5489b4fb"
+  },
+  {
+   "nummer": "bfe4c83fc2ad73d5",
+   "versie": "you-will-own-nothing"
+  },
+  {
+   "nummer": "14d7038c5bbd7b4b"
+  },
+  {
+   "nummer": "4aa8709c97a8b58d",
+   "versie": "ai-rewrites-bible"
+  },
+  {
+   "nummer": "2e0391207fbfa8fa"
+  },
+  {
+   "nummer": "ab00c9e68ed57a00",
+   "versie": "bible-ban"
+  },
+  {
+   "nummer": "fa2130e701688e71",
+   "versie": "ai-rewrites-bible"
+  },
+  {
+   "nummer": "1c568ab5b816bb44",
+   "versie": "ai-rewrites-bible"
+  },
+  {
+   "nummer": "46ace2e04b3cecc9",
+   "versie": "bible-ban"
+  },
+  {
+   "nummer": "cd2974482f3a66ca"
+  },
+  {
+   "nummer": "4723ebf5bc447d50"
+  },
+  {
+   "nummer": "6c9a563976c2d7c8"
+  },
+  {
+   "nummer": "fe857cec7f665c53"
+  },
+  {
+   "nummer": "11a0527f7d900c7e"
+  },
+  {
+   "nummer": "a8b8cc4f10d2e2fc",
+   "versie": "faeces-urine-diet"
+  },
+  {
+   "nummer": "1498632ae9d760ec"
+  },
+  {
+   "nummer": "f14d1be35e333a68",
+   "versie": "chinese-style-pandemic-lockdowns"
+  },
+  {
+   "nummer": "ac7aca976536aec7",
+   "versie": "chinese-style-pandemic-lockdowns"
+  },
+  {
+   "nummer": "1568bee1a7765720",
+   "versie": "permanent-climate-lockdowns"
+  },
+  {
+   "nummer": "3dcf5307a3a12b9c",
+   "versie": "permanent-climate-lockdowns"
+  },
+  {
+   "nummer": "b92d4bd35bfe75e1"
+  },
+  {
+   "nummer": "fee6f7fcae65db68",
+   "versie": "permanent-climate-lockdowns"
+  },
+  {
+   "nummer": "d5dc16a15e83e5e0"
+  },
+  {
+   "nummer": "76ad8f6e909e4400",
+   "versie": "maui-wildfires-orchestrated"
+  },
+  {
+   "nummer": "5abfda61d7cfda5d",
+   "versie": "vaccine-in-water"
+  },
+  {
+   "nummer": "2f6136e83218c375"
+  },
+  {
+   "nummer": "636d8d21183aeeb4"
+  },
+  {
+   "nummer": "6da43888f1fb7644"
+  },
+  {
+   "nummer": "b2460930c532d883"
+  },
+  {
+   "nummer": "3acb2ad46e5ac1db",
+   "versie": "digital-id-exclusion"
+  },
+  {
+   "nummer": "4f63a64c0dc855d2"
+  },
+  {
+   "nummer": "61c41b3c27551580",
+   "versie": "digital-id-exclusion"
+  },
+  {
+   "nummer": "f5287dbb5c312e1c",
+   "versie": "concentration-camps-free-speech"
+  },
+  {
+   "nummer": "9fd8d71843ca431a",
+   "versie": "concentration-camps-free-speech"
+  },
+  {
+   "nummer": "2ba3bcc9a52d3eba"
+  },
+  {
+   "nummer": "edef212b18fb72c0",
+   "versie": "water-rationing"
+  },
+  {
+   "nummer": "2b6aa4e79bd2ab02"
+  },
+  {
+   "nummer": "0f2b2e237620223f",
+   "versie": "end-of-car-ownership"
+  },
+  {
+   "nummer": "94a89b54547ad83d"
+  },
+  {
+   "nummer": "40ab0b4adab0e034"
+  },
+  {
+   "nummer": "8fa15fef1cc5f52d",
+   "versie": "wef-police-arrests"
+  },
+  {
+   "nummer": "9a5732490c2b498b"
+  },
+  {
+   "nummer": "9d54cecb4e07198e"
+  },
+  {
+   "nummer": "a9a1c1a33c1c405a"
+  },
+  {
+   "nummer": "b22e72f9ce90ae64"
+  },
+  {
+   "nummer": "603eacad07fcebe9",
+   "versie": "putin-calls-schwab-terrorist"
+  },
+  {
+   "nummer": "c0a2919565e9dab2"
+  },
+  {
+   "nummer": "b5c627c28ec46ec1",
+   "versie": "pope-wef-bible"
+  },
+  {
+   "nummer": "4a2d7d40b0117440"
+  },
+  {
+   "nummer": "8fa71dae541e8d35"
+  },
+  {
+   "nummer": "cfb45063ba3383ac"
+  },
+  {
+   "nummer": "0cf0c357fe206980"
+  },
+  {
+   "nummer": "40d637f591f71bb2",
+   "versie": "coffee-limit"
+  },
+  {
+   "nummer": "9bd5b093b0a0724b"
+  },
+  {
+   "nummer": "743f0bf931deedec",
+   "versie": "home-food-cultivation-ban"
+  },
+  {
+   "nummer": "e1d4607262258360",
+   "versie": "coffee-limit"
+  },
+  {
+   "nummer": "bd13ff496f04bdaa",
+   "versie": "home-food-cultivation-ban"
+  },
+  {
+   "nummer": "733cbf37d40b443b"
+  },
+  {
+   "nummer": "dde4a3135dd33e89"
+  },
+  {
+   "nummer": "5cfde3ca79afb57a"
+  },
+  {
+   "nummer": "0951c2ea9893d71a",
+   "versie": "bird-flu-pandemic"
+  },
+  {
+   "nummer": "c4bdf29ca1d8a24d",
+   "versie": "putin-calls-schwab-terrorist"
+  },
+  {
+   "nummer": "70f46557138fa62e",
+   "versie": "home-food-cultivation-ban"
+  },
+  {
+   "nummer": "3c4d312a7369f7e8"
+  },
+  {
+   "nummer": "0738be7ee5258a61"
+  },
+  {
+   "nummer": "03211ecef0932347"
+  },
+  {
+   "nummer": "14f565749a41ca47",
+   "versie": "pope-disabled-euthanasia"
+  },
+  {
+   "nummer": "16fc95c58c059e8f"
+  },
+  {
+   "nummer": "ad6569a427303028"
+  },
+  {
+   "nummer": "11e477fde00288da"
+  },
+  {
+   "nummer": "20691afe9a851d54",
+   "versie": "end-of-car-ownership"
+  },
+  {
+   "nummer": "2fc5d99c5b000ae7"
+  },
+  {
+   "nummer": "33132d34dd5828a0"
+  },
+  {
+   "nummer": "5148651f76b3bd74",
+   "versie": "slaughter-pets-climate"
+  },
+  {
+   "nummer": "59cc4f94dbf8bb98"
+  },
+  {
+   "nummer": "5babc9f045d05f84"
+  },
+  {
+   "nummer": "6838f581721b390f",
+   "versie": "permanent-climate-lockdowns"
+  },
+  {
+   "nummer": "8a9ef9dce61e6478",
+   "versie": "water-rationing"
+  },
+  {
+   "nummer": "8a9f4ebb1b31aac6",
+   "versie": "ai-rewrites-bible"
+  },
+  {
+   "nummer": "99cfe3acdaa3ad51"
+  },
+  {
+   "nummer": "d61fb97f98907d6d",
+   "versie": "maui-wildfires-orchestrated"
+  },
+  {
+   "nummer": "dace32a0ac8563fa",
+   "versie": "vaccine-in-water"
+  },
+  {
+   "nummer": "dc2737d344615dc0"
+  },
+  {
+   "nummer": "e6bc5f10c1b79563"
+  },
+  {
+   "nummer": "ea93f7cde6a6df8d"
+  },
+  {
+   "nummer": "facd9319fc1f15ff"
+  },
+  {
+   "nummer": "0bf43dff05225483"
+  },
+  {
+   "nummer": "f6910ee041d501d5"
+  },
+  {
+   "nummer": "77a69f511c8831c5"
+  },
+  {
+   "nummer": "ccff3482974d7191"
+  },
+  {
+   "nummer": "60e68f73e9865760",
+   "versie": "schwab-rothschild-descent"
+  },
+  {
+   "nummer": "25ca73b41f3aec29",
+   "versie": "schwab-rothschild-descent"
+  },
+  {
+   "nummer": "6e7707406185256a",
+   "versie": "schwab-rothschild-descent"
+  },
+  {
+   "nummer": "ed3e762fca34b5be",
+   "versie": "schwab-rothschild-descent"
+  },
+  {
+   "nummer": "77427750f0f0d976"
+  },
+  {
+   "nummer": "2518a0919de38848"
+  },
+  {
+   "nummer": "a872f4c9c350f1e1"
+  },
+  {
+   "nummer": "9d8e9f32516fd6e6"
+  },
+  {
+   "nummer": "6365d4213c8175e5"
+  },
+  {
+   "nummer": "d63a8d3b24ca1aea"
+  },
+  {
+   "nummer": "9073fe6d5f7db8ce"
+  },
+  {
+   "nummer": "21e2a9aa29865827"
+  },
+  {
+   "nummer": "25ecd0f2adae75fb"
+  },
+  {
+   "nummer": "a42e873f0c652bfa"
+  },
+  {
+   "nummer": "41f20d0584317fc4",
+   "versie": "schwab-father-nazi"
+  },
+  {
+   "nummer": "6802676ddb3540b7"
+  },
+  {
+   "nummer": "1e04a670e347f648"
+  },
+  {
+   "nummer": "8d99ebe0f86becb8"
+  },
+  {
+   "nummer": "fafa16fd42a878cb"
+  },
+  {
+   "nummer": "0e6cad49594a2836",
+   "versie": "schwab-father-nazi"
+  },
+  {
+   "nummer": "30a2d3b82b1b1df5"
+  },
+  {
+   "nummer": "a73335ca427115d9"
+  },
+  {
+   "nummer": "255181caba24f62c",
+   "versie": "schwab-father-nazi"
+  },
+  {
+   "nummer": "c0f17a74ab145d9f"
+  },
+  {
+   "nummer": "58924e4299fec287",
+   "versie": "schwab-father-nazi"
+  },
+  {
+   "nummer": "dd4df00afd2052bd"
+  },
+  {
+   "nummer": "6386401f2088779f",
+   "versie": "schwab-father-nazi"
+  },
+  {
+   "nummer": "1a9deec751dc59ac",
+   "versie": "schwab-father-nazi"
+  },
+  {
+   "nummer": "ffcca43ca7517e01"
+  },
+  {
+   "nummer": "33e3adfbfaa3e3d1"
+  },
+  {
+   "nummer": "0ad67c268e8907b1"
+  },
+  {
+   "nummer": "d78043d0fc05c8cf"
+  },
+  {
+   "nummer": "a12cc7d2260e46e5"
+  },
+  {
+   "nummer": "e585ddb550747b85"
+  },
+  {
+   "nummer": "1bd68ae588d955a5",
+   "versie": "g20-summit-attendance"
+  },
+  {
+   "nummer": "48550c3d408e50e7",
+   "versie": "g20-summit-attendance"
+  },
+  {
+   "nummer": "b7865873bf0919c9"
+  },
+  {
+   "nummer": "eda7011dbfa64c6a",
+   "versie": "g20-summit-attendance"
+  },
+  {
+   "nummer": "aeaf44022b229528"
+  },
+  {
+   "nummer": "de7a3e48d42134ba",
+   "versie": "pedophiles-save-humanity"
+  },
+  {
+   "nummer": "4eef7c959a4f448c"
+  },
+  {
+   "nummer": "f9971d5c4ed35bd3",
+   "versie": "pedophiles-save-humanity"
+  },
+  {
+   "nummer": "52ee98b0242b5b77"
+  },
+  {
+   "nummer": "b1440f0ca1581d34"
+  },
+  {
+   "nummer": "3ca65b7b0592d28d"
+  },
+  {
+   "nummer": "13f3c8a3b54ba1f5"
+  },
+  {
+   "nummer": "d05d2c888116ba5f",
+   "versie": "unvaccinated-pilots"
+  },
+  {
+   "nummer": "832894efd6208d64"
+  },
+  {
+   "nummer": "b4cf6f8af2c9c69a",
+   "versie": "insect-cookbook-by-schwab-s-wife"
+  },
+  {
+   "nummer": "d050c12ae61e6a74",
+   "versie": "pedophiles-save-humanity"
+  },
+  {
+   "nummer": "d1e39bfe3828faad"
+  },
+  {
+   "nummer": "d99b9c297421c54a"
+  },
+  {
+   "nummer": "848f84cd81124b96"
+  },
+  {
+   "nummer": "caea2929dd56fba1"
+  },
+  {
+   "nummer": "702134a21fed384b"
+  },
+  {
+   "nummer": "5bffe0effa2ac57b"
+  },
+  {
+   "nummer": "a5f9a77da4945b77",
+   "versie": "v-4-billion-useless-eaters"
+  },
+  {
+   "nummer": "6f3dbe4aa4a3445a"
+  },
+  {
+   "nummer": "37647061d204a414"
+  },
+  {
+   "nummer": "1c8e621a843ca938"
+  },
+  {
+   "nummer": "5a3ad2e08d2ffd21"
+  },
+  {
+   "nummer": "d045d6ff7f0ff06c",
+   "versie": "pope-disabled-euthanasia"
+  },
+  {
+   "nummer": "a74755e1a6a2cfeb",
+   "versie": "permanent-climate-lockdowns"
+  },
+  {
+   "nummer": "047e3adf960902ce"
+  },
+  {
+   "nummer": "dd0780080950d463"
+  },
+  {
+   "nummer": "317fbca1adec8237"
+  },
+  {
+   "nummer": "ce1bdff0a97bd3ac"
+  },
+  {
+   "nummer": "d422bad695fd7ebd",
+   "versie": "digital-id-exclusion"
+  },
+  {
+   "nummer": "db4fb29d54c800bd"
+  },
+  {
+   "nummer": "e017192f516209fb"
+  },
+  {
+   "nummer": "05db26359ff81a10"
+  },
+  {
+   "nummer": "07c3afb465e9fd6c"
+  },
+  {
+   "nummer": "12876fb72008d1b8"
+  },
+  {
+   "nummer": "14fbd00c3223949b"
+  },
+  {
+   "nummer": "329091b8bfb9ff72",
+   "versie": "bible-ban"
+  },
+  {
+   "nummer": "379bbc910b17b1ec",
+   "versie": "wef-police-arrests"
+  },
+  {
+   "nummer": "51873fd2b5078148",
+   "versie": "schwab-father-nazi"
+  },
+  {
+   "nummer": "5af4c7d4c1cdbccb",
+   "versie": "insect-cookbook-by-schwab-s-wife"
+  },
+  {
+   "nummer": "69ef6177b50d9c8c",
+   "versie": "slaughter-pets-climate"
+  },
+  {
+   "nummer": "7426418c118d8e73",
+   "versie": "water-rationing"
+  },
+  {
+   "nummer": "81f80bba13ba191d"
+  },
+  {
+   "nummer": "c7eacf2ede2f253a"
+  },
+  {
+   "nummer": "db9f5d1a26416f8a"
+  },
+  {
+   "nummer": "e32e4b0fa8f1450e"
+  },
+  {
+   "nummer": "e679b39c3dd64ea9",
+   "versie": "putin-calls-schwab-terrorist"
+  },
+  {
+   "nummer": "88201e1cde0918a7"
+  },
+  {
+   "nummer": "1e4be13c834c84dd",
+   "versie": "pope-wef-bible"
+  },
+  {
+   "nummer": "3b887dafa05de5f1"
+  },
+  {
+   "nummer": "3523c6e3690f9bf7",
+   "versie": "abolish-christmas"
+  },
+  {
+   "nummer": "afed1e657443d7a1"
+  },
+  {
+   "nummer": "5e4a5b1808eec931",
+   "versie": "imani-insults-schwab"
+  },
+  {
+   "nummer": "82110afef8df12eb",
+   "versie": "imani-insults-schwab"
+  },
+  {
+   "nummer": "fbd440c0a78b2a6b",
+   "versie": "imani-insults-schwab"
+  },
+  {
+   "nummer": "9109ab6102fb7389"
+  },
+  {
+   "nummer": "36b9c1cf0aa62951"
+  },
+  {
+   "nummer": "2d6f5628bea20add",
+   "versie": "imani-insults-schwab"
+  },
+  {
+   "nummer": "671dfc5131ff9b59"
+  },
+  {
+   "nummer": "6ea3801f8b9d29b4",
+   "versie": "coffee-limit"
+  },
+  {
+   "nummer": "8f402ebec6464c10",
+   "versie": "conspiracy-theorists-dangerous"
+  },
+  {
+   "nummer": "fc008e68dc7d4cf6",
+   "versie": "conspiracy-theorists-dangerous"
+  },
+  {
+   "nummer": "3ce473cdea365f59",
+   "versie": "putin-calls-schwab-terrorist"
+  },
+  {
+   "nummer": "7e75d99662136ae2"
+  },
+  {
+   "nummer": "cc4f59704d3ddeb7",
+   "versie": "faeces-urine-diet"
+  },
+  {
+   "nummer": "3a7db0c198f4686f"
+  },
+  {
+   "nummer": "2840bd4b926c3237"
+  },
+  {
+   "nummer": "cf0d54abeda65369"
+  },
+  {
+   "nummer": "3098f8766cd8544b"
+  },
+  {
+   "nummer": "29c0109f5f50b065",
+   "versie": "bird-flu-pandemic"
+  },
+  {
+   "nummer": "57b8bf3ccca75290"
+  },
+  {
+   "nummer": "cb197c5ce0b18587"
+  },
+  {
+   "nummer": "e527def0d3b42abf"
+  },
+  {
+   "nummer": "5f74ed38c6921a2e"
+  },
+  {
+   "nummer": "24430cf032b4b402"
+  },
+  {
+   "nummer": "5abdde1c70341a4d",
+   "versie": "unvaccinated-pilots"
+  },
+  {
+   "nummer": "b8eb9c7a13376e80",
+   "versie": "putin-calls-schwab-terrorist"
+  },
+  {
+   "nummer": "e0d91723fdcf6aae"
+  },
+  {
+   "nummer": "26779cdf920e39fe"
+  },
+  {
+   "nummer": "e051d611e2b70051"
+  },
+  {
+   "nummer": "d21fdb792b085891"
+  },
+  {
+   "nummer": "878167d358dc24ce"
+  }
+ ]
+}

@@ -559,7 +559,7 @@ def test_the_brand_files_come_from_the_site_itself(site):
 # openbaar is, de broncode (AC3: tot dan geen link en niet het woord Open source)
 OPENBAAR = re.search(r"const BRONCODE_OPENBAAR = (true|false);",
                      (websitebouw.WORTEL / "site" / "src" / "layouts" / "Site.astro").read_text(encoding="utf-8")).group(1) == "true"
-BUITEN_VOET = frozenset({"https://ideelab.nl/", "https://www.gnu.org/licenses/agpl-3.0.html",
+BUITEN_VOET = frozenset({"mailto:info@factiz.org", "https://ideelab.nl/", "https://www.gnu.org/licenses/agpl-3.0.html",
                          "https://creativecommons.org/licenses/by/4.0/"} | ({"https://github.com/factiz-org/factiz"} if OPENBAAR else set()))
 
 
@@ -597,7 +597,9 @@ def test_the_footer_names_the_maker_the_source_code_and_the_licences(site, taal)
     _, _, html = s.haal(_pad(taal, "/"))
     voet = html[html.index("<footer"):html.index("</footer>")]
     buiten = {h for h in re.findall(r'href="([^"]+)"', voet) if h.startswith("http")}
-    assert buiten == set(BUITEN_VOET), (taal, buiten ^ set(BUITEN_VOET))
+    adressen = {h for h in BUITEN_VOET if h.startswith("http")}
+    assert buiten == adressen, (taal, buiten ^ adressen)
+    assert 'href="mailto:info@factiz.org"' in voet and i18n.tekst(taal, "voet_mail") in voet
     assert re.search(r'<a href="https://ideelab.nl/"[^>]*>Ideelab</a>', voet) and "nofollow" not in voet
     assert ">AGPL-3.0</a>" in voet and ">CC BY 4.0</a>" in voet
     from html import unescape

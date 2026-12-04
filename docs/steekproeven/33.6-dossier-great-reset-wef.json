@@ -1,0 +1,956 @@
+{
+ "gelezen_door": "Claude en PO",
+ "datum": "2026-12-03",
+ "labels": {
+  "14a938df3560b02e": "ja",
+  "14d7038c5bbd7b4b": "ja",
+  "14f565749a41ca47": "ja",
+  "14fbd00c3223949b": "ja",
+  "1568bee1a7765720": "ja",
+  "15defbf9875dcd14": "ja",
+  "16fc95c58c059e8f": "ja",
+  "17144d5563fe8f47": "ja",
+  "1a9deec751dc59ac": "ja",
+  "1bd68ae588d955a5": "ja",
+  "0ad67c268e8907b1": "ja",
+  "0b2d35846652a7b5": "ja",
+  "0bc4a00d8a614354": "ja",
+  "0bf43dff05225483": "ja",
+  "0cf0c357fe206980": "ja",
+  "0d3a0405042550cf": "nee",
+  "0e6cad49594a2836": "ja",
+  "0ed328ee8ff76f3a": "ja",
+  "0f2b2e237620223f": "ja",
+  "2ba3bcc9a52d3eba": "ja",
+  "2d6f5628bea20add": "ja",
+  "2e0391207fbfa8fa": "ja",
+  "2f6136e83218c375": "ja",
+  "2fc5d99c5b000ae7": "ja",
+  "300bcf9254490086": "ja",
+  "3098f8766cd8544b": "ja",
+  "30a2d3b82b1b1df5": "ja",
+  "317fbca1adec8237": "ja",
+  "329091b8bfb9ff72": "ja",
+  "33132d34dd5828a0": "ja",
+  "33e3adfbfaa3e3d1": "ja",
+  "34051dc9818666d6": "nee",
+  "3523c6e3690f9bf7": "ja",
+  "35ac2caca5b38841": "ja",
+  "36b9c1cf0aa62951": "ja",
+  "37647061d204a414": "ja",
+  "23d50f7b80f90ec8": "ja",
+  "24430cf032b4b402": "ja",
+  "2518a0919de38848": "ja",
+  "255181caba24f62c": "ja",
+  "25ca73b41f3aec29": "ja",
+  "25ecd0f2adae75fb": "ja",
+  "2840bd4b926c3237": "ja",
+  "29c0109f5f50b065": "ja",
+  "2b6aa4e79bd2ab02": "ja",
+  "0318d1220dcb2a49": "ja",
+  "03211ecef0932347": "ja",
+  "047e3adf960902ce": "ja",
+  "05db26359ff81a10": "ja",
+  "068ee454ba58d233": "ja",
+  "0738be7ee5258a61": "ja",
+  "07c3afb465e9fd6c": "ja",
+  "08e5fb643e061f72": "ja",
+  "0951c2ea9893d71a": "ja",
+  "11a0527f7d900c7e": "ja",
+  "11e477fde00288da": "ja",
+  "124a7c4aeaa46a13": "ja",
+  "12876fb72008d1b8": "ja",
+  "13f3c8a3b54ba1f5": "ja",
+  "13f7bb0e4b89c6b1": "ja",
+  "145154cd6aad093f": "ja",
+  "1498632ae9d760ec": "ja",
+  "1c568ab5b816bb44": "ja",
+  "1c8e621a843ca938": "ja",
+  "1dc5349fa2575896": "nee",
+  "1e04a670e347f648": "ja",
+  "1e4be13c834c84dd": "ja",
+  "1f4a6f9c7deeaaad": "ja",
+  "20691afe9a851d54": "ja",
+  "20af9d89ef305ee1": "ja",
+  "21e2a9aa29865827": "ja",
+  "23176ec172fc8c74": "ja",
+  "3ca65b7b0592d28d": "ja",
+  "3ce473cdea365f59": "ja",
+  "3cf75088c6a95e54": "ja",
+  "3dcf5307a3a12b9c": "ja",
+  "40ab0b4adab0e034": "ja",
+  "40d637f591f71bb2": "ja",
+  "41f20d0584317fc4": "ja",
+  "46ace2e04b3cecc9": "ja",
+  "4723ebf5bc447d50": "ja",
+  "580dcabd99d662da": "ja",
+  "58924e4299fec287": "ja",
+  "590480c93b9dd8c8": "ja",
+  "591f402a5489b4fb": "ja",
+  "59cc4f94dbf8bb98": "ja",
+  "5a3ad2e08d2ffd21": "ja",
+  "5abdde1c70341a4d": "ja",
+  "5abfda61d7cfda5d": "ja",
+  "5af4c7d4c1cdbccb": "ja",
+  "5b9a717461ef45a7": "ja",
+  "379bbc910b17b1ec": "ja",
+  "3a646b352d04fd8c": "ja",
+  "3a7db0c198f4686f": "ja",
+  "3acb2ad46e5ac1db": "ja",
+  "3b887dafa05de5f1": "ja",
+  "3b8d026912fb17ee": "ja",
+  "3c4d312a7369f7e8": "ja",
+  "5148651f76b3bd74": "ja",
+  "51873fd2b5078148": "ja",
+  "52ee98b0242b5b77": "ja",
+  "55890c9ac6dc9bf7": "ja",
+  "564caafeabcf4b86": "ja",
+  "57b8bf3ccca75290": "ja",
+  "580d189533937b63": "ja",
+  "5babc9f045d05f84": "ja",
+  "5bffe0effa2ac57b": "ja",
+  "5cfde3ca79afb57a": "ja",
+  "5e4a5b1808eec931": "ja",
+  "5f74ed38c6921a2e": "ja",
+  "5f776fde506ac6af": "ja",
+  "603eacad07fcebe9": "ja",
+  "60e68f73e9865760": "ja",
+  "61c41b3c27551580": "ja",
+  "625cea859f4ca42d": "nee",
+  "6365d4213c8175e5": "ja",
+  "636d8d21183aeeb4": "ja",
+  "6386401f2088779f": "ja",
+  "65b6d5548859423b": "nee",
+  "65f51cabc2394520": "ja",
+  "67187993695f9b05": "ja",
+  "671dfc5131ff9b59": "ja",
+  "67ed234fcf7c2bb1": "nee",
+  "484381c6e8d44442": "nee",
+  "48550c3d408e50e7": "ja",
+  "4a2d7d40b0117440": "ja",
+  "4aa8709c97a8b58d": "ja",
+  "4eef7c959a4f448c": "ja",
+  "4f63a64c0dc855d2": "ja",
+  "50ea1aa0d2a81625": "ja",
+  "6802676ddb3540b7": "ja",
+  "6838f581721b390f": "ja",
+  "69ef6177b50d9c8c": "ja",
+  "6b33eeeb2112691a": "nee",
+  "6b7d61dd98341dec": "nee",
+  "6c9a563976c2d7c8": "ja",
+  "6cd21b006cf5dfaf": "ja",
+  "6cd48922e183d1f6": "ja",
+  "6da43888f1fb7644": "ja",
+  "6dc8f3cb00eb3bd7": "nee",
+  "6e7707406185256a": "ja",
+  "6ea3801f8b9d29b4": "ja",
+  "6f3dbe4aa4a3445a": "ja",
+  "702134a21fed384b": "ja",
+  "70f46557138fa62e": "ja",
+  "72548bd92fec3d92": "ja",
+  "7e75d99662136ae2": "ja",
+  "81f80bba13ba191d": "ja",
+  "82110afef8df12eb": "ja",
+  "832894efd6208d64": "ja",
+  "838f8ffbf37c135a": "ja",
+  "848f84cd81124b96": "ja",
+  "857245c6ed8f56ba": "nee",
+  "87a7e867576759e7": "ja",
+  "a42e873f0c652bfa": "ja",
+  "a5f9a77da4945b77": "ja",
+  "a73335ca427115d9": "ja",
+  "a74755e1a6a2cfeb": "ja",
+  "a872f4c9c350f1e1": "ja",
+  "a8a0103a7fb7af89": "ja",
+  "a8b8cc4f10d2e2fc": "ja",
+  "a9a1c1a33c1c405a": "ja",
+  "9109ab6102fb7389": "ja",
+  "91a5acdb81bed890": "ja",
+  "94a89b54547ad83d": "ja",
+  "983a7f2ed1a1c7b0": "ja",
+  "98f421b1d6d356fc": "ja",
+  "99cfe3acdaa3ad51": "ja",
+  "9a5732490c2b498b": "ja",
+  "733cbf37d40b443b": "ja",
+  "7426418c118d8e73": "ja",
+  "743f0bf931deedec": "ja",
+  "74bde670e2fc7493": "ja",
+  "7652928c34898aa2": "nee",
+  "76ad8f6e909e4400": "ja",
+  "77427750f0f0d976": "ja",
+  "77a69f511c8831c5": "ja",
+  "7e501ecbfe63c9c2": "ja",
+  "88201e1cde0918a7": "ja",
+  "8a9ef9dce61e6478": "ja",
+  "8a9f4ebb1b31aac6": "ja",
+  "8cd809108832b012": "ja",
+  "8d99ebe0f86becb8": "ja",
+  "8f402ebec6464c10": "ja",
+  "8fa15fef1cc5f52d": "ja",
+  "8fa71dae541e8d35": "ja",
+  "9073fe6d5f7db8ce": "ja",
+  "9bd5b093b0a0724b": "ja",
+  "9d54cecb4e07198e": "ja",
+  "9d8e9f32516fd6e6": "ja",
+  "9d9848a5921018e7": "nee",
+  "9e00c1cdb27c4b8f": "ja",
+  "9fd8d71843ca431a": "ja",
+  "a12cc7d2260e46e5": "ja",
+  "ab00c9e68ed57a00": "ja",
+  "ab33c972cec17d5a": "ja",
+  "ac44b6638c8fb422": "ja",
+  "ac7aca976536aec7": "ja",
+  "ad08601e11e0a23e": "ja",
+  "ad6569a427303028": "ja",
+  "ad8c30c2c553de2f": "ja",
+  "aeaf44022b229528": "ja",
+  "afed1e657443d7a1": "ja",
+  "b1440f0ca1581d34": "ja",
+  "b22291ad927c0729": "ja",
+  "b22e72f9ce90ae64": "ja",
+  "b2460930c532d883": "ja",
+  "b3f8cdae3951ae66": "nee",
+  "b4cf6f8af2c9c69a": "ja",
+  "b5c627c28ec46ec1": "ja",
+  "c4bdf29ca1d8a24d": "ja",
+  "c6b145b22833bd82": "ja",
+  "c7eacf2ede2f253a": "ja",
+  "c7fc2433a75726f1": "ja",
+  "c9246ebf06c74c3d": "nee",
+  "caea2929dd56fba1": "ja",
+  "cb197c5ce0b18587": "ja",
+  "cc0839e49bc9d29f": "ja",
+  "cc4f59704d3ddeb7": "ja",
+  "ccff3482974d7191": "ja",
+  "cd2974482f3a66ca": "ja",
+  "ce1bdff0a97bd3ac": "ja",
+  "cf0d54abeda65369": "ja",
+  "cfb45063ba3383ac": "ja",
+  "cfcec5ab75380657": "ja",
+  "d045d6ff7f0ff06c": "ja",
+  "d050c12ae61e6a74": "ja",
+  "d05d2c888116ba5f": "ja",
+  "d1e39bfe3828faad": "ja",
+  "d33fb5a3756cf5b2": "ja",
+  "d422bad695fd7ebd": "ja",
+  "d50805d1f9fb6d70": "ja",
+  "d5dc16a15e83e5e0": "ja",
+  "d61fb97f98907d6d": "ja",
+  "d63a8d3b24ca1aea": "ja",
+  "d78043d0fc05c8cf": "ja",
+  "b7865873bf0919c9": "ja",
+  "b8eb9c7a13376e80": "ja",
+  "b92d4bd35bfe75e1": "ja",
+  "bd13ff496f04bdaa": "ja",
+  "bfe4c83fc2ad73d5": "ja",
+  "c07aa4a9e3b8b2e3": "nee",
+  "c0a2919565e9dab2": "ja",
+  "c0f17a74ab145d9f": "ja",
+  "c3ff0271cb829629": "ja",
+  "d99b9c297421c54a": "ja",
+  "dace32a0ac8563fa": "ja",
+  "db4fb29d54c800bd": "ja",
+  "db9f5d1a26416f8a": "ja",
+  "dc2737d344615dc0": "ja",
+  "dd0780080950d463": "ja",
+  "dd4df00afd2052bd": "ja",
+  "dde4a3135dd33e89": "ja",
+  "de7a3e48d42134ba": "ja",
+  "df4c3089c8af2904": "ja",
+  "df6c65ac15e807c2": "nee",
+  "e017192f516209fb": "ja",
+  "e0d91723fdcf6aae": "ja",
+  "e1c0710cc8af59ef": "nee",
+  "e1d4607262258360": "ja",
+  "e314a6bfc12b8282": "ja",
+  "e32e4b0fa8f1450e": "ja",
+  "fc008e68dc7d4cf6": "ja",
+  "fd5b364336dd02ca": "ja",
+  "fe857cec7f665c53": "ja",
+  "fee6f7fcae65db68": "ja",
+  "ffcca43ca7517e01": "ja",
+  "e418c2c956f16e73": "ja",
+  "e4d7571ba11767b3": "nee",
+  "e527def0d3b42abf": "ja",
+  "e585ddb550747b85": "ja",
+  "e679b39c3dd64ea9": "ja",
+  "e6bc5f10c1b79563": "ja",
+  "e6c0c1930f6a6ff8": "nee",
+  "ea93f7cde6a6df8d": "ja",
+  "ed3e762fca34b5be": "ja",
+  "f5287dbb5c312e1c": "ja",
+  "f561d4ce4265764f": "nee",
+  "f6910ee041d501d5": "ja",
+  "f9971d5c4ed35bd3": "ja",
+  "fa2130e701688e71": "ja",
+  "facd9319fc1f15ff": "ja",
+  "fafa16fd42a878cb": "ja",
+  "fbd440c0a78b2a6b": "ja",
+  "fbd4f6be1636f069": "nee",
+  "ed90128a07672aa3": "nee",
+  "eda7011dbfa64c6a": "ja",
+  "edef212b18fb72c0": "ja",
+  "eeefe36fd31fdb43": "ja",
+  "f012c7ffcf3af8c6": "ja",
+  "f01833818beff891": "ja",
+  "f14d1be35e333a68": "ja",
+  "f163af048ef9aa29": "ja",
+  "26779cdf920e39fe": "ja",
+  "e051d611e2b70051": "ja",
+  "d21fdb792b085891": "ja",
+  "878167d358dc24ce": "ja"
+ },
+ "opmerkingen": {},
+ "door_po": [
+  "e0d91723fdcf6aae",
+  "60e68f73e9865760",
+  "25ca73b41f3aec29",
+  "6e7707406185256a",
+  "ed3e762fca34b5be",
+  "41f20d0584317fc4",
+  "0e6cad49594a2836",
+  "255181caba24f62c",
+  "58924e4299fec287",
+  "6386401f2088779f",
+  "1a9deec751dc59ac",
+  "51873fd2b5078148",
+  "6b33eeeb2112691a",
+  "7652928c34898aa2",
+  "484381c6e8d44442",
+  "0d3a0405042550cf",
+  "34051dc9818666d6",
+  "fbd4f6be1636f069",
+  "e4d7571ba11767b3",
+  "c9246ebf06c74c3d",
+  "c07aa4a9e3b8b2e3",
+  "b8eb9c7a13376e80",
+  "603eacad07fcebe9",
+  "c4bdf29ca1d8a24d",
+  "e679b39c3dd64ea9",
+  "3ce473cdea365f59",
+  "5e4a5b1808eec931",
+  "82110afef8df12eb",
+  "fbd440c0a78b2a6b",
+  "2d6f5628bea20add",
+  "671dfc5131ff9b59",
+  "0cf0c357fe206980",
+  "afed1e657443d7a1",
+  "1e04a670e347f648",
+  "6dc8f3cb00eb3bd7",
+  "e6c0c1930f6a6ff8",
+  "e1c0710cc8af59ef",
+  "67ed234fcf7c2bb1",
+  "f561d4ce4265764f",
+  "625cea859f4ca42d",
+  "6b7d61dd98341dec",
+  "ed90128a07672aa3",
+  "b3f8cdae3951ae66",
+  "65b6d5548859423b",
+  "df6c65ac15e807c2",
+  "857245c6ed8f56ba",
+  "2fc5d99c5b000ae7",
+  "74bde670e2fc7493",
+  "cc0839e49bc9d29f",
+  "14d7038c5bbd7b4b",
+  "733cbf37d40b443b",
+  "848f84cd81124b96",
+  "21e2a9aa29865827",
+  "c7eacf2ede2f253a",
+  "16fc95c58c059e8f",
+  "ad6569a427303028",
+  "a42e873f0c652bfa",
+  "8d99ebe0f86becb8",
+  "0bf43dff05225483",
+  "e585ddb550747b85",
+  "832894efd6208d64",
+  "3a7db0c198f4686f",
+  "6802676ddb3540b7",
+  "5a3ad2e08d2ffd21",
+  "047e3adf960902ce",
+  "ce1bdff0a97bd3ac",
+  "db9f5d1a26416f8a",
+  "40ab0b4adab0e034",
+  "5abdde1c70341a4d",
+  "d05d2c888116ba5f",
+  "ffcca43ca7517e01",
+  "33e3adfbfaa3e3d1",
+  "30a2d3b82b1b1df5",
+  "b1440f0ca1581d34",
+  "14fbd00c3223949b",
+  "81f80bba13ba191d",
+  "26779cdf920e39fe",
+  "e051d611e2b70051",
+  "d21fdb792b085891",
+  "878167d358dc24ce"
+ ],
+ "akkoord": "2026-12-03, PO: \"ik ben de twijfelgroepen doorgelopen\"",
+ "notities_claude": {
+  "9d9848a5921018e7": "raakt het verhaal, maar de bewering gaat over iets anders",
+  "1dc5349fa2575896": "raakt het verhaal, maar de bewering gaat over iets anders",
+  "26779cdf920e39fe": "later toegevoegd (2026-12-04, PO: \"Ja, allebei\"): bezit en auto's zonder het WEF in de bewering",
+  "e051d611e2b70051": "later toegevoegd (2026-12-04, PO: \"Ja, allebei\"): bezit en auto's zonder het WEF in de bewering",
+  "d21fdb792b085891": "later toegevoegd (2026-12-04, PO: \"Ja, allebei\"): bezit en auto's zonder het WEF in de bewering",
+  "878167d358dc24ce": "later toegevoegd (2026-12-04, PO: \"Ja, allebei\"): bezit en auto's zonder het WEF in de bewering"
+ },
+ "groepen": [
+  {
+   "sleutel": "schwab-familie",
+   "vraag": "Horen beweringen over de familie van Klaus Schwab erbij?",
+   "kaarten": [
+    "e0d91723fdcf6aae",
+    "60e68f73e9865760",
+    "25ca73b41f3aec29",
+    "6e7707406185256a",
+    "ed3e762fca34b5be",
+    "41f20d0584317fc4",
+    "0e6cad49594a2836",
+    "255181caba24f62c",
+    "58924e4299fec287",
+    "6386401f2088779f",
+    "1a9deec751dc59ac",
+    "51873fd2b5078148"
+   ],
+   "keuze": "ja"
+  },
+  {
+   "sleutel": "schwab-arrest-ziek",
+   "vraag": "Horen berichten dat Schwab is opgepakt of ziek is erbij?",
+   "kaarten": [
+    "6b33eeeb2112691a",
+    "7652928c34898aa2",
+    "484381c6e8d44442",
+    "0d3a0405042550cf",
+    "34051dc9818666d6",
+    "fbd4f6be1636f069",
+    "e4d7571ba11767b3",
+    "c9246ebf06c74c3d",
+    "c07aa4a9e3b8b2e3"
+   ],
+   "keuze": "nee"
+  },
+  {
+   "sleutel": "poetin-schwab",
+   "vraag": "Horen berichten dat Poetin Schwab een doelwit noemde erbij?",
+   "kaarten": [
+    "b8eb9c7a13376e80",
+    "603eacad07fcebe9",
+    "c4bdf29ca1d8a24d",
+    "e679b39c3dd64ea9",
+    "3ce473cdea365f59"
+   ],
+   "keuze": "ja"
+  },
+  {
+   "sleutel": "davos-filmpjes",
+   "vraag": "Horen nepfilmpjes van iemand die Davos uitscheldt erbij?",
+   "kaarten": [
+    "5e4a5b1808eec931",
+    "82110afef8df12eb",
+    "fbd440c0a78b2a6b",
+    "2d6f5628bea20add",
+    "671dfc5131ff9b59",
+    "0cf0c357fe206980",
+    "afed1e657443d7a1",
+    "1e04a670e347f648"
+   ],
+   "keuze": "ja"
+  },
+  {
+   "sleutel": "stad-15-minuten",
+   "vraag": "Hoort de 15-minutenstad erbij als het forum niet genoemd wordt?",
+   "kaarten": [
+    "6dc8f3cb00eb3bd7",
+    "e6c0c1930f6a6ff8",
+    "e1c0710cc8af59ef",
+    "67ed234fcf7c2bb1"
+   ],
+   "keuze": "nee"
+  },
+  {
+   "sleutel": "nieuwe-wereldorde",
+   "vraag": "Hoort een algemene 'nieuwe wereldorde' of 'gouden miljard' erbij zonder het forum?",
+   "kaarten": [
+    "f561d4ce4265764f",
+    "625cea859f4ca42d",
+    "6b7d61dd98341dec",
+    "ed90128a07672aa3",
+    "b3f8cdae3951ae66",
+    "65b6d5548859423b",
+    "df6c65ac15e807c2",
+    "857245c6ed8f56ba"
+   ],
+   "keuze": "nee"
+  },
+  {
+   "sleutel": "agenda-2030",
+   "vraag": "Hoort Agenda 2030 van de VN erbij als het forum niet genoemd wordt?",
+   "kaarten": [
+    "2fc5d99c5b000ae7",
+    "74bde670e2fc7493",
+    "cc0839e49bc9d29f",
+    "14d7038c5bbd7b4b",
+    "733cbf37d40b443b",
+    "848f84cd81124b96",
+    "21e2a9aa29865827",
+    "c7eacf2ede2f253a",
+    "16fc95c58c059e8f",
+    "ad6569a427303028"
+   ],
+   "keuze": "ja"
+  },
+  {
+   "sleutel": "speldjes",
+   "vraag": "Horen de speldjes en het logo erbij?",
+   "kaarten": [
+    "a42e873f0c652bfa",
+    "8d99ebe0f86becb8",
+    "0bf43dff05225483",
+    "e585ddb550747b85",
+    "832894efd6208d64",
+    "3a7db0c198f4686f"
+   ],
+   "keuze": "ja"
+  },
+  {
+   "sleutel": "harari",
+   "vraag": "Horen beweringen over Yuval Noah Harari erbij?",
+   "kaarten": [
+    "6802676ddb3540b7",
+    "5a3ad2e08d2ffd21",
+    "047e3adf960902ce",
+    "ce1bdff0a97bd3ac",
+    "db9f5d1a26416f8a",
+    "40ab0b4adab0e034"
+   ],
+   "keuze": "ja"
+  },
+  {
+   "sleutel": "rond-davos",
+   "vraag": "Horen feiten rond de bijeenkomst in Davos erbij?",
+   "kaarten": [
+    "5abdde1c70341a4d",
+    "d05d2c888116ba5f",
+    "ffcca43ca7517e01",
+    "33e3adfbfaa3e3d1",
+    "30a2d3b82b1b1df5",
+    "b1440f0ca1581d34",
+    "14fbd00c3223949b",
+    "81f80bba13ba191d"
+   ],
+   "keuze": "ja"
+  }
+ ],
+ "toelichting": "De lezing van de voorstellen bij het dossier great-reset-wef (PLAN #33.6, SPECS E9.S7 AC3): Claude las elke kaart (zijn reden onder `notities_claude`), de PO besliste over zijn twijfel per groep (`groepen`) of per kaart; `door_po` zegt welke kaarten zij besliste, `akkoord` haar woorden. Onder `versies` de lezing van welke factchecks hetzelfde bericht zijn. Wat hier staat, vraagt een volgende ronde niet opnieuw.",
+ "versies": {
+  "elite-population-reduction": {
+   "oordeel": "nee",
+   "leden": [],
+   "zonder": [],
+   "opmerking": "drie verschillende berichten"
+  },
+  "great-reset-elite-takeover": {
+   "oordeel": "nee",
+   "leden": [],
+   "zonder": [],
+   "opmerking": "elk een eigen bewering over de reset"
+  },
+  "un-agenda-2030-new-world-order": {
+   "oordeel": "nee",
+   "leden": [],
+   "zonder": [],
+   "opmerking": "verschillende documenten en beweringen"
+  },
+  "v-4-billion-useless-eaters": {
+   "oordeel": "ja",
+   "leden": [
+    "580d189533937b63",
+    "f012c7ffcf3af8c6",
+    "14a938df3560b02e",
+    "b22291ad927c0729",
+    "a5f9a77da4945b77"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "schwab-rothschild-descent": {
+   "oordeel": "ja",
+   "leden": [
+    "60e68f73e9865760",
+    "25ca73b41f3aec29",
+    "6e7707406185256a",
+    "ed3e762fca34b5be"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "you-will-own-nothing": {
+   "oordeel": "ja",
+   "leden": [
+    "c3ff0271cb829629",
+    "bfe4c83fc2ad73d5"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "schwab-father-nazi": {
+   "oordeel": "ja",
+   "leden": [
+    "41f20d0584317fc4",
+    "0e6cad49594a2836",
+    "255181caba24f62c",
+    "58924e4299fec287",
+    "6386401f2088779f",
+    "1a9deec751dc59ac",
+    "51873fd2b5078148"
+   ],
+   "zonder": [
+    "e0d91723fdcf6aae"
+   ],
+   "opmerking": ""
+  },
+  "private-car-ownership-ban": {
+   "oordeel": "nee",
+   "leden": [],
+   "zonder": [],
+   "opmerking": "drie verschillende uitspraken over autos"
+  },
+  "children-microchip-implants": {
+   "oordeel": "ja",
+   "leden": [
+    "0ed328ee8ff76f3a",
+    "eeefe36fd31fdb43"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "wef-poster-photos": {
+   "oordeel": "nee",
+   "leden": [],
+   "zonder": [],
+   "opmerking": "twee affiches"
+  },
+  "middle-class-must-go": {
+   "oordeel": "nee",
+   "leden": [],
+   "zonder": [],
+   "opmerking": "andere uitspraak"
+  },
+  "g20-summit-attendance": {
+   "oordeel": "ja",
+   "leden": [
+    "1bd68ae588d955a5",
+    "3b8d026912fb17ee",
+    "48550c3d408e50e7",
+    "eda7011dbfa64c6a"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "european-chips-act": {
+   "oordeel": "ja",
+   "leden": [
+    "f01833818beff891",
+    "9e00c1cdb27c4b8f"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "slaughter-pets-climate": {
+   "oordeel": "ja",
+   "leden": [
+    "124a7c4aeaa46a13",
+    "98f421b1d6d356fc",
+    "87a7e867576759e7",
+    "a8a0103a7fb7af89",
+    "69ef6177b50d9c8c",
+    "df4c3089c8af2904",
+    "564caafeabcf4b86",
+    "5148651f76b3bd74"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "pedophiles-save-humanity": {
+   "oordeel": "ja",
+   "leden": [
+    "de7a3e48d42134ba",
+    "f9971d5c4ed35bd3",
+    "d050c12ae61e6a74"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "abolish-christmas": {
+   "oordeel": "ja",
+   "leden": [
+    "fd5b364336dd02ca",
+    "3523c6e3690f9bf7"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "private-car-ban": {
+   "oordeel": "nee",
+   "leden": [],
+   "zonder": [],
+   "opmerking": "een oproep en 14 steden"
+  },
+  "unvaccinated-pilots": {
+   "oordeel": "ja",
+   "leden": [
+    "d05d2c888116ba5f",
+    "5abdde1c70341a4d"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "insect-cookbook-by-schwab-s-wife": {
+   "oordeel": "ja",
+   "leden": [
+    "b4cf6f8af2c9c69a",
+    "5af4c7d4c1cdbccb"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "hidden-camera-pocket-remark": {
+   "oordeel": "ja",
+   "leden": [
+    "72548bd92fec3d92",
+    "15defbf9875dcd14"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "one-child-policy-whites": {
+   "oordeel": "ja",
+   "leden": [
+    "67187993695f9b05",
+    "7e501ecbfe63c9c2"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "water-rationing": {
+   "oordeel": "ja",
+   "leden": [
+    "d33fb5a3756cf5b2",
+    "068ee454ba58d233",
+    "08e5fb643e061f72",
+    "edef212b18fb72c0",
+    "7426418c118d8e73",
+    "8a9ef9dce61e6478"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "ai-rewrites-bible": {
+   "oordeel": "ja",
+   "leden": [
+    "4aa8709c97a8b58d",
+    "fa2130e701688e71",
+    "1c568ab5b816bb44",
+    "8a9f4ebb1b31aac6"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "faeces-urine-diet": {
+   "oordeel": "ja",
+   "leden": [
+    "a8b8cc4f10d2e2fc",
+    "cc4f59704d3ddeb7"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "chinese-style-pandemic-lockdowns": {
+   "oordeel": "ja",
+   "leden": [
+    "f14d1be35e333a68",
+    "ac7aca976536aec7"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "pope-disabled-euthanasia": {
+   "oordeel": "ja",
+   "leden": [
+    "d045d6ff7f0ff06c",
+    "14f565749a41ca47"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "permanent-climate-lockdowns": {
+   "oordeel": "ja",
+   "leden": [
+    "1568bee1a7765720",
+    "3dcf5307a3a12b9c",
+    "a74755e1a6a2cfeb",
+    "fee6f7fcae65db68",
+    "6838f581721b390f"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "maui-wildfires-orchestrated": {
+   "oordeel": "ja",
+   "leden": [
+    "76ad8f6e909e4400",
+    "d61fb97f98907d6d"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "vaccine-in-water": {
+   "oordeel": "ja",
+   "leden": [
+    "5abfda61d7cfda5d",
+    "dace32a0ac8563fa"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "digital-id-exclusion": {
+   "oordeel": "ja",
+   "leden": [
+    "d422bad695fd7ebd",
+    "3acb2ad46e5ac1db",
+    "61c41b3c27551580"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "concentration-camps-free-speech": {
+   "oordeel": "ja",
+   "leden": [
+    "f5287dbb5c312e1c",
+    "9fd8d71843ca431a"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "end-of-car-ownership": {
+   "oordeel": "ja",
+   "leden": [
+    "0f2b2e237620223f",
+    "20691afe9a851d54"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "peru-protest-censorship": {
+   "oordeel": "nee",
+   "leden": [],
+   "zonder": [],
+   "opmerking": "niet zeker hetzelfde protest"
+  },
+  "wef-police-arrests": {
+   "oordeel": "ja",
+   "leden": [
+    "379bbc910b17b1ec",
+    "8fa15fef1cc5f52d"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "putin-calls-schwab-terrorist": {
+   "oordeel": "ja",
+   "leden": [
+    "603eacad07fcebe9",
+    "e679b39c3dd64ea9",
+    "3ce473cdea365f59",
+    "c4bdf29ca1d8a24d",
+    "b8eb9c7a13376e80"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "imani-insults-schwab": {
+   "oordeel": "ja",
+   "leden": [
+    "5e4a5b1808eec931",
+    "82110afef8df12eb",
+    "fbd440c0a78b2a6b",
+    "2d6f5628bea20add"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "coffee-limit": {
+   "oordeel": "ja",
+   "leden": [
+    "40d637f591f71bb2",
+    "6ea3801f8b9d29b4",
+    "e1d4607262258360"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "conspiracy-theorists-dangerous": {
+   "oordeel": "ja",
+   "leden": [
+    "8f402ebec6464c10",
+    "fc008e68dc7d4cf6"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "home-food-cultivation-ban": {
+   "oordeel": "ja",
+   "leden": [
+    "743f0bf931deedec",
+    "bd13ff496f04bdaa",
+    "70f46557138fa62e"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "bird-flu-pandemic": {
+   "oordeel": "ja",
+   "leden": [
+    "29c0109f5f50b065",
+    "0951c2ea9893d71a"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "v-2025-mass-deaths": {
+   "oordeel": "nee",
+   "leden": [],
+   "zonder": [],
+   "opmerking": "verschillende aantallen en oorzaken"
+  },
+  "cbdc-microchip-implant": {
+   "oordeel": "nee",
+   "leden": [],
+   "zonder": [],
+   "opmerking": "onder de huid tegenover wapenbezit"
+  },
+  "pope-wef-bible": {
+   "oordeel": "ja",
+   "leden": [
+    "1e4be13c834c84dd",
+    "b5c627c28ec46ec1"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  },
+  "bible-ban": {
+   "oordeel": "ja",
+   "leden": [
+    "ab00c9e68ed57a00",
+    "46ace2e04b3cecc9",
+    "329091b8bfb9ff72"
+   ],
+   "zonder": [],
+   "opmerking": ""
+  }
+ },
+ "versies_gelezen": {
+  "door": "Claude en PO",
+  "datum": "2026-12-04",
+  "akkoord": "2026-12-04, PO: \"Akkoord\""
+ }
+}

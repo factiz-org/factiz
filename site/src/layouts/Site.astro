@@ -12,7 +12,7 @@ import Taalkiezer from '../components/site/Taalkiezer.jsx';
 import Weergave from '../components/site/Weergave.jsx';
 import Meten from '../components/site/Meten.jsx';
 import { meetId } from '../lib/meetid.js';
-import { haal } from '../lib/platform.js';
+import { CONTACT, haal } from '../lib/platform.js';
 import { maakT } from '../lib/teksten.js';
 import { zoektekst } from '../lib/tekstset.js';
 import { TALEN, KIESVOLGORDE, EIGEN_NAAM, BCP47, OG_LOCALE, BASIS, pad, naamIn, richting } from '../lib/talen.js';
@@ -145,7 +145,9 @@ const weergave = { kop: t('weergave_kop'), systeem: t('weergave_systeem'), licht
   <div class="baan grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]">
     <div><a href={links.start} aria-label="Factiz" class="merk"><Fragment set:html={woordmerk} /></a><p class="zacht mt-3 max-w-[30ch]" lang="en" dir="auto">{PAYOFF}</p><p class="mono mt-3">{t(ga ? 'voet_meten' : 'voet_geen_cookies')}</p>
       {ga && <Meten client:idle id={ga} tekst={meten} />}
-      <div class="mt-4"><Weergave client:idle tekst={weergave} /></div></div>
+      <div class="mt-4"><Weergave client:idle tekst={weergave} /></div>
+      {/* PO 2026-12-04: "Mail de redactie linkje misschien nog hier in de footer?"; het adres erbij, want mailto werkt niet bij iedereen */}
+      <p class="mt-4 text-[13px]"><a class="underline decoration-[var(--lijn)] underline-offset-4" href={`mailto:${CONTACT}`} title={CONTACT}>{t('voet_mail')}</a></p></div>
     <div><p class="text-[12px] font-semibold">{t('nav_lijst')}</p><ul class="mt-2 grid gap-1.5 text-[13px] text-[var(--zacht)]">
       <li><a href={links.lijst}>{t('lijst_titel')}</a></li><li><a href={links.dossier}>{t('nav_dossiers')}</a></li>
       <li><a href={links.verkennen}>{t('nav_verkennen')}</a></li>

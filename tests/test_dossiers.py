@@ -701,3 +701,29 @@ def test_singular_and_plural_are_one_term():
     teksten = ["A strike here", "A strike there", "One strike", "Strikes again", "Strikes once more", "Strikes too"]
     df, n = _archief(("strike", 2), ("strikes", 2))
     assert len(pb.begrippen(teksten, df, n, uit=set())) == 1
+
+
+# --- gekozen begrippen en namen (#37.22) -----------------------------------------------------------------------------
+
+def test_chosen_terms_come_first_then_full_names_and_the_count_only_without_a_choice():
+    from doublecheck import publiceren as pb
+
+    assert pb.samengestelde_begrippen(["The Great Reset", "Davos"], ["Klaus Schwab", "davos"], ["beveelt"]) == [
+        "The Great Reset", "Davos", "Klaus Schwab"]
+    assert pb.samengestelde_begrippen([], ["Klaus Schwab"], ["Taurus"]) == ["Klaus Schwab", "Taurus"]
+
+
+def test_the_chosen_terms_of_every_dossier_are_short_text_in_a_language_of_the_site():
+    from doublecheck import dossiers as ds, publiceren as pb
+    from doublecheck.sitetalen import SITETALEN
+
+    gekozen = pb.lees_begrippen(ds.MAP / "begrippen.json")
+    for d in ds.lees_alle():
+        assert set(gekozen[d["sleutel"]]) == set(SITETALEN), d["sleutel"]
+        assert all(lijst for lijst in gekozen[d["sleutel"]].values()), d["sleutel"]
+
+
+def test_the_main_names_of_a_dossier_come_first():
+    from doublecheck import publiceren as pb
+
+    assert pb.samengestelde_begrippen(["Davos"], ["Harari"], [], ["World Economic Forum"]) == ["World Economic Forum", "Davos", "Harari"]

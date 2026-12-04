@@ -3,8 +3,9 @@
 # Gekozen door de PO op 2026-11-12 (docs/voorstellen/2026-11-12-dossiers-longlist.md); de tekst is een concept van Claude.
 
 soort = "verhaal"            # verhaal of netwerk
-status = "akkoord"           # concept of akkoord; alleen akkoord gaat in een uitgave
-akkoord = '2026-11-19, PO: "Alle andere dossiers zijn ook akkoord"'
+status = "concept"           # concept of akkoord; alleen akkoord gaat in een uitgave
+# Uit de uitgave gehaald door de PO op 2026-12-04 ("ik denk dat hij weg moet"): een truc, geen verhaal (PLAN #33.11). Stond er
+# sinds 2026-11-19 in door een te ruime lezing van "Alle andere dossiers zijn ook akkoord".
 thema = "disasters"
 onderdeel = "natural"
 verwant = []

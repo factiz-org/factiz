@@ -58,6 +58,8 @@ MAX_PLAKWOORDEN = 80     # woorden van een geplakt bericht
 BERICHT_WOORDEN = 6      # vanaf zoveel woorden is een vraag zonder treffer een bericht
 BERICHT_TERMEN = 10      # de zeldzaamste woorden die tellen
 BERICHT_GEWOON = 0.02    # een woord in meer dan dit deel van de pagina's telt niet
+DOSSIER_DEEL = 0.40          # zoveel van de treffers in één dossier, dan is dat dossier een ingang (#37.21)
+DOSSIER_MIN = 2
 BERICHT_DEEL = 0.3       # een treffer heeft minstens dit deel van het gewicht van de beste
 BERICHT_DEKKING = 0.4    # en minstens dit deel van de opvallende woorden van het bericht (gemeten, PLAN #34.2au)
 BERICHT_MAX = 100        # hoogstens zoveel treffers
@@ -487,6 +489,8 @@ class Publicatie:
         # Ingangen (SPECS E9.S12): een zoekvraag die precies een thema, dossier, redactie of naam is, wijst naar de pagina
         # die alles daarover bij elkaar heeft. Bij een persoon volstaat een deel van de naam dat bij niemand anders hoort.
         self._ingang: dict[str, list[dict]] = {}
+        self._leden: dict[str, list[int]] | None = None
+        self._dossier_ingang: dict[str, dict] = {}     # per dossier zijn ingang (voor `dossier_van`, #37.21)
         self._naam_ingang: dict[str, dict] = {}        # per nummer de ingang van een naam (voor een afkorting, #34.2ab)
 
         def ingang(tekst: str, wat: dict) -> None:
@@ -505,6 +509,7 @@ class Publicatie:
                     ingang(o["naam"][taal], deel)
         for d in self.dossiers:
             wat = {"soort": "dossier", "sleutel": d["sleutel"], "naam": d["naam"], "aantal": d["stand"]["factchecks"]}
+            self._dossier_ingang[d["sleutel"]] = wat
             for taal in SITETALEN:
                 ingang(d["naam"][taal], wat)
         for redactie, n in self.facetten["redactie"]:
@@ -1563,13 +1568,36 @@ class Publicatie:
         termen = [t for t, _ in delen]
         if bron is None:
             return {"rijen": [], "totaal": 0, "deels": False, "facetten": {}, "zonder_filters": 0, "termen": termen,
-                    "markeer": [], "verbeterd": None, "gelezen": [], "bericht": is_bericht}
+                    "markeer": [], "verbeterd": None, "gelezen": [], "bericht": is_bericht, "dossier": None}
         rijen, totaal = self._uit_bron(bron, blad, vertaal, sorteer, filters)
         treffers = np.zeros(len(self._plek), dtype=bool)
         treffers[[self._plek[n] for n in self._nummers(bron)]] = True
         return {"rijen": rijen, "totaal": totaal, "deels": deels, "termen": termen, "markeer": markeer,
                 "zonder_filters": int(treffers.sum()), "facetten": self._tel_facetten(treffers, filters),
-                "verbeterd": verbeterd, "gelezen": gelezen, "bericht": is_bericht}
+                "verbeterd": verbeterd, "gelezen": gelezen, "bericht": is_bericht,
+                "dossier": None if deels else self.dossier_van(treffers)}
+
+    def dossier_van(self, treffers: np.ndarray) -> dict | None:
+        """Het dossier waarin het grootste deel van de gevonden factchecks zit (#37.21): minstens `DOSSIER_DEEL` en minstens
+        `DOSSIER_MIN`. Gemeten op de uitgave: waar een dossier bij hoort 46% of meer (klaus schwab 88%, gates patent 100%,
+        davos 46%), bij een breed woord hooguit 5% (trump, poetin, vaccin)."""
+        totaal = int(treffers.sum())
+        if totaal < DOSSIER_MIN:
+            return None
+        beste = (0, "")
+        for s, plekken in sorted(self._dossierleden().items()):
+            if (n := int(treffers[plekken].sum())) > beste[0]:
+                beste = (n, s)
+        return self._dossier_ingang[beste[1]] if beste[0] >= max(DOSSIER_MIN, DOSSIER_DEEL * totaal) else None
+
+    def _dossierleden(self) -> dict[str, list[int]]:
+        if self._leden is None:
+            leden: dict[str, list[int]] = {}
+            for s, nr in self._conn().execute("SELECT dossier, pagina FROM dossier_item WHERE soort = 'factcheck'"):
+                if s in self._dossier_ingang and nr in self._plek:
+                    leden.setdefault(s, []).append(self._plek[nr])
+            self._leden = leden
+        return self._leden
 
     def _groepen(self, delen: list[tuple[str, bool]], letterlijk: bool) -> tuple[list[tuple[str, bool]], list[tuple]]:
         """De stukken en hun groepen voor het register; met een land, redactie, thema of onderdeel als één verruimd stuk,

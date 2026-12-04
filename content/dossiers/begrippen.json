@@ -1,0 +1,2047 @@
+{
+ "toelichting": "De begrippen onder Verkennen op de pagina van een dossier (SPECS E9.S7 AC9, PLAN #37.22): waarop iemand verder zoekt. Nederlands en Engels door Claude geschreven, de andere talen met de machine. Een begrip dat minder dan twee factchecks vindt, komt niet in de uitgave. Daarachter zet de bouw de namen.",
+ "begrippen": {
+  "aardbeving-verkeerde-ramp": {
+   "nl": [
+    "tsunami",
+    "aardbeving Turkije",
+    "aardbeving Syrië",
+    "aardbeving Marokko",
+    "aardbeving Myanmar",
+    "aardbeving Nepal",
+    "aardbeving Japan",
+    "aardbeving Afghanistan"
+   ],
+   "en": [
+    "tsunami",
+    "earthquake Turkey",
+    "earthquake Syria",
+    "earthquake Morocco",
+    "earthquake Myanmar",
+    "earthquake Nepal",
+    "earthquake Japan",
+    "earthquake Afghanistan"
+   ],
+   "de": [
+    "Tsunami",
+    "Erdbeben Türkei",
+    "Erdbeben Syrien",
+    "Erdbeben Marokko",
+    "Erdbeben Myanmar",
+    "Erdbeben Nepal",
+    "Erdbeben Japan",
+    "Erdbeben Afghanistan"
+   ],
+   "es": [
+    "tsunami",
+    "terremoto Turquía",
+    "terremoto Siria",
+    "terremoto Marruecos",
+    "terremoto Myanmar",
+    "terremoto Nepal",
+    "terremoto Japón",
+    "terremoto Afganistán"
+   ],
+   "fr": [
+    "tsunami",
+    "séisme Turquie",
+    "séisme Syrie",
+    "séisme Maroc",
+    "séisme Birmanie",
+    "séisme Népal",
+    "séisme Japon",
+    "séisme Afghanistan"
+   ],
+   "pt": [
+    "tsunami",
+    "terremoto Turquia",
+    "terremoto Síria",
+    "terremoto Marrocos",
+    "terremoto Mianmar",
+    "terremoto Nepal",
+    "terremoto Japão",
+    "terremoto Afeganistão"
+   ],
+   "ru": [
+    "цунами",
+    "землетрясение Турция",
+    "землетрясение Сирия",
+    "землетрясение Марокко",
+    "землетрясение Мьянма",
+    "землетрясение Непал",
+    "землетрясение Япония",
+    "землетрясение Афганистан"
+   ],
+   "uk": [
+    "цунамі",
+    "землетрус Туреччина",
+    "землетрус Сирія",
+    "землетрус Марокко",
+    "землетрус М'янма",
+    "землетрус Непал",
+    "землетрус Японія",
+    "землетрус Афганістан"
+   ],
+   "id": [
+    "tsunami",
+    "gempa Turki",
+    "gempa Suriah",
+    "gempa Maroko",
+    "gempa Myanmar",
+    "gempa Nepal",
+    "gempa Jepang",
+    "gempa Afghanistan"
+   ],
+   "tr": [
+    "tsunami",
+    "Türkiye depremi",
+    "Suriye depremi",
+    "Fas depremi",
+    "Myanmar depremi",
+    "Nepal depremi",
+    "Japonya depremi",
+    "Afganistan depremi"
+   ],
+   "zh": [
+    "海嘯",
+    "土耳其地震",
+    "敘利亞地震",
+    "摩洛哥地震",
+    "緬甸地震",
+    "尼泊爾地震",
+    "日本地震",
+    "阿富汗地震"
+   ],
+   "ja": [
+    "津波",
+    "トルコ地震",
+    "シリア地震",
+    "モロッコ地震",
+    "ミャンマー地震",
+    "ネパール地震",
+    "日本 地震",
+    "アフガニスタン地震"
+   ],
+   "hi": [
+    "सुनामी",
+    "तुर्की भूकंप",
+    "सीरिया भूकंप",
+    "मोरक्को भूकंप",
+    "म्यांमार भूकंप",
+    "नेपाल भूकंप",
+    "जापान भूकंप",
+    "अफगानिस्तान भूकंप"
+   ],
+   "ar": [
+    "تسونامي",
+    "زلزال تركيا",
+    "زلزال سوريا",
+    "زلزال المغرب",
+    "زلزال ميانمار",
+    "زلزال نيبال",
+    "زلزال اليابان",
+    "زلزال أفغانستان"
+   ],
+   "fa": [
+    "سونامی",
+    "زلزله ترکیه",
+    "زلزله سوریه",
+    "زلزله مراکش",
+    "زلزله میانمار",
+    "زلزله نپال",
+    "زلزله ژاپن",
+    "زلزله افغانستان"
+   ]
+  },
+  "biolabs-oekraine": {
+   "nl": [
+    "biolaboratoria",
+    "biologische wapens",
+    "Lugar-laboratorium",
+    "Pentagon",
+    "Georgië laboratorium",
+    "coronavirus laboratorium"
+   ],
+   "en": [
+    "biolabs",
+    "biological weapons",
+    "Lugar laboratory",
+    "Pentagon",
+    "Georgia laboratory",
+    "coronavirus laboratory"
+   ],
+   "de": [
+    "Biolabore",
+    "Biowaffen",
+    "Lugar-Labor",
+    "Pentagon",
+    "Labor Georgien",
+    "Coronavirus Labor"
+   ],
+   "es": [
+    "biolaboratorios",
+    "armas biológicas",
+    "laboratorio Lugar",
+    "Pentágono",
+    "laboratorio Georgia",
+    "laboratorio coronavirus"
+   ],
+   "fr": [
+    "biolabs",
+    "armes biologiques",
+    "laboratoire Lugar",
+    "Pentagone",
+    "laboratoire Géorgie",
+    "laboratoire coronavirus"
+   ],
+   "pt": [
+    "biolaboratórios",
+    "armas biológicas",
+    "laboratório Lugar",
+    "Pentágono",
+    "laboratório Geórgia",
+    "laboratório coronavírus"
+   ],
+   "ru": [
+    "биолаборатории",
+    "биологическое оружие",
+    "лаборатория Лугара",
+    "Пентагон",
+    "лаборатория Грузия",
+    "лаборатория коронавирус"
+   ],
+   "uk": [
+    "біолабораторії",
+    "біологічна зброя",
+    "лабораторія Лугара",
+    "Пентагон",
+    "лабораторія Грузія",
+    "лабораторія коронавірус"
+   ],
+   "id": [
+    "biolab",
+    "senjata biologis",
+    "laboratorium Lugar",
+    "Pentagon",
+    "laboratorium Georgia",
+    "laboratorium virus corona"
+   ],
+   "tr": [
+    "biyolojik laboratuvarlar",
+    "biyolojik silahlar",
+    "Lugar laboratuvarı",
+    "Pentagon",
+    "Gürcistan laboratuvarı",
+    "koronavirüs laboratuvarı"
+   ],
+   "zh": [
+    "生物實驗室",
+    "生物武器",
+    "盧格實驗室",
+    "五角大廈",
+    "喬治亞實驗室",
+    "新冠病毒實驗室"
+   ],
+   "ja": [
+    "生物研究所",
+    "生物兵器",
+    "ルーガー研究所",
+    "ペンタゴン",
+    "ジョージア 研究所",
+    "コロナ 研究所"
+   ],
+   "hi": [
+    "बायोलैब",
+    "जैविक हथियार",
+    "लूगर प्रयोगशाला",
+    "पेंटागन",
+    "जॉर्जिया प्रयोगशाला",
+    "कोरोना वायरस प्रयोगशाला"
+   ],
+   "ar": [
+    "مختبرات بيولوجية",
+    "أسلحة بيولوجية",
+    "مختبر لوغار",
+    "البنتاغون",
+    "مختبر جورجيا",
+    "مختبر كورونا"
+   ],
+   "fa": [
+    "آزمایشگاه‌های زیستی",
+    "سلاح‌های بیولوژیک",
+    "آزمایشگاه لوگار",
+    "پنتاگون",
+    "آزمایشگاه گرجستان",
+    "آزمایشگاه کروناویروس"
+   ]
+  },
+  "epstein-stukken": {
+   "nl": [
+    "Epstein-stukken",
+    "Epstein-eiland",
+    "cliëntenlijst",
+    "Epstein leeft nog",
+    "Donald Trump Epstein"
+   ],
+   "en": [
+    "Epstein files",
+    "Epstein island",
+    "client list",
+    "Epstein alive",
+    "Donald Trump Epstein"
+   ],
+   "de": [
+    "Epstein-Akten",
+    "Epstein-Insel",
+    "Kundenliste",
+    "Epstein lebt",
+    "Donald Trump Epstein"
+   ],
+   "es": [
+    "archivos Epstein",
+    "isla Epstein",
+    "lista de clientes",
+    "Epstein vivo",
+    "Donald Trump Epstein"
+   ],
+   "fr": [
+    "dossiers Epstein",
+    "île d'Epstein",
+    "liste de clients",
+    "Epstein vivant",
+    "Donald Trump Epstein"
+   ],
+   "pt": [
+    "arquivos Epstein",
+    "ilha de Epstein",
+    "lista de clientes",
+    "Epstein vivo",
+    "Donald Trump Epstein"
+   ],
+   "ru": [
+    "файлы Эпштейна",
+    "остров Эпштейна",
+    "список клиентов",
+    "Эпштейн жив",
+    "Дональд Трамп Эпштейн"
+   ],
+   "uk": [
+    "файли Епштейна",
+    "острів Епштейна",
+    "список клієнтів",
+    "Епштейн живий",
+    "Дональд Трамп Епштейн"
+   ],
+   "id": [
+    "berkas Epstein",
+    "pulau Epstein",
+    "daftar klien",
+    "Epstein masih hidup",
+    "Donald Trump Epstein"
+   ],
+   "tr": [
+    "Epstein belgeleri",
+    "Epstein adası",
+    "müşteri listesi",
+    "Epstein hayatta",
+    "Donald Trump Epstein"
+   ],
+   "zh": [
+    "愛潑斯坦檔案",
+    "愛潑斯坦島",
+    "客戶名單",
+    "愛潑斯坦還活著",
+    "川普 愛潑斯坦"
+   ],
+   "ja": [
+    "エプスタイン文書",
+    "エプスタイン島",
+    "顧客リスト",
+    "エプスタイン 生存",
+    "トランプ エプスタイン"
+   ],
+   "hi": [
+    "एपस्टीन फाइलें",
+    "एपस्टीन द्वीप",
+    "ग्राहक सूची",
+    "एपस्टीन जीवित",
+    "डोनाल्ड ट्रंप एपस्टीन"
+   ],
+   "ar": [
+    "ملفات إبستين",
+    "جزيرة إبستين",
+    "قائمة العملاء",
+    "إبستين حي",
+    "دونالد ترامب إبستين"
+   ],
+   "fa": [
+    "پرونده‌های اپستین",
+    "جزیره اپستین",
+    "فهرست مشتریان",
+    "اپستین زنده",
+    "دونالد ترامپ اپستین"
+   ]
+  },
+  "gates-vaccins-chips": {
+   "nl": [
+    "microchip",
+    "patent coronavirus",
+    "onvruchtbaar vaccin",
+    "wereldbevolking verminderen",
+    "Event 201",
+    "muggen Gates",
+    "digitale identiteit"
+   ],
+   "en": [
+    "microchip",
+    "coronavirus patent",
+    "infertile vaccine",
+    "reduce world population",
+    "Event 201",
+    "mosquitoes Gates",
+    "digital identity"
+   ],
+   "de": [
+    "Mikrochip",
+    "Coronavirus Patent",
+    "Unfruchtbar Impfstoff",
+    "Weltbevölkerung reduzieren",
+    "Event 201",
+    "Mücken Gates",
+    "Digitale Identität"
+   ],
+   "es": [
+    "microchip",
+    "patente coronavirus",
+    "vacuna infertilidad",
+    "reducir población mundial",
+    "Evento 201",
+    "mosquitos Gates",
+    "identidad digital"
+   ],
+   "fr": [
+    "micropuce",
+    "brevet coronavirus",
+    "vaccin stérilité",
+    "réduire population mondiale",
+    "Event 201",
+    "moustiques Gates",
+    "identité numérique"
+   ],
+   "pt": [
+    "microchip",
+    "patente coronavírus",
+    "vacina infertilidade",
+    "reduzir população mundial",
+    "Evento 201",
+    "mosquitos Gates",
+    "identidade digital"
+   ],
+   "ru": [
+    "микрочип",
+    "патент коронавирус",
+    "вакцина бесплодие",
+    "сокращение населения Земли",
+    "Событие 201",
+    "комары Гейтс",
+    "цифровая идентичность"
+   ],
+   "uk": [
+    "мікрочип",
+    "патент коронавірус",
+    "вакцина безпліддя",
+    "скорочення населення Землі",
+    "Event 201",
+    "комарі Гейтс",
+    "цифрова ідентифікація"
+   ],
+   "id": [
+    "mikrochip",
+    "paten virus corona",
+    "vaksin mandul",
+    "kurangi populasi dunia",
+    "Event 201",
+    "nyamuk Gates",
+    "identitas digital"
+   ],
+   "tr": [
+    "mikroçip",
+    "koronavirüs patenti",
+    "kısırlaştıran aşı",
+    "dünya nüfusunu azaltmak",
+    "Event 201",
+    "sivrisinekler Gates",
+    "dijital kimlik"
+   ],
+   "zh": [
+    "微晶片",
+    "新冠病毒專利",
+    "疫苗不孕",
+    "減少世界人口",
+    "201活動",
+    "蓋茲 蚊子",
+    "數位身分"
+   ],
+   "ja": [
+    "マイクロチップ",
+    "コロナ 特許",
+    "不妊 ワクチン",
+    "世界人口 削減",
+    "イベント201",
+    "蚊 ゲイツ",
+    "デジタルID"
+   ],
+   "hi": [
+    "माइक्रोचिप",
+    "कोरोना वायरस पेटेंट",
+    "बांझपन वैक्सीन",
+    "विश्व जनसंख्या घटाना",
+    "इवेंट 201",
+    "मच्छर गेट्स",
+    "डिजिटल पहचान"
+   ],
+   "ar": [
+    "شريحة إلكترونية",
+    "براءة اختراع كورونا",
+    "لقاح يسبب العقم",
+    "تقليص سكان العالم",
+    "الحدث 201",
+    "بعوض بيل غيتس",
+    "الهوية الرقمية"
+   ],
+   "fa": [
+    "میکروچیپ",
+    "پتنت کروناویروس",
+    "واکسن ناباروری",
+    "کاهش جمعیت جهان",
+    "رویداد ۲۰۱",
+    "پشه‌ها بیل گیتس",
+    "هویت دیجیتال"
+   ]
+  },
+  "gaza-oorlog": {
+   "nl": [
+    "gijzelaars",
+    "ziekenhuis Gaza",
+    "Al-Shifa",
+    "humanitaire hulp",
+    "pro-Palestijnse demonstratie",
+    "Pallywood"
+   ],
+   "en": [
+    "hostages",
+    "Gaza hospital",
+    "Al-Shifa",
+    "humanitarian aid",
+    "pro-Palestinian protest",
+    "Pallywood"
+   ],
+   "de": [
+    "Geiseln",
+    "Krankenhaus Gaza",
+    "Al-Schifa",
+    "Humanitäre Hilfe",
+    "Pro-Palästina Demonstration",
+    "Pallywood"
+   ],
+   "es": [
+    "rehenes",
+    "hospital Gaza",
+    "Al-Shifa",
+    "ayuda humanitaria",
+    "protesta propalestina",
+    "Pallywood"
+   ],
+   "fr": [
+    "otages",
+    "hôpital de Gaza",
+    "Al-Shifa",
+    "aide humanitaire",
+    "manifestation propalestinienne",
+    "Pallywood"
+   ],
+   "pt": [
+    "reféns",
+    "hospital de Gaza",
+    "Al-Shifa",
+    "ajuda humanitária",
+    "protesto pró-Palestina",
+    "Pallywood"
+   ],
+   "ru": [
+    "заложники",
+    "больница Газа",
+    "Аш-Шифа",
+    "гуманитарная помощь",
+    "пропалестинский протест",
+    "Паллywood"
+   ],
+   "uk": [
+    "заручники",
+    "лікарня Гази",
+    "Аш-Шифа",
+    "гуманітарна допомога",
+    "пропалестинський протест",
+    "Паліvуд"
+   ],
+   "id": [
+    "sandera",
+    "rumah sakit Gaza",
+    "Al-Shifa",
+    "bantuan kemanusiaan",
+    "demo pro-Palestina",
+    "Pallywood"
+   ],
+   "tr": [
+    "rehineler",
+    "Gazze hastanesi",
+    "Şifa Hastanesi",
+    "insani yardım",
+    "Filistin yanlısı protesto",
+    "Pallywood"
+   ],
+   "zh": [
+    "人質",
+    "加薩醫院",
+    "希法醫院",
+    "人道援助",
+    "親巴勒斯坦抗議",
+    "巴勒斯坦好萊塢"
+   ],
+   "ja": [
+    "人質",
+    "ガザ 病院",
+    "アルシファ病院",
+    "人道支援",
+    "親パレスチナ デモ",
+    "パリウッド"
+   ],
+   "hi": [
+    "बंधक",
+    "गाजा अस्पताल",
+    "अल-शिफा",
+    "मानवीय सहायता",
+    "फिलिस्तीन समर्थक प्रदर्शन",
+    "पैलीवुड"
+   ],
+   "ar": [
+    "الرهائن",
+    "مستشفى غزة",
+    "مستشفى الشفاء",
+    "المساعدات الإنسانية",
+    "مظاهرة مؤيدة لفلسطين",
+    "باليوود"
+   ],
+   "fa": [
+    "گروگان‌ها",
+    "بیمارستان غزه",
+    "الشفا",
+    "کمک‌های بشردوستانه",
+    "تظاهرات حامیان فلسطین",
+    "پالیوود"
+   ]
+  },
+  "great-reset-wef": {
+   "nl": [
+    "The Great Reset",
+    "You will own nothing",
+    "Agenda 2030",
+    "Davos",
+    "15-minutenstad",
+    "autobezit",
+    "insecten eten",
+    "klimaatlockdown",
+    "digitale identiteit",
+    "nieuwe wereldorde"
+   ],
+   "en": [
+    "The Great Reset",
+    "You will own nothing",
+    "Agenda 2030",
+    "Davos",
+    "15-minute city",
+    "car ownership",
+    "eating insects",
+    "climate lockdown",
+    "digital ID",
+    "new world order"
+   ],
+   "de": [
+    "Great Reset",
+    "Du wirst nichts besitzen",
+    "Agenda 2030",
+    "Davos",
+    "15-Minuten-Stadt",
+    "Autobesitz",
+    "Insekten essen",
+    "Klima-Lockdown",
+    "digitale ID",
+    "Neue Weltordnung"
+   ],
+   "es": [
+    "El Gran Reinicio",
+    "No tendrás nada",
+    "Agenda 2030",
+    "Davos",
+    "ciudad de 15 minutos",
+    "propiedad de coches",
+    "comer insectos",
+    "confinamiento climático",
+    "identidad digital",
+    "nuevo orden mundial"
+   ],
+   "fr": [
+    "Le Grand Reset",
+    "Vous ne posséderez rien",
+    "Agenda 2030",
+    "Davos",
+    "ville du quart d'heure",
+    "propriété automobile",
+    "manger des insectes",
+    "confinement climatique",
+    "identité numérique",
+    "nouvel ordre mondial"
+   ],
+   "pt": [
+    "O Grande Reset",
+    "Você não terá nada",
+    "Agenda 2030",
+    "Davos",
+    "cidade de 15 minutos",
+    "propriedade de carros",
+    "comer insetos",
+    "lockdown climático",
+    "identidade digital",
+    "nova ordem mundial"
+   ],
+   "ru": [
+    "Великая перезагрузка",
+    "ничем не будете владеть",
+    "Повестка 2030",
+    "Давос",
+    "15-минутный город",
+    "владение автомобилем",
+    "есть насекомых",
+    "климатический локдаун",
+    "цифровой ID",
+    "новый мировой порядок"
+   ],
+   "uk": [
+    "Великий перезапуск",
+    "Ви нічим не володітимете",
+    "Порядок денний 2030",
+    "Давос",
+    "15-хвилинне місто",
+    "володіння автомобілем",
+    "їсти комах",
+    "кліматичний локдаун",
+    "цифровий ID",
+    "новий світовий порядок"
+   ],
+   "id": [
+    "The Great Reset",
+    "Anda tidak akan memiliki apa-apa",
+    "Agenda 2030",
+    "Davos",
+    "kota 15 menit",
+    "kepemilikan mobil",
+    "makan serangga",
+    "lockdown iklim",
+    "ID digital",
+    "tatanan dunia baru"
+   ],
+   "tr": [
+    "Büyük Sıfırlama",
+    "Hiçbir şeye sahip olmayacaksın",
+    "Gündem 2030",
+    "Davos",
+    "15 dakikalık şehir",
+    "araba sahipliği",
+    "böcek yemek",
+    "iklim karantinası",
+    "dijital kimlik",
+    "yeni dünya düzeni"
+   ],
+   "zh": [
+    "大重置",
+    "你將一無所有",
+    "2030議程",
+    "達沃斯",
+    "15分鐘城市",
+    "擁有汽車",
+    "吃昆蟲",
+    "氣候封城",
+    "數位身分證",
+    "新世界秩序"
+   ],
+   "ja": [
+    "グレート・リセット",
+    "何も所有しなくなる",
+    "アジェンダ2030",
+    "ダボス会議",
+    "15分都市",
+    "自動車 所有",
+    "昆虫食",
+    "気候ロックダウン",
+    "デジタルID",
+    "新世界秩序"
+   ],
+   "hi": [
+    "द ग्रेट रीसेट",
+    "आप कुछ नहीं रखेंगे",
+    "एजेंडा 2030",
+    "दावोस",
+    "15 मिनट शहर",
+    "कार स्वामित्व",
+    "कीड़े खाना",
+    "जलवायु लॉकडाउन",
+    "डिजिटल आईडी",
+    "नई विश्व व्यवस्था"
+   ],
+   "ar": [
+    "إعادة الضبط الكبرى",
+    "لن تملك شيئا",
+    "أجندة 2030",
+    "دافوس",
+    "مدينة الخمس عشرة دقيقة",
+    "ملكية السيارات",
+    "أكل الحشرات",
+    "إغلاق مناخي",
+    "الهوية الرقمية",
+    "النظام العالمي الجديد"
+   ],
+   "fa": [
+    "بازنشانی بزرگ",
+    "شما هیچ چیز نخواهید داشت",
+    "دستور کار ۲۰۳۰",
+    "داووس",
+    "شهر ۱۵ دقیقه‌ای",
+    "مالکیت خودرو",
+    "خوردن حشرات",
+    "قرنطینه اقلیمی",
+    "شناسه دیجیتال",
+    "نظم نوین جهانی"
+   ]
+  },
+  "iran-oorlog": {
+   "nl": [
+    "Tel Aviv",
+    "raketaanval",
+    "vliegdekschip",
+    "Iron Dome",
+    "Israël Iran",
+    "straaljager"
+   ],
+   "en": [
+    "Tel Aviv",
+    "missile attack",
+    "aircraft carrier",
+    "Iron Dome",
+    "Israel Iran",
+    "fighter jet"
+   ],
+   "de": [
+    "Tel Aviv",
+    "Raketenangriff",
+    "Flugzeugträger",
+    "Iron Dome",
+    "Israel Iran",
+    "Kampfjet"
+   ],
+   "es": [
+    "Tel Aviv",
+    "ataque con misiles",
+    "portaaviones",
+    "Cúpula de Hierro",
+    "Israel Irán",
+    "caza"
+   ],
+   "fr": [
+    "Tel-Aviv",
+    "attaque de missiles",
+    "porte-avions",
+    "Dôme de fer",
+    "Israël Iran",
+    "avion de chasse"
+   ],
+   "pt": [
+    "Tel Aviv",
+    "ataque de mísseis",
+    "porta-aviões",
+    "Cúpula de Ferro",
+    "Israel Irã",
+    "caça"
+   ],
+   "ru": [
+    "Тель-Авив",
+    "ракетный удар",
+    "авианосец",
+    "Железный купол",
+    "Израиль Иран",
+    "истребитель"
+   ],
+   "uk": [
+    "Тель-Авів",
+    "ракетний удар",
+    "авіаносець",
+    "Залізний купол",
+    "Ізраїль Іран",
+    "винищувач"
+   ],
+   "id": [
+    "Tel Aviv",
+    "serangan rudal",
+    "kapal induk",
+    "Iron Dome",
+    "Israel Iran",
+    "jet tempur"
+   ],
+   "tr": [
+    "Tel Aviv",
+    "füze saldırısı",
+    "uçak gemisi",
+    "Demir Kubbe",
+    "İsrail İran",
+    "savaş uçağı"
+   ],
+   "zh": [
+    "特拉維夫",
+    "飛彈攻擊",
+    "航空母艦",
+    "鐵穹",
+    "以色列 伊朗",
+    "戰鬥機"
+   ],
+   "ja": [
+    "テルアビブ",
+    "ミサイル攻撃",
+    "空母",
+    "アイアンドーム",
+    "イスラエル イラン",
+    "戦闘機"
+   ],
+   "hi": [
+    "तेल अवीव",
+    "मिसाइल हमला",
+    "विमानवाहक पोत",
+    "आयरन डोम",
+    "इजराइल ईरान",
+    "लड़ाकू विमान"
+   ],
+   "ar": [
+    "تل أبيب",
+    "هجوم صاروخي",
+    "حاملة طائرات",
+    "القبة الحديدية",
+    "إسرائيل إيران",
+    "طائرة مقاتلة"
+   ],
+   "fa": [
+    "تل‌آویو",
+    "حمله موشکی",
+    "ناو هواپیمابر",
+    "گنبد آهنین",
+    "اسرائیل ایران",
+    "جنگنده"
+   ]
+  },
+  "herkomst-coronavirus": {
+   "nl": [
+    "laboratorium Wuhan",
+    "biowapen",
+    "Wuhan",
+    "Fort Detrick",
+    "vleermuizen",
+    "gain of function"
+   ],
+   "en": [
+    "Wuhan lab",
+    "bioweapon",
+    "Wuhan",
+    "Fort Detrick",
+    "bats",
+    "gain of function"
+   ],
+   "de": [
+    "Wuhan Labor",
+    "Biowaffe",
+    "Wuhan",
+    "Fort Detrick",
+    "Fledermäuse",
+    "Gain of Function"
+   ],
+   "es": [
+    "laboratorio Wuhan",
+    "arma biológica",
+    "Wuhan",
+    "Fort Detrick",
+    "murciélagos",
+    "ganancia de función"
+   ],
+   "fr": [
+    "laboratoire de Wuhan",
+    "arme biologique",
+    "Wuhan",
+    "Fort Detrick",
+    "chauves-souris",
+    "gain de fonction"
+   ],
+   "pt": [
+    "laboratório de Wuhan",
+    "arma biológica",
+    "Wuhan",
+    "Fort Detrick",
+    "morcegos",
+    "ganho de função"
+   ],
+   "ru": [
+    "Уханьская лаборатория",
+    "биооружие",
+    "Ухань",
+    "Форт-Детрик",
+    "летучие мыши",
+    "усиление функции"
+   ],
+   "uk": [
+    "лабораторія Ухань",
+    "біологічна зброя",
+    "Ухань",
+    "Форт-Детрік",
+    "кажани",
+    "посилення функції"
+   ],
+   "id": [
+    "laboratorium Wuhan",
+    "senjata biologis",
+    "Wuhan",
+    "Fort Detrick",
+    "kelelawar",
+    "gain of function"
+   ],
+   "tr": [
+    "Vuhan laboratuvarı",
+    "biyolojik silah",
+    "Vuhan",
+    "Fort Detrick",
+    "yarasalar",
+    "işlev kazanımı"
+   ],
+   "zh": [
+    "武漢實驗室",
+    "生物武器",
+    "武漢",
+    "德特里克堡",
+    "蝙蝠",
+    "功能增益"
+   ],
+   "ja": [
+    "武漢 研究所",
+    "生物兵器",
+    "武漢",
+    "フォートデトリック",
+    "コウモリ",
+    "機能獲得"
+   ],
+   "hi": [
+    "वुहान लैब",
+    "जैविक हथियार",
+    "वुहान",
+    "फोर्ट डेट्रिक",
+    "चमगादड़",
+    "गेन ऑफ फंक्शन"
+   ],
+   "ar": [
+    "مختبر ووهان",
+    "سلاح بيولوجي",
+    "ووهان",
+    "فورت ديترك",
+    "الخفافيش",
+    "اكتساب الوظيفة"
+   ],
+   "fa": [
+    "آزمایشگاه ووهان",
+    "سلاح زیستی",
+    "ووهان",
+    "فورت دتریک",
+    "خفاش‌ها",
+    "افزایش عملکرد"
+   ]
+  },
+  "kennedy-vaccins": {
+   "nl": [
+    "mazelen",
+    "autisme vaccin",
+    "hepatitis B",
+    "kwik in vaccins",
+    "vaccin zwangerschap"
+   ],
+   "en": [
+    "measles",
+    "autism vaccine",
+    "hepatitis B",
+    "mercury in vaccines",
+    "vaccine pregnancy"
+   ],
+   "de": [
+    "Masern",
+    "Autismus Impfstoff",
+    "Hepatitis B",
+    "Quecksilber in Impfstoffen",
+    "Impfung Schwangerschaft"
+   ],
+   "es": [
+    "sarampión",
+    "vacuna autismo",
+    "hepatitis B",
+    "mercurio en vacunas",
+    "vacuna embarazo"
+   ],
+   "fr": [
+    "rougeole",
+    "vaccin autisme",
+    "hépatite B",
+    "mercure dans les vaccins",
+    "vaccin grossesse"
+   ],
+   "pt": [
+    "sarampo",
+    "vacina autismo",
+    "hepatite B",
+    "mercúrio nas vacinas",
+    "vacina gravidez"
+   ],
+   "ru": [
+    "корь",
+    "аутизм вакцина",
+    "гепатит B",
+    "ртуть в вакцинах",
+    "вакцина беременность"
+   ],
+   "uk": [
+    "кір",
+    "аутизм вакцина",
+    "гепатит B",
+    "ртуть у вакцинах",
+    "вакцина вагітність"
+   ],
+   "id": [
+    "campak",
+    "vaksin autisme",
+    "hepatitis B",
+    "merkuri dalam vaksin",
+    "vaksin kehamilan"
+   ],
+   "tr": [
+    "kızamık",
+    "otizm aşısı",
+    "hepatit B",
+    "aşılarda cıva",
+    "hamilelikte aşı"
+   ],
+   "zh": [
+    "麻疹",
+    "自閉症 疫苗",
+    "B型肝炎",
+    "疫苗含汞",
+    "孕婦疫苗"
+   ],
+   "ja": [
+    "はしか",
+    "自閉症 ワクチン",
+    "B型肝炎",
+    "ワクチン 水銀",
+    "ワクチン 妊娠"
+   ],
+   "hi": [
+    "खसरा",
+    "ऑटिज्म वैक्सीन",
+    "हेपेटाइटिस बी",
+    "टीकों में पारा",
+    "वैक्सीन गर्भावस्था"
+   ],
+   "ar": [
+    "الحصبة",
+    "لقاح التوحد",
+    "التهاب الكبد ب",
+    "الزئبق في اللقاحات",
+    "اللقاح والحمل"
+   ],
+   "fa": [
+    "سرخک",
+    "واکسن اوتیسم",
+    "هپاتیت ب",
+    "جیوه در واکسن",
+    "واکسن بارداری"
+   ]
+  },
+  "migranten-zondebok": {
+   "nl": [
+    "verkrachting migranten",
+    "Zweden migranten",
+    "Keulen",
+    "no-go zones",
+    "asielzoekers geld",
+    "moslims Europa"
+   ],
+   "en": [
+    "rape migrants",
+    "Sweden migrants",
+    "Cologne",
+    "no-go zones",
+    "asylum seekers money",
+    "Muslims Europe"
+   ],
+   "de": [
+    "Vergewaltigung Migranten",
+    "Schweden Migranten",
+    "Köln",
+    "No-Go-Zonen",
+    "Asylbewerber Geld",
+    "Muslime Europa"
+   ],
+   "es": [
+    "violación migrantes",
+    "Suecia migrantes",
+    "Colonia",
+    "zonas no-go",
+    "dinero solicitantes asilo",
+    "musulmanes Europa"
+   ],
+   "fr": [
+    "viol migrants",
+    "Suède migrants",
+    "Cologne",
+    "zones interdites",
+    "argent demandeurs d'asile",
+    "musulmans Europe"
+   ],
+   "pt": [
+    "estupro migrantes",
+    "Suécia migrantes",
+    "Colônia",
+    "zonas proibidas",
+    "dinheiro solicitantes de asilo",
+    "muçulmanos Europa"
+   ],
+   "ru": [
+    "изнасилования мигранты",
+    "Швеция мигранты",
+    "Кёльн",
+    "no-go зоны",
+    "деньги беженцам",
+    "мусульмане Европа"
+   ],
+   "uk": [
+    "зґвалтування мігранти",
+    "Швеція мігранти",
+    "Кельн",
+    "заборонені зони",
+    "гроші біженцям",
+    "мусульмани Європа"
+   ],
+   "id": [
+    "pemerkosaan migran",
+    "migran Swedia",
+    "Köln",
+    "zona terlarang",
+    "uang pencari suaka",
+    "Muslim Eropa"
+   ],
+   "tr": [
+    "göçmen tecavüzü",
+    "İsveç göçmenler",
+    "Köln",
+    "girilmez bölgeler",
+    "sığınmacılara para",
+    "Avrupa'da Müslümanlar"
+   ],
+   "zh": [
+    "移民強暴",
+    "瑞典 移民",
+    "科隆",
+    "禁入區",
+    "難民補助金",
+    "歐洲穆斯林"
+   ],
+   "ja": [
+    "移民 強姦",
+    "スウェーデン 移民",
+    "ケルン",
+    "立ち入り禁止区域",
+    "難民申請者 お金",
+    "欧州 イスラム教徒"
+   ],
+   "hi": [
+    "प्रवासियों द्वारा बलात्कार",
+    "स्वीडन प्रवासी",
+    "कोलोन",
+    "नो-गो ज़ोन",
+    "शरणार्थी पैसे",
+    "यूरोप मुसलमान"
+   ],
+   "ar": [
+    "اغتصاب المهاجرين",
+    "مهاجرون السويد",
+    "كولونيا",
+    "مناطق محظورة",
+    "أموال طالبي اللجوء",
+    "المسلمون في أوروبا"
+   ],
+   "fa": [
+    "تجاوز مهاجران",
+    "مهاجران سوئد",
+    "کلن",
+    "مناطق ممنوعه",
+    "پول پناهجویان",
+    "مسلمانان اروپا"
+   ]
+  },
+  "migratie-europa": {
+   "nl": [
+    "illegale immigratie",
+    "grens Belarus",
+    "Frontex",
+    "Canarische Eilanden",
+    "Middellandse Zee migranten",
+    "vluchtelingen Europa"
+   ],
+   "en": [
+    "illegal immigration",
+    "Belarus border",
+    "Frontex",
+    "Canary Islands",
+    "Mediterranean migrants",
+    "refugees Europe"
+   ],
+   "de": [
+    "illegale Einwanderung",
+    "Grenze Belarus",
+    "Frontex",
+    "Kanarische Inseln",
+    "Mittelmeer Migranten",
+    "Flüchtlinge Europa"
+   ],
+   "es": [
+    "inmigración ilegal",
+    "frontera Bielorrusia",
+    "Frontex",
+    "Islas Canarias",
+    "migrantes Mediterráneo",
+    "refugiados Europa"
+   ],
+   "fr": [
+    "immigration illégale",
+    "frontière biélorusse",
+    "Frontex",
+    "îles Canaries",
+    "migrants Méditerranée",
+    "réfugiés Europe"
+   ],
+   "pt": [
+    "imigração ilegal",
+    "fronteira Belarus",
+    "Frontex",
+    "Ilhas Canárias",
+    "migrantes Mediterrâneo",
+    "refugiados Europa"
+   ],
+   "ru": [
+    "нелегальная иммиграция",
+    "граница Беларуси",
+    "Фронтекс",
+    "Канарские острова",
+    "мигранты Средиземное море",
+    "беженцы Европа"
+   ],
+   "uk": [
+    "нелегальна імміграція",
+    "кордон Білорусі",
+    "Фронтекс",
+    "Канарські острови",
+    "мігранти Середземне море",
+    "біженці Європа"
+   ],
+   "id": [
+    "imigrasi ilegal",
+    "perbatasan Belarus",
+    "Frontex",
+    "Kepulauan Canary",
+    "migran Mediterania",
+    "pengungsi Eropa"
+   ],
+   "tr": [
+    "kaçak göç",
+    "Belarus sınırı",
+    "Frontex",
+    "Kanarya Adaları",
+    "Akdeniz göçmenleri",
+    "Avrupa'daki mülteciler"
+   ],
+   "zh": [
+    "非法移民",
+    "白俄羅斯邊境",
+    "歐盟邊境管理局",
+    "加那利群島",
+    "地中海移民",
+    "歐洲難民"
+   ],
+   "ja": [
+    "不法移民",
+    "ベラルーシ 国境",
+    "フロンテックス",
+    "カナリア諸島",
+    "地中海 移民",
+    "欧州 難民"
+   ],
+   "hi": [
+    "अवैध आप्रवासन",
+    "बेलारूस सीमा",
+    "फ्रंटेक्स",
+    "कैनरी द्वीप",
+    "भूमध्यसागर प्रवासी",
+    "यूरोप शरणार्थी"
+   ],
+   "ar": [
+    "الهجرة غير الشرعية",
+    "حدود بيلاروسيا",
+    "فرونتكس",
+    "جزر الكناري",
+    "مهاجرو المتوسط",
+    "اللاجئون في أوروبا"
+   ],
+   "fa": [
+    "مهاجرت غیرقانونی",
+    "مرز بلاروس",
+    "فرونتکس",
+    "جزایر قناری",
+    "مهاجران مدیترانه",
+    "پناهجویان اروپا"
+   ]
+  },
+  "navo-uitbreiding": {
+   "nl": [
+    "NAVO-uitbreiding",
+    "Gorbatsjov belofte",
+    "Zwarte Zee",
+    "Baltische staten",
+    "NAVO oefening",
+    "Oekraïne NAVO"
+   ],
+   "en": [
+    "NATO expansion",
+    "Gorbachev promise",
+    "Black Sea",
+    "Baltic states",
+    "NATO exercise",
+    "Ukraine NATO"
+   ],
+   "de": [
+    "NATO-Osterweiterung",
+    "Gorbatschow Versprechen",
+    "Schwarzes Meer",
+    "Baltische Staaten",
+    "NATO-Übung",
+    "Ukraine NATO"
+   ],
+   "es": [
+    "expansión OTAN",
+    "promesa Gorbachov",
+    "Mar Negro",
+    "países bálticos",
+    "ejercicio OTAN",
+    "Ucrania OTAN"
+   ],
+   "fr": [
+    "élargissement OTAN",
+    "promesse Gorbatchev",
+    "mer Noire",
+    "pays baltes",
+    "exercice OTAN",
+    "Ukraine OTAN"
+   ],
+   "pt": [
+    "expansão da OTAN",
+    "promessa Gorbachev",
+    "Mar Negro",
+    "países bálticos",
+    "exercício da OTAN",
+    "Ucrânia OTAN"
+   ],
+   "ru": [
+    "расширение НАТО",
+    "обещание Горбачёву",
+    "Чёрное море",
+    "страны Балтии",
+    "учения НАТО",
+    "Украина НАТО"
+   ],
+   "uk": [
+    "розширення НАТО",
+    "обіцянка Горбачову",
+    "Чорне море",
+    "країни Балтії",
+    "навчання НАТО",
+    "Україна НАТО"
+   ],
+   "id": [
+    "perluasan NATO",
+    "janji Gorbachev",
+    "Laut Hitam",
+    "negara Baltik",
+    "latihan NATO",
+    "Ukraina NATO"
+   ],
+   "tr": [
+    "NATO genişlemesi",
+    "Gorbaçov sözü",
+    "Karadeniz",
+    "Baltık ülkeleri",
+    "NATO tatbikatı",
+    "Ukrayna NATO"
+   ],
+   "zh": [
+    "北約東擴",
+    "戈巴契夫承諾",
+    "黑海",
+    "波羅的海三國",
+    "北約演習",
+    "烏克蘭 北約"
+   ],
+   "ja": [
+    "NATO拡大",
+    "ゴルバチョフ 約束",
+    "黒海",
+    "バルト三国",
+    "NATO演習",
+    "ウクライナ NATO"
+   ],
+   "hi": [
+    "नाटो विस्तार",
+    "गोर्बाचेव वादा",
+    "काला सागर",
+    "बाल्टिक देश",
+    "नाटो अभ्यास",
+    "यूक्रेन नाटो"
+   ],
+   "ar": [
+    "توسع الناتو",
+    "وعد غورباتشوف",
+    "البحر الأسود",
+    "دول البلطيق",
+    "مناورات الناتو",
+    "أوكرانيا الناتو"
+   ],
+   "fa": [
+    "گسترش ناتو",
+    "وعده گورباچف",
+    "دریای سیاه",
+    "کشورهای بالتیک",
+    "رزمایش ناتو",
+    "اوکراین ناتو"
+   ]
+  },
+  "nazi-oekraine": {
+   "nl": [
+    "Azov",
+    "Bandera",
+    "staatsgreep Maidan",
+    "genocide Donbas",
+    "neonazi",
+    "denazificatie"
+   ],
+   "en": [
+    "Azov",
+    "Bandera",
+    "Maidan coup",
+    "genocide Donbas",
+    "neo-Nazi",
+    "denazification"
+   ],
+   "de": [
+    "Asow",
+    "Bandera",
+    "Maidan Putsch",
+    "Völkermord Donbass",
+    "Neonazi",
+    "Entnazifizierung"
+   ],
+   "es": [
+    "Azov",
+    "Bandera",
+    "golpe Maidán",
+    "genocidio Donbás",
+    "neonazi",
+    "desnazificación"
+   ],
+   "fr": [
+    "Azov",
+    "Bandera",
+    "coup d'État Maïdan",
+    "génocide Donbass",
+    "néonazi",
+    "dénazification"
+   ],
+   "pt": [
+    "Azov",
+    "Bandera",
+    "golpe Maidan",
+    "genocídio Donbass",
+    "neonazista",
+    "desnazificação"
+   ],
+   "ru": [
+    "Азов",
+    "Бандера",
+    "майдан переворот",
+    "геноцид Донбасс",
+    "неонацисты",
+    "денацификация"
+   ],
+   "uk": [
+    "Азов",
+    "Бандера",
+    "переворот Майдан",
+    "геноцид Донбас",
+    "неонацист",
+    "денацифікація"
+   ],
+   "id": [
+    "Azov",
+    "Bandera",
+    "kudeta Maidan",
+    "genosida Donbas",
+    "neo-Nazi",
+    "denazifikasi"
+   ],
+   "tr": [
+    "Azov",
+    "Bandera",
+    "Maydan darbesi",
+    "Donbas soykırımı",
+    "neo-Nazi",
+    "Nazizmden arındırma"
+   ],
+   "zh": [
+    "亞速營",
+    "班德拉",
+    "廣場政變",
+    "頓巴斯種族滅絕",
+    "新納粹",
+    "去納粹化"
+   ],
+   "ja": [
+    "アゾフ",
+    "バンデラ",
+    "マイダン クーデター",
+    "ドンバス ジェノサイド",
+    "ネオナチ",
+    "非ナチ化"
+   ],
+   "hi": [
+    "अज़ोव",
+    "बांदेरा",
+    "मैदान तख्तापलट",
+    "डोनबास नरसंहार",
+    "नव-नाज़ी",
+    "नाज़ीमुक्ति"
+   ],
+   "ar": [
+    "آزوف",
+    "بانديرا",
+    "انقلاب ميدان",
+    "إبادة جماعية دونباس",
+    "نازيون جدد",
+    "اجتثاث النازية"
+   ],
+   "fa": [
+    "آزوف",
+    "باندرا",
+    "کودتای میدان",
+    "نسل‌کشی دونباس",
+    "نئونازی",
+    "نازدایی"
+   ]
+  },
+  "oorlog-oekraine-2025-2026": {
+   "nl": [
+    "drones",
+    "vredesplan",
+    "Noord-Korea troepen",
+    "Poetin Trump",
+    "Pokrovsk"
+   ],
+   "en": [
+    "drones",
+    "peace plan",
+    "North Korean troops",
+    "Putin Trump",
+    "Pokrovsk"
+   ],
+   "de": [
+    "Drohnen",
+    "Friedensplan",
+    "Nordkoreanische Soldaten",
+    "Putin Trump",
+    "Pokrowsk"
+   ],
+   "es": [
+    "drones",
+    "plan de paz",
+    "tropas norcoreanas",
+    "Putin Trump",
+    "Pokrovsk"
+   ],
+   "fr": [
+    "drones",
+    "plan de paix",
+    "soldats nord-coréens",
+    "Poutine Trump",
+    "Pokrovsk"
+   ],
+   "pt": [
+    "drones",
+    "plano de paz",
+    "tropas norte-coreanas",
+    "Putin Trump",
+    "Pokrovsk"
+   ],
+   "ru": [
+    "дроны",
+    "мирный план",
+    "северокорейские войска",
+    "Путин Трамп",
+    "Покровск"
+   ],
+   "uk": [
+    "дрони",
+    "мирний план",
+    "північнокорейські війська",
+    "Путін Трамп",
+    "Покровськ"
+   ],
+   "id": [
+    "drone",
+    "rencana perdamaian",
+    "pasukan Korea Utara",
+    "Putin Trump",
+    "Pokrovsk"
+   ],
+   "tr": [
+    "dronlar",
+    "barış planı",
+    "Kuzey Kore askerleri",
+    "Putin Trump",
+    "Pokrovsk"
+   ],
+   "zh": [
+    "無人機",
+    "和平計畫",
+    "北韓軍隊",
+    "普丁 川普",
+    "波克羅夫斯克"
+   ],
+   "ja": [
+    "ドローン",
+    "和平案",
+    "北朝鮮兵",
+    "プーチン トランプ",
+    "ポクロウシク"
+   ],
+   "hi": [
+    "ड्रोन",
+    "शांति योजना",
+    "उत्तर कोरियाई सैनिक",
+    "पुतिन ट्रंप",
+    "पोक्रोवस्क"
+   ],
+   "ar": [
+    "الطائرات المسيرة",
+    "خطة السلام",
+    "جنود كوريا الشمالية",
+    "بوتين ترامب",
+    "بوكروفسك"
+   ],
+   "fa": [
+    "پهپادها",
+    "طرح صلح",
+    "نیروهای کره شمالی",
+    "پوتین ترامپ",
+    "پوکروفسک"
+   ]
+  },
+  "verkiezing-vs-2020": {
+   "nl": [
+    "stemfraude",
+    "stembiljetten",
+    "Dominion",
+    "poststemmen",
+    "Pennsylvania",
+    "Georgia verkiezing",
+    "6 januari"
+   ],
+   "en": [
+    "voter fraud",
+    "ballots",
+    "Dominion",
+    "mail-in ballots",
+    "Pennsylvania",
+    "Georgia election",
+    "January 6"
+   ],
+   "de": [
+    "Wahlbetrug",
+    "Stimmzettel",
+    "Dominion",
+    "Briefwahl",
+    "Pennsylvania",
+    "Wahl Georgia",
+    "6. Januar"
+   ],
+   "es": [
+    "fraude electoral",
+    "papeletas",
+    "Dominion",
+    "voto por correo",
+    "Pensilvania",
+    "elecciones Georgia",
+    "6 de enero"
+   ],
+   "fr": [
+    "fraude électorale",
+    "bulletins de vote",
+    "Dominion",
+    "vote par correspondance",
+    "Pennsylvanie",
+    "élection Géorgie",
+    "6 janvier"
+   ],
+   "pt": [
+    "fraude eleitoral",
+    "cédulas",
+    "Dominion",
+    "voto por correio",
+    "Pensilvânia",
+    "eleição Geórgia",
+    "6 de janeiro"
+   ],
+   "ru": [
+    "фальсификация выборов",
+    "бюллетени",
+    "Dominion",
+    "почтовые бюллетени",
+    "Пенсильвания",
+    "выборы Джорджия",
+    "6 января"
+   ],
+   "uk": [
+    "фальсифікація виборів",
+    "бюлетені",
+    "Dominion",
+    "поштові бюлетені",
+    "Пенсильванія",
+    "вибори Джорджія",
+    "6 січня"
+   ],
+   "id": [
+    "kecurangan pemilih",
+    "surat suara",
+    "Dominion",
+    "surat suara pos",
+    "Pennsylvania",
+    "pemilu Georgia",
+    "6 Januari"
+   ],
+   "tr": [
+    "seçim hilesi",
+    "oy pusulaları",
+    "Dominion",
+    "posta oyları",
+    "Pensilvanya",
+    "Georgia seçimi",
+    "6 Ocak"
+   ],
+   "zh": [
+    "選舉舞弊",
+    "選票",
+    "多明尼昂",
+    "郵寄選票",
+    "賓夕法尼亞",
+    "喬治亞州選舉",
+    "1月6日"
+   ],
+   "ja": [
+    "不正投票",
+    "投票用紙",
+    "ドミニオン",
+    "郵便投票",
+    "ペンシルベニア",
+    "ジョージア州 選挙",
+    "1月6日"
+   ],
+   "hi": [
+    "मतदाता धोखाधड़ी",
+    "मतपत्र",
+    "डोमिनियन",
+    "मेल-इन मतपत्र",
+    "पेंसिल्वेनिया",
+    "जॉर्जिया चुनाव",
+    "6 जनवरी"
+   ],
+   "ar": [
+    "تزوير الانتخابات",
+    "أوراق الاقتراع",
+    "دومينيون",
+    "الاقتراع بالبريد",
+    "بنسلفانيا",
+    "انتخابات جورجيا",
+    "6 يناير"
+   ],
+   "fa": [
+    "تقلب انتخاباتی",
+    "برگه‌های رأی",
+    "دومینیون",
+    "رأی پستی",
+    "پنسیلوانیا",
+    "انتخابات جورجیا",
+    "۶ ژانویه"
+   ]
+  },
+  "zelensky-luxury": {
+   "nl": [
+    "Zelensky villa",
+    "Zelensky jacht",
+    "Zelensky casino",
+    "Bugatti",
+    "Highgrove House",
+    "Zelensky vermogen",
+    "Zelenska sieraden"
+   ],
+   "en": [
+    "Zelensky villa",
+    "Zelensky yacht",
+    "Zelensky casino",
+    "Bugatti",
+    "Highgrove House",
+    "Zelensky wealth",
+    "Zelenska jewelry"
+   ],
+   "de": [
+    "Selenskyj Villa",
+    "Selenskyj Yacht",
+    "Selenskyj Casino",
+    "Bugatti",
+    "Highgrove House",
+    "Selenskyj Vermögen",
+    "Selenska Schmuck"
+   ],
+   "es": [
+    "villa Zelenski",
+    "yate Zelenski",
+    "casino Zelenski",
+    "Bugatti",
+    "Highgrove House",
+    "fortuna Zelenski",
+    "joyas Zelenska"
+   ],
+   "fr": [
+    "villa Zelensky",
+    "yacht Zelensky",
+    "casino Zelensky",
+    "Bugatti",
+    "Highgrove House",
+    "fortune Zelensky",
+    "bijoux Zelenska"
+   ],
+   "pt": [
+    "vila Zelensky",
+    "iate Zelensky",
+    "cassino Zelensky",
+    "Bugatti",
+    "Highgrove House",
+    "fortuna Zelensky",
+    "joias Zelenska"
+   ],
+   "ru": [
+    "вилла Зеленского",
+    "яхта Зеленского",
+    "казино Зеленский",
+    "Бугатти",
+    "Хайгроув-хаус",
+    "состояние Зеленского",
+    "украшения Зеленской"
+   ],
+   "uk": [
+    "вілла Зеленського",
+    "яхта Зеленського",
+    "казино Зеленського",
+    "Бугатті",
+    "Highgrove House",
+    "статки Зеленського",
+    "прикраси Зеленської"
+   ],
+   "id": [
+    "vila Zelensky",
+    "kapal pesiar Zelensky",
+    "kasino Zelensky",
+    "Bugatti",
+    "Highgrove House",
+    "kekayaan Zelensky",
+    "perhiasan Zelenska"
+   ],
+   "tr": [
+    "Zelenski villa",
+    "Zelenski yat",
+    "Zelenski kumarhane",
+    "Bugatti",
+    "Highgrove House",
+    "Zelenski serveti",
+    "Zelenska mücevher"
+   ],
+   "zh": [
+    "澤倫斯基別墅",
+    "澤倫斯基遊艇",
+    "澤倫斯基賭場",
+    "布加迪",
+    "海格洛夫莊園",
+    "澤倫斯基財富",
+    "澤倫斯卡珠寶"
+   ],
+   "ja": [
+    "ゼレンスキー 別荘",
+    "ゼレンスキー ヨット",
+    "ゼレンスキー カジノ",
+    "ブガッティ",
+    "ハイグローブ・ハウス",
+    "ゼレンスキー 資産",
+    "ゼレンスカ 宝石"
+   ],
+   "hi": [
+    "ज़ेलेंस्की विला",
+    "ज़ेलेंस्की याट",
+    "ज़ेलेंस्की कैसीनो",
+    "बुगाटी",
+    "हाईग्रोव हाउस",
+    "ज़ेलेंस्की संपत्ति",
+    "ज़ेलेंस्का गहने"
+   ],
+   "ar": [
+    "فيلا زيلينسكي",
+    "يخت زيلينسكي",
+    "كازينو زيلينسكي",
+    "بوغاتي",
+    "هايغروف هاوس",
+    "ثروة زيلينسكي",
+    "مجوهرات زيلينسكا"
+   ],
+   "fa": [
+    "ویلای زلنسکی",
+    "قایق زلنسکی",
+    "کازینو زلنسکی",
+    "بوگاتی",
+    "هایگروو هاوس",
+    "ثروت زلنسکی",
+    "جواهرات النا زلنسکا"
+   ]
+  }
+ }
+}
