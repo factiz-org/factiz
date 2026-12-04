@@ -197,22 +197,51 @@ staat nog in het Pages-project `factiz-placeholder`, zonder domein.
 |---|---|
 | Worker | `factiz-site`, uit `site/` met `npm run build:worker`, uitgerold met `npx wrangler deploy --config dist-worker/server/wrangler.json` (elke uitrol met een ja van de PO) |
 | domeinen | `factiz.org` en `www.factiz.org` als *Custom Domain* van de Worker (`routes` in `site/wrangler.jsonc`); Cloudflare zet de records zelf. www stuurt blijvend door naar factiz.org (`site/src/lib/koppen.js`) |
-| database | D1 `factiz-<release>`, de binding `DB` in `site/wrangler.jsonc`; een nieuwe uitgave is een nieuwe database (`python -m doublecheck.d1uitgave`), nooit over de draaiende heen |
+| database | D1 `factiz-<release>`, de binding `DB` in `site/wrangler.jsonc`, met de uitgave die erin staat als `FACTIZ_UITGAVE` in `vars`; een nieuwe uitgave werkt de vorige database bij (hieronder), nooit de draaiende |
 | testadres | geen: `workers_dev` en voorbeeldadressen staan uit |
 | koppen | dezelfde als het platform in Python (`KOPPEN` in `factiz_site/app.py`) op elke pagina en elk statisch bestand (`_headers`, gezet door `scripts/worker-voorraad.mjs`); de CSP schrijft Astro |
 | tellen | in de D1 `factiz-tellingen` (binding `TELLINGEN`, PO 2026-11-16: "Yes, counting D1"), dezelfde tabel als hieronder; blijft over releases heen. Lezen: `python -m factiz_site.tellen --d1 factiz-tellingen [--dagen 14]` |
 | mail | ongewijzigd: Email Routing, MX, DKIM en SPF hieronder |
 
-**Een nieuwe uitgave naar factiz.org:**
+**Een nieuwe uitgave naar factiz.org** (sinds 2026-12-04 door bij te werken, PO: "bouw daarna de uitrol die alleen
+wijzigingen bijwerkt"):
 1. `python -m doublecheck.uitrol voorbereiden` (op de Mac: de uitgave, de SQL voor D1 en het geheugen; noemt de naam).
 2. Met een ja van de PO: `python -m doublecheck.uitrol live <naam> --akkoord '<datum>, PO: "<haar woorden>"'`. Gaat een
    stap mis, dan stopt het; hetzelfde commando gaat verder waar het stopte.
-3. `site/wrangler.jsonc` committen. De vorige database blijft op het account tot de PO zegt dat ze weg mag.
-4. Opslag (PO 2026-11-23: "Ja, ruim op"): D1 rekent opslag over alle databases samen, 5 GB inbegrepen, daarboven $0,75 per
-   GB per maand, en een uitgave is sinds #37.16 ~1,5 GB. Houd alleen de live uitgave en de vorige (en `factiz-tellingen`);
-   vraag na een uitrol of de oudste weg mag (`wrangler d1 delete <naam>`, op exacte naam, nooit een database die niet met
-   `factiz-` begint). Een eerdere versie van de Worker die een verwijderde database leest, kan niet meer terug: `wrangler
-   rollback` alleen naar de versie van de vorige uitgave.
+3. `site/wrangler.jsonc` committen.
+
+**Bijwerken in plaats van opnieuw inlezen.** Op het account staan twee databases met een uitgave: de live (A) en de vorige
+(B). `uitrol live` werkt B bij tot de nieuwe uitgave, met alleen wat anders is (`d1uitgave.schrijf_verschil` en
+`bijwerken`: per tabel weg wat weg of anders is, erin wat nieuw of anders is, met dezelfde rowid), kijkt B tot op de rij na
+tegen de nieuwe uitgave, en zet de Worker op B. A blijft de vorige, om terug te gaan (`wrangler rollback`). Voorwaarden,
+anders weigert het: precies één Factiz-database naast de live en `factiz-tellingen`, haar uitgave (release en controlegetal
+in `meta`) staat nog in `data/publicatie/`, en het schema is gelijk. Nooit de database die de Worker leest. Omdat een
+database zo een latere uitgave bevat dan haar naam, staat de uitgave in `vars` als `FACTIZ_UITGAVE` in `site/wrangler.jsonc`
+(`uitrol.lees_uitgave`; de bouw van de Worker en de bewaking lezen haar daar).
+Wat het scheelt: van 2026-12-04 naar 2026-12-04b ~10.000 rijbewerkingen in 1 MB SQL, tegen ~7,8 miljoen geschreven rijen en
+~900 MB bij opnieuw inlezen.
+
+**Opnieuw inlezen alleen na overleg** (PO 2026-12-04: "alleen als we grote werkzaamheden doen en de volle database inlezen
+moeten we dit even overleggen + oude versies weggooien om onder de 5GB te blijven"). Bij een nieuw schema, of als bijwerken
+niet kan, weigert `uitrol live` tot de PO akkoord geeft: dan `--vol`, met een akkoord dat dat noemt. Dan ook eerst de
+oudste Factiz-database weg (`wrangler d1 delete <naam>`, op exacte naam, nooit een database die niet met `factiz-` begint),
+want D1 rekent opslag over alle databases samen, 5 GB inbegrepen, en een uitgave is ~1,5 GB; `uitrol live --vol` weigert
+zolang er al drie Factiz-databases staan of de opslag boven de 5 GB zou komen (`factiz_site.d1gebruik.ruimte_voor_uitrol`).
+Met de hand, bij groot werk: `python -m factiz_site.d1gebruik` zet opslag en geschreven en gelezen rijen van de laatste 24
+uur naast wat inbegrepen is (5 GB, 50 miljoen geschreven en 25 miljard gelezen rijen per maand, de periode van de 14e tot
+de 14e). Geen dagelijkse controle.
+
+**Op de Mac** (PO 2026-12-04: "opschonen en oude kopieën verwijderen"): in `data/publicatie/` en `data/d1/` alleen de live
+uitgave en de vorige, elk ~1,4 GB en ~0,9 GB; die twee zijn ook nodig om bij te werken. Na een uitrol gooit Claude de oudere
+zelf weg; de databases op het account blijven een vraag.
+
+**Wat het kostte** (budgetmelding van Cloudflare, 2026-12-04: $63,57 in de periode 2026-11-14 tot 2026-12-14, boven het
+maandbudget van $50): bijna alles Factiz. 26 uitgaven sinds 14 november, elk helemaal ingelezen (~7,8 miljoen geschreven
+rijen per keer, 50 miljoen per maand inbegrepen, daarboven $1 per miljoen), en acht kopieën van samen 11,9 GB. Op
+2026-12-04 gingen de zes oudste weg (factiz-2026-11-23e, -11-23f, -11-28b, -12-03b, -12-03c en -12-03d); er staat nu 2,97 GB.
+Gelezen rijen: op 2026-12-04 ~770 miljoen per dag, doorgetrokken 23 miljard per maand, net onder de 25 miljard; het meeste
+komt van het zoeken (de FTS-vraag leest gemiddeld ~220.000 rijen per keer, `wrangler d1 insights`) en de 600.000 keer per
+dag dat de lijst van factchecks gevraagd wordt. Daarboven $0,001 per miljoen, dus weinig.
 
 **Open voor zoekmachines, in twee stappen** (PLAN #34.2bt, SPECS E9.S8, PO 2026-11-16: "In two steps", "Everything,
 training too"; de eerste stap volgens B73 punt 5, PO 2026-11-17). De schakelaar is `"vars": { "FACTIZ_VINDBAAR": "0" }`

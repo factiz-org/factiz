@@ -135,3 +135,58 @@ def test_in_an_open_step_factiz_org_counts_as_live_only_with_the_open_robots_and
         "robots.txt staat niet open zoals stand 2 zegt"]
     assert ur.live_klopt(200, html, open_, "2026-11-17") == ["robots.txt zet de site niet dicht"]
     assert ur.LIVE[-1] == "melden"
+
+
+# --- bijwerken in de vorige database (PO 2026-12-04) -------------------------------------------------------------------
+
+MET_VARS = CONFIG.replace('  "d1_databases"', '  "vars": { "FACTIZ_VINDBAAR": "2" },\n  "d1_databases"')
+ID_B = "b0dbf87c-8874-40f7-8d09-65205794616f"
+
+
+def test_an_updated_database_carries_its_release_next_to_its_older_name():
+    nieuw = ur.zet_database(MET_VARS, "factiz-2026-11-15", ID_B, "2026-11-17")
+    assert ur.lees_database(nieuw) == ("factiz-2026-11-15", ID_B)
+    assert ur.lees_uitgave(nieuw) == "2026-11-17"
+    assert '"FACTIZ_VINDBAAR": "2"' in nieuw
+    terug = ur.zet_database(nieuw, "factiz-2026-11-16", "086a5ec4-4f41-4ed4-8076-f8a974b46ad2", "2026-11-18")
+    assert ur.lees_uitgave(terug) == "2026-11-18" and terug.count("FACTIZ_UITGAVE") == 1
+    assert ur.lees_uitgave(CONFIG) == "2026-11-16"            # zonder het veld: de naam van de database
+    with pytest.raises(ur.Weigering):
+        ur.zet_database(CONFIG, "factiz-2026-11-15", ID_B, "2026-11-17")   # nergens om de uitgave te zetten
+
+
+def _publicatie(tmp_path, release, controlegetal):
+    import sqlite3
+    map_ = tmp_path / release
+    map_.mkdir(parents=True)
+    with sqlite3.connect(map_ / "publicatie.db") as c:
+        c.execute("CREATE TABLE meta (sleutel, waarde)")
+        c.executemany("INSERT INTO meta VALUES (?, ?)", [("release", release), ("controlegetal", controlegetal)])
+
+
+DATABASES = [{"naam": "factiz-2026-11-16", "id": "086a5ec4-4f41-4ed4-8076-f8a974b46ad2", "grootte": 1},
+             {"naam": "factiz-2026-11-15", "id": ID_B, "grootte": 1},
+             {"naam": "factiz-tellingen", "id": "x", "grootte": 1}, {"naam": "ideelab-crm", "id": "y", "grootte": 1}]
+
+
+def test_the_previous_database_is_updated_never_the_live_one(tmp_path):
+    _publicatie(tmp_path, "2026-11-15", "abc")
+    meta = {"factiz-2026-11-15": {"release": "2026-11-15", "controlegetal": "abc"}}
+    keuze = ur.kies_doel(DATABASES, "factiz-2026-11-16", meta.__getitem__, tmp_path)
+    assert keuze == {"soort": "bijwerken", "naam": "factiz-2026-11-15", "id": ID_B, "van": "2026-11-15"}
+
+
+def test_without_the_release_on_this_mac_or_with_another_checksum_it_falls_back_to_a_full_import(tmp_path):
+    meta = {"factiz-2026-11-15": {"release": "2026-11-15", "controlegetal": "abc"}}
+    assert ur.kies_doel(DATABASES, "factiz-2026-11-16", meta.__getitem__, tmp_path)["soort"] == "vol"
+    _publicatie(tmp_path, "2026-11-15", "anders")
+    assert ur.kies_doel(DATABASES, "factiz-2026-11-16", meta.__getitem__, tmp_path)["soort"] == "vol"
+
+
+def test_with_no_or_two_other_databases_there_is_nothing_safe_to_update(tmp_path):
+    _publicatie(tmp_path, "2026-11-15", "abc")
+    meta = {"factiz-2026-11-15": {"release": "2026-11-15", "controlegetal": "abc"}}
+    alleen_live = [DATABASES[0], DATABASES[2]]
+    assert ur.kies_doel(alleen_live, "factiz-2026-11-16", meta.__getitem__, tmp_path)["soort"] == "vol"
+    drie = DATABASES + [{"naam": "factiz-2026-11-14", "id": "z", "grootte": 1}]
+    assert ur.kies_doel(drie, "factiz-2026-11-16", meta.__getitem__, tmp_path)["soort"] == "vol"

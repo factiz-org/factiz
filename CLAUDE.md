@@ -297,6 +297,11 @@ taak 3.3. `ingest` vereist `GOOGLE_FACTCHECK_API_KEY` in `.env`)*
   webzoeken en Gemini met Google Search; per antwoord of Factiz genoemd wordt en of er een link naar factiz.org bij staat;
   hervatbaar, grens $3 per maand; uitvoer in `data/geometing/<maand>.jsonl` en `.md`; de eerste van de maand om 10:00 met
   `deploy/org.factiz.geometing.plist`)*
+- Het gebruik van D1 (PO 2026-12-04, na $63,57 boven het budget): `uitrol live` werkt de vorige database bij met alleen
+  wat anders is (`d1uitgave.schrijf_verschil`, `bijwerken`; de uitgave staat als `FACTIZ_UITGAVE` in `vars`); helemaal
+  opnieuw inlezen (~7,8 miljoen rijen) alleen na overleg, met `--vol`, en dan eerst de oudste weg om onder de 5 GB te
+  blijven. Met de hand bij groot werk: `python -m factiz_site.d1gebruik` *(opslag, geschreven en gelezen rijen tegen wat
+  inbegrepen is; geen dagelijkse controle)*. RUNBOOK, *Een nieuwe uitgave naar factiz.org*
 - Bewaking van factiz.org (#34.2bv): `python -m factiz_site.bewaking [--n 12] [--zonder-d1] [--melding]` *(de vaste
   pagina's, robots.txt bij de stand en nieuwe factchecks en deelplaatjes, niet uit de cache, als robot; de storingen die de
   Worker telt (500 of hoger, `telStoring`) uit `factiz-tellingen`, alleen lezen; één regel in `data/bewaking/log.jsonl`;

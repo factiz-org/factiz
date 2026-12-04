@@ -11,12 +11,15 @@ const KLANT = join(import.meta.dirname, '..', 'dist-worker', 'client');
 // het geheugen hoort bij dezelfde uitgave als de database van de Worker: anders zegt een pagina iets anders dan een andere.
 // Dus niet het nieuwste op schijf: de routine kan intussen een volgende uitgave voorbereid hebben (2026-11-23)
 const config = readFileSync(join(import.meta.dirname, '..', 'wrangler.jsonc'), 'utf8').replace(/^\s*\/\/.*$/gm, '');
-const database = JSON.parse(config).d1_databases.find((d) => d.binding === 'DB')?.database_name ?? '';
-const release = process.argv[2] ?? database.replace(/^factiz-/, '');
+const instellingen = JSON.parse(config);
+const database = instellingen.d1_databases.find((d) => d.binding === 'DB')?.database_name ?? '';
+// sinds het bijwerken (2026-12-04) kan een database een latere uitgave bevatten dan haar naam: dan staat die in vars
+const inDatabase = instellingen.vars?.FACTIZ_UITGAVE ?? database.replace(/^factiz-/, '');
+const release = process.argv[2] ?? inDatabase;
 if (!existsSync(join(WORTEL, 'data', 'd1', release, 'geheugen', 'index.json'))) {
   throw new Error(`geen geheugen in data/d1/${release}/geheugen: eerst node scripts/geheugen.ts`);
 }
-if (database !== `factiz-${release}`) throw new Error(`het geheugen is van ${release}, de Worker leest ${database}`);
+if (inDatabase !== release) throw new Error(`het geheugen is van ${release}, de Worker leest ${database} met ${inDatabase}`);
 const deelbeeld = join(WORTEL, 'data', 'deelbeeld');
 if (!existsSync(join(deelbeeld, 'voorraad.json'))) throw new Error('geen voorraad van het deelplaatje: eerst node scripts/deelbeeld-voorraad.ts');
 // wat de Worker niet zelf kan rekenen, moet in het geheugen staan (`geheugen-nodig.mjs`)

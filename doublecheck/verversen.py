@@ -191,7 +191,7 @@ def _paginas(bestand: Path) -> dict[str, str]:  # pragma: no cover - een bestand
 def _live() -> str:  # pragma: no cover - een bestand
     from doublecheck import uitrol
 
-    return uitrol.lees_database((WORTEL / "site" / "wrangler.jsonc").read_text(encoding="utf-8"))[0].removeprefix("factiz-")
+    return uitrol.lees_uitgave((WORTEL / "site" / "wrangler.jsonc").read_text(encoding="utf-8"))
 
 
 def maak_stappen(release: str, grens: float, wacht: int) -> dict[str, Callable[[dict], dict]]:  # pragma: no cover

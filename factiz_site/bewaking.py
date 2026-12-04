@@ -53,7 +53,11 @@ def talen_uit(config: str) -> tuple[str, ...]:
 
 
 def uitgave_uit(config: str) -> str | None:
-    """De uitgave die de Worker leest: de naam van de database `factiz-<uitgave>` in de binding DB."""
+    """De uitgave die de Worker leest: `FACTIZ_UITGAVE` bij vars (sinds het bijwerken, 2026-12-04), anders de naam van de
+    database `factiz-<uitgave>` in de binding DB."""
+    m = re.search(r'"FACTIZ_UITGAVE":\s*"([0-9a-z-]+)"', config or "")
+    if m:
+        return m.group(1)
     m = re.search(r'"binding":\s*"DB",\s*"database_name":\s*"factiz-([0-9a-z-]+)"', config or "")
     return m.group(1) if m else None
 

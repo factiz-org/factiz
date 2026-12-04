@@ -41,6 +41,8 @@ _AKKOORD = re.compile(r'\d{4}-\d{2}-\d{2}, PO: "[^"\n]{2,}"')
 _DATABASE = re.compile(r'factiz-\d{4}-\d{2}-\d{2}[a-z]?')
 _ID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 _BINDING = re.compile(r'(\{\s*"binding":\s*"DB",\s*"database_name":\s*")([^"]+)(",\s*"database_id":\s*")([^"]+)(")')
+_UITGAVE = re.compile(r'("FACTIZ_UITGAVE":\s*")([^"]*)(")')
+_RELEASE = re.compile(r'\d{4}-\d{2}-\d{2}[a-z]?')
 _VERSIE = re.compile(r"Current Version ID:\s*([0-9a-f-]{36})")
 
 
@@ -58,12 +60,49 @@ def lees_database(tekst: str) -> tuple[str, str]:
     return gevonden[0][1], gevonden[0][3]
 
 
-def zet_database(tekst: str, naam: str, id_: str) -> str:
-    """`wrangler.jsonc` met de binding `DB` naar een andere database; de rest blijft letterlijk zoals het was."""
+def kies_doel(databases: list[dict], live: str, meta_van: Callable[[str], dict], publicatie: Path) -> dict:
+    """Welke database bijgewerkt kan worden: de enige Factiz-database naast de live en de tellingen, als de uitgave die
+    erin staat (release en controlegetal in `meta`) hier nog op schijf staat. Nooit de database die de Worker leest."""
+    andere = [d for d in databases if d["naam"].startswith("factiz-") and d["naam"] not in (live, "factiz-tellingen")]
+    if len(andere) != 1:
+        return {"soort": "vol", "reden": f"{len(andere)} databases naast de live en de tellingen, verwacht 1"}
+    doel = andere[0]
+    meta = meta_van(doel["naam"])
+    van = meta.get("release")
+    bestand = publicatie / str(van) / "publicatie.db"
+    if not van or not bestand.exists():
+        return {"soort": "vol", "reden": f"{doel['naam']} bevat uitgave {van}, die staat niet meer op deze Mac"}
+    with sqlite3.connect(f"file:{bestand}?mode=ro", uri=True) as c:
+        hier = dict(c.execute("SELECT sleutel, waarde FROM meta")).get("controlegetal")
+    if hier != meta.get("controlegetal"):
+        return {"soort": "vol", "reden": f"{doel['naam']} wijkt af van uitgave {van} op deze Mac"}
+    return {"soort": "bijwerken", "naam": doel["naam"], "id": doel["id"], "van": van}
+
+
+def lees_uitgave(tekst: str) -> str:
+    """De uitgave die de Worker leest. Sinds het bijwerken (PO 2026-12-04) kan een database een latere uitgave bevatten
+    dan haar naam zegt; dan staat de uitgave in `FACTIZ_UITGAVE` bij `vars`. Zonder dat veld: de naam van de database."""
+    m = _UITGAVE.search(tekst)
+    return m.group(2) if m else lees_database(tekst)[0].removeprefix("factiz-")
+
+
+def zet_database(tekst: str, naam: str, id_: str, uitgave: str | None = None) -> str:
+    """`wrangler.jsonc` met de binding `DB` naar een andere database, en `FACTIZ_UITGAVE` op de uitgave die erin staat;
+    de rest blijft letterlijk zoals het was."""
     lees_database(tekst)
     if not _DATABASE.fullmatch(naam) or not _ID.fullmatch(id_):
         raise Weigering(f"geen geldige database: {naam!r}, {id_!r}")
-    return _BINDING.sub(lambda m: f"{m.group(1)}{naam}{m.group(3)}{id_}{m.group(5)}", tekst)
+    uitgave = uitgave or naam.removeprefix("factiz-")
+    if not _RELEASE.fullmatch(uitgave):
+        raise Weigering(f"geen geldige uitgave: {uitgave!r}")
+    uit = _BINDING.sub(lambda m: f"{m.group(1)}{naam}{m.group(3)}{id_}{m.group(5)}", tekst)
+    if _UITGAVE.search(uit):
+        return _UITGAVE.sub(lambda m: f"{m.group(1)}{uitgave}{m.group(3)}", uit)
+    if f"factiz-{uitgave}" == naam:
+        return uit
+    if not re.search(r'"vars":\s*\{', uit):
+        raise Weigering(f"{naam} bevat uitgave {uitgave}, maar wrangler.jsonc heeft geen vars om dat in te zetten")
+    return re.sub(r'"vars":\s*\{', lambda m: m.group(0) + f' "FACTIZ_UITGAVE": "{uitgave}",', uit, count=1)
 
 
 def volgende_naam(bestaande: set[str], vandaag: str) -> str:
@@ -101,7 +140,7 @@ def niet_klaar(map_: Path, release: str) -> list[str]:
 
 def al_live(config: str, release: str, stand: dict | None) -> bool:
     """Of deze uitgave al live staat: de Worker leest haar database al, of de stand zegt dat ze uitgerold is."""
-    return lees_database(config)[0] == f"factiz-{release}" or "uitrollen" in ((stand or {}).get("stappen") or {})
+    return lees_uitgave(config) == release or "uitrollen" in ((stand or {}).get("stappen") or {})
 
 
 def voer_uit(stappen: dict[str, Callable[[dict], dict]], stand_pad: Path, *, akkoord_: str, release: str) -> dict:
@@ -215,7 +254,7 @@ def _haal(adres: str) -> tuple[int, str]:  # pragma: no cover - het net
         return fout.code, ""
 
 
-def live(release: str, akkoord_tekst: str) -> dict:  # pragma: no cover - het account
+def live(release: str, akkoord_tekst: str, vol: bool = False) -> dict:  # pragma: no cover - het account
     from doublecheck import d1uitgave as d1
     from doublecheck import indexnow
     from doublecheck import publiceren as pb
@@ -229,17 +268,50 @@ def live(release: str, akkoord_tekst: str) -> dict:  # pragma: no cover - het ac
     # pas klaar na de laatste stap: mislukt het melden (2026-11-23, IndexNow op een ouder schema), dan gaat `live` daar verder
     if al_live(CONFIG.read_text(encoding="utf-8"), release, stand) and "melden" in ((stand or {}).get("stappen") or {}):
         raise Weigering(f"de uitgave {release} staat al live, is nagekeken en gemeld")
-    if lees_database(CONFIG.read_text(encoding="utf-8"))[0] == f"factiz-{release}" and not stand:
-        raise Weigering(f"de Worker leest factiz-{release} al, maar zonder stand van deze uitrol: niets aangeraakt")
+    if lees_uitgave(CONFIG.read_text(encoding="utf-8")) == release and not stand:
+        raise Weigering(f"de Worker leest uitgave {release} al, maar zonder stand van deze uitrol: niets aangeraakt")
     klaar = json.loads((map_ / "klaar.json").read_text(encoding="utf-8"))
     pb.controleer(klaar["bron"])
+    keuze: dict = {}
+    if not (stand or {}).get("stappen", {}).get("aanmaken"):
+        # de kosten van D1 (PO 2026-12-04): een volle nieuwe database kost ~7,8 miljoen geschreven rijen en ~1,5 GB. Dus
+        # liever de vorige database bijwerken met alleen wat anders is; helemaal opnieuw inlezen alleen na overleg
+        # (`--vol`, en het akkoord noemt dat) en met ruimte onder de 5 GB
+        from factiz_site import d1gebruik
+        databases, _ = d1gebruik.meten()
+        keuze = kies_doel(databases, lees_database(CONFIG.read_text(encoding="utf-8"))[0],
+                          lambda naam: {r["sleutel"]: r["waarde"] for r in d1.d1_vraag(naam)("SELECT sleutel, waarde FROM meta")},
+                          PUBLICATIE)
+        if keuze.get("soort") == "bijwerken" and not vol:
+            print(f"0. bijwerken: {keuze['naam']} bevat {keuze['van']}, de Worker leest die niet; alleen wat anders is gaat "
+                  "erin", flush=True)
+        else:
+            if not vol:
+                raise Weigering(f"bijwerken kan niet ({keuze.get('reden')}); een volle inleesbeurt (~7,8 miljoen "
+                                "geschreven rijen) alleen na overleg met de PO: dan --vol, met een akkoord dat dat noemt")
+            redenen = d1gebruik.ruimte_voor_uitrol(databases, Path(klaar["bron"]).stat().st_size, vol=True)
+            if redenen:
+                raise Weigering("D1: " + "; ".join(redenen))
+            keuze = {"soort": "vol"}
 
     def aanmaken(s):
+        if keuze["soort"] == "bijwerken":
+            print(f"1. de database {keuze['naam']} wordt bijgewerkt, geen nieuwe", flush=True)
+            return {k: keuze[k] for k in ("naam", "id", "soort", "van")}
         print("1. de database aanmaken ...", flush=True)
-        return d1.aanmaken(release, d1.wrangler)
+        return {**d1.aanmaken(release, d1.wrangler), "soort": "vol"}
 
     def importeren(s):
-        naam = s["stappen"]["aanmaken"]["naam"]
+        doel = s["stappen"]["aanmaken"]
+        naam = doel["naam"]
+        if doel.get("soort") == "bijwerken":
+            verschil = map_ / f"verschil-{doel['van']}"
+            if not (verschil / "klaar.json").exists():
+                print(f"2. het verschil van {doel['van']} naar {release} schrijven ...", flush=True)
+                d1.schrijf_verschil(PUBLICATIE / doel["van"] / "publicatie.db", klaar["bron"], verschil)
+            rijen = json.loads((verschil / "klaar.json").read_text(encoding="utf-8"))["rijen"]
+            print(f"2. bijwerken in {naam}: {rijen:,} rijen anders (helemaal opnieuw inlezen: ~7,8 miljoen) ...", flush=True)
+            return d1.bijwerken(verschil, naam, vraag=d1.d1_vraag(naam), voer_uit=d1.wrangler)
         print(f"2. importeren in {naam} ...", flush=True)
         return d1.importeren(map_, naam, vraag=d1.d1_vraag(naam), voer_uit=d1.wrangler)
 
@@ -252,10 +324,10 @@ def live(release: str, akkoord_tekst: str) -> dict:  # pragma: no cover - het ac
     def binding(s):
         nieuw = s["stappen"]["aanmaken"]
         tekst = CONFIG.read_text(encoding="utf-8")
-        vorige = lees_database(tekst)
-        CONFIG.write_text(zet_database(tekst, nieuw["naam"], nieuw["id"]), encoding="utf-8")
-        print(f"4. de Worker leest voortaan {nieuw['naam']} (was {vorige[0]})")
-        return {"vorige": {"naam": vorige[0], "id": vorige[1]}, "nieuw": nieuw}
+        vorige, vorige_uitgave = lees_database(tekst), lees_uitgave(tekst)
+        CONFIG.write_text(zet_database(tekst, nieuw["naam"], nieuw["id"], release), encoding="utf-8")
+        print(f"4. de Worker leest voortaan {nieuw['naam']} met uitgave {release} (was {vorige[0]}, {vorige_uitgave})")
+        return {"vorige": {"naam": vorige[0], "id": vorige[1], "uitgave": vorige_uitgave}, "nieuw": nieuw}
 
     def worker(s):
         print("5. de Worker bouwen ...", flush=True)
@@ -286,7 +358,8 @@ def live(release: str, akkoord_tekst: str) -> dict:  # pragma: no cover - het ac
         # IndexNow (PLAN #34.2bt): alleen in een open stand, en alleen wat sinds de vorige uitgave nieuw of anders is
         config = CONFIG.read_text(encoding="utf-8")
         st = indexnow.stand_uit(config)
-        vorige = PUBLICATIE / s["stappen"]["binding"]["vorige"]["naam"].removeprefix("factiz-") / "publicatie.db"
+        b = s["stappen"]["binding"]["vorige"]
+        vorige = PUBLICATIE / (b.get("uitgave") or b["naam"].removeprefix("factiz-")) / "publicatie.db"
         print(f"8. IndexNow ({f'stand {st}' if st else 'dicht, niets gemeld'}) ...", flush=True)
         return indexnow.melden(st, vorige if vorige.exists() else None, klaar["bron"],
                                open_talen=indexnow.talen_uit(config))
@@ -308,6 +381,8 @@ def main() -> None:  # pragma: no cover - CLI
     p.add_argument("release", nargs="?", help="live: de uitgave die voorbereid is")
     p.add_argument("--release", dest="naam", help="voorbereiden: de naam (standaard de eerste vrije)")
     p.add_argument("--akkoord", help="live: '<datum>, PO: \"<haar woorden>\"'")
+    p.add_argument("--vol", action="store_true",
+                   help="live: een nieuwe database helemaal inlezen (~7,8 miljoen rijen), alleen na overleg met de PO")
     a = p.parse_args()
     from doublecheck import d1uitgave as d1
     from doublecheck import publiceren as pb
@@ -317,7 +392,7 @@ def main() -> None:  # pragma: no cover - CLI
         else:
             if not a.release:
                 raise Weigering("live vraagt de uitgave, bijvoorbeeld 2026-11-17")
-            live(pb.releasenaam(a.release), a.akkoord or "")
+            live(pb.releasenaam(a.release), a.akkoord or "", a.vol)
     except (Weigering, d1.Weigering, pb.Weigering) as fout:
         print(f"geweigerd: {fout}", file=sys.stderr)
         raise SystemExit(1)

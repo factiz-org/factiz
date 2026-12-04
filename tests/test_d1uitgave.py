@@ -198,3 +198,61 @@ def test_a_question_to_d1_waits_and_tries_again_when_d1_is_overloaded_and_not_on
         d1.met_geduld(kapot, slaap=pauzes.append)
     with pytest.raises(d1.Weigering, match="7429"):
         d1.met_geduld(lambda: (_ for _ in ()).throw(d1.Weigering("code 7429")), pogingen=2, slaap=lambda s: None)
+
+
+# --- bijwerken: alleen wat anders is (PO 2026-12-04) -----------------------------------------------------------------
+
+def _twee_uitgaven(tmp_path):
+    """Uitgave A, en uitgave B een dag later: één check weg, één bewering anders, één nieuwe check."""
+    from tests.test_publiceren import REGISTER
+    lab = _lab(tmp_path)
+    teksten = [("en", "The moon is made of 'cheese'"), ("hi", "टीका सुरक्षित नहीं है"), ("ar", "اللقاح غير آمن"),
+               ("zh", "疫苗接种不安全"), ("en", LANG), ("de", "München verbietet das Impfen")]
+    claims = []
+    for i, (taal, tekst) in enumerate(teksten, 1):
+        claims.append(_claim(lab, i, tekst, taal=taal))
+        _check(lab, claims[-1], f"https://euvsdisinfo.eu/report/{i}", bron=EU, taal=taal)
+    a = _bouw(lab, tmp_path, naam="a")
+    lab.execute("DELETE FROM factcheck WHERE claim_id = ?", (claims[2],))
+    lab.execute("UPDATE claim SET canonical_text = 'The moon is made of green cheese' WHERE claim_id = ?", (claims[0],))
+    _check(lab, _claim(lab, 7, "Water remembers everything"), "https://euvsdisinfo.eu/report/7", bron=EU)
+    lab.commit()
+    b = pb.bouw(lab, tmp_path / "b", register=REGISTER, vaag=frozenset(), datum="2026-11-11")
+    return a, b
+
+
+def test_applying_the_difference_to_the_old_release_gives_exactly_the_new_one(tmp_path):
+    a, b = _twee_uitgaven(tmp_path)
+    d1.schrijf(a["bestand"], tmp_path / "vol-a")
+    kopie = _laad(tmp_path / "vol-a", tmp_path)
+    klaar = d1.schrijf_verschil(a["bestand"], b["bestand"], tmp_path / "verschil", grens=8_000)
+    assert klaar["van"] != klaar["release"] and klaar["rijen"] > 0 and klaar["verschil"]["meta"]["anders"]
+    for deel in klaar["delen"]:
+        kopie.executescript("BEGIN;\n" + (tmp_path / "verschil" / deel["bestand"]).read_text(encoding="utf-8")
+                            + "\nCOMMIT;")
+    d1.nakijken(b["bestand"], _zoals_d1(kopie))                    # elke rij van elke tabel en de zoekvragen
+    assert kopie.execute("SELECT nummer FROM zoek WHERE zoek MATCH '\"green\"'").fetchall()
+    assert not kopie.execute("SELECT nummer FROM zoek WHERE zoek MATCH '\"اللقاح\"'").fetchall()
+    kopie.execute("INSERT INTO zoek(zoek) VALUES('integrity-check')")
+    kopie.execute("INSERT INTO zoek3(zoek3) VALUES('integrity-check')")
+
+
+def test_the_difference_refuses_another_schema(tmp_path):
+    a, b = _twee_uitgaven(tmp_path)
+    anders = sqlite3.connect(b["bestand"])
+    anders.execute("CREATE TABLE extra (x)")
+    anders.commit()
+    anders.close()
+    with pytest.raises(d1.Weigering, match="schema"):
+        d1.schrijf_verschil(a["bestand"], b["bestand"], tmp_path / "verschil", controleer=lambda *_: {})
+
+
+def test_updating_refuses_a_database_that_holds_another_release_than_the_difference_starts_from(tmp_path):
+    a, b = _twee_uitgaven(tmp_path)
+    d1.schrijf(b["bestand"], tmp_path / "vol-b")
+    kopie = _laad(tmp_path / "vol-b", tmp_path)
+    d1.schrijf_verschil(a["bestand"], b["bestand"], tmp_path / "verschil")
+    uitgevoerd = []
+    with pytest.raises(d1.Weigering, match="gaat uit van"):
+        d1.bijwerken(tmp_path / "verschil", "factiz-x", vraag=_zoals_d1(kopie), voer_uit=uitgevoerd.append)
+    assert uitgevoerd == []

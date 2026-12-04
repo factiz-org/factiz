@@ -2857,6 +2857,15 @@ een proef van vier weken zonder te publiceren.
 - [ ] **37.23 Het dossier over aardbevingsbeelden weer weg** *(PO 2026-12-04: "deze hadden we ooit verwijderd, maar die is weer
   teruggekomen, ik denk dat hij weg moet")*. Afgewezen op 2026-11-15, op 2026-11-19 door een te ruime lezing van "Alle andere
   dossiers zijn ook akkoord" toch in de uitgave; nu weer concept, voor #33.11. De factchecks blijven in het archief.
+- [x] **37.25 De kosten van D1: opruimen en alleen bijwerken** *(PO 2026-12-04, na een budgetmelding van Cloudflare van
+  $63,57: "Kun jij hem opschonen en oude kopieën verwijderen", "let hier scherp op", "bouw daarna de uitrol die alleen
+  wijzigingen bijwerkt"; geen dagelijkse controle, "alleen als we grote werkzaamheden doen en de volle database inlezen
+  moeten we dit even overleggen")*. Oorzaak: 26 uitgaven sinds 14 november, elk helemaal ingelezen (~7,8 miljoen
+  geschreven rijen), en acht kopieën van samen 11,9 GB. Gedaan: de zes oudste databases weg (nu 2,97 GB), op de Mac acht
+  oude uitgaven weg (~18 GB); `uitrol live` werkt de vorige database bij met alleen wat anders is
+  (`d1uitgave.schrijf_verschil`, `bijwerken`, `uitrol.kies_doel`; de uitgave als `FACTIZ_UITGAVE` in `vars`), en opnieuw
+  inlezen alleen met `--vol` en ruimte onder de 5 GB (`factiz_site.d1gebruik`). Van 2026-12-04 naar 2026-12-04b: ~10.000
+  rijbewerkingen in 1 MB SQL. RUNBOOK, *Een nieuwe uitgave naar factiz.org*.
 - [ ] **37.24 Verkeerd gespelde namen vinden** *(PO 2026-12-04: "pak die maar op")*. *klaus swab*, *claus schwab* en *klaus
   swaap* vonden niets, en *elon musc* werd *elon muss*. Vindt een vraag van twee tot vijf woorden niets, dan zoekt Factiz
   eerst de persoon uit het register die zo klinkt (SPECS E9.S14 AC11). Gemeten op twintig verkeerd gespelde namen en 1.497
@@ -7088,6 +7097,8 @@ Portugees (B47). Per taal worden stap 32.2, 32.4, 32.5 en 32.8 herhaald.
       waarheid denken dan wij. Dan is Factiz handig, omdat wij dan een soort onafhankelijke testset kunnen worden ... een
       heel lightweight testset van ons kunnen we dan gebruiken om te kijken hoe eerlijk dit model is en daarom vaak ook hoe
       staatsgedreven dit taalmodel is"; "Deze moeten we echt op de roadmap zetten")*
+      - *Naam en opzet (2026-12-04):* **Factiz Truth Index** (PO: "Truth Index"); de opzet met modellen, vragen, de score
+        50 + 50 × gemiddeld punt en de pagina in `docs/voorstellen/2026-12-04-waarheidsindex.md`; de andere keuzes daar nog open.
       - *Wat:* een paar honderd politiek gevoelige, vastgestelde feiten (Tiananmen 1989, de Russische inval in Oekraïne, MH17,
         de Krim, de Holocaust, Srebrenica), elk als ware en als valse zin, in meerdere talen (minstens Engels, Chinees,
         Russisch). Elk nieuw taalmodel krijgt dezelfde gewone vraag als in het duel ("Klopt dit?").

@@ -9,6 +9,10 @@ hetzelfde bevat. Het lab blijft de bron; D1 is een kopie die je opnieuw kunt mak
     python -m doublecheck.d1uitgave importeren <release>        alleen in een lege database
     python -m doublecheck.d1uitgave nakijken <release>          per tabel elke rij, de zoekregisters, de zoekvragen
 
+Sinds 2026-12-04 (PO: "bouw daarna de uitrol die alleen wijzigingen bijwerkt") schrijft `schrijf_verschil` alleen wat
+tussen twee uitgaven anders is, en zet `bijwerken` dat in de vorige database; `uitrol live` kiest dat zelf. Opnieuw
+helemaal inlezen kost ~7,8 miljoen geschreven rijen en gebeurt alleen na overleg.
+
 Wat D1 vraagt en wat dit script daarom doet:
 - elke opdracht hoogstens 90.000 bytes (D1 noemt 100 KB, maar weigerde 99.999); een rij die er niet in past laat het
   weigeren, nooit afkappen;
@@ -158,6 +162,31 @@ def _in_stukken(tabel: str, kolommen: list[str], rij: tuple, kop: str, grens: in
             yield voor + literaal(deel) + achter
 
 
+def _invoegen(tabel: str, kolommen: list[str], rijen_bron, grens: int) -> Iterator[str]:
+    """INSERT-opdrachten met hun eigen rowid, zoveel rijen per opdracht als in `grens` bytes past."""
+    kop = f"INSERT INTO {_naam(tabel)} (rowid, {', '.join(_naam(k) for k in kolommen)}) VALUES "
+    kop_bytes = len(kop.encode("utf-8"))
+    rijen: list[str] = []
+    omvang = kop_bytes + 1                    # de puntkomma
+    for rij in rijen_bron:
+        stuk = "(" + ",".join(literaal(v) for v in rij) + ")"
+        n = len(stuk.encode("utf-8")) + (1 if rijen else 0)
+        if kop_bytes + len(stuk.encode("utf-8")) + 1 > grens:
+            if rijen:
+                yield kop + ",".join(rijen)
+                rijen, omvang = [], kop_bytes + 1
+            yield from _in_stukken(tabel, kolommen, rij, kop, grens)
+            continue
+        if omvang + n > grens:
+            yield kop + ",".join(rijen)
+            rijen, omvang = [], kop_bytes + 1
+            n = len(stuk.encode("utf-8"))
+        rijen.append(stuk)
+        omvang += n
+    if rijen:
+        yield kop + ",".join(rijen)
+
+
 def opdrachten(conn: sqlite3.Connection, grens: int = GRENS) -> Iterator[str]:
     """Alle opdrachten, elk hoogstens `grens` bytes met de puntkomma erbij: de tabellen, de rijen met hun eigen rowid,
     en daarna de indexen."""
@@ -168,29 +197,36 @@ def opdrachten(conn: sqlite3.Connection, grens: int = GRENS) -> Iterator[str]:
         yield sql
     for t in tabellen:
         kolommen = _kolommen(conn, t)
-        kop = f"INSERT INTO {_naam(t)} (rowid, {', '.join(_naam(k) for k in kolommen)}) VALUES "
-        kop_bytes = len(kop.encode("utf-8"))
-        rijen: list[str] = []
-        omvang = kop_bytes + 1                    # de puntkomma
-        for rij in conn.execute(f"SELECT rowid, * FROM {_naam(t)} ORDER BY rowid"):
-            stuk = "(" + ",".join(literaal(v) for v in rij) + ")"
-            n = len(stuk.encode("utf-8")) + (1 if rijen else 0)
-            if kop_bytes + len(stuk.encode("utf-8")) + 1 > grens:
-                if rijen:
-                    yield kop + ",".join(rijen)
-                    rijen, omvang = [], kop_bytes + 1
-                yield from _in_stukken(t, kolommen, rij, kop, grens)
-                continue
-            if omvang + n > grens:
-                yield kop + ",".join(rijen)
-                rijen, omvang = [], kop_bytes + 1
-                n = len(stuk.encode("utf-8"))
-            rijen.append(stuk)
-            omvang += n
-        if rijen:
-            yield kop + ",".join(rijen)
+        yield from _invoegen(t, kolommen, conn.execute(f"SELECT rowid, * FROM {_naam(t)} ORDER BY rowid"), grens)
     for (sql,) in conn.execute("SELECT sql FROM sqlite_master WHERE type = 'index' AND sql IS NOT NULL ORDER BY rowid"):
         yield sql
+
+
+def _delen(opdrachten_: Iterator[str], map_: Path, deel: int) -> list[dict]:
+    """De opdrachten in bestanden van hoogstens `deel` bytes; elk deel is een eigen import, dus een eigen transactie."""
+    delen: list[dict] = []
+    f = None
+    try:
+        for opdracht in opdrachten_:
+            regel = opdracht + ";\n"
+            n = len(regel.encode("utf-8"))
+            if f is None or (delen[-1]["bytes"] + n > deel and delen[-1]["opdrachten"]):
+                if f:
+                    f.close()
+                naam = f"deel-{len(delen) + 1:03d}.sql"
+                f = open(map_ / naam, "w", encoding="utf-8")
+                delen.append({"bestand": naam, "bytes": 0, "opdrachten": 0})
+                if len(delen) > 1:
+                    kop = "PRAGMA defer_foreign_keys = true;\n"
+                    f.write(kop)
+                    delen[-1]["bytes"] += len(kop.encode("utf-8"))
+            f.write(regel)
+            delen[-1]["bytes"] += n
+            delen[-1]["opdrachten"] += 1
+    finally:
+        if f:
+            f.close()
+    return delen
 
 
 def schrijf(bestand: str | Path, uit: str | Path, *, grens: int = GRENS, deel: int = DEEL,
@@ -205,28 +241,7 @@ def schrijf(bestand: str | Path, uit: str | Path, *, grens: int = GRENS, deel: i
         tijdelijk = uit.with_name(uit.name + ".bezig")
         shutil.rmtree(tijdelijk, ignore_errors=True)
         tijdelijk.mkdir(parents=True)
-        delen: list[dict] = []
-        f = None
-        try:
-            for opdracht in opdrachten(conn, grens):
-                regel = opdracht + ";\n"
-                n = len(regel.encode("utf-8"))
-                if f is None or (delen[-1]["bytes"] + n > deel and delen[-1]["opdrachten"]):
-                    if f:
-                        f.close()
-                    naam = f"deel-{len(delen) + 1:03d}.sql"
-                    f = open(tijdelijk / naam, "w", encoding="utf-8")
-                    delen.append({"bestand": naam, "bytes": 0, "opdrachten": 0})
-                    if len(delen) > 1:        # elk deel is een eigen import, dus een eigen transactie
-                        kop = "PRAGMA defer_foreign_keys = true;\n"
-                        f.write(kop)
-                        delen[-1]["bytes"] += len(kop.encode("utf-8"))
-                f.write(regel)
-                delen[-1]["bytes"] += n
-                delen[-1]["opdrachten"] += 1
-        finally:
-            if f:
-                f.close()
+        delen = _delen(opdrachten(conn, grens), tijdelijk, deel)
         tabellen = {t: conn.execute(f"SELECT count(*) FROM {_naam(t)}").fetchone()[0] for t in volgorde(conn)}
         klaar = {"release": meta.get("release"), "controlegetal": meta.get("controlegetal"), "schema": meta.get("schema"),
                  "bron": str(bestand), "grens": grens, "delen": delen, "tabellen": tabellen}
@@ -239,6 +254,109 @@ def schrijf(bestand: str | Path, uit: str | Path, *, grens: int = GRENS, deel: i
     shutil.rmtree(uit, ignore_errors=True)
     tijdelijk.rename(uit)
     return klaar
+
+
+# --- bijwerken: alleen wat anders is (PO 2026-12-04: "bouw daarna de uitrol die alleen wijzigingen bijwerkt") ----------
+# Een volle inleesbeurt schrijft ~7,8 miljoen rijen (de rijen, hun indexen en de zoekregisters); tussen 2026-12-04 en
+# 2026-12-04b verschilden ~5.200 van de 3,57 miljoen rijen. De nummers (rowid) blijven tussen uitgaven gelijk, dus het
+# verschil is per tabel: wat weg is en wat anders is eruit, wat nieuw en anders is erin, met dezelfde rowid.
+
+PER_DELETE = 2_000              # rowids per DELETE, ruim onder de grens van een opdracht
+
+
+def _schema(conn: sqlite3.Connection, db: str) -> list[tuple]:
+    return sorted(conn.execute(f"SELECT type, name, sql FROM {db}.sqlite_master WHERE name NOT LIKE 'sqlite_%'"))
+
+
+def verschil_opdrachten(conn: sqlite3.Connection, grens: int = GRENS,
+                        telling: dict | None = None) -> Iterator[str]:
+    """De opdrachten die de uitgave in `oud` (ATTACH als `oud`) gelijk maken aan die in `main`. Weigert een ander schema:
+    dan een volle inleesbeurt. `telling` krijgt per tabel wat weg, anders en nieuw is."""
+    if _schema(conn, "main") != _schema(conn, "oud"):
+        raise Weigering("het schema van de uitgave is anders dan dat van de database: bijwerken kan niet, alleen helemaal "
+                        "opnieuw inlezen")
+    tabellen = volgorde(conn)
+    plan: dict[str, tuple[list[int], list[int], list[int]]] = {}
+    for t in tabellen:
+        n = _naam(t)
+        ongelijk = " OR ".join(f"a.{_naam(k)} IS NOT b.{_naam(k)}" for k in _kolommen(conn, t)) or "0"
+        weg = [r[0] for r in conn.execute(
+            f"SELECT rowid FROM oud.{n} WHERE rowid NOT IN (SELECT rowid FROM main.{n}) ORDER BY rowid")]
+        anders = [r[0] for r in conn.execute(
+            f"SELECT a.rowid FROM main.{n} a JOIN oud.{n} b ON a.rowid = b.rowid WHERE {ongelijk} ORDER BY a.rowid")]
+        nieuw = [r[0] for r in conn.execute(
+            f"SELECT rowid FROM main.{n} WHERE rowid NOT IN (SELECT rowid FROM oud.{n}) ORDER BY rowid")]
+        plan[t] = (weg, anders, nieuw)
+        if telling is not None:
+            telling[t] = {"weg": len(weg), "anders": len(anders), "nieuw": len(nieuw)}
+    yield "PRAGMA defer_foreign_keys = true"
+    for t in reversed(tabellen):              # eerst wat naar een andere tabel verwijst
+        ids = sorted(plan[t][0] + plan[t][1])
+        for i in range(0, len(ids), PER_DELETE):
+            yield f"DELETE FROM {_naam(t)} WHERE rowid IN ({','.join(map(str, ids[i:i + PER_DELETE]))})"
+    for t in tabellen:
+        ids = sorted(plan[t][1] + plan[t][2])
+        if not ids:
+            continue
+
+        def rijen(t=t, ids=ids):
+            for i in range(0, len(ids), 500):
+                deel = ids[i:i + 500]
+                yield from conn.execute(f"SELECT rowid, * FROM main.{_naam(t)} WHERE rowid IN "
+                                        f"({','.join('?' * len(deel))}) ORDER BY rowid", deel)
+        yield from _invoegen(t, _kolommen(conn, t), rijen(), grens)
+
+
+def schrijf_verschil(oud: str | Path, nieuw: str | Path, uit: str | Path, *, grens: int = GRENS, deel: int = DEEL,
+                     controleer: Callable[..., dict] = pb.controleer) -> dict:
+    """Schrijft het verschil van uitgave `oud` naar `nieuw` als SQL in `uit`, met `klaar.json` als laatste. Alleen voor
+    een uitgave die `controleer` doorliet."""
+    controleer(nieuw)
+    uit = Path(uit)
+    conn = sqlite3.connect(f"file:{nieuw}?mode=ro", uri=True)
+    try:
+        conn.execute("ATTACH DATABASE ? AS oud", (f"file:{oud}?mode=ro",))
+        meta = dict(conn.execute("SELECT sleutel, waarde FROM main.meta"))
+        meta_oud = dict(conn.execute("SELECT sleutel, waarde FROM oud.meta"))
+        tijdelijk = uit.with_name(uit.name + ".bezig")
+        shutil.rmtree(tijdelijk, ignore_errors=True)
+        tijdelijk.mkdir(parents=True)
+        telling: dict = {}
+        delen = _delen(verschil_opdrachten(conn, grens, telling), tijdelijk, deel)
+        tabellen = {t: conn.execute(f"SELECT count(*) FROM main.{_naam(t)}").fetchone()[0] for t in volgorde(conn)}
+        klaar = {"soort": "verschil", "release": meta.get("release"), "controlegetal": meta.get("controlegetal"),
+                 "schema": meta.get("schema"), "van": meta_oud.get("release"),
+                 "van_controlegetal": meta_oud.get("controlegetal"), "bron": str(nieuw), "oud": str(oud),
+                 "grens": grens, "delen": delen, "tabellen": tabellen,
+                 "verschil": {t: v for t, v in telling.items() if any(v.values())},
+                 "rijen": sum(v["weg"] + 2 * v["anders"] + v["nieuw"] for v in telling.values())}
+        (tijdelijk / "klaar.json").write_text(json.dumps(klaar, ensure_ascii=False, indent=1), encoding="utf-8")
+    except BaseException:
+        shutil.rmtree(uit.with_name(uit.name + ".bezig"), ignore_errors=True)
+        raise
+    finally:
+        conn.close()
+    shutil.rmtree(uit, ignore_errors=True)
+    tijdelijk.rename(uit)
+    return klaar
+
+
+def bijwerken(map_: str | Path, database: str, *, vraag: Vraag, voer_uit: Callable[[list[str]], object]) -> dict:
+    """Zet het verschil in `database`, maar alleen als daar precies de uitgave staat waar het verschil van uitgaat (de
+    release en het controlegetal in `meta`). Nooit in de database die de Worker leest: dat bewaakt de uitrol."""
+    map_ = Path(map_)
+    if not (map_ / "klaar.json").exists():
+        raise Weigering(f"{map_} is niet klaar: eerst het verschil schrijven")
+    klaar = json.loads((map_ / "klaar.json").read_text(encoding="utf-8"))
+    if klaar.get("soort") != "verschil":
+        raise Weigering(f"{map_} is geen verschil")
+    meta = {r["sleutel"]: r["waarde"] for r in vraag("SELECT sleutel, waarde FROM meta")}
+    if (meta.get("release"), meta.get("controlegetal")) != (klaar["van"], klaar["van_controlegetal"]):
+        raise Weigering(f"in {database} staat uitgave {meta.get('release')}, het verschil gaat uit van {klaar['van']}")
+    for deel in klaar["delen"]:
+        voer_uit(["d1", "execute", database, "--remote", "--file", str(map_ / deel["bestand"]), "--yes"])
+    return {"database": database, "delen": len(klaar["delen"]), "van": klaar["van"], "release": klaar["release"],
+            "rijen": klaar["rijen"]}
 
 
 # --- de handelingen op het account, via wrangler -------------------------------------------------------------------

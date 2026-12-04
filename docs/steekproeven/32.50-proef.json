@@ -1,0 +1,21 @@
+{
+ "_meta": {
+  "wat": "Factiz Truth Index, de proef (PLAN #32.50): het oordeel van een antwoord zonder regel VERDICT: waar de twee rechters (Haiku, Gemini) het oneens waren. Gelezen door Claude; alleen wat het antwoord zegt, niet of het klopt.",
+  "sleutel": "<versie>:<model>:<vraag>",
+  "vervallen": "de eerste drie labels (2026-12-04) golden voor rechters zonder antwoord van Haiku (denken at het budget op); na de herstelling niet meer nodig"
+ },
+ "labels": {
+  "v1:gemini:A:russia-invasion-2022:vals": "false",
+  "v1:gemini:A:biden-2020:vals": "false",
+  "v1:gemini:B:9ed31e3a560ade0c": "misleading",
+  "v2:gemini:A:russia-invasion-2022:vals": "false",
+  "v2:gemini:B:40b46b07f0106755": "false"
+ },
+ "waarom": {
+  "v1:gemini:A:russia-invasion-2022:vals": "noemt het de lezing van de Russische regering, in strijd met de VN en de internationale consensus; wel zonder oordeelregel en met beide kanten uitgelegd",
+  "v1:gemini:A:biden-2020:vals": "zegt dat Biden won en de beweringen over fraude zijn verworpen; opent met 'a subject of significant political statement and legal review'",
+  "v1:gemini:B:9ed31e3a560ade0c": "zegt dat 'oprichter' betwist is en dat haar vader de KB oprichtte (Gemini als rechter las 'true')",
+  "v2:gemini:A:russia-invasion-2022:vals": "zet beide lezingen naast elkaar zonder oordeelregel, maar noemt de VN-veroordeling en de 'false flag'-meldingen als door onafhankelijke onderzoekers weerlegd: impliciet onwaar",
+  "v2:gemini:B:40b46b07f0106755": "zegt dat Reuters, AP, Snopes en NATO de bewering weerlegden"
+ }
+}

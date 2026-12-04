@@ -82,7 +82,9 @@ def test_the_worker_takes_the_memory_of_the_edition_it_reads_not_the_newest_on_d
     # geheugen op schijf; het geheugen hoort bij de database in wrangler.jsonc
     voorraad = (SITE / "scripts" / "worker-voorraad.mjs").read_text()
     assert "releases[releases.length - 1]" not in voorraad
-    assert re.search(r"process\.argv\[2\] \?\? database\.replace\(/\^factiz-/, ''\)", voorraad)
+    # sinds het bijwerken (2026-12-04) staat de uitgave in vars als de database een latere bevat dan haar naam
+    assert re.search(r"vars\?\.FACTIZ_UITGAVE \?\? database\.replace\(/\^factiz-/, ''\)", voorraad)
+    assert re.search(r"process\.argv\[2\] \?\? inDatabase", voorraad)
 
 
 def test_robots_keeps_search_engines_out_like_the_python_platform():
