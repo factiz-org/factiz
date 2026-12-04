@@ -2866,6 +2866,16 @@ een proef van vier weken zonder te publiceren.
   (`d1uitgave.schrijf_verschil`, `bijwerken`, `uitrol.kies_doel`; de uitgave als `FACTIZ_UITGAVE` in `vars`), en opnieuw
   inlezen alleen met `--vol` en ruimte onder de 5 GB (`factiz_site.d1gebruik`). Van 2026-12-04 naar 2026-12-04b: ~10.000
   rijbewerkingen in 1 MB SQL. RUNBOOK, *Een nieuwe uitgave naar factiz.org*.
+- [x] **37.26 Robots die niets opleveren weren** *(PO 2026-12-04: "Is het slim om robots toch iets meer te beperken",
+  "Ja, weer ze")*. Een meting van ~500 verzoeken: ~45% van de rekentijd een scraper als browser uit Oracle Cloud, ~40%
+  GoogleOther, meta-externalagent, DataForSeoBot, ExaSearchBot en ElevenlabsCrawler. robots.txt weert die vijf (een
+  eigen groep, `site/src/lib/weren.js`, `GEWEERD`), de Worker geeft hen en elk verzoek uit een netwerk van Oracle een 403
+  vóór de cache en D1; de bewaking en `uitrol` kijken alleen de groep `*` na (`bewaking.groep_ster`). Dit draait het besluit
+  "Everything, training too" (2026-11-16) terug voor Meta. Nameting: 314 van 389 verzoeken geweerd, rekentijd van ~90 naar
+  27 ms per verzoek. Live als Worker 359ced1f, zelfde database. Daarna ook bij Cloudflare zelf (PO: "Ook doorgevoerd aan
+  de CF kant? je kan er in"): de schakelaar voor Meta-ExternalAgent in AI Crawl Control en een eigen regel voor de andere
+  vier en de Oracle-netwerken, zodat ze de Worker niet bereiken (RUNBOOK). Later die dag Meta weer toegelaten (PO: "Ja,
+  zet Meta weer aan"), Epochal-Search alleen bij Cloudflare dicht; Worker 60ee6e9d.
 - [ ] **37.24 Verkeerd gespelde namen vinden** *(PO 2026-12-04: "pak die maar op")*. *klaus swab*, *claus schwab* en *klaus
   swaap* vonden niets, en *elon musc* werd *elon muss*. Vindt een vraag van twee tot vijf woorden niets, dan zoekt Factiz
   eerst de persoon uit het register die zo klinkt (SPECS E9.S14 AC11). Gemeten op twintig verkeerd gespelde namen en 1.497

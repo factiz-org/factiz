@@ -1354,8 +1354,13 @@ def test_robots_opens_for_every_crawler_and_closes_only_internal_paths_and_filte
     s, nr = stap_een
     status, koppen, tekst = s.haal("/robots.txt")
     assert status == 200 and koppen["content-type"] == "text/plain; charset=utf-8"
-    assert tekst.splitlines()[0] == "User-agent: *" and tekst.count("User-agent:") == 1     # elke crawler, ook voor AI
+    # elke crawler, ook voor AI, behalve de robots die niets opleveren (PO 2026-12-04, "Ja, weer ze"): die een eigen groep
+    from factiz_site.bewaking import groep_ster
+    assert tekst.splitlines()[0] == "User-agent: *"
+    anderen = [r.split(":", 1)[1].strip() for r in tekst.splitlines() if r.startswith("User-agent:")][1:]
+    assert anderen == ["GoogleOther", "DataForSeoBot", "ExaSearchBot", "ElevenlabsCrawler"]
     assert f"Sitemap: {BASIS}/sitemap.xml" in tekst.splitlines()
+    tekst = "\n".join(groep_ster(tekst))
     open_ = ["/", "/nl/", f"/fact-checks/{nr['villa']}/", "/fact-checks/?p=2", "/nl/themes/war/?p=2",
              "/names/?letter=0&soort=organisatie", "/nl/names/?letter=a&soort=persoon", f"/deelbeeld/en/{nr['villa']}.jpg?v=x",
              "/static/velden.css?v=abc", "/_astro/site.css", "/sitemap.xml", "/sitemaps/en-vast.xml", "/llms.txt",

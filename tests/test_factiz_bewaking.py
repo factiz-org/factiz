@@ -107,3 +107,12 @@ def test_the_daily_job_runs_the_check_with_a_notice_and_logs_in_data():
     assert any(Path(map_, "node").exists() for map_ in taak["EnvironmentVariables"]["PATH"].split(":"))
     opdracht = taak["ProgramArguments"][-1]
     assert "-m factiz_site.bewaking --melding" in opdracht and ">> data/bewaking/launchd.log" in opdracht
+
+
+def test_a_group_that_keeps_out_some_robots_does_not_count_as_a_closed_site():
+    # PO 2026-12-04, "Ja, weer ze": een paar robots krijgen hun eigen groep met Disallow: /; de site blijft open
+    geweerd = OPEN.replace("\nSitemap", "\nUser-agent: GoogleOther\nUser-agent: DataForSeoBot\nDisallow: /\n\nSitemap")
+    assert bw.groep_ster(geweerd) == ["User-agent: *", "Allow: /", "Disallow: /api/"]
+    assert bw.robots_klopt(geweerd, 2) is None
+    assert bw.robots_klopt(geweerd, 0) == "robots.txt staat open, maar de stand is 0"
+    assert bw.robots_klopt("User-agent: GoogleOther\nDisallow: /\n\nUser-agent: *\nDisallow: /\n", 0) is None

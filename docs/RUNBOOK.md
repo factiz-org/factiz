@@ -243,6 +243,51 @@ Gelezen rijen: op 2026-12-04 ~770 miljoen per dag, doorgetrokken 23 miljard per 
 komt van het zoeken (de FTS-vraag leest gemiddeld ~220.000 rijen per keer, `wrangler d1 insights`) en de 600.000 keer per
 dag dat de lijst van factchecks gevraagd wordt. Daarboven $0,001 per miljoen, dus weinig.
 
+**De grenzen van het abonnement, nagekeken op 2026-12-04** (de rekening van de periode tot dan, dag 20 van 30; daarna
+doorgetrokken met het verkeer van de laatste dagen, ~240.000 bezoeken en ~100.000 tot 200.000 robots per dag, sterk
+stijgend sinds de site vindbaar is):
+
+| wat | gebruikt | inbegrepen | tot 14 december | wat het kost daarboven |
+|---|---|---|---|---|
+| D1 geschreven rijen | 104,9 miljoen ($55) | 50 miljoen | geen volle uitgave meer: blijft ~105 miljoen | $1 per miljoen; opgelost met bijwerken |
+| Workers CPU | 419,5 miljoen ms ($7,80) | 30 miljoen ms | ~650 miljoen ms, ~$12 | $0,02 per miljoen ms; gemiddeld ~68 ms per verzoek, groeit met het verkeer |
+| Workers verzoeken | 6,13 miljoen | 10 miljoen | ~9,5 miljoen, net eronder | $0,30 per miljoen |
+| D1 gelezen rijen | 7,38 miljard | 25 miljard | ~14 miljard; bij het verkeer van nu ~23 miljard per volle maand | $0,001 per miljoen |
+| D1 opslag | 2,22 GB-maand | 5 GB | 2,97 GB nu | $0,75 per GB-maand |
+
+Containers, R2, Durable Objects en Browser Run staan niet in `site/wrangler.jsonc`: die komen van een ander project op het
+Ideelab-account (de $0,77 voor containergeheugen ook). Harde grenzen van een Worker, nagekeken: de code gecomprimeerd 2,9 MB
+(grens 10 MB), 2.357 statische bestanden, het grootste 5,6 MB, en 128 MB geheugen (zie hieronder). Wat het eerst knelt is
+de rekentijd: die groeit met elk bezoek, ook van robots en uit de cache van Cloudflare, want de Worker beantwoordt die zelf.
+
+**Robots die niets opleveren, geweerd** (PO 2026-12-04: "Ja, weer ze"; `site/src/lib/weren.js`). Een meting van ~500
+verzoeken met `wrangler tail` (alleen soorten geteld, de gegevens daarna gewist) liet zien waar de rekentijd heen ging: bijna
+alles waren robots die factcheckpagina's één voor één ophalen, ~90 ms per pagina, omdat zo'n pagina nog niet in de cache
+staat. ~45% was een scraper die zich als browser voordoet vanuit het netwerk van Oracle Cloud; ~40% GoogleOther,
+meta-externalagent, DataForSeoBot, ExaSearchBot en ElevenlabsCrawler; Googlebot ~2%. Nu weert robots.txt die vijf, en de
+Worker geeft ze en alles uit een netwerk van Oracle een 403 vóór de cache, het platform en D1 (~1 ms); robots.txt zelf
+blijft leesbaar. Welkom blijven de zoekmachines en de zoekhulpen van AI-assistenten. Nameting, drie minuten na de uitrol:
+314 van de 389 verzoeken geweerd, de rekentijd gemiddeld van ~90 naar 27 ms per verzoek. De scraper telde in
+`factiz-tellingen` als bezoeker; die cijfers vanaf 2026-11-27 zijn dus te hoog, en zakken nu. Een robot erbij weren: zijn
+naam in `GEWEERD` in `weren.js` (en de test in `tests/test_site_domein.py`), dan de Worker bouwen en uitrollen.
+Sinds dezelfde dag ook aan de kant van Cloudflare (PO: "Ook doorgevoerd aan de CF kant? je kan er in"), zodat een geweerd
+verzoek de Worker niet eens bereikt en niet als verzoek of rekentijd telt: in het dashboard bij factiz.org, *AI Crawl
+Control*, *Security*, de schakelaar *Block Crawler* bij Meta-ExternalAgent (Cloudflare maakt daar zelf de regel *AI Crawl
+Control - Block AI bots by User Agent* van), en onder *Security rules* de eigen regel *Weer robots zonder nut en
+Oracle-scraper*: GoogleOther, DataForSeoBot, ExaSearchBot en ElevenlabsCrawler op naam en de netwerken AS31898 en AS7160 van
+Oracle, behalve `/robots.txt`, actie *Block*. De Worker blijft het vangnet voor wat daar doorheen glipt (een ander
+Oracle-netwerk, op naam van de organisatie). Het gratis plan heeft 5 eigen regels; er staan er 2. De cijfers van AI Crawl
+Control over de 7 dagen tot 2026-12-04: Meta-ExternalAgent 234.000 verzoeken, Epochal-Search 147.000, GPTBot 117.000,
+Googlebot 39.000, PerplexityBot 36.000, ClaudeBot 31.000, OAI-SearchBot 6.000. Epochal-Search (een onbekende zoekdienst)
+staat sinds dezelfde dag ook op *Block Crawler*, alleen bij Cloudflare (PO: "epochal ken ik niet").
+**Wat open moet blijven** (PO 2026-12-04: "Ik wil dat mijn checks goed gezien worden door chatGPT, claude, gemini etc"):
+GPTBot, OAI-SearchBot en ChatGPT-User (OpenAI), ClaudeBot, Claude-SearchBot en Claude-User (Anthropic), Googlebot (Gemini en
+Google Zoeken; Google-Extended is een woord in robots.txt, geen eigen robot, en staat open), PerplexityBot, Bingbot,
+Applebot, en sinds dezelfde dag weer Meta-ExternalAgent (PO: "Ja, zet Meta weer aan": Meta AI zit in WhatsApp,
+Instagram en Facebook, waar het meeste nepnieuws rondgaat; ~234.000 verzoeken per week, ~$2 per maand). Nagekeken: elk
+krijgt 200, Epochal-Search 403. Zet in AI Crawl Control nooit een van deze op *Block*, en geen
+algemene blokkade van AI-robots aan.
+
 **Open voor zoekmachines, in twee stappen** (PLAN #34.2bt, SPECS E9.S8, PO 2026-11-16: "In two steps", "Everything,
 training too"; de eerste stap volgens B73 punt 5, PO 2026-11-17). De schakelaar is `"vars": { "FACTIZ_VINDBAAR": "0" }`
 in `site/wrangler.jsonc`: "0" dicht (`noindex`, robots.txt dicht, geen sitemap, geen `llms.txt`); "1" de kern, de

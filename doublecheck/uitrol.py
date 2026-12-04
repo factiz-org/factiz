@@ -167,10 +167,11 @@ def live_klopt(status: int, html: str, robots: str, release: str, stand: int = 0
         uit.append(f"de factcheckpagina gaf {status}")
     elif not re.search(r"\?v=" + re.escape(release) + r"(?![0-9a-z])", html):
         uit.append(f"factiz.org toont nog niet de uitgave {release}")
-    regels = robots.splitlines()
-    if not stand and "Disallow: /" not in regels:
+    from factiz_site.bewaking import groep_ster
+    regels, ster = robots.splitlines(), groep_ster(robots)
+    if not stand and "Disallow: /" not in ster:
         uit.append("robots.txt zet de site niet dicht")
-    if stand and ("Disallow: /" in regels or f"Sitemap: {SITE}/sitemap.xml" not in regels):
+    if stand and ("Disallow: /" in ster or f"Sitemap: {SITE}/sitemap.xml" not in regels):
         uit.append(f"robots.txt staat niet open zoals stand {stand} zegt")
     return uit
 

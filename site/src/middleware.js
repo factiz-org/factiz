@@ -8,6 +8,7 @@ import { isDruk } from './lib/bundel.js';
 import { storingspagina } from './lib/storing.js';
 import { stand } from './lib/vindbaar.js';
 import { tel, telStoring } from './lib/platform.js';
+import { weren } from './lib/weren.js';
 
 // Elk verzoek in een eigen context (`perVerzoek`, #34.2bq): in de Worker deelt het zo nooit werk dat een ander verzoek nog doet.
 export const onRequest = defineMiddleware((context, next) => perVerzoek(async () => {
@@ -15,6 +16,9 @@ export const onRequest = defineMiddleware((context, next) => perVerzoek(async ()
   if (www) return metKoppen(www);
   const geweigerd = weigerMethode(context.request.method);
   if (geweigerd) return metKoppen(geweigerd);
+  // robots die veel kosten en niets opleveren, vóór de cache, het platform en D1 (PO 2026-12-04, `lib/weren.js`)
+  const geweerd = weren(context.url, context.request.headers.get('user-agent'), context.request.cf ?? null);
+  if (geweerd) return metKoppen(geweerd);
   if (context.url.pathname === '/.well-known/security.txt') return metKoppen(securityTxt());
   if (context.url.pathname === `/${INDEXNOW_SLEUTEL}.txt` && stand()) return metKoppen(indexnowSleutel());
   const omgeving = paginacache();

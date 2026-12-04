@@ -108,6 +108,18 @@ def test_plain_http_goes_permanently_to_https_and_the_own_computer_is_left_alone
     assert u["http_lokaal"] is None and u["http_https"] is None
 
 
+def test_the_open_robots_file_keeps_out_the_costly_robots_that_bring_nothing_and_keeps_search_open():
+    # PO 2026-12-04, "Ja, weer ze": samen ~40% van de rekentijd van de Worker
+    bron = (SITE / "src" / "lib" / "weren.js").read_text()
+    assert "GEWEERD" in (SITE / "src" / "pages" / "robots.txt.js").read_text()
+    for robot in ("GoogleOther", "DataForSeoBot", "ExaSearchBot", "ElevenlabsCrawler"):
+        assert f"'{robot}'" in bron
+    assert "GEWEERD = [" in bron and all(w not in bron.split("GEWEERD = [")[1].split("]")[0]
+                                         for w in ("Googlebot", "bingbot", "Applebot", "OAI-SearchBot", "ChatGPT-User",
+                                                   "Claude-User", "PerplexityBot", "GPTBot", "ClaudeBot",
+                                                   "meta-externalagent"))
+
+
 def test_our_own_checking_tools_are_counted_as_robots_never_as_visitors():
     import re
     from doublecheck import uitrol
@@ -140,3 +152,26 @@ def test_security_txt_names_the_contact_and_does_not_expire_within_a_month():
     verloopt = datetime.fromisoformat(regels["Expires"].replace("Z", "+00:00"))
     assert verloopt - datetime.now(timezone.utc) > timedelta(days=30), "security.txt verloopt binnen een maand: vernieuwen"
     assert verloopt - datetime.now(timezone.utc) < timedelta(days=400)        # RFC 9116: niet verder dan een jaar vooruit
+
+
+WEREN = """
+import { weren } from './src/lib/weren.js';
+const B = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/150 Safari/537.36';
+const gevallen = [
+  ['/fact-checks/abc/', 'Mozilla/5.0 (compatible; GoogleOther)', null],
+  ['/robots.txt', 'Mozilla/5.0 (compatible; GoogleOther)', null],
+  ['/fact-checks/abc/', 'meta-externalagent/1.1', null],   // Meta mag weer (PO 2026-12-04)
+  ['/fact-checks/abc/', B, { asn: 31898, asOrganization: 'Oracle Corporation' }],
+  ['/fact-checks/abc/', B, { asn: 1234, asOrganization: 'Oracle Corp UK Ltd' }],
+  ['/fact-checks/abc/', B, { asn: 3320, asOrganization: 'Deutsche Telekom AG' }],
+  ['/fact-checks/abc/', 'Mozilla/5.0 (compatible; Googlebot/2.1)', { asn: 15169, asOrganization: 'Google LLC' }],
+  ['/fact-checks/abc/', 'Mozilla/5.0 (compatible; OAI-SearchBot/1.0)', null],
+  ['/', B, null],
+];
+console.log(JSON.stringify(gevallen.map(([p, ua, cf]) => weren(new URL('https://factiz.org' + p), ua, cf)?.status ?? null)));
+"""
+
+
+def test_costly_robots_and_the_oracle_scraper_get_a_403_but_robots_txt_search_engines_and_people_do_not():
+    uit = subprocess.run(["node", "--input-type=module", "-e", WEREN], capture_output=True, text=True, cwd=SITE, timeout=60)
+    assert json.loads(uit.stdout) == [403, None, None, 403, 403, None, None, None, None], uit.stderr

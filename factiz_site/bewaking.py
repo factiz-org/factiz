@@ -79,13 +79,31 @@ def adressen(nummers: list[str], rng: random.Random) -> list[str]:
 
 
 def robots_klopt(robots: str, stand: int) -> str | None:
-    """Of robots.txt past bij de stand: dicht in stand 0, open met de sitemap in een open stand."""
-    regels = robots.splitlines()
-    if not stand and "Disallow: /" not in regels:
+    """Of robots.txt past bij de stand: dicht in stand 0, open met de sitemap in een open stand. Dicht of open gaat over de
+    groep van elke robot (`*`), niet over de robots die geweerd zijn."""
+    regels, ster = robots.splitlines(), groep_ster(robots)
+    if not stand and "Disallow: /" not in ster:
         return "robots.txt staat open, maar de stand is 0"
-    if stand and ("Disallow: /" in regels or f"Sitemap: {SITE}/sitemap.xml" not in regels):
+    if stand and ("Disallow: /" in ster or f"Sitemap: {SITE}/sitemap.xml" not in regels):
         return f"robots.txt past niet bij stand {stand}"
     return None
+
+
+def groep_ster(robots: str) -> list[str]:
+    """De regels van de groep `User-agent: *` (RFC 9309): wat voor elke robot zonder eigen groep geldt. Een groep van een
+    geweerde robot met `Disallow: /` (PO 2026-12-04) zet de site niet dicht."""
+    uit, binnen = [], False
+    for regel in robots.splitlines():
+        if regel.lower().startswith("user-agent:"):
+            if binnen and uit and not uit[-1].lower().startswith("user-agent:"):
+                binnen = False
+            if regel.split(":", 1)[1].strip() == "*":
+                binnen = True
+        elif not regel.strip():
+            continue
+        if binnen:
+            uit.append(regel)
+    return uit
 
 
 def storingen(rijen: list[tuple]) -> dict[str, int]:
