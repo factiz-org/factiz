@@ -246,3 +246,31 @@ def test_the_completed_question_comes_first_among_the_suggestions_with_its_count
     uit = client.post("/api/en/suggesties", data={"q": "vacc"}).json()
     assert uit["zoekvragen"][0] == {"tekst": "vaccine", "aantal": "5"}
     assert [z["tekst"] for z in uit["zoekvragen"]].count("vaccine") == 1
+
+
+# --- een verkeerd gespelde naam (AC11, #37.24) ------------------------------------------------------------------------
+
+def test_names_that_sound_the_same_get_the_same_key_and_others_do_not():
+    for a, b in (("swab", "schwab"), ("claus", "klaus"), ("musc", "musk"), ("jonson", "johnson"), ("netanjahu", "netanyahu")):
+        assert db.klankverschil(a, db.klank(a), b, db.klank(b)) in (1, 2), (a, b)
+    for a, b in (("trump", "truman"), ("biden", "obama"), ("li", "lo")):
+        assert db.klankverschil(a, db.klank(a), b, db.klank(b)) is None, (a, b)
+    assert db.klank("") == "" and db.klankverschil("x", "x", "x", "x") == 0
+
+
+def test_a_misspelled_name_finds_the_person_and_says_so_but_never_when_the_words_themselves_find_something(site):
+    client, pub, nr = site
+    assert pub.naam_op_klank(["wolodimir", "selensky"]) == ["Volodymyr", "Zelenskyy"]
+    assert pub.naam_op_klank(["selensky"]) is None and pub.naam_op_klank(["zelensky", "villa"]) is None
+    # de woorden van de naam staan in geen bewering van deze uitgave: dan wordt er niets verbeterd
+    assert _zoek(client, "wolodimir selenskie")["verbeterd"] is None
+    assert _zoek(client, '"wolodimir selenskie"')["verbeterd"] is None
+
+
+def test_a_misspelled_name_searches_the_name_when_the_claims_have_it(site, monkeypatch):
+    _, pub, nr = site
+    monkeypatch.setattr(pub, "naam_op_klank", lambda termen: ["Zelensky", "villa"] if termen == ["selenskie", "vila"] else None)
+    uit = pub.zoek_ruim("selenskie vila")
+    assert uit["verbeterd"] == "Zelensky villa" and [r["nummer"] for r in uit["rijen"]] == [nr["zelensky1"]]
+    assert pub.zoek_ruim("selenskie vila", letterlijk=True)["verbeterd"] != "Zelensky villa"
+    assert pub.zoek_ruim("zelensky london")["verbeterd"] is None

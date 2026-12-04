@@ -2857,6 +2857,10 @@ een proef van vier weken zonder te publiceren.
 - [ ] **37.23 Het dossier over aardbevingsbeelden weer weg** *(PO 2026-12-04: "deze hadden we ooit verwijderd, maar die is weer
   teruggekomen, ik denk dat hij weg moet")*. Afgewezen op 2026-11-15, op 2026-11-19 door een te ruime lezing van "Alle andere
   dossiers zijn ook akkoord" toch in de uitgave; nu weer concept, voor #33.11. De factchecks blijven in het archief.
+- [ ] **37.24 Verkeerd gespelde namen vinden** *(PO 2026-12-04: "pak die maar op")*. *klaus swab*, *claus schwab* en *klaus
+  swaap* vonden niets, en *elon musc* werd *elon muss*. Vindt een vraag van twee tot vijf woorden niets, dan zoekt Factiz
+  eerst de persoon uit het register die zo klinkt (SPECS E9.S14 AC11). Gemeten op twintig verkeerd gespelde namen en 1.497
+  willekeurige woordparen (één leek op een naam). Niet: één los woord (dat deed de spelfout al) en *bill geats*.
 - [x] **37.16 Zoeken in de eigen taal** *Gedaan 2026-11-23, live met 2026-11-23e en Worker 7bee57e3.* *(PO 2026-11-23: "Ja, bouw het"; met als les: "Let op dat je geen dingen creeert
   die later legacy codebase problemen geven, hoe de architectuur simpel en robuust")*. Wie in het Japans, Portugees of Hindi
   zoekt, vond alleen wat oorspronkelijk in die taal is: de vertalingen stonden niet in het zoekregister, omdat de woordenlijst

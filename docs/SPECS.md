@@ -1162,6 +1162,10 @@ en me terugbrengt waar ik was.
 - AC8: na een zoekvraag houdt de geschiedenis van het tabblad de vraag vast, nooit het adres. Terug van een factcheck
   geeft dezelfde vraag, dezelfde filters, dezelfde rijen en dezelfde plek. Een pagina die uit een formulier kwam,
   vraagt bij terug of herladen nooit om het formulier opnieuw te sturen.
+- AC11 *(PO 2026-12-04: "Verkeerd gespelde namen vinden", "pak die maar op"; PLAN #37.24)*: vindt een vraag van twee tot vijf
+  woorden niets, dan zoekt Factiz eerst de persoon uit het register wiens naam zo klinkt ("klaus swab", "claus schwab", "elon
+  musc") en zegt dat het die naam zocht; pas daarna een gewone spelfout. Nooit als de vraag wel iets vindt, tussen
+  aanhalingstekens of `letterlijk` gevraagd is.
 - AC10 *(PO 2026-12-04: "Komt het dossier dan ook boven in search?", "Ja, bouw dat"; PLAN #37.21)*: zit minstens 40% van de
   gevonden factchecks, en minstens twee, in één dossier, dan staat dat dossier bij de ingangen van de uitslag en van de
   suggesties, na de eerste en nooit twee keer. Niet als maar een deel van de vraag gevonden is.

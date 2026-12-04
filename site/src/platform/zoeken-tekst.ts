@@ -454,3 +454,34 @@ export function adresvorm(adres: string): string[] | null {
 }
 
 export { casefold, heeftWit, isalpha, isascii, lengte, knip, strip, stripTekens, vergelijk };
+
+// --- hoe een naam klinkt (`db.klank`, #37.24) ---------------------------------------------------------------------------
+const KLANK: [string, string][] = [['tsch', 'c'], ['sch', 's'], ['tch', 'c'], ['sh', 's'], ['ch', 'g'], ['kh', 'g'], ['gh', 'g'],
+  ['ph', 'f'], ['th', 't'], ['ck', 'k'], ['qu', 'kw'], ['ks', 'x'], ['ou', 'u'], ['oe', 'u'], ['ij', 'i'], ['ei', 'i'],
+  ['ey', 'i'], ['ie', 'i'], ['ee', 'i'], ['ea', 'i'], ['ai', 'i'], ['oo', 'o'], ['aa', 'a'], ['uu', 'u'], ['dj', 'j'], ['tj', 'j'],
+  ['dh', 'd']];
+const KLANKLETTER: Record<string, string> = { c: 'k', q: 'k', z: 's', v: 'f', w: 'f', y: 'i', j: 'i' };
+const KLANKEIND: Record<string, string> = { d: 't', b: 'p', g: 'k' };
+export const NAAMLETTERS = /^[a-z'\u2019-]+$/;
+export const NAAMRAND = "'\u2019-.";
+
+export function klank(woord: string): string {
+  let w = woord.replace(/[^a-z]/g, '');
+  for (const [van, naar] of KLANK) w = w.split(van).join(naar);
+  w = w.replace(/c(?=[eiy])/g, 's').replace(/[cqzvwyj]/g, (l) => KLANKLETTER[l]).replace(/(.)\1+/g, '$1');
+  if (!w) return w;
+  const eind = w[w.length - 1];
+  return w.slice(0, -1) + (KLANKEIND[eind] ?? eind);
+}
+
+// 0 hetzelfde, 1 dezelfde klank, 2 of 3 bijna dezelfde klank, anders null (`db.klankverschil`).
+export function klankverschil(a: string, ka: string, b: string, kb: string): number | null {
+  if (a === b) return 0;
+  if (ka === kb) return 1;
+  const korst = Math.min(ka.length, kb.length);
+  const langst = Math.max(ka.length, kb.length);
+  const grens = korst < 3 ? 0 : langst < 7 ? 1 : 2;
+  if (!grens) return null;
+  const d = afstand(ka, kb, grens);
+  return d <= grens ? 1 + d : null;
+}

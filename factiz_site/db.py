@@ -339,6 +339,41 @@ def _afstand(a: str, b: str, grens: int) -> int:
     return vorige[-1]
 
 
+# Hoe een naam klinkt (#37.24): de gewone wisselingen in het schrijven van namen, in deze volgorde. Niet voor één taal
+# gemaakt: het gaat erom dat twee schrijfwijzen van dezelfde naam op hetzelfde uitkomen (swab en schwab, claus en klaus).
+KLANK = (("tsch", "c"), ("sch", "s"), ("tch", "c"), ("sh", "s"), ("ch", "g"), ("kh", "g"), ("gh", "g"), ("ph", "f"),
+         ("th", "t"), ("ck", "k"), ("qu", "kw"), ("ks", "x"), ("ou", "u"), ("oe", "u"), ("ij", "i"), ("ei", "i"), ("ey", "i"),
+         ("ie", "i"), ("ee", "i"), ("ea", "i"), ("ai", "i"), ("oo", "o"), ("aa", "a"), ("uu", "u"), ("dj", "j"), ("tj", "j"),
+         ("dh", "d"))
+_KLANKLETTER = str.maketrans("cqzvwyj", "kksffii")
+_KLANKEIND = {"d": "t", "b": "p", "g": "k"}
+_NAAMLETTERS = re.compile(r"[a-z'’-]+")
+
+
+def klank(woord: str) -> str:
+    """De klank van een woord in Latijnse letters (zonder accenten, kleine letters)."""
+    w = re.sub(r"[^a-z]", "", woord)
+    for van, naar in KLANK:
+        w = w.replace(van, naar)
+    w = re.sub(r"c(?=[eiy])", "s", w).translate(_KLANKLETTER)
+    w = re.sub(r"(.)\1+", r"\1", w)
+    return w[:-1] + _KLANKEIND.get(w[-1], w[-1]) if w else w
+
+
+def klankverschil(a: str, ka: str, b: str, kb: str) -> int | None:
+    """Hoe ver twee delen van een naam uiteen liggen: 0 hetzelfde, 1 dezelfde klank, 2 of 3 bijna dezelfde klank (één letter
+    vanaf drie, twee vanaf zeven), anders niets."""
+    if a == b:
+        return 0
+    if ka == kb:
+        return 1
+    korst, langst = sorted((len(ka), len(kb)))
+    grens = 0 if korst < 3 else 1 if langst < 7 else 2
+    if grens and (d := _afstand(ka, kb, grens)) <= grens:
+        return 1 + d
+    return None
+
+
 def _rij(rij: sqlite3.Row) -> dict:
     return {sleutel: schoon(rij[sleutel]) for sleutel in rij.keys()}
 
@@ -490,6 +525,7 @@ class Publicatie:
         # die alles daarover bij elkaar heeft. Bij een persoon volstaat een deel van de naam dat bij niemand anders hoort.
         self._ingang: dict[str, list[dict]] = {}
         self._leden: dict[str, list[int]] | None = None
+        self._klanken: list[tuple[str, int, list[str], list[str]]] | None = None
         self._dossier_ingang: dict[str, dict] = {}     # per dossier zijn ingang (voor `dossier_van`, #37.21)
         self._naam_ingang: dict[str, dict] = {}        # per nummer de ingang van een naam (voor een afkorting, #34.2ab)
 
@@ -1549,6 +1585,44 @@ class Publicatie:
             veranderd = veranderd or beste is not None
         return uit if veranderd else None
 
+    def naam_op_klank(self, termen: list[str]) -> list[str] | None:
+        """Een verkeerd gespelde naam van een persoon uit het register, op klank (#37.24): twee tot vijf woorden, evenveel als
+        een schrijfwijze van de naam, elk woord hetzelfde of bijna zo klinkend, en minstens één dat precies klopt of klinkt.
+        De woorden van de Engelse naam, de best passende eerst, dan de vaakst genoemde. Alleen gevraagd als de vraag niets
+        vindt. Gemeten: 1 van de 1.497 willekeurige woordparen leek op een naam."""
+        gevraagd = [_alfabet(t).strip("'’-.") for t in termen]
+        if not 2 <= len(gevraagd) <= 5 or not all(_NAAMLETTERS.fullmatch(g) for g in gevraagd):
+            return None
+        klanken = [klank(g) for g in gevraagd]
+        beste: tuple[int, int, str] | None = None
+        for nummer, aantal, delen, deelklanken in self._naamklanken():
+            if len(delen) != len(gevraagd):
+                continue
+            som, raak = 0, False
+            for g, kg, d, kd in zip(gevraagd, klanken, delen, deelklanken):
+                verschil = klankverschil(g, kg, d, kd)
+                if verschil is None:
+                    break
+                som += verschil
+                raak = raak or verschil <= 1
+            else:
+                if raak and som <= len(gevraagd) + 1 and (beste is None or (som, -aantal, nummer) < beste):
+                    beste = (som, -aantal, nummer)
+        return zoektermen(self._naam[beste[2]]["naam"]["en"]) if beste else None
+
+    def _naamklanken(self) -> list[tuple[str, int, list[str], list[str]]]:
+        if self._klanken is None:
+            uit = []
+            for n in self._naam.values():
+                if n["soort"] != "persoon":
+                    continue
+                for vorm in sorted({n["naam"][t] for t in SITETALEN}):
+                    delen = [_alfabet(w).strip("'’-.") for w in zoektermen(vorm)]
+                    if 2 <= len(delen) <= 5 and all(_NAAMLETTERS.fullmatch(d) for d in delen):
+                        uit.append((n["nummer"], n["paginas"], delen, [klank(d) for d in delen]))
+            self._klanken = uit
+        return self._klanken
+
     def zoek(self, vraag: str | None, blad: int = 1, vertaal: str = VERTAALTAAL, sorteer: str | None = None,
              **filters) -> tuple[list[dict], int]:
         """Zoeken op woorden, met dezelfde filters en volgordes als de lijst: alleen factchecks waarin elk stuk van de
@@ -1626,7 +1700,13 @@ class Publicatie:
         delen, groepen = self._groepen(ruw, letterlijk)
         bron, deels, verbeterd = self._zoekbron(delen, groepen), False, None
         if bron is None:
-            beter = self.verbeter([t for t, p in ruw if not p])
+            # eerst een naam op klank (#37.24): "elon musc" is Elon Musk, niet het woord "muss"
+            naam = self.naam_op_klank([t for t, _ in ruw]) if not letterlijk and not any(p for _, p in ruw) else None
+            if naam:
+                nieuw, nieuwe_groepen = self._groepen([(w, False) for w in naam], letterlijk)
+                if (bron := self._zoekbron(nieuw, nieuwe_groepen)) is not None:
+                    delen, groepen, verbeterd = nieuw, nieuwe_groepen, " ".join(naam)
+            beter = self.verbeter([t for t, p in ruw if not p]) if bron is None else None
             if beter:
                 vrij = iter(beter)
                 nieuw_ruw = [(t if p else next(vrij), p) for t, p in ruw]

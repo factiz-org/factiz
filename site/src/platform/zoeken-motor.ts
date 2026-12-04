@@ -9,6 +9,7 @@ import { TALEN } from './i18n.ts';
 import { MET_VERTALING, PER_BLAD, RIJ, type Bewering, type Filters, type Publicatie, type Telling } from './publicatie.ts';
 import { schoon, schoneRij, woorden } from './tekst.ts';
 import { Voorraad } from './verzoek.ts';
+import { NAAMLETTERS, NAAMRAND, klank, klankverschil } from './zoeken-tekst.ts';
 import { AANHALINGSTEKENS, AANVUL_MIN, AFKORTING_ZEKER, BERICHT_DEEL, BERICHT_DEKKING, BERICHT_GEWOON, BERICHT_MAX, BERICHT_TERMEN,
   BERICHT_WOORDEN, BERICHT_ZWAK, type Deel, FAMILIE, GELEED, GEWOON, LEESTEKENS, LETTERS, MAX_KENMERK, MAX_TERMEN,
   MAX_VORMEN, RANDTEKENS, ZONDER_GRENS, ZONDER_SPATIES, adresvorm, af, afstand, alfabet, ascii, bijnaamTelt, indexvorm, isAfkorting,
@@ -794,6 +795,46 @@ export class Zoeker {
   }
 
   // Een spelfout verbeterd: het dichtstbijzijnde woord met dezelfde beginletter in minstens twee beweringen (`verbeter`).
+  // Een verkeerd gespelde naam van een persoon uit het register, op klank (`naam_op_klank`, #37.24).
+  async naamOpKlank(termen: string[]): Promise<string[] | null> {
+    const gevraagd = termen.map((t) => stripTekens(alfabet(t), NAAMRAND));
+    if (gevraagd.length < 2 || gevraagd.length > 5 || !gevraagd.every((g) => NAAMLETTERS.test(g))) return null;
+    const klanken = gevraagd.map(klank);
+    let beste: [number, number, string] | null = null;
+    for (const [nummer, aantal, delen, deelklanken] of await this.naamklanken()) {
+      if (delen.length !== gevraagd.length) continue;
+      let som = 0;
+      let raak = false;
+      let past = true;
+      for (let i = 0; i < delen.length; i++) {
+        const verschil = klankverschil(gevraagd[i], klanken[i], delen[i], deelklanken[i]);
+        if (verschil === null) { past = false; break; }
+        som += verschil;
+        raak ||= verschil <= 1;
+      }
+      if (!past || !raak || som > gevraagd.length + 1) continue;
+      if (!beste || som < beste[0] || (som === beste[0] && (-aantal < beste[1]
+        || (-aantal === beste[1] && vergelijk(nummer, beste[2]) < 0)))) beste = [som, -aantal, nummer];
+    }
+    return beste ? zoektermen((await this.pub.namen()).get(beste[2])!.naam.en) : null;
+  }
+
+  private naamklanken(): Promise<[string, number, string[], string[]][]> {
+    return this.pub.eens('zoeken:naamklanken', async () => {
+      const uit: [string, number, string[], string[]][] = [];
+      for (const n of (await this.pub.namen()).values()) {
+        if (n.soort !== 'persoon') continue;
+        for (const vorm of new Set(TALEN.map((t) => n.naam[t]))) {
+          const delen = zoektermen(vorm).map((w) => stripTekens(alfabet(w), NAAMRAND));
+          if (delen.length >= 2 && delen.length <= 5 && delen.every((d) => NAAMLETTERS.test(d))) {
+            uit.push([n.nummer, n.paginas, delen, delen.map(klank)]);
+          }
+        }
+      }
+      return uit;
+    });
+  }
+
   async verbeter(termen: string[]): Promise<string[] | null> {
     // elk woord tegelijk: hun vragen aan de database gaan samen (`bundel.js`)
     const beter = await Promise.all(termen.map((term) => this.verbeterWoord(term)));
@@ -928,7 +969,18 @@ export class Zoeker {
     let deels = false;
     let verbeterd: string | null = null;
     if (!bron) {
-      const beter = await this.verbeter(ruw.filter(([, p]) => !p).map(([t]) => t));
+      // eerst een naam op klank (#37.24): "elon musc" is Elon Musk, niet het woord "muss"
+      const naam = letterlijk || ruw.some(([, p]) => p) ? null : await this.naamOpKlank(ruw.map(([t]) => t));
+      if (naam) {
+        const [nieuw, nieuweGroepen] = await this.groepen(naam.map((w): Deel => [w, false]), letterlijk);
+        bron = await this.zoekbron(nieuw, nieuweGroepen);
+        if (bron) {
+          delen = nieuw;
+          groepen = nieuweGroepen;
+          verbeterd = naam.join(' ');
+        }
+      }
+      const beter = bron ? null : await this.verbeter(ruw.filter(([, p]) => !p).map(([t]) => t));
       if (beter) {
         let j = 0;
         const nieuwRuw: Deel[] = ruw.map(([t, p]) => [p ? t : beter[j++], p]);
