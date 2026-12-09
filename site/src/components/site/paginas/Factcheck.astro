@@ -92,6 +92,9 @@ const inhoud = [['bewering', t('bewering_kop')], p.checks.length > 1 && ['bronne
               {p.kop.antwoord.zin && <p>{p.kop.antwoord.zin}</p>}
               {enkel && p.checks[0].oordeel && <p class="uitspraak-woorden"><span lang={p.checks[0].oordeel_taal} dir={p.checks[0].oordeel_richting}>“{p.checks[0].oordeel}”</span></p>}
               {enkel && p.checks[0].glos && <p class="text-[13px]">{p.checks[0].glos_regel} “{p.checks[0].glos}”</p>}
+              {/* de zin van de redactie zelf over waarom, uit ClaimReview (PLAN #36.6, FactCheck.org 2026-12-08): hun woorden,
+                  nooit een eigen uitleg (DR2) */}
+              {enkel && p.checks[0].uitleg && <p class="uitspraak-uitleg text-[14.5px]" lang={p.checks[0].oordeel_taal} dir={p.checks[0].oordeel_richting}>{p.checks[0].uitleg}</p>}
             </div>
             {/* wie het checkte en wat elk zegt (PLAN #34.2cd, SPECS E9.S31 AC7, DESIGN §4y; PO 2026-11-22: "Dus je ziet de drie
                 stempels met daarachter de betreffende redactie. That's it."): onder elkaar, zonder kop ("Dit kan weg. Dan komen ze
@@ -126,6 +129,7 @@ const inhoud = [['bewering', t('bewering_kop')], p.checks.length > 1 && ['bronne
                     <p class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class="font-semibold">{k.redactie}</span><span class="mono">{k.datum} · {k.taal}</span></p>
                     {k.oordeel && <p class="text-[15.5px]"><span lang={k.oordeel_taal} dir={k.oordeel_richting}>“{k.oordeel}”</span></p>}
                     {k.glos && <p class="zacht text-[13px]">{k.glos_regel} <span class="text-[var(--inkt)]">“{k.glos}”</span></p>}
+                    {k.uitleg && <p class="text-[14px]" lang={k.oordeel_taal} dir={k.oordeel_richting}>{k.uitleg}</p>}
                   </div>)}
                   {k.url && <a class={`knop ${enkel ? '' : 'ms-auto'} max-w-full whitespace-normal text-center ${k === eerste ? 'knop-primair' : ''} ${enkel ? 'knop-groot' : ''}`} href={k.url} rel="noopener">{enkel ? t('lees_bij', { redactie: k.redactie }) : t('check_lees')}</a>}
                   {/* bij één check duwt de taal de knop naar rechts; een tweede ms-auto zette de taal in het midden */}
@@ -221,6 +225,7 @@ const inhoud = [['bewering', t('bewering_kop')], p.checks.length > 1 && ['bronne
                     <p class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class="font-semibold">{k.redactie}</span><span class="mono">{k.datum} · {k.taal}</span></p>
                     {k.oordeel && <p class="text-[15.5px]"><span lang={k.oordeel_taal} dir={k.oordeel_richting}>“{k.oordeel}”</span></p>}
                     {k.glos && <p class="zacht text-[13px]">{k.glos_regel} <span class="text-[var(--inkt)]">“{k.glos}”</span></p>}
+                    {k.uitleg && <p class="text-[14px]" lang={k.oordeel_taal} dir={k.oordeel_richting}>{k.uitleg}</p>}
                     <p class="text-[14px]"><a class="link" href={k.bewering.href} lang={k.bewering.taal} dir={k.bewering.richting}><MetWeg tekst={k.bewering.tekst} /></a></p>
                   </div>
                   {k.url && <a class="knop ms-auto max-w-full whitespace-normal text-center" href={k.url} rel="noopener">{t('check_lees')}</a>}

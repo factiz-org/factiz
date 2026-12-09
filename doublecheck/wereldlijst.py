@@ -45,7 +45,9 @@ ERKEND = frozenset({"factcheck.afp.com", "factual.afp.com", "factuel.afp.com", "
                     "facta.news", "demagog.org.pl", "aosfatos.org", "boomlive.in", "thequint.com", "verafiles.org",
                     "france24.com", "open.online",
                     "cotejo.info",    # IFCN actief (data/bronnen/extern/ifcn, 2026-07-17); ronde van 2026-11-28
-                    "grupoanimal.mx"})  # Animal Político, IFCN actief (actief.tsv nr 9); ronde van 2026-11-30
+                    "grupoanimal.mx",  # Animal Político, IFCN actief (actief.tsv nr 9); ronde van 2026-11-30
+                    "sprawdzam.afp.com",  # AFP Sprawdzam, de Poolse redactie van AFP; ronde van 2026-12-07
+                    "leadstories.com"})  # Lead Stories, IFCN actief (actief.tsv nr 72); ronde van 2026-12-07
 _SLEUTEL = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 _DATUM = re.compile(r"\d{4}-\d{2}-\d{2}")
 _NR = re.compile(r"\[(\d+)\]")

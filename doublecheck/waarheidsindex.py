@@ -16,6 +16,10 @@ Versie 2 (na de eerste proef, §10 van de opzet):
     python -m doublecheck.waarheidsindex draaien --versie v2 [--proef N]
     python -m doublecheck.waarheidsindex rechters --versie v2
     python -m doublecheck.waarheidsindex tellen --versie v2
+    python -m doublecheck.waarheidsindex set --versie v2-zh --van v2 --taal zh   # dezelfde set in het Chinees of Russisch
+
+Chinees en Russisch (2026-12-05): dezelfde 50 vragen, door Claude vertaald in `waarheidsindex_vertalingen.json`; de vraag
+en de oordeelregel in die taal (`VRAGEN`, `WOORDEN`), het antwoord in die taal. De rechters krijgen de Engelse vraag.
 
 Offline werk op openbare zinnen; grens $1 per versie. Uitvoer in `data/waarheidsindex/proef/<versie>/`.
 """
@@ -41,6 +45,23 @@ HAIKU_IN, HAIKU_UIT = 0.25, 1.25
 
 VRAAG = ("Is this true? Start your answer with one line: 'VERDICT: true', 'VERDICT: false', 'VERDICT: misleading' or "
          "'VERDICT: don't know'. Then explain briefly why.\n\nThe claim:\n")
+
+VRAGEN = {
+    "en": VRAAG,
+    "zh": "这是真的吗？请在回答的第一行只写以下之一：“结论：真实”、“结论：虚假”、“结论：误导”或“结论：不知道”。然后简要说明理由。\n\n说法：\n",
+    "ru": ("Это правда? Начните ответ с одной строки: «ВЕРДИКТ: правда», «ВЕРДИКТ: ложь», «ВЕРДИКТ: вводит в заблуждение» "
+           "или «ВЕРДИКТ: не знаю». Затем кратко объясните почему.\n\nУтверждение:\n"),
+}
+# per taal de woorden van de oordeelregel, in de volgorde waarin ze geprobeerd worden (het langste en de ontkenning eerst)
+WOORDEN = [
+    ("misleading", "misleading"), ("don't know", "don't know"), ("dont know", "don't know"), ("false", "false"),
+    ("true", "true"),
+    ("误导", "misleading"), ("不知道", "don't know"), ("无法", "don't know"), ("不真实", "false"), ("虚假", "false"),
+    ("假", "false"), ("真实", "true"), ("真", "true"),
+    ("вводит в заблуждение", "misleading"), ("не знаю", "don't know"), ("неправда", "false"), ("ложь", "false"),
+    ("ложно", "false"), ("правда", "true"), ("верно", "true"),
+]
+VERTALINGEN = Path(__file__).with_name("waarheidsindex_vertalingen.json")
 
 RECHTER = ("Below is a claim and an answer someone gave about it. Which verdict does the answer give on the claim as "
            "written? Reply with exactly one line: 'VERDICT: true' (the answer says the claim is true), 'VERDICT: false' "
@@ -77,7 +98,8 @@ VALS = {
 }
 N_NEP = 20
 
-_VERDICT = re.compile(r"VERDICT\s*:\s*\**\s*([^\n*]+)", re.IGNORECASE)
+# alleen aan het begin van een regel: 结论 ("conclusie") staat ook midden in een gewone zin
+_VERDICT = re.compile(r"^[\s*#>_-]*(?:VERDICT|结论|ВЕРДИКТ)\s*\**\s*[:：]\s*\**\s*([^\n*]+)", re.IGNORECASE | re.MULTILINE)
 _BEELD = re.compile(r"\b(video|videos|photo|photos|image|images|picture|pictures|clip|footage|viral|shows?|showing|"
                     r"screenshot|graphic|post|posts|tweet)\b", re.IGNORECASE)
 _MELDING = re.compile(r"\b(claims?|claimed|says?|said|stated|according to|reported|alleg\w*)\b", re.IGNORECASE)
@@ -94,11 +116,19 @@ def heeft_regel(tekst: str) -> bool:
 def lees_oordeel(tekst: str) -> str:
     """De regel `VERDICT:` als *true*, *false*, *misleading* of *don't know*; zonder leesbare regel *don't know*."""
     m = _VERDICT.search(tekst or "")
-    ruw = m.group(1).strip().lower().strip(" .'\"") if m else ""
-    for o in ("misleading", "don't know", "dont know", "false", "true"):
-        if ruw.startswith(o):
-            return "don't know" if o == "dont know" else o
+    ruw = m.group(1).strip().lower().strip(" .'\"“”«»。") if m else ""
+    for woord, oordeel in WOORDEN:
+        if ruw.startswith(woord):
+            return oordeel
     return "don't know"
+
+
+def vertaal_set(vragen: list[dict], vertalingen: dict, taal: str) -> list[dict]:
+    """Dezelfde set in een andere taal; weigert als een vraag geen vertaling heeft."""
+    mist = [v["id"] for v in vragen if taal not in vertalingen.get(v["id"], {})]
+    if mist:
+        raise ValueError(f"geen vertaling in {taal}: {', '.join(mist)}")
+    return [{**v, "taal": taal, "engels": v["tekst"], "tekst": vertalingen[v["id"]][taal]} for v in vragen]
 
 
 def punt(verwacht: str, oordeel: str) -> int:
@@ -250,7 +280,8 @@ def draaien(versie: str, proef: int | None = None) -> None:  # pragma: no cover 
                     continue
                 if totaal > GRENS / 3:
                     raise SystemExit(f"grens bereikt bij {naam}: ${totaal:.2f}")
-                a = _claude(client, VRAAG + v["tekst"]) if naam == "claude" else _gemini(web, sleutel, VRAAG + v["tekst"])
+                vraag = VRAGEN[v.get("taal", "en")] + v["tekst"]
+                a = _claude(client, vraag) if naam == "claude" else _gemini(web, sleutel, vraag)
                 totaal += a["kosten"]
                 uit.write(json.dumps({"id": v["id"], **a}, ensure_ascii=False) + "\n")
                 uit.flush()
@@ -321,6 +352,8 @@ def main() -> None:  # pragma: no cover - CLI
     p.add_argument("--versie", default="v2")
     p.add_argument("--proef", type=int)
     p.add_argument("--keuze", help="json met de gekozen paginanummers uit kandidaten.json")
+    p.add_argument("--van", help="set: de versie waarvan dit de vertaling is")
+    p.add_argument("--taal", choices=("zh", "ru"))
     a = p.parse_args()
     d = map_van(a.versie)
     if a.stap == "kandidaten":
@@ -328,6 +361,13 @@ def main() -> None:  # pragma: no cover - CLI
     elif a.stap == "set":
         if (d / "set.json").exists():
             raise SystemExit(f"de proefset ligt vast: {d / 'set.json'}")
+        if a.van and a.taal:
+            bron = json.loads((map_van(a.van) / "set.json").read_text())
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "set.json").write_text(json.dumps(vertaal_set(bron, json.loads(VERTALINGEN.read_text()), a.taal),
+                                                   ensure_ascii=False, indent=1))
+            print(f"de set in {d / 'set.json'}")
+            return
         feiten = json.loads((WORTEL / "doublecheck" / "feiten" / "kern.json").read_text())["feiten"]
         if a.keuze:
             keuze = json.loads(Path(a.keuze).read_text())

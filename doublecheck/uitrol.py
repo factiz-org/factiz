@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import re
 import sqlite3
 import subprocess
@@ -223,6 +224,26 @@ def voorbereiden(release: str | None) -> str:  # pragma: no cover - bouwt op de 
         print("1. bouwen ...", flush=True)
         _draai([sys.executable, "-m", "doublecheck.publiceren", "bouwen", "--release", naam])
     print("   nakijken:", pb.controleer(bestand))
+    # dezelfde rijnummers als de uitgave die live staat (PO 2026-12-09: "Ja, eerst repareren"): anders schuift één nieuwe
+    # pagina elke rij erachter op, en schrijft het bijwerken van D1 miljoenen rijen die niet anders zijn
+    basis_naam = lees_uitgave(CONFIG.read_text(encoding="utf-8"))
+    basis = PUBLICATIE / basis_naam / "publicatie.db"
+    gelijk_pad = PUBLICATIE / naam / "rijnummers.json"     # naast de uitgave: `d1.schrijf` vervangt de map in data/d1
+    eerder = json.loads(gelijk_pad.read_text(encoding="utf-8")) if gelijk_pad.exists() else {}
+    if eerder.get("basis") == basis_naam:
+        print(f"1b. rijnummers: al gelijk aan {basis_naam}")
+    elif basis.exists() and basis_naam != naam:
+        print(f"1b. rijnummers gelijk aan {basis_naam} ...", flush=True)
+        verslag = d1.gelijk_rijnummers(bestand, basis)
+        print("   nakijken:", pb.controleer(bestand))
+        gelijk_pad.parent.mkdir(parents=True, exist_ok=True)
+        gelijk_pad.write_text(json.dumps({"basis": basis_naam, "tabellen": verslag}, ensure_ascii=False, indent=1),
+                              encoding="utf-8")
+        for oud in ("klaar.json", "geheugen/index.json"):       # SQL en geheugen van vóór het uitlijnen gelden niet meer
+            (MAP / naam / oud).unlink(missing_ok=True)
+        print(f"   nieuw: {sum(t['nieuw'] for t in verslag.values()):,} rijen, de rest houdt zijn nummer")
+    else:
+        print(f"1b. rijnummers: de live uitgave {basis_naam} staat niet op deze Mac, dus niet uitgelijnd")
     klaar = MAP / naam / "klaar.json"
     with sqlite3.connect(f"file:{bestand}?mode=ro", uri=True) as c:
         getal = c.execute("SELECT waarde FROM meta WHERE sleutel = 'controlegetal'").fetchone()[0]
@@ -307,6 +328,19 @@ def live(release: str, akkoord_tekst: str, vol: bool = False) -> dict:  # pragma
         naam = doel["naam"]
         if doel.get("soort") == "bijwerken":
             verschil = map_ / f"verschil-{doel['van']}"
+            # de rijnummers gelijk aan de uitgave die in deze database staat (2026-12-09): voorbereiden lijnde uit op de
+            # live uitgave, maar bijgewerkt wordt de andere, en een sleutel op een ander nummer botst in D1
+            gelijk_pad = PUBLICATIE / release / "rijnummers.json"
+            gelijk = json.loads(gelijk_pad.read_text(encoding="utf-8")) if gelijk_pad.exists() else {}
+            if gelijk.get("basis") != doel["van"]:
+                print(f"2a. rijnummers gelijk aan {doel['van']} ...", flush=True)
+                verslag = d1.gelijk_rijnummers(klaar["bron"], PUBLICATIE / doel["van"] / "publicatie.db")
+                pb.controleer(klaar["bron"])
+                gelijk_pad.write_text(json.dumps({"basis": doel["van"], "tabellen": verslag}, ensure_ascii=False,
+                                                 indent=1), encoding="utf-8")
+                shutil.rmtree(verschil, ignore_errors=True)
+                print("2b. het geheugen opnieuw, op dezelfde rijnummers ...", flush=True)
+                _draai(["node", "site/scripts/geheugen.ts", klaar["bron"], str(map_ / "geheugen")])
             if not (verschil / "klaar.json").exists():
                 print(f"2. het verschil van {doel['van']} naar {release} schrijven ...", flush=True)
                 d1.schrijf_verschil(PUBLICATIE / doel["van"] / "publicatie.db", klaar["bron"], verschil)

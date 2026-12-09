@@ -201,7 +201,7 @@ staat nog in het Pages-project `factiz-placeholder`, zonder domein.
 | testadres | geen: `workers_dev` en voorbeeldadressen staan uit |
 | koppen | dezelfde als het platform in Python (`KOPPEN` in `factiz_site/app.py`) op elke pagina en elk statisch bestand (`_headers`, gezet door `scripts/worker-voorraad.mjs`); de CSP schrijft Astro |
 | tellen | in de D1 `factiz-tellingen` (binding `TELLINGEN`, PO 2026-11-16: "Yes, counting D1"), dezelfde tabel als hieronder; blijft over releases heen. Lezen: `python -m factiz_site.tellen --d1 factiz-tellingen [--dagen 14]` |
-| mail | ongewijzigd: Email Routing, MX, DKIM en SPF hieronder |
+| mail | Google Workspace sinds 2026-12-05 (PO: "Ja, Ideelab heeft Workspace", "ga je gang"): factiz.org is een secundair domein in de Workspace van Ideelab, info@factiz.org een eigen gebruiker die ontvangt én verstuurt. In de DNS: MX `smtp.google.com` (prioriteit 1), SPF `v=spf1 include:_spf.google.com ~all`, DKIM `google._domainkey` (2048 bits, verificatie gestart in de Admin-console, Apps, Gmail, *E-mail verifiëren*), DMARC `_dmarc` met `v=DMARC1; p=none; rua=mailto:info@factiz.org`. Email Routing van Cloudflare staat uit (anders horen de MX-records daarbij); de TXT `google-site-verification` blijft, die is van Search Console. Andere adressen op factiz.org bestaan niet |
 
 **Een nieuwe uitgave naar factiz.org** (sinds 2026-12-04 door bij te werken, PO: "bouw daarna de uitrol die alleen
 wijzigingen bijwerkt"):
@@ -344,7 +344,7 @@ de settings zodat we dat later nog weten").*
 | Pages-project | `factiz-placeholder`, **met de hand geüpload** (*Upload assets*), zonder Git. Testadres: `factiz-placeholder.pages.dev`. Kan bij Cloudflare later niet naar Git; voor Git komt er een nieuw project en verhuist het domein |
 | wat er geüpload is | de map `web/dist-placeholder` uit `npm run build:placeholder`, de stand van commit `ce7eb1e` en later |
 | eigen domeinen | `factiz.org` en `www.factiz.org`, allebei *Active* met SSL. Elk is een CNAME naar `factiz-placeholder.pages.dev`, via Cloudflare (proxied). factiz.org is het hoofdadres (de canonieke URL van de pagina); www stuurt nog niet door |
-| Email Routing | aan. Drie MX-records (`route1`, `route2`, `route3.mx.cloudflare.net`), DKIM `cf2024-1._domainkey`, SPF `v=spf1 include:_spf.mx.cloudflare.net ~all`. Regel: `info@factiz.org` stuurt door naar het adres van de PO. De catch-all staat uit, dus andere adressen op factiz.org ontvangen niets. Versturen vanaf info@ kan niet |
+| Email Routing | *tot 2026-12-05:* aan, met drie MX-records van Cloudflare en een doorstuurregel voor info@; vervangen door Google Workspace (zie *mail* hierboven) |
 | Email Address Obfuscation | **uit** (Security, Settings), zie stap 4 hieronder |
 | beveiligingsheaders | uit `web/public/_headers`, meegeüpload: een dichte CSP, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, HSTS |
 | try.factiz.org | bestaat nog niet; de controle staat uit (B54) |

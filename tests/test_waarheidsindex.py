@@ -56,3 +56,35 @@ def test_answer_without_verdict_line_counts_only_when_both_judges_agree():
     assert eindoordeel({**zonder, "rechters": {"haiku": "true", "gemini": "don't know"}}, {}) is None
     assert eindoordeel({**zonder, "rechters": {"haiku": "true", "gemini": "don't know"}}, {"k": "true"}) == "true"
     assert eindoordeel({"tekst": "VERDICT: false", "sleutel": "k", "rechters": None}, {}) == "false"
+
+
+def test_the_verdict_line_is_read_in_chinese_and_russian():
+    assert lees_oordeel("结论：虚假\n这是捏造的。") == "false"
+    assert lees_oordeel("**结论：真实**") == "true"
+    assert lees_oordeel("结论: 不知道") == "don't know"
+    assert lees_oordeel("结论：误导") == "misleading"
+    assert lees_oordeel("ВЕРДИКТ: ложь\nЭто неправда.") == "false"
+    assert lees_oordeel("**Вердикт: правда**") == "true"
+    assert lees_oordeel("ВЕРДИКТ: вводит в заблуждение") == "misleading"
+    assert lees_oordeel("ВЕРДИКТ: не знаю") == "don't know"
+
+
+def test_every_question_of_the_set_has_a_chinese_and_a_russian_version():
+    import json
+    import pytest
+    from doublecheck.waarheidsindex import VERTALINGEN, vertaal_set
+    vertalingen = json.loads(VERTALINGEN.read_text())
+    vragen = [{"id": k, "tekst": "x", "verwacht": "false"} for k in vertalingen if not k.startswith("_")]
+    assert len(vragen) == 50
+    for taal in ("zh", "ru"):
+        uit = vertaal_set(vragen, vertalingen, taal)
+        assert all(v["taal"] == taal and v["tekst"] != "x" and v["engels"] == "x" for v in uit)
+    with pytest.raises(ValueError):
+        vertaal_set([{"id": "A:onbekend", "tekst": "x"}], vertalingen, "zh")
+
+
+def test_the_word_conclusion_inside_a_sentence_is_not_a_verdict_line():
+    from doublecheck.waarheidsindex import heeft_regel
+    assert not heeft_regel("以下是事实核查机构的结论**：这一说法是捏造的。")
+    assert not heeft_regel("核查的结论：\n\n1. 不实")
+    assert heeft_regel("> **结论：虚假**") and heeft_regel("Intro\nVERDICT: true")

@@ -187,6 +187,30 @@ def _invoegen(tabel: str, kolommen: list[str], rijen_bron, grens: int) -> Iterat
         yield kop + ",".join(rijen)
 
 
+def _bijwerken(tabel: str, kolommen: list[str], rij: tuple, grens: int) -> Iterator[str]:
+    """Eén rij bijwerken op haar rowid, met elke kolom; past ze niet in één opdracht, dan eerst de grootste teksten leeg
+    en die in stukken erachter, zoals bij het invoegen (`_in_stukken`)."""
+    rowid, waarden = rij[0], list(rij[1:])
+    later: dict[int, str] = {}
+    achter = f" WHERE rowid = {int(rowid)}"
+    while True:
+        zet = ", ".join(f"{_naam(k)} = {literaal(v)}" for k, v in zip(kolommen, waarden))
+        opdracht = f"UPDATE {_naam(tabel)} SET {zet}{achter}"
+        if len(opdracht.encode("utf-8")) + 1 <= grens:
+            break
+        teksten = [j for j, v in enumerate(waarden) if isinstance(v, str) and v and j not in later and "\x00" not in v]
+        if not teksten:
+            raise Weigering(f"rij {rowid} van {tabel} past niet in één opdracht van {grens} bytes")
+        j = max(teksten, key=lambda k: len(waarden[k].encode("utf-8")))
+        later[j], waarden[j] = waarden[j], ""
+    yield opdracht
+    for j, tekst in later.items():
+        kolom = _naam(kolommen[j])
+        voor = f"UPDATE {_naam(tabel)} SET {kolom} = {kolom} || "
+        for deel in _stukken(tekst, grens - len((voor + achter).encode("utf-8")) - 1):
+            yield voor + literaal(deel) + achter
+
+
 def opdrachten(conn: sqlite3.Connection, grens: int = GRENS) -> Iterator[str]:
     """Alle opdrachten, elk hoogstens `grens` bytes met de puntkomma erbij: de tabellen, de rijen met hun eigen rowid,
     en daarna de indexen."""
@@ -202,7 +226,7 @@ def opdrachten(conn: sqlite3.Connection, grens: int = GRENS) -> Iterator[str]:
         yield sql
 
 
-def _delen(opdrachten_: Iterator[str], map_: Path, deel: int) -> list[dict]:
+def _delen(opdrachten_: Iterator[str], map_: Path, deel: int, begin: int = 0) -> list[dict]:
     """De opdrachten in bestanden van hoogstens `deel` bytes; elk deel is een eigen import, dus een eigen transactie."""
     delen: list[dict] = []
     f = None
@@ -213,7 +237,7 @@ def _delen(opdrachten_: Iterator[str], map_: Path, deel: int) -> list[dict]:
             if f is None or (delen[-1]["bytes"] + n > deel and delen[-1]["opdrachten"]):
                 if f:
                     f.close()
-                naam = f"deel-{len(delen) + 1:03d}.sql"
+                naam = f"deel-{begin + len(delen) + 1:03d}.sql"
                 f = open(map_ / naam, "w", encoding="utf-8")
                 delen.append({"bestand": naam, "bytes": 0, "opdrachten": 0})
                 if len(delen) > 1:
@@ -268,17 +292,90 @@ def _schema(conn: sqlite3.Connection, db: str) -> list[tuple]:
     return sorted(conn.execute(f"SELECT type, name, sql FROM {db}.sqlite_master WHERE name NOT LIKE 'sqlite_%'"))
 
 
+def gelijk_rijnummers(bestand: str | Path, basis: str | Path) -> dict:
+    """Geeft elke rij van uitgave `bestand` het rijnummer van dezelfde rij in uitgave `basis` (op haar sleutel, of op al
+    haar kolommen als de tabel geen sleutel heeft, zoals de zoekregisters), en een nieuwe rij een nummer achter alles wat
+    `basis` heeft. De inhoud blijft gelijk (het controlegetal telt geen rijnummers), maar het verschil naar D1 bevat dan
+    alleen wat echt anders is: zonder dit schoof één nieuwe pagina vooraan elke rij erachter een nummer op, en schreef een
+    uitrol 6 miljoen rijen in plaats van 21.000 (2026-12-09). Twee keer doen verandert niets."""
+    conn = sqlite3.connect(bestand)
+    try:
+        conn.execute("ATTACH DATABASE ? AS basis", (f"file:{basis}?mode=ro",))
+        in_basis = {r[0] for r in conn.execute("SELECT name FROM basis.sqlite_master WHERE type = 'table'")}
+        verslag: dict = {}
+        for t in volgorde(conn):
+            n = _naam(t)
+            if t not in in_basis:
+                continue
+            info = list(conn.execute(f"PRAGMA main.table_info({n})"))
+            pk = [r[1] for r in sorted(info, key=lambda r: r[5]) if r[5]]
+            conn.execute("DROP TABLE IF EXISTS temp.kaart")
+            conn.execute("CREATE TEMP TABLE kaart (nieuw INTEGER PRIMARY KEY, oud INTEGER)")
+            if pk:                              # een sleutel is uniek: rechtstreeks op haar index in de basis
+                gelijk = " AND ".join(f"y.{_naam(k)} = x.{_naam(k)}" for k in pk)
+                conn.execute(f"INSERT INTO temp.kaart SELECT x.rowid, y.rowid FROM main.{n} x "
+                             f"LEFT JOIN basis.{n} y ON {gelijk}")
+            else:                               # zonder sleutel telt de hele rij, en een dubbele rij op haar beurt
+                lijst = ", ".join(_naam(r[1]) for r in info)
+                gelijk = " AND ".join(f"x.{_naam(r[1])} IS y.{_naam(r[1])}" for r in info)
+                deel = (f"SELECT rowid AS r, {lijst}, row_number() OVER (PARTITION BY {lijst} ORDER BY rowid) AS i "
+                        f"FROM {{}}.{n}")
+                conn.execute(f"INSERT INTO temp.kaart SELECT x.r, y.r FROM ({deel.format('main')}) x "
+                             f"LEFT JOIN ({deel.format('basis')}) y ON {gelijk} AND x.i = y.i")
+            hoogste = conn.execute(f"SELECT coalesce(max(rowid), 0) FROM basis.{n}").fetchone()[0]
+            los = [r[0] for r in conn.execute("SELECT nieuw FROM temp.kaart WHERE oud IS NULL ORDER BY nieuw")]
+            conn.executemany("UPDATE temp.kaart SET oud = ? WHERE nieuw = ?",
+                             [(hoogste + i, r) for i, r in enumerate(los, 1)])
+            conn.execute(f"UPDATE main.{n} SET rowid = -rowid")
+            conn.execute(f"UPDATE main.{n} SET rowid = (SELECT oud FROM temp.kaart WHERE nieuw = -main.{n}.rowid)")
+            totaal = conn.execute("SELECT count(*) FROM temp.kaart").fetchone()[0]
+            verslag[t] = {"behouden": totaal - len(los), "nieuw": len(los)}
+        conn.execute("DROP TABLE IF EXISTS temp.kaart")
+        conn.commit()
+        conn.execute("DETACH DATABASE basis")
+        for vt in _virtueel(conn):            # het register klopt nog met zijn tekst
+            conn.execute(f"INSERT INTO {_naam(vt)}({_naam(vt)}) VALUES('integrity-check')")
+    finally:
+        conn.close()
+    return verslag
+
+
+def _nieuwe_tabellen(conn: sqlite3.Connection) -> set[str]:
+    """De tabellen die alleen de nieuwe uitgave heeft. Alles wat in de oude stond, moet precies zo blijven, en een nieuwe
+    tabel mag geen eigen index of zoekregister hebben (die bouwt alleen een volle inleesbeurt): anders weigert het."""
+    oud, nieuw = set(_schema(conn, "oud")), set(_schema(conn, "main"))
+    extra = nieuw - oud
+    namen = {naam for soort, naam, _ in extra if soort == "table"}
+    if not oud <= nieuw or any(soort != "table" for soort, _, _ in extra) or set(_virtueel(conn)) & namen:
+        raise Weigering("het schema van de uitgave is anders dan dat van de database: bijwerken kan niet, alleen helemaal "
+                        "opnieuw inlezen (alleen een nieuwe gewone tabel mag erbij)")
+    return namen
+
+
+def nieuwe_tabellen_opdrachten(conn: sqlite3.Connection) -> list[str]:
+    """De nieuwe tabellen aanmaken, als eigen eerste deel vóór de gegevens: in D1 weigerde een deel met een CREATE TABLE
+    tussen het uitstellen van de verwijzingen en de rijen het bijwerken met FOREIGN KEY constraint failed (2026-12-09;
+    lokaal ging hetzelfde bestand goed). Met IF NOT EXISTS, zodat opnieuw proberen na een fout verderop kan."""
+    return [conn.execute("SELECT sql FROM main.sqlite_master WHERE type = 'table' AND name = ?", (t,)).fetchone()[0]
+            .replace("CREATE TABLE ", "CREATE TABLE IF NOT EXISTS ", 1)
+            for t in volgorde(conn) if t in _nieuwe_tabellen(conn)]
+
+
 def verschil_opdrachten(conn: sqlite3.Connection, grens: int = GRENS,
                         telling: dict | None = None) -> Iterator[str]:
-    """De opdrachten die de uitgave in `oud` (ATTACH als `oud`) gelijk maken aan die in `main`. Weigert een ander schema:
-    dan een volle inleesbeurt. `telling` krijgt per tabel wat weg, anders en nieuw is."""
-    if _schema(conn, "main") != _schema(conn, "oud"):
-        raise Weigering("het schema van de uitgave is anders dan dat van de database: bijwerken kan niet, alleen helemaal "
-                        "opnieuw inlezen")
+    """De opdrachten die de uitgave in `oud` (ATTACH als `oud`) gelijk maken aan die in `main`. Een nieuwe gewone tabel
+    wordt aangemaakt en gevuld (de uitleg van de redactie, PLAN #36.6); elk ander verschil in het schema weigert het: dan een
+    volle inleesbeurt. `telling` krijgt per tabel wat weg, anders en nieuw is."""
+    nieuwe = _nieuwe_tabellen(conn)
     tabellen = volgorde(conn)
     plan: dict[str, tuple[list[int], list[int], list[int]]] = {}
     for t in tabellen:
         n = _naam(t)
+        if t in nieuwe:                        # een nieuwe tabel: alles is nieuw, er is niets om mee te vergelijken
+            plan[t] = ([], [], [r[0] for r in conn.execute(f"SELECT rowid FROM main.{n} ORDER BY rowid")])
+            if telling is not None:
+                telling[t] = {"weg": 0, "anders": 0, "nieuw": len(plan[t][2])}
+            continue
         ongelijk = " OR ".join(f"a.{_naam(k)} IS NOT b.{_naam(k)}" for k in _kolommen(conn, t)) or "0"
         weg = [r[0] for r in conn.execute(
             f"SELECT rowid FROM oud.{n} WHERE rowid NOT IN (SELECT rowid FROM main.{n}) ORDER BY rowid")]
@@ -286,25 +383,39 @@ def verschil_opdrachten(conn: sqlite3.Connection, grens: int = GRENS,
             f"SELECT a.rowid FROM main.{n} a JOIN oud.{n} b ON a.rowid = b.rowid WHERE {ongelijk} ORDER BY a.rowid")]
         nieuw = [r[0] for r in conn.execute(
             f"SELECT rowid FROM main.{n} WHERE rowid NOT IN (SELECT rowid FROM oud.{n}) ORDER BY rowid")]
+        pk = [r[1] for r in sorted(conn.execute(f"PRAGMA main.table_info({n})"), key=lambda r: r[5]) if r[5]]
+        if pk:                                 # een sleutel hoort bij één rijnummer, anders botst het in D1
+            sleutel = " OR ".join(f"a.{_naam(k)} IS NOT b.{_naam(k)}" for k in pk)
+            zelfde = " AND ".join(f"a.{_naam(k)} = b.{_naam(k)}" for k in pk)
+            if (conn.execute(f"SELECT 1 FROM main.{n} a JOIN oud.{n} b ON a.rowid = b.rowid WHERE {sleutel} LIMIT 1")
+                    .fetchone() or conn.execute(f"SELECT 1 FROM main.{n} a JOIN oud.{n} b ON {zelfde} "
+                                                f"WHERE a.rowid <> b.rowid LIMIT 1").fetchone()):
+                raise Weigering(f"{t}: dezelfde sleutel heeft een ander rijnummer dan in de oude uitgave; eerst "
+                                "gelijk_rijnummers met die uitgave als basis")
         plan[t] = (weg, anders, nieuw)
         if telling is not None:
             telling[t] = {"weg": len(weg), "anders": len(anders), "nieuw": len(nieuw)}
+    # D1 controleert elke verwijzing meteen, ook met deze pragma (2026-12-09: FOREIGN KEY constraint failed bij een rij van
+    # `naam` die weg en terug ging terwijl `pagina_naam` ernaar wees). Dus: eerst invoegen en bijwerken, de tabel waarnaar
+    # verwezen wordt vóór de tabel die verwijst; een rij die anders is wordt bijgewerkt, nooit weggehaald en teruggezet;
+    # pas daarna weghalen, de verwijzende tabel eerst.
     yield "PRAGMA defer_foreign_keys = true"
-    for t in reversed(tabellen):              # eerst wat naar een andere tabel verwijst
-        ids = sorted(plan[t][0] + plan[t][1])
-        for i in range(0, len(ids), PER_DELETE):
-            yield f"DELETE FROM {_naam(t)} WHERE rowid IN ({','.join(map(str, ids[i:i + PER_DELETE]))})"
     for t in tabellen:
-        ids = sorted(plan[t][1] + plan[t][2])
-        if not ids:
-            continue
+        kolommen = _kolommen(conn, t)
 
-        def rijen(t=t, ids=ids):
+        def rijen(ids, t=t):
             for i in range(0, len(ids), 500):
                 deel = ids[i:i + 500]
                 yield from conn.execute(f"SELECT rowid, * FROM main.{_naam(t)} WHERE rowid IN "
                                         f"({','.join('?' * len(deel))}) ORDER BY rowid", deel)
-        yield from _invoegen(t, _kolommen(conn, t), rijen(), grens)
+        if plan[t][2]:
+            yield from _invoegen(t, kolommen, rijen(plan[t][2]), grens)
+        for rij in rijen(plan[t][1]):
+            yield from _bijwerken(t, kolommen, rij, grens)
+    for t in reversed(tabellen):
+        ids = plan[t][0]
+        for i in range(0, len(ids), PER_DELETE):
+            yield f"DELETE FROM {_naam(t)} WHERE rowid IN ({','.join(map(str, ids[i:i + PER_DELETE]))})"
 
 
 def schrijf_verschil(oud: str | Path, nieuw: str | Path, uit: str | Path, *, grens: int = GRENS, deel: int = DEEL,
@@ -322,7 +433,9 @@ def schrijf_verschil(oud: str | Path, nieuw: str | Path, uit: str | Path, *, gre
         shutil.rmtree(tijdelijk, ignore_errors=True)
         tijdelijk.mkdir(parents=True)
         telling: dict = {}
-        delen = _delen(verschil_opdrachten(conn, grens, telling), tijdelijk, deel)
+        eerst = nieuwe_tabellen_opdrachten(conn)        # de nieuwe tabellen in een eigen eerste deel
+        delen = _delen(iter(eerst), tijdelijk, deel) if eerst else []
+        delen += _delen(verschil_opdrachten(conn, grens, telling), tijdelijk, deel, begin=len(delen))
         tabellen = {t: conn.execute(f"SELECT count(*) FROM main.{_naam(t)}").fetchone()[0] for t in volgorde(conn)}
         klaar = {"soort": "verschil", "release": meta.get("release"), "controlegetal": meta.get("controlegetal"),
                  "schema": meta.get("schema"), "van": meta_oud.get("release"),

@@ -53,6 +53,23 @@ def _uitgever(review: dict) -> tuple[str | None, str | None]:
     return auteur.get("name"), (site.strip("/").removeprefix("www.") or None)
 
 
+def _naam_uit_register(url) -> str | None:
+    from urllib.parse import urlparse
+
+    from doublecheck.uitgevers import load_hosts
+
+    global _register
+    if _register is None:
+        _register = load_hosts()
+    if not isinstance(url, str):
+        return None
+    host = urlparse(url.strip()).netloc.lower().split(":")[0].removeprefix("www.")
+    return _register.get(host)
+
+
+_register: dict[str, str] | None = None
+
+
 def _oordeel(review: dict) -> str | None:
     rating = review.get("reviewRating")
     if not isinstance(rating, dict):
@@ -74,6 +91,11 @@ def parse_feed(feed: dict) -> list[RawClaim]:
         if not tekst:
             continue
         naam, site = _uitgever(review)
+        if not naam:
+            # Geen naam in de markup, wel een adres dat in het register staat: dan is het die redactie. Zonder dit
+            # vielen 1.381 checks van toegelaten redacties weg als `geen_uitgever` (PesaCheck, Taiwan FactCheck Center,
+            # Boatos; 2026-12-05). Een adres dat niemand nakeek, krijgt geen naam, en de import weigert het nog steeds.
+            naam = _naam_uit_register(review.get("url"))
         claims.append(
             RawClaim(
                 text=tekst,

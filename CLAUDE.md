@@ -939,7 +939,8 @@ taak 3.3. `ingest` vereist `GOOGLE_FACTCHECK_API_KEY` in `.env`)*
   TypeScript als escape (`\u2028`), nooit letterlijk)*
 - Een uitgave naar factiz.org, in één commando (#34.2bo stap 9): `python -m doublecheck.uitrol voorbereiden [--release
   <naam>]`, dan met een ja van de PO `python -m doublecheck.uitrol live <release> --akkoord '<datum>, PO: "…"'` *(voorbereiden:
-  bouwen, SQL en geheugen op de Mac, zonder het account, zonder naam de eerste vrije (vandaag, anders met een letter); live:
+  bouwen, de rijnummers gelijk aan de live uitgave (`d1uitgave.gelijk_rijnummers`, #36.6b: anders schrijft bijwerken miljoenen
+  rijen die niet anders zijn), SQL en geheugen op de Mac, zonder het account, zonder naam de eerste vrije (vandaag, anders met een letter); live:
   de database aanmaken, importeren en nakijken, de binding `DB` in `site/wrangler.jsonc`, de Worker bouwen, uitrollen en
   factiz.org nakijken; de stand in `data/d1/<release>/uitrol.json`, na een fout verder bij de stap die misging; weigert een
   uitgave die al draait. Daarna `site/wrangler.jsonc` committen. Wat eronder zit, staat hieronder per stap)*

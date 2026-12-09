@@ -17,7 +17,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit
 
 import numpy as np
 
-SCHEMA = 21      # 21: elke vertaling in het zoekregister en de woordenlijst als tabel `woord` (#37.16); 20: voorlopige vertalingen met een banner (B93); 19: de zinnen van de wereldlijst per taal (#37.12 punt 5); 18: de wereldlijst, wat de redacties vonden en waar het rondging (#37.12, B91); 17: pagina's buiten zoekmachines om een privépersoon (#34.2bw); 16: de zoekvraag per factcheck (#34.2cf, B87); 15: het adres van een eigen check met jaar en maand, en de gelezen vertalingen (#37.11); 14: de begrippen van een dossier (#34.2ca); 13: de eigen factchecks (#37.4, B82); 12: dezelfde bewering bij een andere redactie (#34.2bp); 11: een kolom per sitetaal voor vijftien talen (#34.2be, B79); 10: de soort volgens de redactie en de vorm (#34.2ak); 9: een bewering in hoofdletters in normaal schrift (#34.2ae); 6: de vertaalde woorden van een redactie en lijkt op (#34.2o, #34.2p); 7: waarom het niet klopt
+SCHEMA = 22      # 22: de uitleg van de redactie bij haar oordeel (#36.6); 21: elke vertaling in het zoekregister en de woordenlijst als tabel `woord` (#37.16); 20: voorlopige vertalingen met een banner (B93); 19: de zinnen van de wereldlijst per taal (#37.12 punt 5); 18: de wereldlijst, wat de redacties vonden en waar het rondging (#37.12, B91); 17: pagina's buiten zoekmachines om een privépersoon (#34.2bw); 16: de zoekvraag per factcheck (#34.2cf, B87); 15: het adres van een eigen check met jaar en maand, en de gelezen vertalingen (#37.11); 14: de begrippen van een dossier (#34.2ca); 13: de eigen factchecks (#37.4, B82); 12: dezelfde bewering bij een andere redactie (#34.2bp); 11: een kolom per sitetaal voor vijftien talen (#34.2be, B79); 10: de soort volgens de redactie en de vorm (#34.2ak); 9: een bewering in hoofdletters in normaal schrift (#34.2ae); 6: de vertaalde woorden van een redactie en lijkt op (#34.2o, #34.2p); 7: waarom het niet klopt
 #                  (#34.2j, B77); 8: de andere schrijfwijzen van een naam volgens Wikidata, voor het zoeken (#34.2z)
 from factiz_site.i18n import TALEN as SITETALEN  # noqa: E402  de vijftien talen (B79)
 EIGEN_BRON = "factiz-redactie"   # de eigen redactie als bron van het archief (#37.4, `publiceren.EIGEN_BRON`)
@@ -911,7 +911,9 @@ class Publicatie:
         """De checks van een pagina in de volgorde van de uitgave, elk met de woorden van de redactie letterlijk vertaald
         (#34.2o); witruimte telt niet."""
         c = self._conn()
-        checks = [_rij(r) for r in c.execute("SELECT * FROM check_ WHERE pagina = ? ORDER BY volg", (nummer,))]
+        checks = [_rij(r) for r in c.execute(
+            "SELECT c.*, u.tekst AS uitleg FROM check_ c LEFT JOIN check_uitleg u ON u.pagina = c.pagina AND u.volg = c.volg WHERE c.pagina = ? ORDER BY c.volg",
+            (nummer,))]
         for k in checks:
             k["glossen"] = {taal: schoon(glos) for taal, glos in c.execute(
                 "SELECT taal, glos FROM oordeel_glos WHERE tekst = ?", (" ".join((k["oordeel_eigen"] or "").split()),))}

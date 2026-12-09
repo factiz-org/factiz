@@ -233,6 +233,8 @@ function checkGegevens(taal: string, k: Check) {
   const archief = datum(taal, k.archief_datum as string | null);
   return {
     redactie: k.redactie, oordeel: kort((k.oordeel_eigen as string) || '', 300), oordeel_taal: ktaal,
+    // de zin van de redactie zelf over waarom, uit ClaimReview (#36.6, FactCheck.org): in haar taal, onvertaald
+    uitleg: kort((k.uitleg as string) || '', 600),
     oordeel_richting: richting(ktaal), datum: datum(taal, k.datum as string) || t('geen_datum'), taal: taalnaam(ktaal),
     taal_code: ktaal, offline, url: offline ? '' : link(k.url as string), archief: offline ? link(k.archief_url as string | null) : '',
     archief_tekst: archief ? t('check_archief_van', { datum: archief }) : t('check_archief'),

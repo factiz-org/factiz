@@ -878,6 +878,8 @@ def maak_app(pad: str | Path | None = None, tellingen: str | Path | None = None)
         t = lambda sleutel, **w: i18n.tekst(taal, sleutel, **w)
         return {
             "redactie": k["redactie"], "oordeel": _kort(k["oordeel_eigen"] or "", 300), "oordeel_taal": k["taal"],
+            # de zin van de redactie zelf over waarom, uit ClaimReview (#36.6, FactCheck.org): in haar taal, onvertaald
+            "uitleg": _kort(k.get("uitleg") or "", 600),
             "oordeel_richting": i18n.richting(k["taal"]), "datum": i18n.datum(taal, k["datum"]) or t("geen_datum"),
             "taal": i18n.taalnaam(k["taal"]), "taal_code": k["taal"], "offline": k["link"] == "offline",
             "url": "" if k["link"] == "offline" else _link(k["url"]),

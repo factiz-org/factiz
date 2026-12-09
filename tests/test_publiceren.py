@@ -216,6 +216,7 @@ def test_the_file_holds_no_fingerprints_disputes_article_text_or_anything_a_user
                         "dossier_begrip",     # #34.2ca: de begrippen van een dossier, gerekend uit de beweringen zelf
                         "samenvatting",       # #37.12, B91: zinnen van Factiz bij de wereldlijst, met links, nooit artikeltekst
                         "woord",              # #37.16: de woorden van het zoekregister met hun telling, uit de uitgave zelf
+                        "check_uitleg",       # #36.6: de zin van de redactie zelf bij haar oordeel, uit de feed (CC BY)
                         "zoek", "zoek3"}
     kolommen = {k[1] for t in tabellen for k in pub.execute(f"PRAGMA table_info({t})")}
     assert not kolommen & {"payload", "artifact", "artefact", "fingerprint", "vector", "deletion_key", "dispute_text"}
@@ -831,3 +832,46 @@ def test_a_private_claim_read_with_a_left_out_name_is_still_left_out(tmp_path):
                 particulier={na: {"bron": f"Help little {W}, 5, who has cancer"}})
     assert m["weggelaten"]["particulier"] == 1
     assert na not in {n for (n,) in sqlite3.connect(m["bestand"]).execute("SELECT nummer FROM pagina")}
+
+
+# --- de uitleg van de redactie bij haar oordeel (PLAN #36.6, FactCheck.org 2026-12-08) -------------------------------
+
+def test_the_newsrooms_own_explanation_goes_with_its_check_only_when_it_belongs_to_that_claim(tmp_path):
+    from doublecheck import uitleg as ul
+
+    feed = {"dataFeedElement": [{"item": [
+        {"url": "https://snopes.com/a", "claimReviewed": "The moon is made of cheese",
+         "reviewRating": {"alternateName": "False", "ratingExplanation": "  NASA brought back   rock, not cheese. "}},
+        # één artikel, twee beweringen: de uitleg volgt de bewering, nooit die van de ander
+        {"url": "https://snopes.com/b", "claimReviewed": "Mars is red because of paint",
+         "reviewRating": {"alternateName": "False", "ratingExplanation": "It is iron oxide."}},
+        {"url": "https://snopes.com/b", "claimReviewed": "Venus is cold",
+         "reviewRating": {"alternateName": "False", "ratingExplanation": "Venus is the hottest planet."}},
+        # een uitleg die alleen het oordeel herhaalt, telt niet
+        {"url": "https://snopes.com/c", "claimReviewed": "Pluto is a star",
+         "reviewRating": {"alternateName": "False", "ratingExplanation": "false"}}]}]}
+    per = ul.uit_feed(feed)
+    lab = _lab(tmp_path)
+    maan, mars, pluto = (_claim(lab, 1, "The moon is made of cheese"), _claim(lab, 2, "Mars is red because of paint"),
+                         _claim(lab, 3, "Pluto is a star"))
+    _check(lab, maan, "https://snopes.com/a")
+    _check(lab, mars, "https://snopes.com/b")
+    _check(lab, pluto, "https://snopes.com/c")
+    _check(lab, _claim(lab, 4, "Zelensky bought a villa"), "https://euvsdisinfo.eu/report/9", bron=EU)
+    pub = _pub(_bouw(lab, tmp_path, uitleg=per))
+    rijen = {r["pagina"]: r["tekst"] for r in pub.execute(
+        "SELECT u.pagina, u.tekst FROM check_uitleg u JOIN check_ c USING (pagina, volg)")}
+    assert rijen == {pb.nummer(maan): "NASA brought back rock, not cheese.", pb.nummer(mars): "It is iron oxide."}
+
+
+def test_a_shielded_page_shows_no_explanation_because_nobody_read_it(tmp_path):
+    # de uitleg kan een naam noemen die de bewering niet noemt; een afgeschermde pagina (#34.2bw) krijgt hem daarom niet
+    from doublecheck import uitleg as ul
+
+    feed = {"dataFeedElement": [{"item": {"url": "https://snopes.com/a", "claimReviewed": "The moon is made of cheese",
+                                          "reviewRating": {"alternateName": "False", "ratingExplanation": "It is rock."}}}]}
+    lab = _lab(tmp_path)
+    _check(lab, _claim(lab, 1, "The moon is made of cheese"), "https://snopes.com/a")
+    pub = _pub(_bouw(lab, tmp_path, uitleg=ul.uit_feed(feed), afscherming={}))
+    assert pub.execute("SELECT count(*) FROM afscherming").fetchone()[0] == 1
+    assert pub.execute("SELECT count(*) FROM check_uitleg").fetchone()[0] == 0

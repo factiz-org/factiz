@@ -81,7 +81,7 @@ export async function pagina(pub: Publicatie, nummer: string): Promise<Pagina | 
   if (!ruw) return null;
   const [vertalingen, checks, formuleringen, opgedoken, bronnen, zoekvraag, afgeschermd] = await Promise.all([
     rijen<{ taal: string; tekst: string; voorlopig: number }>(pub.db, 'SELECT taal, tekst, voorlopig FROM vertaling WHERE pagina = ?', nummer),
-    rijen<Rij>(pub.db, 'SELECT * FROM check_ WHERE pagina = ? ORDER BY volg', nummer),
+    rijen<Rij>(pub.db, 'SELECT c.*, u.tekst AS uitleg FROM check_ c LEFT JOIN check_uitleg u ON u.pagina = c.pagina AND u.volg = c.volg WHERE c.pagina = ? ORDER BY c.volg', nummer),
     rijen<Rij>(pub.db, 'SELECT nummer, tekst, taal, richting FROM formulering WHERE pagina = ? ORDER BY nummer', nummer),
     rijen<Rij>(pub.db, 'SELECT o.naam, o.soort, o.niveau, o.datum, o.url, b.naam AS bron_naam FROM opgedoken o '
       + 'JOIN bron b ON b.bron = o.bron WHERE o.pagina = ? ORDER BY o.datum DESC, o.naam LIMIT 200', nummer),
@@ -148,8 +148,8 @@ export async function zelfde(pub: Publicatie, nummer: string, vertaal: string): 
     + `${MET_VERTALING}${ERBIJ_JOIN} WHERE z.pagina = ? ORDER BY z.volg`, vertaal, nummer)).map(alsBewering) as Zelfde[];
   if (!paginas.length) return paginas;
   const nummers = paginas.map((r) => r.nummer as string);
-  const checks = await rijen<Rij>(pub.db, `SELECT * FROM check_ WHERE pagina IN (${nummers.map(() => '?').join(', ')}) `
-    + 'ORDER BY pagina, volg', ...nummers);
+  const checks = await rijen<Rij>(pub.db, `SELECT c.*, u.tekst AS uitleg FROM check_ c LEFT JOIN check_uitleg u ON u.pagina = c.pagina AND u.volg = c.volg WHERE c.pagina IN (${nummers.map(() => '?').join(', ')}) `
+    + 'ORDER BY c.pagina, c.volg', ...nummers);
   const alle = checks.map(alsCheck);
   await metGlossen(pub, alle);
   const per = new Map<string, Check[]>(nummers.map((n) => [n, []]));

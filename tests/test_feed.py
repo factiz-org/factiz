@@ -203,3 +203,32 @@ def test_deferred_import_is_completed_by_reindex(conn):
                                _NepFingerprinter()(t) for t in teksten])
 
     assert rapport.nieuwe_fingerprints == 6
+
+
+def _zonder_naam(claim, url, auteur=None):
+    review = {"@type": "ClaimReview", "claimReviewed": claim, "url": url, "datePublished": "2020-05-01",
+              "reviewRating": {"@type": "Rating", "alternateName": "False"}}
+    if auteur is not None:
+        review["author"] = auteur
+    return {"@type": "DataFeed", "dataFeedElement": [{"@type": "DataFeedItem", "item": [review]}]}
+
+
+@pytest.mark.parametrize("auteur", [None, {"@type": "Organization"}, {"@type": "Organization", "name": ""}])
+def test_a_check_without_a_publisher_name_takes_the_name_of_its_admitted_host(auteur):
+    # 2026-12-05: 1.381 checks van toegelaten redacties (PesaCheck 460, Taiwan FactCheck Center 251, Boatos 247) vielen
+    # weg als `geen_uitgever`, terwijl het register bij hun adres de naam al kent
+    [claim] = parse_feed(_zonder_naam("Drinking hot water cures the virus in one day",
+                                      "https://www.pesacheck.org/some-check-1", auteur))
+    assert claim.factchecks[0].publisher == "PesaCheck"
+
+
+def test_a_check_without_a_publisher_name_on_an_unknown_host_stays_without_one():
+    # een adres dat niemand nakeek, krijgt geen naam: de import weigert het dan nog steeds
+    [claim] = parse_feed(_zonder_naam("Drinking hot water cures the virus in one day", "https://example-blog.test/a"))
+    assert claim.factchecks[0].publisher is None
+
+
+def test_a_name_the_newsroom_gave_itself_is_kept():
+    [claim] = parse_feed(_zonder_naam("Drinking hot water cures the virus in one day",
+                                      "https://pesacheck.org/a", {"@type": "Organization", "name": "PesaCheck Kenya"}))
+    assert claim.factchecks[0].publisher == "PesaCheck Kenya"

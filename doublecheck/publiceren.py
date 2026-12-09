@@ -34,7 +34,7 @@ from doublecheck.feed import HERDISTRIBUEERBAAR
 
 WORTEL = Path(__file__).resolve().parent.parent
 VOORBEELD = WORTEL / "data" / "voorbeeld"   # een bestand met concepten: voor de eigen computer, geen uitgave
-SCHEMA_VERSIE = 21           # 21: elke vertaling in het zoekregister en de woordenlijst als tabel `woord` (#37.16); 20: voorlopige vertalingen met een banner (B93); 19: de zinnen van de wereldlijst per taal (#37.12 punt 5); 18: de wereldlijst, wat de redacties vonden en waar het rondging (#37.12, B91); 17: pagina's buiten zoekmachines om een privépersoon (#34.2bw); 16: de zoekvraag per factcheck (#34.2cf, B87); 15: het adres van een eigen check met jaar en maand, en de vertalingen die de redactie las (#37.11); 14: de begrippen van een dossier (#34.2ca) en wie het oordeel draagt (#34.2cc); 13: de eigen factchecks (#37.4, B82); 12: dezelfde bewering bij een andere redactie (#34.2bp); 11: een kolom per sitetaal, vijftien talen (#34.2be, B79); 2: thema's en land per pagina (#33.4); 3: dossiers (#33.6); 4: versies in een dossier;
+SCHEMA_VERSIE = 22           # 22: de uitleg van de redactie bij haar oordeel, `check_uitleg` (#36.6); 21: elke vertaling in het zoekregister en de woordenlijst als tabel `woord` (#37.16); 20: voorlopige vertalingen met een banner (B93); 19: de zinnen van de wereldlijst per taal (#37.12 punt 5); 18: de wereldlijst, wat de redacties vonden en waar het rondging (#37.12, B91); 17: pagina's buiten zoekmachines om een privépersoon (#34.2bw); 16: de zoekvraag per factcheck (#34.2cf, B87); 15: het adres van een eigen check met jaar en maand, en de vertalingen die de redactie las (#37.11); 14: de begrippen van een dossier (#34.2ca) en wie het oordeel draagt (#34.2cc); 13: de eigen factchecks (#37.4, B82); 12: dezelfde bewering bij een andere redactie (#34.2bp); 11: een kolom per sitetaal, vijftien talen (#34.2be, B79); 2: thema's en land per pagina (#33.4); 3: dossiers (#33.6); 4: versies in een dossier;
 #                              5: namen (#33.7); 6: de vertaalde woorden van een redactie en lijkt op (#34.2o, #34.2p);
 #                              7: waarom het niet klopt, de punten van EUvsDisinfo (#34.2j, B77); 8: de andere
 #                              schrijfwijzen van een naam volgens Wikidata, voor het zoeken (#34.2z); 9: een bewering
@@ -59,7 +59,7 @@ def releasenaam(waarde: str | None = None) -> str:
 TABELLEN = ("bron", "thema", "land", "pagina", "formulering", "check_", "verwijzing", "opgedoken", "vertaling",
             "dossier", "dossier_item", "dossier_verwant", "naam", "pagina_naam", "naam_vorm", "oordeel_glos", "lijkt_op",
             "zelfde", "waarom", "bewering_normaal", "kenmerk", "eigen_check", "dossier_begrip", "zoekvraag", "afscherming",
-            "samenvatting", "woord")
+            "samenvatting", "woord", "check_uitleg")
 # De talen van de site zonder spaties tussen de woorden: hun vertalingen gaan ook in het register op drietallen (`zoek3`),
 # want daar zoekt een vraag in zo'n schrift (`db._zoekbron`, #37.16).
 ZONDER_SPATIES = ("ja", "zh")
@@ -107,6 +107,9 @@ CREATE TABLE check_ (
     link TEXT NOT NULL, archief_url TEXT, archief_datum TEXT, bron TEXT NOT NULL REFERENCES bron(bron),
     PRIMARY KEY (pagina, volg)) STRICT;
 CREATE TABLE verwijzing (nummer TEXT PRIMARY KEY, pagina TEXT NOT NULL REFERENCES pagina(nummer)) STRICT;
+CREATE TABLE check_uitleg (
+    pagina TEXT NOT NULL, volg INTEGER NOT NULL, tekst TEXT NOT NULL CHECK (tekst <> ''),
+    PRIMARY KEY (pagina, volg), FOREIGN KEY (pagina, volg) REFERENCES check_(pagina, volg)) STRICT;
 CREATE TABLE opgedoken (
     pagina TEXT NOT NULL REFERENCES pagina(nummer), naam TEXT NOT NULL, soort TEXT NOT NULL, niveau TEXT NOT NULL,
     bron TEXT NOT NULL REFERENCES bron(bron), datum TEXT NOT NULL, url TEXT NOT NULL) STRICT;
@@ -303,12 +306,15 @@ def _link(rij: dict | None, uren: int) -> tuple[str, str | None, str | None]:
 
 
 def stel_samen(claims, checks, *, register: dict[str, str], vaag: frozenset[str], vrij: dict[str, dict],
-               links: dict[str, dict], uren: int = 24, feed: frozenset[str] | None = None) -> dict:
+               links: dict[str, dict], uren: int = 24, feed: frozenset[str] | None = None,
+               uitleg: dict[str, list[tuple[str, str]]] | None = None) -> dict:
     """De pagina's uit de beweringen en checks van het lab. Zuiver: geen database, geen klok behalve de datumregel.
 
     `claims`: (claim_id, tekst, taal, cluster_id). `checks`: dicts met claim_id, url, verdict_normalized,
     verdict_original, review_date, language en source. `feed`: de checks van Data Commons die nog mogen (B91,
-    `feedstop.lees`); een andere check van de feed valt weg. Zonder `feed` (alleen in proeven) gaan ze allemaal mee."""
+    `feedstop.lees`); een andere check van de feed valt weg. Zonder `feed` (alleen in proeven) gaan ze allemaal mee.
+    `uitleg`: de uitleg van de redactie uit de feed, per link (`uitleg.uit_feed`, #36.6); alleen bij een check van de feed."""
+    from doublecheck.uitleg import kies as kies_uitleg
     from doublecheck.datums import geldige_review_datum
     from doublecheck.feedstop import sleutel as feedsleutel
     from doublecheck.evidence import _host
@@ -336,7 +342,9 @@ def stel_samen(claims, checks, *, register: dict[str, str], vaag: frozenset[str]
                 "redactie": register[_host(ch["url"])], "oordeel": ch["verdict_normalized"],
                 "oordeel_eigen": ch["verdict_original"] or "", "datum": geldige_review_datum(ch["review_date"] or ""),
                 "taal": ch["language"] or "und", "url": ch["url"], "link": status, "archief_url": archief,
-                "archief_datum": archief_op, "bron": _prefix(ch["source"])})
+                "archief_datum": archief_op, "bron": _prefix(ch["source"]),
+                "uitleg": kies_uitleg(uitleg, ch["url"], claim[cid]["tekst"])
+                if uitleg and _prefix(ch["source"]) == HERDISTRIBUEERBAAR else ""})
     groepen: dict[str, list[str]] = {}
     for cid in per_claim:                      # alleen beweringen met een check die mee mag
         groepen.setdefault(claim[cid]["cluster"] or cid, []).append(cid)
@@ -813,7 +821,8 @@ def bouw(conn: sqlite3.Connection, uit: Path, *, register: dict[str, str] | None
          eigen: list[dict] | None = None, zoekvragen: dict[str, dict] | None = None, feed: frozenset[str] | None = None,
          wereldlijst: list[dict] | None = None, voorlopig: dict[str, dict[str, str]] | None = None,
          voorlopig_maker: dict[str, str] | None = None,
-         afscherming: dict[str, dict] | None = None, particulier: dict[str, dict] | None = None) -> dict:
+         afscherming: dict[str, dict] | None = None, particulier: dict[str, dict] | None = None,
+         uitleg: dict[str, list[tuple[str, str]]] | None = None) -> dict:
     """Bouwt `publicatie.db` en `manifest.json` in de map `uit`, uit de database van het lab (die alleen gelezen
     wordt). `register`, `vaag` en `datum` zijn in te vullen voor tests; anders het register, de lijst met vage
     beweringen en de dag van vandaag. `indeling` (per pagina het thema en het land), `themas` (de lijst) en `landen`
@@ -869,7 +878,7 @@ def bouw(conn: sqlite3.Connection, uit: Path, *, register: dict[str, str] | None
     links = {r[0]: dict(zip(VELDEN, r)) for r in conn.execute(f"SELECT {', '.join(VELDEN)} FROM linkstatus")}
     samen = stel_samen(((cid, tekst, taal_van(cid, taal), cluster) for cid, tekst, taal, cluster in
                         conn.execute("SELECT claim_id, canonical_text, language, cluster_id FROM claim")),
-                       checks, register=register, vaag=vaag, vrij=vrij, links=links, uren=uren, feed=feed)
+                       checks, register=register, vaag=vaag, vrij=vrij, links=links, uren=uren, feed=feed, uitleg=uitleg)
     # alleen wat publiek is (#34.2ch, PO 2026-11-22: "Te particuliere dingen moeten er wat mij betreft uit"): een pagina die
     # Haiku particulier las, bij precies haar tekst, gaat eruit met haar andere formuleringen; een pagina in een dossier
     # (een mens keurde haar goed) blijft
@@ -990,6 +999,11 @@ def bouw(conn: sqlite3.Connection, uit: Path, *, register: dict[str, str] | None
         pub.executemany("INSERT INTO check_ VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", [
             (p["nummer"], volg, k["redactie"], k["oordeel"], k["oordeel_eigen"], k["datum"], k["taal"], k["url"],
              k["link"], k["archief_url"], k["archief_datum"], k["bron"]) for volg, k in enumerate(p["checks"])])
+        # de uitleg van de redactie bij haar oordeel (#36.6): niet op een afgeschermde pagina, want niemand las hem en hij kan
+        # een naam noemen die de bewering niet noemt
+        if not reden:
+            pub.executemany("INSERT INTO check_uitleg VALUES (?, ?, ?)", [
+                (p["nummer"], volg, k["uitleg"]) for volg, k in enumerate(p["checks"]) if k.get("uitleg")])
         pub.executemany("INSERT INTO formulering VALUES (?,?,?,?,?)", [
             (p["nummer"], f["nummer"], f["tekst"], f["taal"], f["richting"]) for f in p["formuleringen"]])
         per_taal = {**p.get("vertaald", {}), **vertalingen.get(p["nummer"], {})}
@@ -1427,6 +1441,10 @@ def main() -> None:  # pragma: no cover - CLI
         except fs_.Weigering as fout:
             raise Weigering(str(fout)) from None
         print(f"feed van Data Commons: gestopt, {len(extra['feed'])} checks van 2026-11-23 mogen nog mee")
+        from doublecheck import uitleg as ul_
+
+        extra["uitleg"] = ul_.lees()
+        print(f"uitleg van de redactie: {sum(len(v) for v in extra['uitleg'].values())} uit {ul_.nieuwste_feed()}")
         from doublecheck import wereldlijst as wl_
 
         from doublecheck import wereldvertaling as wv_

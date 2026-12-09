@@ -104,3 +104,23 @@ def test_why_it_is_false_answers_the_same(met_waarom):
 def test_a_claim_in_capitals_with_its_normal_writing_answers_the_same(hoofdletters):
     manifest, _ = hoofdletters
     assert _vergelijk(manifest["bestand"]) == []
+
+
+def test_the_newsrooms_own_explanation_is_on_its_check_and_answers_the_same(tmp_path):
+    # FactCheck.org vroeg om de rating explanation uit ClaimReview (PLAN #36.6, 2026-12-08): onder hun eigen woorden
+    from doublecheck import publiceren as pb
+    from doublecheck import uitleg as ul
+    from tests.test_publiceren import _bouw, _check, _claim, _lab
+
+    feed = {"dataFeedElement": [{"item": {
+        "url": "https://snopes.com/a", "claimReviewed": "The moon is made of cheese",
+        "reviewRating": {"alternateName": "Missing context", "ratingExplanation": "It is rock, said NASA."}}}]}
+    lab = _lab(tmp_path)
+    maan = _claim(lab, 1, "The moon is made of cheese")
+    _check(lab, maan, "https://snopes.com/a", eigen="Missing context")
+    _check(lab, maan, "https://afp.com/b", eigen="False")
+    bestand = _bouw(lab, tmp_path, uitleg=ul.uit_feed(feed))["bestand"]
+    client = TestClient(fa.maak_app(bestand), follow_redirects=False)
+    checks = client.get(f"/api/en/factcheck/{pb.nummer(maan)}").json()["checks"]
+    assert {k["redactie"]: k["uitleg"] for k in checks} == {"Snopes": "It is rock, said NASA.", "AFP": ""}
+    assert _vergelijk(bestand) == []

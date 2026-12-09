@@ -211,3 +211,13 @@ def test_a_newsroom_has_one_spelling_in_the_register():
     for naam in load_hosts().values():
         per_sleutel.setdefault(_uitgeversleutel(naam), set()).add(naam)
     assert [sorted(v) for v in per_sleutel.values() if len(v) > 1] == []
+
+
+def test_factcheck_bg_and_boom_are_admitted_newsrooms():
+    # 2026-12-05, bij de vergelijking met de lijst van Wikipedia: twee leden van het IFCN die in de feed staan en
+    # buiten de witte lijst vielen
+    from doublecheck.uitgevers import load_hosts
+
+    hosts = load_hosts()
+    assert hosts["factcheck.bg"] == "Factcheck.bg"
+    assert hosts["boomlive.in"] == hosts["hindi.boomlive.in"] == "BOOM"

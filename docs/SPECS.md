@@ -889,6 +889,9 @@ checkte en wat eruit kwam.
 - AC6: de velden die er zijn: thema, dossier, waar het opdook (met bron en
   niveau), namen, en verwante factchecks.
 - AC7: een weg om een fout te melden, en de datum van de release.
+- AC8: onder het oordeel de zin waarin de redactie zelf zegt waarom (`ratingExplanation` uit ClaimReview, uit dezelfde
+  feed als de check), in haar taal en onvertaald; alleen als die zin bij precies deze bewering hoort, en nooit op een
+  afgeschermde pagina *(PLAN #36.6, gevraagd door FactCheck.org 2026-12-08)*.
 
 **E9.S3 — Talen.**
 - AC1: vijf talen (nl, en, de, es, fr); Engels op de hoofdmap, de andere onder

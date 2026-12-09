@@ -7,7 +7,7 @@ import { TALEN } from './i18n.ts';
 import { alfabet, schoon, schoneRij, vergelijk } from './tekst.ts';
 import { Voorraad } from './verzoek.ts';
 
-export const SCHEMA = 21;            // 21: elke vertaling in het zoekregister en de woordenlijst als tabel `woord` (#37.16); 20: voorlopige vertalingen met een banner (B93); 19: de zinnen van de wereldlijst per taal (#37.12 punt 5); 18: de wereldlijst, wat de redacties vonden en waar het rondging (#37.12, B91); 17: pagina's buiten zoekmachines om een privépersoon (#34.2bw); 16: de zoekvraag per factcheck (#34.2cf, B87); 15: het adres van een eigen check met jaar en maand, en de gelezen vertalingen (#37.11); 14: de begrippen van een dossier (#34.2ca); 13: de eigen factchecks (#37.4, B82); 12: dezelfde bewering bij een andere redactie (#34.2bp)
+export const SCHEMA = 22;            // 22: de uitleg van de redactie bij haar oordeel (#36.6); 21: elke vertaling in het zoekregister en de woordenlijst als tabel `woord` (#37.16); 20: voorlopige vertalingen met een banner (B93); 19: de zinnen van de wereldlijst per taal (#37.12 punt 5); 18: de wereldlijst, wat de redacties vonden en waar het rondging (#37.12, B91); 17: pagina's buiten zoekmachines om een privépersoon (#34.2bw); 16: de zoekvraag per factcheck (#34.2cf, B87); 15: het adres van een eigen check met jaar en maand, en de gelezen vertalingen (#37.11); 14: de begrippen van een dossier (#34.2ca); 13: de eigen factchecks (#37.4, B82); 12: dezelfde bewering bij een andere redactie (#34.2bp)
 export const PER_BLAD = 25;
 // Een sitemap noemt hoogstens 50.000 adressen (sitemaps.org; `db.SITEMAP_DEEL`, PLAN #34.2bt).
 export const SITEMAP_DEEL = 50000;

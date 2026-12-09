@@ -30,6 +30,14 @@ def _laad(map_, tmp_path, naam="kopie.db"):
     return kopie
 
 
+def _bijwerken_zoals_d1(kopie, map_, klaar):
+    """Zoals D1 een verschil inleest: elke verwijzing meteen gecontroleerd, het uitstellen telt niet (2026-12-09)."""
+    kopie.execute("PRAGMA foreign_keys = ON")
+    for deel in klaar["delen"]:
+        sql = (map_ / deel["bestand"]).read_text(encoding="utf-8").replace("PRAGMA defer_foreign_keys = true;\n", "")
+        kopie.executescript("BEGIN;\n" + sql + "\nCOMMIT;")
+
+
 def _zoals_d1(conn):
     """Een vraag aan een SQLite zoals D1 haar beantwoordt: via JSON, 2.0 wordt 2, bytes een lijst getallen."""
     def vorm(v):
@@ -225,11 +233,12 @@ def test_applying_the_difference_to_the_old_release_gives_exactly_the_new_one(tm
     a, b = _twee_uitgaven(tmp_path)
     d1.schrijf(a["bestand"], tmp_path / "vol-a")
     kopie = _laad(tmp_path / "vol-a", tmp_path)
+    with pytest.raises(d1.Weigering, match="rijnummer"):        # een sleutel op een ander nummer botst in D1
+        d1.schrijf_verschil(a["bestand"], b["bestand"], tmp_path / "ongelijk")
+    d1.gelijk_rijnummers(b["bestand"], a["bestand"])
     klaar = d1.schrijf_verschil(a["bestand"], b["bestand"], tmp_path / "verschil", grens=8_000)
     assert klaar["van"] != klaar["release"] and klaar["rijen"] > 0 and klaar["verschil"]["meta"]["anders"]
-    for deel in klaar["delen"]:
-        kopie.executescript("BEGIN;\n" + (tmp_path / "verschil" / deel["bestand"]).read_text(encoding="utf-8")
-                            + "\nCOMMIT;")
+    _bijwerken_zoals_d1(kopie, tmp_path / "verschil", klaar)
     d1.nakijken(b["bestand"], _zoals_d1(kopie))                    # elke rij van elke tabel en de zoekvragen
     assert kopie.execute("SELECT nummer FROM zoek WHERE zoek MATCH '\"green\"'").fetchall()
     assert not kopie.execute("SELECT nummer FROM zoek WHERE zoek MATCH '\"اللقاح\"'").fetchall()
@@ -237,22 +246,103 @@ def test_applying_the_difference_to_the_old_release_gives_exactly_the_new_one(tm
     kopie.execute("INSERT INTO zoek3(zoek3) VALUES('integrity-check')")
 
 
-def test_the_difference_refuses_another_schema(tmp_path):
+def test_the_difference_refuses_a_table_that_changed_or_went(tmp_path):
     a, b = _twee_uitgaven(tmp_path)
     anders = sqlite3.connect(b["bestand"])
-    anders.execute("CREATE TABLE extra (x)")
+    anders.execute("ALTER TABLE check_ ADD COLUMN extra TEXT")
     anders.commit()
     anders.close()
     with pytest.raises(d1.Weigering, match="schema"):
         d1.schrijf_verschil(a["bestand"], b["bestand"], tmp_path / "verschil", controleer=lambda *_: {})
+    weg = sqlite3.connect(a["bestand"])
+    weg.execute("CREATE TABLE alleen_oud (x)")
+    weg.commit()
+    weg.close()
+    with pytest.raises(d1.Weigering, match="schema"):
+        d1.schrijf_verschil(a["bestand"], b["bestand"], tmp_path / "verschil2", controleer=lambda *_: {})
+
+
+def test_a_new_table_in_the_new_release_is_created_and_filled_without_reading_everything_again(tmp_path):
+    # een nieuwe tabel (de uitleg van de redactie, PLAN #36.6) mag in het verschil mee: aanmaken en vullen, de rest blijft
+    a, b = _twee_uitgaven(tmp_path)
+    nieuw = sqlite3.connect(b["bestand"])
+    nieuw.execute("CREATE TABLE extra (pagina TEXT NOT NULL REFERENCES pagina(nummer), tekst TEXT NOT NULL) STRICT")
+    nieuw.execute("INSERT INTO extra SELECT nummer, 'x' FROM pagina")
+    nieuw.commit()
+    n = nieuw.execute("SELECT count(*) FROM extra").fetchone()[0]
+    nieuw.close()
+    d1.gelijk_rijnummers(b["bestand"], a["bestand"])
+    d1.schrijf(a["bestand"], tmp_path / "vol-a")
+    kopie = _laad(tmp_path / "vol-a", tmp_path)
+    kopie.execute("PRAGMA foreign_keys = ON")
+    klaar = d1.schrijf_verschil(a["bestand"], b["bestand"], tmp_path / "verschil", controleer=lambda *_: {})
+    assert klaar["verschil"]["extra"] == {"weg": 0, "anders": 0, "nieuw": n}
+    # de tabel in een eigen eerste deel, de rijen daarna (D1 weigerde een CREATE TABLE tussen de rijen, 2026-12-09)
+    assert [d["bestand"] for d in klaar["delen"]][:2] == ["deel-001.sql", "deel-002.sql"]
+    assert (tmp_path / "verschil" / "deel-001.sql").read_text(encoding="utf-8").startswith(
+        "CREATE TABLE IF NOT EXISTS extra") and klaar["delen"][0]["opdrachten"] == 1
+    assert (tmp_path / "verschil" / "deel-002.sql").read_text(encoding="utf-8").startswith("PRAGMA defer_foreign_keys")
+    _bijwerken_zoals_d1(kopie, tmp_path / "verschil", klaar)
+    assert kopie.execute("SELECT count(*) FROM extra").fetchone()[0] == n
+    assert kopie.execute("PRAGMA foreign_key_check").fetchall() == []
 
 
 def test_updating_refuses_a_database_that_holds_another_release_than_the_difference_starts_from(tmp_path):
     a, b = _twee_uitgaven(tmp_path)
     d1.schrijf(b["bestand"], tmp_path / "vol-b")
     kopie = _laad(tmp_path / "vol-b", tmp_path)
+    d1.gelijk_rijnummers(b["bestand"], a["bestand"])
     d1.schrijf_verschil(a["bestand"], b["bestand"], tmp_path / "verschil")
     uitgevoerd = []
     with pytest.raises(d1.Weigering, match="gaat uit van"):
         d1.bijwerken(tmp_path / "verschil", "factiz-x", vraag=_zoals_d1(kopie), voer_uit=uitgevoerd.append)
     assert uitgevoerd == []
+
+
+# --- dezelfde rijnummers als de vorige uitgave (PO 2026-12-09: "Ja, eerst repareren") --------------------------------
+
+def _schuif(tmp_path):
+    """Uitgave A, en B met vooraan in elke tabel een nieuwe rij: zonder gelijke rijnummers schuift de rest een plek op."""
+    from tests.test_publiceren import REGISTER
+    lab = _lab(tmp_path)
+    for i in range(2, 30):
+        _check(lab, _claim(lab, i, f"Claim number {i} about vaccines"), f"https://euvsdisinfo.eu/report/{i}", bron=EU)
+    a = _bouw(lab, tmp_path, naam="a")
+    # het laagste nummer komt vooraan in pagina, check_, zoek en zoek3
+    _check(lab, _claim(lab, 1, "A brand new claim about vaccines"), "https://euvsdisinfo.eu/report/1", bron=EU)
+    lab.execute("UPDATE claim SET canonical_text = 'Claim number 9 about masks' WHERE claim_id = ?", ("gfc-0000000000000009",))
+    lab.commit()
+    b = pb.bouw(lab, tmp_path / "b", register=REGISTER, vaag=frozenset(), datum="2026-11-11")
+    return a, b
+
+
+def test_with_the_same_row_numbers_the_difference_holds_only_what_really_changed(tmp_path):
+    a, b = _schuif(tmp_path)
+    with pytest.raises(d1.Weigering, match="rijnummer"):         # zonder uitlijnen: een sleutel op een ander nummer
+        d1.schrijf_verschil(a["bestand"], b["bestand"], tmp_path / "voor")
+    getal = pb.controlegetal(sqlite3.connect(b["bestand"]))
+    verslag = d1.gelijk_rijnummers(b["bestand"], a["bestand"])
+    assert verslag["pagina"]["nieuw"] == 1 and verslag["pagina"]["behouden"] == 28
+    assert pb.controlegetal(sqlite3.connect(b["bestand"])) == getal          # de inhoud is dezelfde, alleen de nummers
+    pb.controleer(b["bestand"])
+    klaar = d1.schrijf_verschil(a["bestand"], b["bestand"], tmp_path / "na")
+    v = klaar["verschil"]
+    assert v["pagina"] == {"weg": 0, "anders": 1, "nieuw": 1}                # de bewering die anders werd, en de nieuwe
+    assert v["check_"] == {"weg": 0, "anders": 0, "nieuw": 1}
+    # een zoekregister heeft geen sleutel: een andere tekst is de oude rij weg en een nieuwe erbij
+    assert v["zoek"] == {"weg": 1, "anders": 0, "nieuw": 2}
+    # en het verschil op een D1 met uitgave A geeft precies B, ook de zoekregisters
+    d1.schrijf(a["bestand"], tmp_path / "vol-a")
+    kopie = _laad(tmp_path / "vol-a", tmp_path)
+    _bijwerken_zoals_d1(kopie, tmp_path / "na", klaar)
+    d1.nakijken(b["bestand"], _zoals_d1(kopie))
+    kopie.execute("INSERT INTO zoek(zoek) VALUES('integrity-check')")
+    kopie.execute("INSERT INTO zoek3(zoek3) VALUES('integrity-check')")
+
+
+def test_aligning_twice_changes_nothing_and_a_table_the_old_release_lacks_keeps_its_numbers(tmp_path):
+    a, b = _schuif(tmp_path)
+    d1.gelijk_rijnummers(b["bestand"], a["bestand"])
+    eerst = d1.schrijf_verschil(a["bestand"], b["bestand"], tmp_path / "een")["rijen"]
+    d1.gelijk_rijnummers(b["bestand"], a["bestand"])
+    assert d1.schrijf_verschil(a["bestand"], b["bestand"], tmp_path / "twee")["rijen"] == eerst

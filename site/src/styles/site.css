@@ -205,6 +205,7 @@
   font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
 .fz .uitspraak-label::before { content: ""; width: .5em; height: .5em; border-radius: 50%; flex: none; background: var(--l-stip, var(--zwak)); }
 .fz .uitspraak-woorden { font-weight: 500; overflow-wrap: anywhere; }
+.fz .uitspraak-uitleg { overflow-wrap: anywhere; max-width: 65ch; }
 .fz .label-groot::before { width: 8px; height: 8px; }
 .fz .thema { display: inline-flex; align-items: center; gap: .35rem; color: var(--zacht); font-size: 12.5px; }
 /* De tegel van een onderwerp (PLAN #34.2ag): vierkant met een icoon, zodat ze nooit lijkt op het rondje van een oordeel. */
