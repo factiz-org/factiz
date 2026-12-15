@@ -158,7 +158,7 @@ wat in de tabel van de PO ontbrak.
 | | toegang tot factcheckers die geautomatiseerd lezen niet toelaten: intern | na de livegang van de site |
 | | **juridisch**: smaad bij "onwaar" over iemand met naam; een DPIA, want politieke opvattingen zijn bijzondere persoonsgegevens (AVG art. 9); een termijn voor correcties; uitleggen dat een oordeel niet na te spelen is als we niets bewaren | ontbreekt |
 | | **mensen**: nalezers met de taal als moedertaal voor Spaans, Duits en de vierde taal; toezicht zonder labels als het draait | ontbreekt |
-| | kosten | ~$0,04 per bericht live (§157); voor redacties haalbaar, voor platforms niet |
+| | kosten | ~$0,04 per bericht live (§157) |
 
 ## 4. Kan het? Per belofte
 

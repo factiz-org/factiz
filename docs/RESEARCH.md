@@ -1248,11 +1248,7 @@ zijn die YouTube zelf kan inzetten? Kunnen wij ... de screenshots die ze zetten,
 3. *YouTube als klant ligt niet voor de hand:* Google wil geen factchecks in YouTube (2025) en heeft eigen systemen.
    Wel mogelijk: Factiz als *trusted flagger* onder de DSA of in het Priority Flagger-programma. Factiz vindt en meldt
    met bronnen, YouTube beslist. Dat levert geen omzet van YouTube op, wel geloofwaardigheid en een plek voor fondsen.
-4. *Wie wel betaalt of belang heeft* (voor de sparringronde, #32.60):
-   - merken die in zulke thumbnails zwartgemaakt worden (merkbescherming);
-   - adverteerders en hun brand-safety-diensten, want de advertenties betalen deze kanalen;
-   - gezondheidsorganisaties en patiëntenverenigingen;
-   - journalisten en factcheckers (Pointer en Maldita deden het met de hand; stap 2 van B65).
+4. *Wie er belang bij heeft:* intern.
 5. *Het publiek wapenen:*
    - de plug-in uit B23 die naast een thumbnail op YouTube een controle met bronnen laat zien;
    - uitleg die helpt, voor ouderen in gewone woorden;

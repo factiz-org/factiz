@@ -6741,7 +6741,7 @@ Portugees (B47). Per taal worden stap 32.2, 32.4, 32.5 en 32.8 herhaald.
         Portugees en Duits; een release vraagt dat (B22). En de grootste besparing, Haiku als lezer (20× goedkoper), kan op
         dezelfde berichten en dezelfde zoekresultaten mee voor ~$0,40.
       - *Rechtgezet vooraf:* een controle kost live ~$0,039, niet ~$0,06 (Sonnet 8.223 tokens in en 390 uit ~$0,020, Brave
-        3,7 zoekvragen ~$0,018); de `kosten` in de metingen bevatten Brave al (het prijsvoorstel is aangepast).
+        3,7 zoekvragen ~$0,018); de `kosten` in de metingen bevatten Brave al.
       - *`lezer-v17`:* v16 met dezelfde inhoud, maar de vaste instructies (~1.500 tokens) vooraan in het systeembericht met
         `cache_control`, zodat ze tussen vragen bewaard worden (live ~15–20% minder voor Sonnet); en het knippen van zinnen
         breekt niet meer na een initiaal ("Joseph M. Juran", §243).
@@ -6780,29 +6780,10 @@ Portugees (B47). Per taal worden stap 32.2, 32.4, 32.5 en 32.8 herhaald.
         hetzelfde sjabloon of dezelfde presentator over kanalen.
       - *Kosten:* ~$10 aan model (de Batch API mag, het zijn openbare beelden), ~750 zoekvragen bij Brave.
       - *Daarna, als het werkt:* Factiz als melder met voorrang (trusted flagger onder de DSA via de ACM, of het Priority
-        Flagger-programma van Google); de plug-in die naast een thumbnail een controle laat zien; en de klantgroepen
-        merkbescherming, brand safety en gezondheid als kandidaten in de sparringronde (#32.60).
+        Flagger-programma van Google); de plug-in die naast een thumbnail een controle laat zien.
 
-- [ ] **32.62 De uitrol in stappen (B65)** *(PO 2026-11-08: "wat moet de uitrol zijn van dit model, ook als het misschien
-      nog niet 100% goed werkt?"; "ja eens, leg zo vast")*
-      - *De regel:* beginnen waar fouten goedkoop zijn, opschuiven naar waar ze duur zijn.
-      1. *De waarheidsbenchmark voor taalmodellen* (#32.50), nu: de kern van 40 feiten per tranche uitbreiden tot ~150–200
-         vragen in 3–4 talen (feiten, moraal apart, spiegelparen), de vragen per model automatisch stellen en tellen, een
-         pagina op factiz.org met rapport, methode en data, en de PO kijkt de vaste antwoorden na. Vóór publicatie de
-         voorwaarden van elke aanbieder nalezen.
-      2. *Factiz voor factcheckers en redacties, met een mens erbij*, na de livegang van de controle (de steekproef van het
-         maskeren, de DPIA): bekende nepberichten en een voorzet met bronnen bij wat binnenkomt (tipline zoals Meedan Check,
-         de API, een eenvoudige pagina); partners per taal (Nieuwscheckers en Pointer, Knack en VRT, AFP Factuel, Correctiv,
-         Maldita); elke correctie wordt een label van een mens (ook lesstof voor #32.61).
-      3. *Een betaalde zakelijke dienst*, na de sparringronde (#32.60): een voorrangslijst ("lijkt op bekend nepnieuws",
-         "moet iemand bekijken"), geen eindoordeel; eerst de lagere kostprijs (Haiku eerst, antwoorden hergebruiken), de
-         route voor grote aantallen (filter, groeperen, batch), afspraken over beschikbaarheid, accounts en facturen.
-         Kandidaten: monitoring rond verkiezingen (Frankrijk, april 2027), datasets via de API, communicatie en
-         merkveiligheid.
-      4. *Later een gratis controle voor iedereen* (app, WhatsApp), met een daggrens, bij ~2 cent per controle en de eisen per
-         taal gehaald; mogelijk uit fondsen.
-      - *Bij elke stap:* alleen tonen wat gemeten is; eerst een mens erbij; elke versie met cijfers, ook wat slechter werd;
-        per taal aanzetten (eerst Engels, dan Duits en Spaans, dan Nederlands en Frans na #32.59).
+- [ ] **32.62 De uitrol in stappen (B65)**: beginnen waar fouten goedkoop zijn, opschuiven naar waar ze duur zijn. De
+      uitwerking staat intern.
 
 - [ ] **32.61 Een eigen model: van keten naar Factiz-model** *(roadmap, na V1 en na de sparringronde; PO 2026-11-08: "Kunnen
       we van onze tool ooit een echt model maken?"; "ja graag")*
@@ -6829,52 +6810,7 @@ Portugees (B47). Per taal worden stap 32.2, 32.4, 32.5 en 32.8 herhaald.
       - *Wat het oplevert:* na stap 2 en 3 is Factiz een model in de zin van Pangram: eigen gewichten, een eigen index,
         gemeten nauwkeurigheid, alles in de EU.
 
-- [ ] **32.60 Sparringronde: wie zijn de klanten, en wat kopen ze?** *(PO 2026-11-08: "Wil je deze pricing bewaren en op de
-      roadmap zetten en een sparring ronde inbouwen, het ziet er met deze pricing uit dat het echt een B2B dienst wordt, dus
-      we moeten hier goed over nadenken wie de klanten zijn etc")*
-      - *Aanleiding:* het prijsvoorstel (`docs/voorstellen/prijsmodel-2026-11-08.md`): één controle kost ons ~$0,04 (§1 van het voorstel, rechtgezet), ~70 keer
-        meer dan een check bij Pangram. Een gratis laag zonder grens is niet te dragen; de betaalde lagen (API, datasets,
-        monitoring) moeten het werk doen. Dat schuurt met REQUIREMENTS §3 ("primaire gebruiker ... zonder account, zonder
-        betalen") en §6 (accounts en betalingen buiten V1).
-      - *Vorm:* korte vraagrondes met de PO, zoals de drie amigo's (PO, ontwerper, lead dev) met een commerciële blik
-        erbij; per ronde mijn voorstel en de keuze van de PO.
-      - *Voorbereiding door Claude ($0, deskresearch, met bron):*
-        1. *Segmenten met hun klus, volume en drijfveer:* mediamonitoring (Coosto, Meltwater, Talkwalker), communicatie- en
-           pr-bureaus, trust & safety en platforms onder de DSA, persbureaus en redacties (ANP, Belga, dpa, AFP),
-           overheden (NCTV, ministeries, EEAS, Viginum) en verkiezingen, verzekeraars en banken (fraude met nepbewijs,
-           oplichting), juridisch en compliance, merkveiligheid, onderwijs, onderzoek (EDMO-hubs).
-        2. *Wie het al doet en voor hoeveel:* NewsGuard, Factiverse, Full Fact AI, Logically, Originality.ai, Google Fact
-           Check Explorer (gratis), en gewone chatbots met zoeken (Gemini, §235–§236).
-        3. *Wat klanten verplicht of drijft:* de DSA (systeemrisico's), de gedragscode tegen desinformatie, de AI Act
-           (transparantie), het European Democracy Shield, de EMFA.
-        4. *Wie de gratis laag kan dragen:* EMIF, Horizon Europe en Creative Europe, SIDN fonds, stichtingen.
-      - *De vragen voor de PO:*
-        1. B2B eerst (en de consument gratis met een grens, gedragen door B2B of subsidie), of ook B2C betaald?
-        2. Welke twee segmenten eerst, op pijn, betaalbereidheid, volume, verkooptijd en wat V1 al goed kan
-           (screenshots, zes talen, bronnen bij elk oordeel)?
-        3. Wat kopen ze: de API, een dashboard, monitoring, rapporten, een SLA, EU en niets bewaren?
-        4. Redacties en factcheckers: gratis partners, of betalend met korting?
-        5. Hoe toetsen we de prijzen: gesprekken met 5 à 10 mogelijke klanten per segment, en een of twee pilots?
-        6. Wat verandert er aan V1 en de volgorde (de batch- en monitorroute naast de app; accounts en facturen na V1)?
-        7. Past het bij B13 (open kern, AGPL) en B23 (doorgever, geen beoordelaar)?
-        8. Willen we een eigen model als bezit (#32.61), en voor welke klant loont welke stap eerst?
-      - *Uitkomst:* een besluit (B-nummer) over de klanten en het verdienmodel, bijgewerkte REQUIREMENTS §3 en §6, en een lijst
-        van te benaderen klanten voor de gesprekken.
-      - *Wanneer (PO 2026-11-08: "bedenk even wanneer de sparringsronde het slimst is om uit te voeren. bij welke stand van
-        het model"):* niet pas bij 95% overal (dan polijsten we misschien voor de verkeerde klant en de verkeerde talen),
-        en niet nu (dan kiezen we op gissingen over meerwaarde en kostprijs). Wel zodra drie dingen gemeten zijn:
-        1. *Meerwaarde boven een gewone chatbot:* een derde duel, `lezer-v16` tegen Gemini met zoeken, blind door de PO,
-           en automatisch geteld wat een koper wil weten: onterecht groen bij nep, bronnen die er niet staan of het
-           antwoord niet dragen, en een oordeel zonder bron (~$3).
-        2. *De kostprijs na de twee goedkope stappen:* Haiku eerst en Sonnet alleen bij twijfel, gemeten op dezelfde
-           sets, en hoeveel hergebruik van een antwoord oplevert op de echte tiplineberichten (~$5–8).
-        3. *Nederlands en Frans* (#32.59, wacht op Brave): of een nieuwe taal met de bestaande machine snel op niveau komt.
-        Tot dan doet Claude de voorbereiding ($0, met bronnen). Na de ronde: optimaliseren tot de eisen voor de gekozen
-        klanten, in de talen die zij nodig hebben; de gewichten van de voortgang kunnen dan mee veranderen (met de PO).
-      - *Talen bij de start:* de klanten bepalen ze. Engels dekt al Engelstalig nieuws uit India, het VK en de VS;
-        Russisch is de eerste kandidaat buiten Europa als overheden en de FIMI-wereld klant worden; Chinees en Hindi op
-        vraag. Een taal kost bij Factiz werk per taal (bronnenlijst, media, factcheckers), anders dan bij Pangram, dat één
-        meertalig model heeft.
+- [ ] **32.60 Sparringronde** *(roadmap)*: intern.
 
 - [ ] **32.59 Nederlands en Frans in V1, vanaf de start (B63)** *(PO 2026-11-08: "ik denk toch al uitbreiden met NL, BE,
       frankrijk vanaf de start"; "even checken welke landen een fijnmazig factcheck systeem hebben in Europa")*

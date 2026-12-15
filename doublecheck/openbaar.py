@@ -7,6 +7,7 @@ De werkmap verandert niet, en pushen doet het niet: dat gaat alleen met een ja v
 
 Niet in die boom (keuzes van de PO, 2026-11-24):
 - `docs/voorstellen/`, `docs/pers/` en `docs/HANDOFF.md`: mailconcepten, prijzen, outreach;
+- `docs/V1-MARKT.md`, `docs/V1-POSITIE.md` en `docs/VOORSTELLEN-2026-08-27.md`: klanten, concurrenten en verdienmodel;
 - `docs/steekproeven/33.6-dossiers-streng.json`: de redenen wijzen aan welke pagina's een privépersoon noemen;
 - elke eigen check die nog niet gepubliceerd is: `content/redactie/<sleutel>/`;
 - de beelden van posts, `factiz_site/static/redactie/`: wat in git staat, blijft in elke kopie staan, ook als een check
@@ -35,7 +36,8 @@ WORTEL = Path(__file__).resolve().parent.parent
 BRANCH = "openbaar"
 AUTEUR = ("Factiz", "info@factiz.org")
 UIT = ("docs/voorstellen/", "docs/pers/", "docs/HANDOFF.md", "factiz_site/static/redactie/",
-       "docs/steekproeven/33.6-dossiers-streng.json")
+       "docs/steekproeven/33.6-dossiers-streng.json", "docs/V1-MARKT.md", "docs/V1-POSITIE.md",
+       "docs/VOORSTELLEN-2026-08-27.md")
 GEPUBLICEERD = "gepubliceerd"
 ZELF_GELEZEN = "zonder de tekst van de factchecks die Factiz zelf van de sites van redacties las; alleen hun id of link"
 VELDEN_WEG = (
