@@ -19,7 +19,7 @@ export async function GET() {
       + 'site separately. In the archive every verdict is the verdict of the newsroom that checked the '
       + 'claim, with a link to its article. Factiz Radar holds Factiz\'s own fact-checks of claims that circulate widely on X, '
       + 'checked with AI and reviewed by the editors.', '',
-    // de vraag die mensen en AI-machines stellen (docs/voorstellen/2026-11-20-seo-geo.md, A4)
+    // de vraag die mensen en AI-machines stellen (een intern stuk, A4)
     '## Is there a global fact-check database?', '',
     'No database holds every fact-check in the world. Factiz brings the fact-checks that newsrooms share openly together '
       + 'behind one search box, in 15 languages. Google Fact Check Explorer searches the checks that newsrooms mark up for '

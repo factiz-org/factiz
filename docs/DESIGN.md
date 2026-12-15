@@ -1103,7 +1103,7 @@ uitgave.
 
 ### 4t. De schil van het platform: kop, menu's, filters, voet *(PO 2026-11-11, de interfaceronde; PLAN #33.6b)*
 
-Het onderzoek en de bronnen staan in `docs/voorstellen/2026-11-11-interface-ronde.md`. Het menu volgt §4i (groepen
+Het onderzoek en de bronnen staan in een intern stuk. Het menu volgt §4i (groepen
 die uitklappen, een regel uitleg per link, nooit een link naar iets dat er niet is), nu voor het platform.
 
 **De maten.** Eén breedte voor kop, voet en lijsten (74 rem) en een leeskolom van 46 rem die links begint, onder het
@@ -1281,14 +1281,14 @@ stempel is dan gewoon 'Onwaar' en volgens VérifRadar erachter, klein, net zoals
 
 ### 4x. De eigen factcheck *(B82, PLAN #37.4; de stijl Stempel, gekozen door de PO op 2026-11-18: "Stempel")*
 
-De opbouw, de schaal, het beeld en de toon staan in `docs/voorstellen/2026-11-18-eigen-factcheck.md`: de kop zegt wat we
+De opbouw, de schaal, het beeld en de toon staan in een intern stuk: de kop zegt wat we
 vonden, dan het oordeel met één zin, de bewering zoals ze rondgaat, *In het kort*, *Wat we weten* met het nummer van de
 bron achter elke zin, *Wat we niet weten*, de tijdlijn, de bronnen en wie schreef en wie nalas. Het beeld dat rondgaat
 altijd met een stempel en verkleind, het origineel ernaast zonder stempel; een gezicht van een privépersoon of een kind
 onherkenbaar.
 
 Drie richtingen, op dezelfde tokens als de site en elk met de vier concepten van de proef, op
-https://claude.ai/artifact/PkEWGHzyNDJw9JZy7yN334 (gemaakt met `docs/voorstellen/eigen-factcheck-stijlen/maak.py`):
+https://claude.ai/artifact/PkEWGHzyNDJw9JZy7yN334 (gemaakt met een intern stuk):
 
 - **Uitslag**: een formulier van een laboratorium, met een nummer, vaste velden en een register van bronnen;
 - **Reportage**: een stuk met een naam erboven, de tekst in de schreef, het oordeel als één groot woord;

@@ -175,7 +175,7 @@ samenvoeging, §77).
   measured so far.") in de tekst eronder, niet in de kop. De tagline blijft
   in de paginatitel en de OG-kaart; de kop zegt wat je er doet.
 - 2026-10-16 — PO: de site start alleen in het Engels. De Nederlandse
-  editie blijft voor pers en outreach (PERSBERICHT.md, de mails van ring 1);
+  editie blijft voor de pers;
   een sitetaal erbij pas met een publiek met een reden, met een
   taalschakelaar (PLAN #24.13).
 - 2026-10-16 — bewijsbank naar run #64 na de twee tussenreleases van die

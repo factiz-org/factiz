@@ -7,7 +7,7 @@ and anything specific are in your prompt. Working directory: the root of the Fac
 
 ## Read first
 
-1. docs/voorstellen/2026-11-18-eigen-factcheck.md (structure, verdict scale, rules) and docs/VOICE.md (tone).
+1. an internal document (structure, verdict scale, rules) and docs/VOICE.md (tone).
 2. Finished checks as examples: content/redactie/vliegstop-vs-iran/check.toml (English) and
    content/redactie/rij-vrouwen-kinderopvang/check.toml (Dutch), and data/redactie/vliegstop-vs-iran/dossier.md for what a
    dossier holds.

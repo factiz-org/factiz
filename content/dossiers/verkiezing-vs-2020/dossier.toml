@@ -1,6 +1,6 @@
 # Een dossier van het platform (PLAN #33.6, SPECS E9.S7). Een mens schrijft dit bestand; de factchecks die erbij
 # horen staan in factchecks.json en komen daar alleen na goedkeuring. `python -m doublecheck.dossiers` leest en keurt.
-# Gekozen door de PO op 2026-11-12 (docs/voorstellen/2026-11-12-dossiers-longlist.md); de tekst is een concept van Claude.
+# Gekozen door de PO op 2026-11-12 (een intern stuk); de tekst is een concept van Claude.
 
 soort = "verhaal"            # verhaal of netwerk
 status = "akkoord"           # concept of akkoord; alleen akkoord gaat in een uitgave

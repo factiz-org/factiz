@@ -14,6 +14,9 @@ Niet in die boom (keuzes van de PO, 2026-11-24):
 - de opmerkingen van de PO in de duels en de kaartenbak, en de tekst van factchecks die we zelf van de sites van
   redacties lazen (de citaten uit hun oordelen, de koppen van AFP): alleen hun id of link blijft (`VELDEN_WEG`).
 
+Een verwijzing naar zo'n intern document wordt in de openbare stand "een intern stuk" (`_zonder_verwijzing`, PO
+2026-12-15); in het lab blijft het pad staan.
+
 Een stand gaat alleen door zonder thuismap (`/Users/<naam>/`), zonder het adres uit `git config user.email`, zonder een
 waarde uit `.env` en zonder een regel uit `data/openbaar/weiger.txt` (buiten git); anders weigert het, met de paden maar
 nooit met wat er gevonden is.
@@ -46,6 +49,11 @@ VELDEN_WEG = (
     ("docs/steekproeven/32.38-nakijken-po.json", ("notitie",), ZELF_GELEZEN + ", en zonder de notities van de PO"),
     ("docs/steekproeven/37.0-maatstaf.json", ("titel",), ZELF_GELEZEN),
 )
+INTERNE_MAPPEN = ("docs/voorstellen/", "docs/pers/")
+STRENG = "docs/steekproeven/33.6-dossiers-streng.json"
+# hier staat wat er niet meegaat, of leest de code het bestand als het er is
+MET_VERWIJZING = ("doublecheck/openbaar.py", "doublecheck/dossiers.py", "tests/test_openbaar.py")
+ENGELS = ("docs/radar-opdracht.md",)
 THUISMAP = re.compile(rb"/Users/(?!you/|Shared/)[A-Za-z0-9._-]+/")
 WEIGERLIJST = Path("data") / "openbaar" / "weiger.txt"
 EERSTE_BERICHT = ("First public version of Factiz\n\nFactiz (factiz.org) is a free archive of fact-checks. This repository "
@@ -123,6 +131,26 @@ def _ontdaan(inhoud, velden, zin):
     return (tekst + ("\n" if inhoud.endswith(b"\n") else "")).encode()
 
 
+def _verwijzing(boom):
+    """Het patroon voor een verwijzing naar een intern document: het pad, ook over een regeleinde heen, of alleen de naam."""
+    namen = {pad.rsplit("/", 1)[1] for _, _, _, pad in boom if pad.startswith(INTERNE_MAPPEN)}
+    namen = sorted((n for n in namen if len(n) > 9 and n.endswith((".md", ".html", ".json")) and n != "README.md"), key=len, reverse=True)
+    regel = r"(?:\n[ \t#>/]*)?"
+    pad = (r"docs/(?:voorstellen|pers)/" + regel + r"[\w./-]+?(?:-\n[ \t#>/]*[\w./-]+?)?\.(?:md|html|json|py)\b")
+    los = "".join(rf"|(?<![\w/.-]){re.escape(n)}\b" for n in namen)
+    return re.compile(rf"(?P<al>intern, in )?`?(?:{pad}|{re.escape(STRENG)}{los})`?(?: §\d+\w?)?")
+
+
+def _zonder_verwijzing(inhoud, patroon, engels=False):
+    """De tekst met elke verwijzing naar een intern document als "een intern stuk"; None als er geen in staat."""
+    try:
+        tekst = inhoud.decode()
+    except UnicodeDecodeError:
+        return None
+    nieuw = patroon.sub(lambda m: "intern" if m["al"] else "an internal document" if engels else "een intern stuk", tekst)
+    return None if nieuw == tekst else nieuw.encode()
+
+
 def _verboden(wortel):
     """Wat nergens in de stand mag staan, als (soort, bytes, hoofdletters negeren)."""
     uit = []
@@ -167,7 +195,8 @@ def bouwen(wortel=WORTEL, van="HEAD"):
     try:
         boom = list(_boom(wortel, van))
         concepten = _concepten(boom, blobs)
-        stand, weg, ontdaan = [], {}, []
+        stand, weg, ontdaan, verwezen = [], {}, [], []
+        verwijzing = _verwijzing(boom)
         for modus, soort, sha, pad in boom:
             reden = next((u for u in UIT if pad == u or pad.startswith(u)), None)
             deel = pad.split("/")
@@ -183,9 +212,14 @@ def bouwen(wortel=WORTEL, van="HEAD"):
                     if inhoud is not None:
                         ontdaan.append(pad)
                     break
+            if soort == "blob" and modus != "120000" and pad not in MET_VERWIJZING:
+                kaal = _zonder_verwijzing(inhoud if inhoud is not None else blobs.lees(sha), verwijzing, pad in ENGELS)
+                if kaal is not None:
+                    inhoud = kaal
+                    verwezen.append(pad)
             stand.append((modus, soort, sha, pad, inhoud))
         _controleer(stand, blobs, _verboden(wortel))
-        return stand, {"weg": weg, "concepten": sorted(concepten), "ontdaan": ontdaan}
+        return stand, {"weg": weg, "concepten": sorted(concepten), "ontdaan": ontdaan, "verwezen": verwezen}
     finally:
         blobs.sluit()
 
@@ -228,7 +262,8 @@ def main(argv=None):
         print(f"geweigerd, {fout}", file=sys.stderr)
         return 1
     print(f"{len(stand)} bestanden; weg: " + ", ".join(f"{k} {v}" for k, v in sorted(telling["weg"].items())))
-    print(f"niet gepubliceerde checks: {len(telling['concepten'])}; velden weggehaald in: {len(telling['ontdaan'])}")
+    print(f"niet gepubliceerde checks: {len(telling['concepten'])}; velden weggehaald in: {len(telling['ontdaan'])}; "
+          f"verwijzingen naar interne stukken weggehaald in: {len(telling['verwezen'])}")
     for pad in telling["ontdaan"]:
         print(f"  {pad}")
     if a.stap == "maken":

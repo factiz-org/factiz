@@ -1,7 +1,7 @@
 """De datastory: desinformatie sterft niet, ze verhuist (PLAN.md #22.6, #25.14d c).
 
 Rekent de cijfers van de blog en de cijferbijlage uit de clusters, met de
-curatieregels uit `docs/pers/CIJFERBIJLAGE.md`:
+curatieregels uit een intern stuk:
 
 - **basis**: clusters met minstens twee claims;
 - **C1, junkfilter**: een cluster telt alleen als élke claimtekst na strip

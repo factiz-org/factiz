@@ -24,7 +24,7 @@ Volledige context: `docs/REQUIREMENTS.md`.
   (B35–B38)* · eigenaar: Lead Dev
 - `docs/RELEASES.md` — wanneer iets een versie is, het releaseproces en de
   kaart van de huidige release *(B22)* · eigenaar: PO
-- `docs/voorstellen/2026-11-10-platform-bouwplan.md` — het bouwplan van het platform (factchecks, dossiers, thema's,
+- een intern stuk — het bouwplan van het platform (factchecks, dossiers, thema's,
   rapporten; B71–B74); de stappen staan in PLAN, etappe 33 · eigenaar: PO
 - `docs/RESEARCH.md` — wat de wereld al weet over factcheckmachines:
   benchmarks, beste werkwijzen, diensten en audits van chatbots, elk met bron,
@@ -248,7 +248,7 @@ taak 3.3. `ingest` vereist `GOOGLE_FACTCHECK_API_KEY` in `.env`)*
   met stempel, bronregel en alt-tekst, en bij publicatie een schrijver (Claude mag, als *Claude (AI)*, B84), een menselijke
   nalezer die niet de schrijver is, niets meer in `nog_doen` en geen *[FEIT NODIG]*; wat openstaat staat als `nog_uitzoeken`
   op de pagina, met een oproep om bij te dragen; een post die weg is met `weg`, zonder kopie met de reden in `geen_kopie`; het dossier met het onderzoek in `data/redactie/<sleutel>/`, buiten git, nooit op de site; het voorstel in
-  `docs/voorstellen/2026-11-18-eigen-factcheck.md`). In de uitgave (schema 13) de tabel `eigen_check`: een gepubliceerde
+  een intern stuk). In de uitgave (schema 13) de tabel `eigen_check`: een gepubliceerde
   check altijd, een concept alleen met `publiceren bouwen --concepten` (naar `data/voorbeeld/`); `controleren` legt elke
   check opnieuw langs de regels. Op de site als **Factiz Radar** (PO 2026-11-19), in de stijl Stempel (DESIGN §4x), onder
   `/nl/radar/`, `/nl/radar/<jjjj>[/<mm>]/` en `/nl/radar/<jjjj>/<mm>/<adres>/` (het oude `/nl/factiz-checks/` en
@@ -1102,7 +1102,7 @@ taak 3.3. `ingest` vereist `GOOGLE_FACTCHECK_API_KEY` in `.env`)*
   door naar het ene adres van die lijst (`sorteer=oud|redacties`); bij zoeken gaan dezelfde filters in het bericht
   (`sorteer=nieuw|oud|redacties`, standaard de beste treffer). De vaste pagina's *Platform* en *Over Factiz*
   (`platform.html`, `over.html`) bestaan in alle vijf talen, met hun tekst in de woordenlijsten; bestaat een vaste
-  pagina ooit in minder talen (`app.VASTE_TALEN`), dan wijst het menu van een andere taal naar de Engelse. Het onderzoek en de bronnen: `docs/voorstellen/2026-11-11-interface-ronde.md`
+  pagina ooit in minder talen (`app.VASTE_TALEN`), dan wijst het menu van een andere taal naar de Engelse. Het onderzoek en de bronnen: een intern stuk
 
 - Zoeken voorop (#33.6c, SPECS E9.S12, DESIGN §4v): de startpagina is het grote zoekveld in de band met het archief
   eronder; één zoekveld per pagina (in de kop, behalve op de start- en zoekpagina). Oordeel, taal en jaar zijn vinkjes

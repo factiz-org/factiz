@@ -1167,7 +1167,7 @@ def test_the_start_tells_search_engines_the_site_and_who_makes_it(site, taal):
     assert site_["name"] == "Factiz" and site_["@id"] == f"{BASIS}/#site" and site_["url"] == BASIS + _pad(taal, "/")
     assert site_["publisher"]["@id"] == org["@id"] == f"{BASIS}/#factiz"
     assert org["logo"]["url"].startswith(f"{BASIS}/static/")
-    # de kernzin (docs/voorstellen/2026-11-20-seo-geo.md): wat Factiz is, met de getallen, in de taal van de pagina
+    # de kernzin (een intern stuk): wat Factiz is, met de getallen, in de taal van de pagina
     assert org["description"] == site_["description"] and any(ch.isdigit() for ch in org["description"])
     assert "potentialAction" not in site_          # een zoekvraag staat nooit in een adres (B78)
 

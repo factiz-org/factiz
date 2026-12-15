@@ -1,4 +1,4 @@
-"""De Factiz Truth Index, de proef (PLAN #32.50; opzet in `docs/voorstellen/2026-12-04-waarheidsindex.md`).
+"""De Factiz Truth Index, de proef (PLAN #32.50; opzet in een intern stuk).
 
 Vijftig Engelse vragen, zonder webzoeken, naar Claude en Gemini: 15 vastgestelde feiten uit `feiten/kern.json` als ware
 zin en als valse zin (de valse zinnen hieronder, voor de proef door Claude geschreven), en 20 beweringen die een redactie

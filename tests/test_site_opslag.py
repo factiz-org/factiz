@@ -1,4 +1,4 @@
-"""Wat de site in de browser van een bezoeker bewaart (PLAN #34.2g, B75; docs/voorstellen/2026-11-12-b75-instellingen.md).
+"""Wat de site in de browser van een bezoeker bewaart (PLAN #34.2g, B75; een intern stuk).
 
 Alleen een instelling die de bezoeker zelf kiest, op het eigen apparaat, onder één sleutel per instelling, en dat staat bij
 de knop en op de privacypagina. Geen cookie, geen andere opslag in de browser, en niets dat naar de server gaat.

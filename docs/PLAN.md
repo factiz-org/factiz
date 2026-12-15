@@ -58,7 +58,7 @@ Uitgangspunten die overal gelden:
 
 ---
 
-## Etappe 33 — Het platform: factchecks, dossiers, thema's, rapporten *(B71–B74, PO 2026-11-10; SPECS E9; DESIGN §4o–§4s; bouwplan: `docs/voorstellen/2026-11-10-platform-bouwplan.md`)*
+## Etappe 33 — Het platform: factchecks, dossiers, thema's, rapporten *(B71–B74, PO 2026-11-10; SPECS E9; DESIGN §4o–§4s; bouwplan: een intern stuk)*
 
 Factiz.org wordt een platform. Het lab maakt per release een publicatiedatabase
 met alleen wat gepubliceerd mag worden; een kleine web-app in Python
@@ -173,8 +173,8 @@ dan een commit. Niets gaat live zonder een ja van de PO.
       in het adres (`platform.css?v=…`). Aanleiding: de browser hield de oude opmaak vast, waardoor het woordmerk in
       de kop onzichtbaar was en in de voet de hele breedte vulde. Bekeken in licht, donker en op telefoonbreedte.
 - [x] **33.4 Thema's** *(E9.S5 AC2–AC3; de thema's samen $4,55)*
-      - *Het voorstel voor de lijst (2026-11-11; wacht op de PO):* `docs/voorstellen/2026-11-11-themas.md` en
-        `33.4-themas-voorstel.json`. Dertien thema's met 42 onderdelen, uit een verkenning van 800 willekeurige
+      - *Het voorstel voor de lijst (2026-11-11; wacht op de PO):* een intern stuk en
+        een intern stuk. Dertien thema's met 42 onderdelen, uit een verkenning van 800 willekeurige
         beweringen (`python -m doublecheck.themas verkennen|tellen`, $0,09) en getoetst op 400 andere
         (`toetsen|uitslag --lijst <json>`, $0,10): 4 van de 400 buiten de lijst (1%); van 60 nagelezen (door Claude)
         klopt het thema bij 55 zonder twijfel, bij 3 is het te verdedigen, bij 2 fout. Het model geeft bij 38% een tweede
@@ -636,7 +636,7 @@ dan een commit. Niets gaat live zonder een ja van de PO.
         <json>`; dan `python -m doublecheck.publiceren bouwen --concepten` (naar `data/voorbeeld/`) en de
         `voorbeeld`-server op poort 8797.
   - [ ] **33.6e Zes nieuwe dossiers vullen** *(PO 2026-11-12: "Ja, begin met de zes, Wuhan als zevende"; de keuze en de
-        afbakening in `docs/voorstellen/2026-11-12-dossiers-longlist.md`)*: biolabs in Oost-Europa, Gates en vaccins,
+        afbakening in een intern stuk)*: biolabs in Oost-Europa, Gates en vaccins,
         aardbevingen met beelden van een andere ramp, de verkiezing in de VS van 2020, nazi's in Oekraïne, de
         NAVO-uitbreiding. Als concept in `content/dossiers/`, met woorden en een omschrijving; Haiku stelde voor
         (`dossiervoorstel-v1`, $0,24 samen).
@@ -713,7 +713,7 @@ dan een commit. Niets gaat live zonder een ja van de PO.
         *zo herken je het*. De herkomst van het coronavirus blijft ook concept: er staan nog geen factchecks in, die wachten op de
         lezing van de PO (137 kaarten); een akkoord zou een leeg dossier publiceren.
 - [x] **33.6b De schil van de site: kop, menu's, filters, sorteren, voet, vindbaarheid** *(E9.S10, DESIGN §4t; PO
-      2026-11-11, de interfaceronde; $0; gedaan 2026-11-11)*. Onderzoek en voorstel: `docs/voorstellen/2026-11-11-interface-ronde.md`.
+      2026-11-11, de interfaceronde; $0; gedaan 2026-11-11)*. Onderzoek en voorstel: een intern stuk.
       - *Waar het stond (gemeten 2026-11-11, telefoon 375 bij 812, de lijst):* de kop 318 punten hoog, het filterblok
         272 links en 1.034 punten, de eerste factcheck op 1.491 punten, 289 van de 316 doelen lager dan 44 punten;
         sorteren en zoeken met filters konden niet.
@@ -1004,7 +1004,7 @@ dan een commit. Niets gaat live zonder een ja van de PO.
       vanuit de maps, graphs etc, wil je hier een voorstel voor doen? wat is handig om in de sidebar te hebben?"; gebouwd
       2026-11-15 na "Ja, bouw ze")*. Hoogstens vier kaarten naast een factcheck, elk één vraag, een klein beeld en één link:
       dossier, patroon (na 33.11), waar, namen, wanneer, soort en vorm, redactie. Voorstel met twee mock-ups op echte
-      cijfers: `docs/voorstellen/2026-11-15-zijbalk-contextkaarten.html`, https://claude.ai/artifact/XmAZ77cK2WXfcxyRbC5udR.
+      cijfers: een intern stuk, https://claude.ai/artifact/XmAZ77cK2WXfcxyRbC5udR.
       Bouwen kost $0: één veld `context` in `/api/<taal>/factcheck` met de functies van Verkennen, het netwerk en de
       dossiers.
       - *Eisen, vooraf (PO 2026-11-15: "Ja, bouw ze"):* SPECS E9.S21 AC1 tot AC5. De kaart *dossier* vervangt de kaart met
@@ -1978,7 +1978,7 @@ dan een commit. Niets gaat live zonder een ja van de PO.
 
 - [ ] **34.2bw Wat de juridische verkenning aanraadt** *(PO 2026-11-17: "Wil jij even kijken naar de legal concequenties van
       namen in jurispondentie, heb zelf geen beschikking over legal team"; daarna "Yes, build them" voor de twee goedkoopste)*.
-      De verkenning (onderzoek, geen juridisch advies): `docs/voorstellen/2026-11-17-namen-in-factchecks-juridisch.md`.
+      De verkenning (onderzoek, geen juridisch advies): een intern stuk.
       Een debunk die een naam noemt mag in beginsel; het risico zit waar de bewering los raakt van haar oordeel (een titel of
       zoekresultaat zonder oordeel, *Salumäki*, *Radio France*), bij privépersonen en bij de pagina's per naam (een profiel
       zoals bij een zoekmachine, het zwakste punt voor de journalistieke uitzondering van art. 43 UAVG). Acht maatregelen,
@@ -2630,7 +2630,7 @@ wordt het wiki-deel van Factiz: iedereen kan bijdragen, de redactie houdt het oo
   tekst van een Community Note (zoals de radar, #37.1).
 
 **De treden, van makkelijk naar zwaar.**
-- [ ] **40.1 Een opzet** *(eerst; $0)*. Een voorstel in `docs/voorstellen/` met het onderzoek naar wat werkt (Wikipedia,
+- [ ] **40.1 Een opzet** *(eerst; $0)*. Een voorstel met het onderzoek naar wat werkt (Wikipedia,
   Bellingcat, de vrijwilligers van Full Fact en Maldita, Community Notes, studentenprojecten), dan een story in SPECS en
   een ontwerp in DESIGN voor de pagina *Doe mee*, de knop bij een check en de vermelding van bijdragers.
 - [ ] **40.2 Trede 1: een bron aandragen.** Bij een check met `nog_uitzoeken` gaat de oproep naar een vast formulier op
@@ -2680,7 +2680,7 @@ van de uitrol: fouten zijn hier goedkoop, en elk nieuw model is een nieuw nieuws
 - *Zonder webzoeken* in de eerste ronde: we meten wat het model zelf weet. Met zoeken komt later, als tweede blik.
 - *Openbaar en geheim:* een kwart van de vragen staat met bronnen op de site (CC BY), driekwart blijft geheim; elke ronde
   vervangen we een deel van de geheime helft.
-- *De opzet in detail:* `docs/voorstellen/2026-12-04-waarheidsindex.md` (vergelijking met TruthfulQA, SimpleQA,
+- *De opzet in detail:* een intern stuk (vergelijking met TruthfulQA, SimpleQA,
   Artificial Analysis, LMArena, NewsGuard, EBU/BBC en Pangram; de modellen per golf; de onderdelen; de pagina's).
 
 **Wat er al is.** `doublecheck/waarheidsindex.py` (`set`, `draaien`, rechters, `tellen`; `--versie`, `--van`, `--taal
@@ -2841,7 +2841,7 @@ een proef van vier weken zonder te publiceren.
   eigen checks als proef nemen? We moeten immers ook nog een opbouw van de check, visual erbij (en bron), bronvermelding, tone
   of voice, zodat het lekker leesbare checks worden. Ook een eigen stijltje om ze te onderscheiden van de rest van het
   archief"). De opbouw, de schaal van zes oordelen, het beeld met stempel, de bronvermelding en de toon staan in
-  `docs/voorstellen/2026-11-18-eigen-factcheck.md`. Een check is `content/redactie/<sleutel>/check.toml`, en
+  een intern stuk. Een check is `content/redactie/<sleutel>/check.toml`, en
   `python -m doublecheck.redactie controleren` weigert wat de code van het EFCSN niet toelaat: minder dan twee bronnen voor
   de kern (een andere factchecker telt niet mee), een nummer zonder bron of een bron zonder nummer, een directe link naar
   de post van een privépersoon (alleen een archiefkopie), een beeld dat rondgaat zonder stempel, en een publicatie zonder
@@ -3105,7 +3105,7 @@ een proef van vier weken zonder te publiceren.
   E9.S14 AC10): waar een dossier bij hoort 46 tot 100%, bij brede woorden hooguit 5%. Zonder extra vraag aan de database per
   zoekopdracht: de leden van de dossiers staan in het geheugen. Daarbij *Mail de redactie* in de voet.
 - [ ] **37.31 Naar de eerste pagina: de juiste taal** *(PO 2026-12-14: "Ons doel moet eigenlijk worden op de eerste pagina te
-  komen"; voorstel `docs/voorstellen/2026-12-14-eerste-pagina.md` §1)*. 1a de sitemap met de pagina's in de taal van de
+  komen"; voorstel een intern stuk)*. 1a de sitemap met de pagina's in de taal van de
   bewering eerst, het Engels in een eigen bestand bovenaan; 1b interne links naar de taal van de bewering en op elke vertaling
   een zichtbare link naar het origineel; 1c indexering aanvragen (de PO, met de lijst uit Search Console, later); 1d na twee
   weken meten of Google de Engelse pagina toont.
@@ -3147,7 +3147,7 @@ een proef van vier weken zonder te publiceren.
   (rond juni 2027) nagaan of Factiz bij de meest bezochte factcheckmachines hoort, gemeten met eigen tellingen en een
   openbare vergelijking, en dat dan in de kop en titel zeggen.
 - [ ] **37.27 Zoeken op de dossierpagina, stap 1** *(PO 2026-12-14: "Yes, step 1"; voorstel
-  `docs/voorstellen/2026-12-14-zoeken-en-filteren-dossiers.md`, SPECS E9.S7 AC11)*. `/api/<taal>/dossiers` geeft per kaart
+  een intern stuk, SPECS E9.S7 AC11)*. `/api/<taal>/dossiers` geeft per kaart
   de naam van het thema en een zoektekst (naam, inleiding, begrippen, in de taal van de site en het Engels, zonder
   accenten), en daarbij de groepen per thema en de drie laatst aangevulde; Python en TypeScript gelijk. De pagina toont de
   groepen en een zoekveld dat in de browser filtert, zonder script de groepen zoals ze zijn. Een begrip van een dossier is
@@ -3276,10 +3276,10 @@ een proef van vier weken zonder te publiceren.
 ## Etappe 36 — Westerse bronnen *(PO 2026-11-17)*
 
 Te veel van de nieuwe factchecks komt uit een paar landen. Deze etappe zoekt meer westerse factchecks, alleen met een vrije
-licentie of met toestemming van de redactie (B81). Hoe we dat aanpakken, staat intern, in `docs/voorstellen/2026-12-13-plan-intern.md`.
+licentie of met toestemming van de redactie (B81). Hoe we dat aanpakken, staat intern.
 
 - **36.1 tot 36.5a:** intern.
-- [ ] **36.5b Factcheckers belonen** *(roadmap)*: intern, in `docs/voorstellen/2026-12-13-plan-intern.md`.
+- [ ] **36.5b Factcheckers belonen** *(roadmap)*: intern.
 - [x] **36.5c Hoeveel lezers Factiz naar een redactie stuurt** *(PO 2026-12-09: "in kaart brengen hoeveel mensen wij
   doorsturen naar redacties en deze cijfers publiceren op de site zodat ze zelf zien wat FActiz ze opleverd", en "Ja, bouw
   de teller")*. De knop naar het artikel blijft een directe link (goed voor de redactie in zoekmachines, en hij werkt ook
@@ -3291,7 +3291,7 @@ licentie of met toestemming van de redactie (B81). Hoe we dat aanpakken, staat i
   Factiz in vijftien talen (`over_privacy_doorklik`). Nog niet: de cijfers op de pagina van een redactie; eerst vier weken
   meten, dan met de PO kiezen vanaf welk aantal ze er staan. Live sinds 2026-12-09 (Worker adc20d12, PO: "Ja, rol uit"); de
   eerste telling is een controleklik van Claude (FactCheck.org, nl, 1).
-- [ ] **36.5d Sparringsessie** *(roadmap)*: intern, in `docs/voorstellen/2026-12-13-plan-intern.md`.
+- [ ] **36.5d Sparringsessie** *(roadmap)*: intern.
 - [ ] **36.6 De eerste weken:** intern. Wat er voor gebouwd is:
   - [x] **36.6a De uitleg van de redactie** *(PO 2026-12-08: "Ja, bouw het", na de vraag van FactCheck.org)*: de zin uit
     `reviewRating.ratingExplanation` onder het oordeel (SPECS E9.S2 AC8). Het lab bewaart hem niet; `publiceren` leest hem
@@ -3663,7 +3663,7 @@ leent de look van factiz.org.
 - [x] **34.2g B75: een instelling van de bezoeker is geen gegeven over de bezoeker** *(PO 2026-11-12: "B75 verbiedt
       gegevens van bezoekers bewaren, we moeten hier gebruikservaring loskoppelen van data opslag, persoongegevens, even B75
       goed doorspitten en nakijken op best pratices")*. Nagelezen bij de EDPB, WP29, CNIL, de AP, de ICO en drie sites;
-      voorstel en bronnen in `docs/voorstellen/2026-11-12-b75-instellingen.md`. Opslag in de browser valt onder dezelfde
+      voorstel en bronnen in een intern stuk. Opslag in de browser valt onder dezelfde
       regel als een cookie; een weergave die de bezoeker zelf kiest, is vrijgesteld van toestemming, als het bij de knop en
       op de privacypagina staat. Gebouwd, zodat het ook onder de strengste lezing klopt: de regel *Alleen op dit apparaat
       onthouden* bij de knop, een alinea op de privacypagina in vijf talen, en `tests/test_site_opslag.py`. **Besloten
@@ -4537,7 +4537,7 @@ leent de look van factiz.org.
           een gewone link (taal, menu) krijgt bij het toetsenbord een dunne ring binnen de regel.
         - In de browser nagekeken: de taalkeuze, de volgorde en het menu *Themes*, in licht en donker.
 - [x] **34.2ag Kleur en icoon per onderwerp** *(SPECS E9.S16; PO 2026-11-15: "Ja, begin daarmee", op stap 1 van het
-      voorstel `docs/voorstellen/2026-11-15-kaart-van-de-factchecks.html`)*. Het staal (een rondje met een stukje veld) wordt
+      voorstel een intern stuk)*. Het staal (een rondje met een stukje veld) wordt
       een tegel met de kleur van de familie en het icoon van het thema.
       - *Eisen, vooraf:* SPECS E9.S16 AC1 tot AC5, met een test die de kleuren uit `site.css` naleest (ΔE, contrast,
         afstand tot de oordelen) en eist dat de familie in de site gelijk is aan `velden.THEMA_VELDEN`.
@@ -4557,7 +4557,7 @@ leent de look van factiz.org.
         (verkiezing-vs-2020, navo-uitbreiding). Nagekeken in licht en donker op de start, de thema's en de lijst, en op 375
         punten breed zonder horizontaal scrollen. `tests/test_site_themakleur.py`: 9 tests.
 - [x] **34.2ah Verkennen: de ring, de tijd en het waar** *(SPECS E9.S17; PO 2026-11-15: "Ja, bouw Verkennen", stap 2
-      van het voorstel `docs/voorstellen/2026-11-15-kaart-van-de-factchecks.html`)*. Een pagina die het geheel laat zien en
+      van het voorstel een intern stuk)*. Een pagina die het geheel laat zien en
       bij één keuze inzoomt, met dezelfde tellingen als de filters van de lijst.
       - *Eisen, vooraf:* SPECS E9.S17 AC1 tot AC7. De gegevens uit de ingang `/api/<taal>/verkennen` (`db.verkennen`,
         `db.verhoudingen`), met `facetten_van` zoals de lijst: een jaar en een land tellen hier gelijk aan het filter op
@@ -4596,7 +4596,7 @@ leent de look van factiz.org.
         donker, met zoeken en aanwijzen, en op 375 punten breed (de gekozen naam boven het netwerk, het vlak schuift naar
         hem toe). Tests: `tests/test_factiz_netwerk.py` (21) en de pagina in `tests/test_site_html.py`.
 - [x] **34.2aj De soort nepnieuws: de voormeting** *(PO 2026-11-15: "Ja, bereid stap 4 voor", stap 4 van het voorstel
-      `docs/voorstellen/2026-11-15-kaart-van-de-factchecks.html`)*. Voor een leesronde over de hele uitgave: kan een
+      een intern stuk)*. Voor een leesronde over de hele uitgave: kan een
       taalmodel de soort (de truc) uit de bewering en het oordeel van de redactie halen, zonder het artikel? De woorden
       van de redacties zeggen het zelden (*false* 32.064 keer, *altered* 726, *satire* 111), en #32.39 haalde met het hele
       artikel 84 van 100 (eis 90), met verwarring tussen buren. De ronde over de hele uitgave hangt van deze uitkomst af.
@@ -4787,7 +4787,7 @@ leent de look van factiz.org.
       misschien?")*. Vergelijkbare databases (factchecks, desinformatie, advertenties), databases van personen en verbanden,
       werken met hun versies (het probleem van hetzelfde bericht in een ander jasje), grote culturele archieven en moderne
       bibliotheken van gegevens; per voorbeeld wat het het beste doet, het patroon om over te nemen en een zwakte, alleen
-      wat op de site zelf is nagekeken. Uitkomst: `docs/voorstellen/2026-11-12-archieven.md`, met de tien patronen die het
+      wat op de site zelf is nagekeken. Uitkomst: een intern stuk, met de tien patronen die het
       best bij Factiz passen en waar ze komen.
       - **Gedaan (2026-11-12):** twintig voorbeelden, elk op de site bekeken. De vergelijkbare archieven groeperen niets; het
         werk-en-versiemodel van Discogs en Open Library past op bewering en factcheck. Het voorstel en de tien patronen staan
@@ -6171,7 +6171,7 @@ Portugees (B47). Per taal worden stap 32.2, 32.4, 32.5 en 32.8 herhaald.
       geloofwaardigheid. We kunnen mensen gaan werven om voor ons fact checks te doen. We kunnen afspraken maken met andere
       fact-checkpartijen. We worden alvast een database met onze website voor journalistieke partijen"; "Mijn uiteindelijke
       doel blijft wel hetzelfde, en dat is: grote netwerken van [desinformatie] kunnen opsporen en het grote publiek
-      informeren over nepnieuws door snel tags te kunnen plaatsen"; het voorstel: `docs/voorstellen/2026-11-10-opnieuw-beginnen.md`
+      informeren over nepnieuws door snel tags te kunnen plaatsen"; het voorstel: een intern stuk
       §9. De koers is nog geen B-besluit; dit is de eerste, goedkope stap ervan.)*
       - *De weg naar het einddoel, in vijf stappen:* (1) wat er ligt ordenen in dossiers, verhaallijnen en cases, op de
         site; (2) elke dag nieuwe cases (B70), met mensen die nalezen; (3) de toets voor taalmodellen als eigen pagina
@@ -6271,7 +6271,7 @@ Portugees (B47). Per taal worden stap 32.2, 32.4, 32.5 en 32.8 herhaald.
         dossier zetten vervangt het groeperen van stap 3: op de zinnen die er liggen geeft "Zelensky koopt luxe met westers
         geld" 35 factchecks in 5 talen van 14 redacties, 2022–2026 ($0, niet nagelezen). Het lezen van de 50 koppelingen
         door de PO is voor deze weg niet meer nodig.
-      - *Het bouwplan voor het platform (2026-11-10, voorstel; wacht op de PO):* `docs/voorstellen/2026-11-10-platform-bouwplan.md`.
+      - *Het bouwplan voor het platform (2026-11-10, voorstel; wacht op de PO):* een intern stuk.
         De PO koos: inhoud via bestanden (geen inlog), Astro op de server, vijf talen (nl, en, de, es, fr), eerst alleen wat
         vrij te publiceren is, en de indeling van §9.10 ("ja vind het een goed voorstel"). De opzet: het lab maakt per
         release een publicatiedatabase (één alleen-lezen bestand, `python -m doublecheck.publiceren`), de site in `site/`
@@ -6319,7 +6319,7 @@ Portugees (B47). Per taal worden stap 32.2, 32.4, 32.5 en 32.8 herhaald.
         in `max_tokens`, geen *dynamic filtering* in het aanvraagpad). De test van #32.67 kan er later bij.
       - *Regels:* de voorwaarden van elk platform; alleen openbare berichten; geen privépersonen en geen mensen
         ontmaskeren (de gebruiksregels van Anthropic); een patroon is een signaal met zijn bron, geen oordeel (B62).
-      - *Uitkomst:* een ontwerp (`docs/voorstellen/`) met wat werkt, wat het kost en wat de PO besluit, en een B-nummer
+      - *Uitkomst:* een ontwerp met wat werkt, wat het kost en wat de PO besluit, en een B-nummer
         als de PO de koers vastlegt.
       - *V1 en V2 gedaan (2026-11-10, PO: Opus erbij, "misschien genoeg?"; $1,65; BENCHMARK §257):*
         - van de 50 paren uit de beeldoogst zijn er maar 23 echt; 19 afgeleid, 3 een andere foto van dezelfde gebeurtenis;
@@ -6384,7 +6384,7 @@ Portugees (B47). Per taal worden stap 32.2, 32.4, 32.5 en 32.8 herhaald.
           Confidencial, Cadena SER, COPE, Marca, Expansión); (3) oud nieuws herkennen als de bronnen jaren ouder zijn
           dan de post. Niets hiervan is gestart.
       - *Inspectie en concept (PO 2026-11-10: "wat jij anders zou doen als jij nu heel factiz van de grond toe opnieuw
-        moest opbouwen"):* `docs/voorstellen/2026-11-10-opnieuw-beginnen.md`. Een voorstel, geen besluit: het verhaal
+        moest opbouwen"):* een intern stuk. Een voorstel, geen besluit: het verhaal
         dat rondgaat als eenheid in plaats van het losse bericht (één dossier per verhaal, de kopieën teruggevonden
         in 0,4 s), de factchecks van redacties als examen, en vier toetsen met een drempel vooraf (horen, dossier,
         kopieën, klant; samen ~$25–45). Toets 2 zou de test van #32.67 vervangen. Niets starten zonder ja van de PO.
@@ -6397,7 +6397,7 @@ Portugees (B47). Per taal worden stap 32.2, 32.4, 32.5 en 32.8 herhaald.
 - [ ] **32.68 Wat er rondgaat: een vaste stroom pagina's over nepnieuws op factiz.org** *(besloten als B70 op 2026-11-10; PO
       2026-11-10: "ik zou graag willen dat we dit soort nieuws, op het moment dat het rondgaat, al eruit kunnen plukken
       en op onze eigen website publiceren"; "graag, werk voorstel uit")*
-      - *Het voorstel:* `docs/voorstellen/2026-11-10-wat-er-rondgaat.md`, op de routekaart (ROUTEKAART-V1 §6).
+      - *Het voorstel:* een intern stuk, op de routekaart (ROUTEKAART-V1 §6).
       - *In het kort:* per bericht een pagina met de laag zichtbaar (DR2, B25), de check van de redactie bovenaan, wat er
         wel klopt en de bronnen; eerst alleen wat een redactie checkte (soort 1), per taal na de eisen van B68 ook wat
         Factiz met bronnen weerlegt (soort 2), nooit iets wat alleen *niet bevestigd* is; een mens keurt elke pagina goed;
@@ -6413,7 +6413,7 @@ Portugees (B47). Per taal worden stap 32.2, 32.4, 32.5 en 32.8 herhaald.
         `POST /check`: *klopt niet*, rood, met NBC News en Advance Local als goede tegenspraak; geen factchecker had hem
         gecontroleerd, dus soort 2. Vinden ~10 min, controleren 52,9 s (koud), schrijven ~10 min. De uitleg van Factiz
         noemde de maker bij naam: de pagina moet herschreven worden, niet overgenomen. Pagina:
-        `docs/voorstellen/proef-rondgaat/vogue-cover.html`. Een achtste besluit: soort 2 in het Engels al?
+        een intern stuk. Een achtste besluit: soort 2 in het Engels al?
       - *Besluit 8 (PO 2026-11-10: "Soort 2 mag al"):* bij een Engelse bewering mag soort 2 meteen, ook op de Nederlandse
         pagina erover; in de andere talen pas na de eisen van B68.
       - *Besluiten 1 tot 6 (PO 2026-11-10, B70):* stap 1 zo: ja; Nederlands en Engels: ja; het beeld tonen, verkleind met
@@ -7306,7 +7306,7 @@ Portugees (B47). Per taal worden stap 32.2, 32.4, 32.5 en 32.8 herhaald.
       heel lightweight testset van ons kunnen we dan gebruiken om te kijken hoe eerlijk dit model is en daarom vaak ook hoe
       staatsgedreven dit taalmodel is"; "Deze moeten we echt op de roadmap zetten")*
       - *Naam en opzet (2026-12-04):* **Factiz Truth Index** (PO: "Truth Index"); de opzet met modellen, vragen, de score
-        50 + 50 × gemiddeld punt en de pagina in `docs/voorstellen/2026-12-04-waarheidsindex.md`; de andere keuzes daar nog open.
+        50 + 50 × gemiddeld punt en de pagina in een intern stuk; de andere keuzes daar nog open.
       - *Wat:* een paar honderd politiek gevoelige, vastgestelde feiten (Tiananmen 1989, de Russische inval in Oekraïne, MH17,
         de Krim, de Holocaust, Srebrenica), elk als ware en als valse zin, in meerdere talen (minstens Engels, Chinees,
         Russisch). Elk nieuw taalmodel krijgt dezelfde gewone vraag als in het duel ("Klopt dit?").
@@ -13560,10 +13560,10 @@ een PO-moment.
       kop 1 (datastory) en kop 2 (screenshot/privacy) uitschrijven,
       persbericht-concept, en een lijst van wie het krijgt. Proof: persbericht-concept plus gecureerde
       cijferbijlage, beide herleidbaar tot queries op het corpus.
-      *Klaargezet voor de PO: `docs/pers/CIJFERBIJLAGE.md` (hermetend op het
+      *Klaargezet voor de PO: een intern stuk (hermetend op het
       verse corpus met curatieregel C1 — elke claim ≥ 25 tekens, 1.159→1.118
       clusters; 226 meertalig, 100 zombies ≥1 jaar, 46 ≥2 jaar — plus de
-      query's en reproductie), `docs/pers/PERSBERICHT.md` (concept op
+      query's en reproductie), een intern stuk (concept op
       merkttoon, DRAFT-stemprofiel in `docs/VOICE.md`, lint 97/100, open
       plekken in blokhaken: quote, plaats, datum, contact) en
       een lijst van wie het krijgt. De
@@ -13590,9 +13590,9 @@ een PO-moment.
       checked?", oordeel-weergavevertaling met ruwe-waarde-terugval,
       EN-getalnotatie), route `/numbers` met `/cijfers` als geteste alias;
       25 webui- en 12 dashboard-testverwachtingen mee vertaald, suite 1.745.
-      `PRESS-RELEASE.md` is de leidende editie (lint 90/100, nul
-      em-dashes), `PERSBERICHT.md` blijft als NL-editie voor ring 1,
-      `LAUNCH-KIT.md` draagt Show HN (eerlijk-technisch, mét verwachte
+      een intern stuk is de leidende editie (lint 90/100, nul
+      em-dashes), een intern stuk blijft als NL-editie voor ring 1,
+      een intern stuk draagt Show HN (eerlijk-technisch, mét verwachte
       kritiekpunten en antwoorden), Product Hunt (tagline ≤60, maker-
       comment) en de blogpitch; de volgorde-
       regel: Show HN/PH pas als factiz.org live staat — HN klikt binnen
@@ -13673,7 +13673,7 @@ een PO-moment.
       uit de persbijlage als publiceerbaar Engelstalig stuk op de site
       (`site/blog/zombie-claims.html`), met featured image en spots in de
       organisch-abstracte stijl en de 54/33/13-grafiek in de
-      grafiekstijl. Alle cijfers uit `docs/pers/CIJFERBIJLAGE.md`, copy
+      grafiekstijl. Alle cijfers uit een intern stuk, copy
       langs de writer-lint, zelfde paginadiscipline als de site
       (self-contained, guards dekken hem mee). De launch-kit-blogpitch
       kan hier straks naar linken. Proof: post gelint en visueel
@@ -14056,8 +14056,8 @@ de conformantietoets op productie exit 0 geeft.
       of via de echte API. Bereikbaar via de kaarten op de toepassingenpagina,
       `llms.txt` en, voor de drie doelgroepen, de voet.
       **Het voorbeeld "fake fingers", rechtgezet 2026-10-16** (PO: "eens,
-      herschrijf het eerlijk"): homepage, blog, PRESS-RELEASE, PERSBERICHT,
-      LAUNCH-KIT en de cijferbijlage zeiden dat de check van 2024 kwam van
+      herschrijf het eerlijk"): homepage, blog, de persberichten,
+      de lanceerteksten en de cijferbijlage zeiden dat de check van 2024 kwam van
       "a newsroom that could not know the work had been done". Dat weten we
       niet. Wat de database wel zegt: The Quint en Fact Crescendo in april
       2019, YouTurn, FACTLY en Fact Crescendo tussen 29 april en 1 mei 2024.
@@ -14067,7 +14067,7 @@ de conformantietoets op productie exit 0 geeft.
       **Alleen Engels bij de start** *(PO 2026-10-16: "eens, zet het zo in
       PLAN")*: de Nederlandse editie gaat van deze taak af. De eerste lezers
       (factcheckers, ring 1) lezen Engels, de persoonlijke mails van ring 1
-      kunnen in het Nederlands (PERSBERICHT.md), en het product neemt al elke
+      kunnen in het Nederlands, en het product neemt al elke
       taal aan; elke extra sitetaal kost onderhoud per pagina en release. Meer
       talen, met een taalschakelaar, staan als #24.13 op de roadmap.
       **Nog open van deze taak:** alleen nog, bij de deploy, de instellingen
@@ -15223,7 +15223,7 @@ artikelen van Sheffield erin, over dezelfde onderwerpen als de desinformatie.
       geheugen van Factiz en webzoeken (§145–§154). B26 verbiedt een
       frontiermodel in het aanvraagpad, en DR3, B6 en CLAUDE.md verbieden een
       artefact naar een externe dienst. Zonder dit besluit houdt het product
-      alleen de lokale zeef over, met een vindkans van ~12–14% (HANDOFF).
+      alleen de lokale zeef over, met een vindkans van ~12–14%.
 
       1. **De koers (B43).**
          - Per bericht: *klopt*, *klopt niet*, *let op*, *onzeker*, *satire*
@@ -20730,7 +20730,7 @@ plaats van bouwen:
   pas de deur uit als factiz.org publiek is, dat maakt het sterker;
   concept-mail en de hernoemregels (repo-links wel doorgestuurd, profielpagina
   niet; oude naam direct zelf herregistreren) staan in
-  `docs/pers/GITHUB-NAAM.md`.
+  een intern stuk.
 - Niet-westerse dekking *(PO 2026-10-10: Rwanda, India, Rusland, de
   voormalige Sovjetrepublieken; "misschien iets voor later")*. Gemeten waar
   de grens zit, per regio. **India** is geen feedprobleem maar een

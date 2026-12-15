@@ -71,6 +71,18 @@ def test_internal_documents_and_unpublished_checks_never_reach_the_public_tree(l
     assert "docs/HANDOFF.md" not in boom
 
 
+def test_a_reference_to_an_internal_document_loses_its_path(lab):
+    _schrijf(lab, "docs/voorstellen/2026-01-02-prijs-lijst.md", "intern\n")
+    _schrijf(lab, "docs/PLAN.md", "Zie `docs/voorstellen/2026-01-02-prijs-lijst.md` §3b en `2026-01-02-prijs-lijst.md`.\n"
+                                  "# (docs/voorstellen/\n# 2026-01-02-prijs-lijst.md), docs/voorstellen/2026-01-02-prijs-\n# lijst.md.\n"
+                                  "Dat staat intern, in `docs/voorstellen/weg.md`. `docs/steekproeven/andere.json` blijft.\n")
+    _git(lab, "add", "-A")
+    _git(lab, "commit", "-q", "-m", "verwijzing")
+    openbaar.maken(lab, van="werk")
+    assert _blob(lab, "docs/PLAN.md") == ("Zie een intern stuk en een intern stuk.\n# (een intern stuk), een intern stuk.\n"
+                                          "Dat staat intern. `docs/steekproeven/andere.json` blijft.\n")
+
+
 def test_po_remarks_are_stripped_but_the_choices_stay(lab):
     openbaar.maken(lab, van="werk")
     duel = json.loads(_blob(lab, "docs/steekproeven/duel-2026-11-07.json"))

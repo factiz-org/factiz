@@ -149,7 +149,7 @@ onderzoeksverslag; het onderzoek zelf en de achtergrond staan in `docs/RESEARCH.
   fact-checkers, researchers new tools to thwart misinformation*, 15 december 2023,
   https://reporterslab.org/2023/12/15/duke-lab-gives-fact-checkers-researchers-new-tools-to-thwart-misinformation/ ·
   *nagelezen:* nee, alleen via de zoekresultaten (20 november 2026); het getal is van 2023, vóór een blog opnieuw nagaan ·
-  *voor een blog over:* waar je kunt opzoeken of iets al gecheckt is · *waar:* docs/voorstellen/2026-11-20-seo-geo.md.
+  *voor een blog over:* waar je kunt opzoeken of iets al gecheckt is · *waar:* een intern stuk.
 
 - **K37. Snopes en PolitiFact checken zelden hetzelfde, maar zijn het dan bijna altijd eens.** Van 11.639 checks van
   Snopes hadden er 749 (6,4%) een tegenhanger bij PolitiFact (2016 tot augustus 2022). Daarvan had 69,6% precies hetzelfde

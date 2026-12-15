@@ -610,7 +610,7 @@ onvertaald blijft ("the main content of the page remains untranslated" [1]). Bij
   (`over_privacy_weergave`); `tests/test_site_opslag.py` weigert elke andere opslag in de browser.
 - *Besloten (34.2g, B75 aangevuld op 2026-11-12):* een instelling die de bezoeker zelf kiest, is geen gegeven over de
   bezoeker, met de voorwaarden uit de Europese en Nederlandse regels; bronnen in
-  `docs/voorstellen/2026-11-12-b75-instellingen.md`. Recent bekeken en een zoekgeschiedenis blijven verboden, ook in de
+  een intern stuk. Recent bekeken en een zoekgeschiedenis blijven verboden, ook in de
   browser.
 
 **Bronnen.**

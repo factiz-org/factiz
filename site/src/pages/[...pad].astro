@@ -85,7 +85,7 @@ else if (soort === 'photos' && !sleutel) {
   pagina = { soort: 'fotos', g: { themas: th?.themas ?? [], dossiers: d?.dossiers ?? [] } };
 }
 else if (soort === 'about' && !sleutel) pagina = { soort: 'over', g: true };
-// is er een wereldwijde database van factchecks? (docs/voorstellen/2026-11-20-seo-geo.md): de getallen uit het archief
+// is er een wereldwijde database van factchecks? (een intern stuk): de getallen uit het archief
 else if (soort === 'global-fact-check-database' && !sleutel) pagina = { soort: 'database', g: await haal(`/api/${taal}/archief`) };
 else if (soort === 'platform' && !sleutel) pagina = { soort: 'platform', g: true };
 // Verkennen (PLAN #34.2ah): de keuze staat in het adres; het platform weigert elke vraag die geen weergave is

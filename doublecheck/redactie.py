@@ -13,7 +13,7 @@ zonder schrijver of zonder een nalezer die niet Claude en niet de schrijver is (
 zoeken is, `nog_uitzoeken`, staat op de pagina), een directe link naar de post van een privépersoon (alleen een
 archiefkopie, B70, of de vermelding dat de post weg is, B84, of de reden waarom er geen kopie is, `geen_kopie`), en een beeld dat rondgaat zonder stempel, bronregel of
 alt-tekst. Het
-voorstel: docs/voorstellen/2026-11-18-eigen-factcheck.md.
+voorstel: een intern stuk.
 """
 
 from __future__ import annotations

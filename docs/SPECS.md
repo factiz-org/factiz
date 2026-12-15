@@ -844,7 +844,7 @@ voorbeelden over hetzelfde onderwerp.
 
 Factiz.org als platform van factchecks, dossiers, thema's en rapporten. Het lab
 maakt per release een publicatiedatabase; de site leest alleen dat bestand.
-Bouwplan: `docs/voorstellen/2026-11-10-platform-bouwplan.md`. Volgorde en
+Bouwplan: een intern stuk. Volgorde en
 bewijs per taak: PLAN, etappe 33.
 
 **E9.S1 — De publicatiedatabase.** Als uitgever wil ik per release één bestand
@@ -1043,7 +1043,7 @@ checkte en wat eruit kwam.
   zoeken in het hele archief. Het zoeken gebeurt in de browser van de bezoeker, de vraag gaat nergens heen. Is de hele
   zoekvraag op de site precies een begrip van een dossier ("Ayodhya", "Rakesh Tikait"), dan staat dat dossier bij de
   ingangen boven de treffers (E9.S12), na de ingangen die er al waren; het stuurt nooit door. *(Filters op thema, regio
-  en jaar volgen rond 40 dossiers; `docs/voorstellen/2026-12-14-zoeken-en-filteren-dossiers.md`.)*
+  en jaar volgen rond 40 dossiers; een intern stuk.)*
 - AC12 *(PO 2026-12-14: "Je mag alles doorvoeren"; PLAN #37.33, 3b)*: onder de stand staat *Wat mensen vragen*: drie tot
   vijf zoekvragen van de factchecks in het dossier die de meeste redacties checkten, in de taal van de site (eigen of
   vertaald, #37.32), elk een link naar de factcheck met het oordeel van de redacties eronder. Elke vraag één keer, en elke
@@ -1230,7 +1230,7 @@ rondging gewoon kunnen lezen, en toch zien hoe ze rondging.
 - AC6: zoeken verandert niet (het register kent geen hoofdletters); het lab houdt zijn teksten.
 
 **E9.S16 — Kleur en icoon per onderwerp.** *(PO 2026-11-15: "Ja, begin daarmee", op het voorstel
-`docs/voorstellen/2026-11-15-kaart-van-de-factchecks.html`; PLAN #34.2ag)* Als bezoeker wil ik een onderwerp overal
+een intern stuk; PLAN #34.2ag)* Als bezoeker wil ik een onderwerp overal
 herkennen aan dezelfde kleur en hetzelfde icoon, zonder het ooit voor een oordeel te houden.
 - AC1: vier dragers, elk met één betekenis: een vierkante tegel met kleur en icoon is het onderwerp (thema); een rondje
   met een woord is het oordeel (zoals nu); een lijnicoon zonder kleur is later de soort nepnieuws; een land krijgt nooit
@@ -1248,7 +1248,7 @@ herkennen aan dezelfde kleur en hetzelfde icoon, zonder het ooit voor een oordee
   de factcheckpagina, het dossier) staat de tegel; op de start en in het overzicht van de thema's staat hij bij de naam.
 
 **E9.S17 — Verkennen.** *(PO 2026-11-15: "Ja, bouw Verkennen", stap 2 van het voorstel
-`docs/voorstellen/2026-11-15-kaart-van-de-factchecks.html`; PLAN #34.2ah)* Als bezoeker wil ik in één beeld zien waar de
+een intern stuk; PLAN #34.2ah)* Als bezoeker wil ik in één beeld zien waar de
 factchecks over gaan, wanneer ze gecheckt zijn en over welke landen, en van daaruit bij de factchecks zelf komen.
 - AC1: één pagina, `/explore/`, in de vijf talen, met drie delen die aan één keuze hangen: de ring van onderwerpen (de
   thema's, elk zo groot als zijn aantal, in de kleur van zijn familie, met een legenda per familie: tegel, naam, aantal),
@@ -1273,7 +1273,7 @@ factchecks over gaan, wanneer ze gecheckt zijn en over welke landen, en van daar
 - AC7: Verkennen staat in het menu (de kop en de lade) en in de voet.
 
 **E9.S18 — Het netwerk van namen.** *(PO 2026-11-15: "Ja, bouw het netwerk", stap 3 van het voorstel
-`docs/voorstellen/2026-11-15-kaart-van-de-factchecks.html`; PLAN #34.2ai)* Als onderzoeker wil ik zien welke namen samen
+een intern stuk; PLAN #34.2ai)* Als onderzoeker wil ik zien welke namen samen
 voorkomen in nagetrokken beweringen, en in welk thema, en van daaruit bij een naam en zijn factchecks komen.
 - AC1: één pagina, `/explore/network/`, in de vijf talen, alleen als de uitgave namen heeft: de 70 namen die in de meeste
   factchecks staan, en een lijn tussen twee namen die samen in minstens 25 factchecks staan, dikker naarmate het er meer
@@ -1330,7 +1330,7 @@ dezelfde twee maten als *waar ter wereld* (E9.S17), en vanaf een land bij zijn f
 - AC5: op een telefoon past de kaart in de breedte; niets schuift opzij.
 
 **E9.S21 — Contextkaarten naast een factcheck.** *(PO 2026-11-15: "Ja, bouw ze", op het voorstel
-`docs/voorstellen/2026-11-15-zijbalk-contextkaarten.html`; PLAN #34.2an)* Als bezoeker wil ik naast een factcheck in één
+een intern stuk; PLAN #34.2an)* Als bezoeker wil ik naast een factcheck in één
 blik zien in welk verband ze staat, en van daaruit verder kunnen kijken.
 - AC1: hoogstens vier kaarten, in deze volgorde, alleen als er gegevens voor zijn: *dossier* (het verhaal, met de
   factchecks per jaar en deze gemarkeerd), *waar* (een stukje wereldkaart met het land, het aantal en bij een thema de

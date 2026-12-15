@@ -1,5 +1,5 @@
 {
- "toelichting": "De factchecks die Claude en de PO bij dit dossier goedkeurden: Claude las elke kaart, de PO besliste over zijn twijfel (PLAN #33.6, SPECS E9.S7 AC3). Geschreven door `python -m doublecheck.dossiers goedkeuren`; de hele lezing staat in docs/steekproeven/33.6-dossier-turbokanker.json. Strenge keuze (SPECS E9.S7 AC10): de 47 beweringen die het vaakst rondgingen, hoogstens 25 per jaar, van de 65; de rest in data/dossiers/turbokanker/inkorten.json. Strenge tweede lezing door Claude op 2026-12-14 (PO: \"wees streng\"): 2 eruit, zie docs/steekproeven/33.6-dossiers-streng.json.",
+ "toelichting": "De factchecks die Claude en de PO bij dit dossier goedkeurden: Claude las elke kaart, de PO besliste over zijn twijfel (PLAN #33.6, SPECS E9.S7 AC3). Geschreven door `python -m doublecheck.dossiers goedkeuren`; de hele lezing staat in docs/steekproeven/33.6-dossier-turbokanker.json. Strenge keuze (SPECS E9.S7 AC10): de 47 beweringen die het vaakst rondgingen, hoogstens 25 per jaar, van de 65; de rest in data/dossiers/turbokanker/inkorten.json. Strenge tweede lezing door Claude op 2026-12-14 (PO: \"wees streng\"): 2 eruit, zie een intern stuk.",
  "goedgekeurd_door": "Claude en PO",
  "datum": "2026-12-14",
  "factchecks": [

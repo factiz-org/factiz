@@ -1,5 +1,5 @@
 """De eigen factcheck (PLAN #37.4, B82, SPECS E10.S4): een mens schrijft, een ander leest na, en de controle weigert wat
-de code van het EFCSN niet toelaat. Het voorstel: docs/voorstellen/2026-11-18-eigen-factcheck.md."""
+de code van het EFCSN niet toelaat. Het voorstel: een intern stuk."""
 
 from pathlib import Path
 

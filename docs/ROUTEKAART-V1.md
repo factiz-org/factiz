@@ -240,7 +240,7 @@ gelden:
 - *Eerst als meetmateriaal.* Verse onware berichten per taal zijn precies wat
   P10 mist (0 tot 1 per taal in drie maanden). Pas daarna in het antwoord.
 
-**Idee van de PO (2026-11-10): een vaste stroom pagina's over wat er rondgaat** (`docs/voorstellen/2026-11-10-wat-er-rondgaat.md`,
+**Idee van de PO (2026-11-10): een vaste stroom pagina's over wat er rondgaat** (een intern stuk,
 PLAN #32.68; nog geen besluit). Factiz publiceert zelf, op factiz.org, per bericht dat rondgaat een pagina met de
 check van de redactie bovenaan, in het Nederlands en Engels, zodat Factiz zelf een bron wordt bij Google en in
 antwoorden van AI. In drie stappen: eerst alleen wat een redactie al checkte; per taal na de eisen ook wat Factiz met
