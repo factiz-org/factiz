@@ -980,7 +980,7 @@ dan een commit. Niets gaat live zonder een ja van de PO.
         Sonnet: minstens de Indiase talen ($35), alles ($186) als de checks van partners vertaald getoond worden; daarna
         de leesproef van 100 per taal. Zie 33.5, stap 4.
       - *Hoort er ook bij (opruiming van 2026-11-13):* uit etappe 23 de deploy, de placeholders, de rooktest, het
-        verzenden en de week erna (23.2 tot 23.6), en de testmail en de partnermails van 23.17; de corpusaudit (25.34);
+        verzenden en de week erna (23.2 tot 23.6), en de testmail van 23.17; de corpusaudit (25.34);
         de beveiligingskoppen bij de proxy (34.2v).
 - [ ] **33.11 Patronen, en zo herken je het** *(PO 2026-11-15: ""Beelden van een aardbeving bij de verkeerde ramp" Is een
       nieuwe idee: 'pattern', we kunnen patronen gaan spotten, en zo ook een 'education maken met 'how to spot
@@ -2890,7 +2890,7 @@ een proef van vier weken zonder te publiceren.
 - [ ] **37.6 Vóór de eerste publicatie.** *De PO zette de eerste checks op 2026-11-19 toch live (B84: "Ja, toch live"; "We
   zijn op dit moment nog geen lid van EFCSN, zodra ik dat ga regelen gaan we alles optimaliseren en nalopen"); wat hieronder
   staat, blijft voor de aanvraag.* Een tweede mens die elke check naleest (B82, de code artikel 2J); de juridische
-  toets (Pro Bono Connect, mail 9 in `docs/voorstellen/2026-11-18-alle-mails.md`); de zin "We do not decide what is true"
+  toets (Pro Bono Connect); de zin "We do not decide what is true"
   op de site aangepast aan B82; een besluit over een stichting (het IFCN vraagt een organisatie die voor factchecken is
   opgericht).
 - [ ] **37.7 De radar per taal (B85).** `radarlijst` maakt elke maandag een lijst per sitetaal uit dezelfde export, lokaal en zonder notetekst naar buiten; de volgorde: nog door niemand gecheckt (of alleen in een andere taal), beeld en video, bereik, en een bewering die dezelfde week in meer talen rondgaat (bge-m3 over de talen heen). Klaar als de lijst van een week voor elke sitetaal met notes bestaat en de Nederlandse lijst gelijk blijft. *Sinds 2026-11-23 (B89)* schrijft de radar alleen de Engelse lijst en het overzicht over de talen heen (`radarlijst.LIJSTEN`, `--lijsten`); de andere talen leest ze nog, voor *ook in*; de melding wijst naar de Engelse lijst en `weg` werkt standaard op die lijst.
@@ -3273,72 +3273,12 @@ een proef van vier weken zonder te publiceren.
   AI-assistenten), en of ze doorklikken naar de redactie. Dan pas besluiten of GA meer inrichting verdient (een kanaalgroep
   voor AI-assistenten, verkenningen). Let op: GA bewaart de gegevens twee maanden, dus verkenningen kijken nooit verder terug.
 
-## Etappe 36 — Westerse bronnen *(PO 2026-11-17: "Wat je ziet is dat de meest recente checks allemaal Sri Lanka etc zijn, en we missen dus verschikkelijk onze 'westerse' input. Belangrijkse is dus het aanboren van nieuwe bronnen, en er vanuitgaande dat we snopes etc niet mogen gebruiken moeten we dus een plan smeden om deze op een andere manier te bemachtigen: co-creatie, partnersships, slim omzetten van community notes etc. Daar moeten we een ronde voor gaan optuigen."; nog niet begonnen)*
+## Etappe 36 — Westerse bronnen *(PO 2026-11-17)*
 
-**Waarom.** Van de ~700 checks in de feed van Data Commons van september tot november 2026 komen er 16 van een westerse
-redactie (BR24 Faktenfuchs 9, FactCheck.org 4, Deutsche Welle 3); de rest vooral uit Sri Lanka, India, Iran, de
-Filipijnen en de Arabische wereld. En de feed krimpt: ~15.000 checks per jaar tot 2024, 8.471 in 2025, 2.760 in 2026 tot
-nu. De grote westerse redacties (Snopes, PolitiFact, Full Fact, AFP, Reuters, Correctiv, Maldita) zetten hun ClaimReview
-niet onder een vrije licentie; hun checks via de Fact Check Tools API mogen niet in een database (B13), en zelf ophalen
-(route A, #32.19, #32.38) staat in het lab maar mag niet in een uitgave zonder toestemming (35.4, B56).
+Te veel van de nieuwe factchecks komt uit een paar landen. Deze etappe zoekt meer westerse factchecks, alleen met een vrije
+licentie of met toestemming van de redactie (B81). Hoe we dat aanpakken, staat intern, in `docs/voorstellen/2026-12-13-plan-intern.md`.
 
-**Doel.** Elke week westerse factchecks op factiz.org (Engels, Duits, Frans, Spaans, Nederlands en de rest van Europa),
-op een manier die juridisch schoon is en die de redacties zelf willen.
-
-**Vier sporen, eerst uitzoeken, dan pas bouwen of mailen:**
-- [ ] **36.1 Wat mag.** Mag Factiz van een westerse redactie tonen wat die zelf voor zoekmachines publiceert (bewering,
-  oordeel, datum, link; nooit de tekst van het artikel), zoals een zoekmachine dat doet: auteursrecht op de korte
-  bewering, het databankenrecht, het citaatrecht, de voorwaarden van de sites, en wat anderen deden (de Fact Check
-  Explorer van Google, de Database of Known Fakes van EDMO, onderzoekssets met ClaimReview). Een vraag voor de juridische
-  toets (B73 punt 6); de grootste hefboom, en een besluit van de PO.
-- [ ] **36.2 Partners.** Een lijst per soort: netwerken eerst (EFCSN, de hubs van EDMO, het IFCN: één ja voor veel
-  redacties), dan persbureaus (AFP, Reuters, dpa, AP; misschien tegen betaling) en losse redacties (Full Fact,
-  Correctiv, Maldita, Newtral, Pagella Politica, Nieuwscheckers, Knack, NOS en VRT, de omroepen via de EBU). Wat Factiz
-  biedt: vertaling in vijftien talen, links terug, *Ook gecheckt door* over redacties heen, de anonieme tellingen van wat
-  mensen zoeken en niet vinden (B78), en later de API. Wat Factiz vraagt: een vrije licentie op de velden van hun
-  ClaimReview, of een brief met toestemming, en het adres van hun feed. Op te leveren: een pagina voor partners, een
-  voorstel van één pagina in het Engels, mails per soort partij en een toestemmingsformulier. De PO mailt (Claude
-  schrijft); de site is live, dus de afspraak "pas mailen als de site live is" is vervuld.
-- [ ] **36.3 Community Notes slim omzetten.** X publiceert alle notes met hun beoordelingen (ook Meta en YouTube hebben
-  notes, TikTok heeft Footnotes). Eerder gemeten: als brug naar bestaande checks (#25.16) en niet in het antwoord
-  (BENCHMARK §91). Te onderzoeken: de voorwaarden van die data; notes als *vraag* (welke westerse beweringen gaan nu rond
-  met een nuttige note en zijn nergens gecheckt: een lijst voor partners); de bronnen die een nuttige note noemt (vaak een
-  factcheck of een officiële bron); en of "lezers voegden context toe" met een link naar de note een eigen soort bron mag
-  worden, met een eigen label (DR2, B25: nooit een oordeel van Factiz).
-- [ ] **36.4 Co-creatie.** Een kanaal waarmee een redactie haar feed zelf aanmeldt (ze publiceert ClaimReview al voor
-  Google; één vinkje voor de licentie); opleidingen journalistiek die factchecken met een eindredactie (onder CC BY);
-  de verificatieredacties van publieke omroepen; EUvsDisinfo elke week (35.3) en andere instellingen die beweringen
-  weerleggen, elk met een eigen label; en wat CrossCheck, Comprova, Verificado en Faktabaari ervan leerden.
-- [ ] **36.5 Meten wat ontbreekt.** Per taal en land wat mensen zoeken en niet vinden (de anonieme tellingen, B78) en wat er
-  met notes rondgaat, tegenover wat binnenkomt; de maat voor de etappepoort.
-- [x] **Eerste stap: de onderzoeksronde** *(PO 2026-11-17: "Yes, start")*. Gedaan: `docs/voorstellen/2026-11-17-westerse-bronnen.md`
-  (zes onderzoekers, notities in `research_notes/Westerse factcheckbronnen voor Factiz/`). De kern:
-  - *Toestemming, geen juridisch gelijk.* Oordeel, datum, redactie en link: weinig risico. De zin van de bewering van een
-    recente EU-redactie wel: het hof Amsterdam vond op 20 oktober 2026 fragmenten van 150 tekens te lang (DPG Media v
-    HowardsHome). Zelf opgehaalde checks blijven buiten de site tot een redactie schriftelijk ja zegt.
-  - *De sterkste deur is het EFCSN:* het EU-project FACTEUR bouwt een centrale database van factchecks, en de 40 tot 60
-    redacties met een beurs tekenen een licentie die toegang voor derden en collectieve licenties toestaat; de
-    voorwaarden voor buitenstaanders zijn nog niet openbaar. Daarnaast redacties in drie lagen: blijf de Markup Tool van
-    Google gebruiken (FactCheck.org, DW, BR24, dpa), CC BY op de velden van je ClaimReview met vertalen toegestaan (Newtral,
-    Demagog, Science Feedback, Gigafact, Correctiv), of een partnerschap, misschien betaald (Maldita, Full Fact, AFP).
-  - *Community Notes:* niet herpubliceren; wel de links naar factchecks in nuttige notes tellen (6,0% van de nuttige notes
-    linkt naar een factcheck, ~14.500 naar artikelen die Factiz niet heeft) als vindplaats en als argument voor partners.
-  - *Co-creatie:* een pagina waar een redactie haar feed aanmeldt met een vaste licentietekst, een logboek van de
-    toestemming en een manier om in te trekken; EUvsDisinfo als weerlegging van een instelling labelen.
-  - *Risico voor de huidige hoofdbron:* de pagina's van Data Commons met de CC BY-tekst sturen nu door naar een pagina
-    zonder licentie, geen item in de feed heeft een eigen licentieveld, en `publiceren.py` noemt "CC BY 4.0" terwijl de
-    bronnen alleen "CC BY" zeggen; PolitiFact verbiedt in zijn voorwaarden een database, maar staat in de feed.
-  - *Een spanning voor de PO:* elke open licentie die gevonden is, is niet-commercieel, share-alike of zonder bewerkingen,
-    terwijl Factiz CC BY publiceert en B2B-diensten plant.
-- [x] **36.5a FACTEUR en Integrity Base** *(PO 2026-11-18: "https://efcsn.com/facteur/ Dit is wel een interssante tip, hier
-  kunnen we misschien even een extra ronde over sparren, een aanvraag schrijven etc"; besloten als B81)*. De beurzen van
-  FACTEUR zijn alleen voor gecertificeerde factcheckers (de oproep voor innovatie sloot op 8 mei 2026, de tender voor
-  de database op 20 september), dus Factiz vraagt geen beurs maar een licentie als afnemer van Integrity Base: de
-  redacties die bijdragen, tekenen een licentie waarmee het EFCSN de gegevens "on fair and reasonable conditions" aan
-  derden geeft. Het consortium: het EFCSN met Pagella Politica/Facta, Faktograf, Newtral, Fact Review, Greece Fact Check,
-  Fact Check Cyprus en Science Feedback. De brief en de bijlage van één pagina staan klaar in
-  `docs/voorstellen/2026-11-18-efcsn-brief.md`, naar contact@efcsn.com; de PO verstuurt. Een kans om elkaar te spreken:
-  GlobalFact 2027 in Antwerpen.
+- **36.1 tot 36.5a:** intern.
 - [ ] **36.5b Factcheckers belonen** *(roadmap)*: intern, in `docs/voorstellen/2026-12-13-plan-intern.md`.
 - [x] **36.5c Hoeveel lezers Factiz naar een redactie stuurt** *(PO 2026-12-09: "in kaart brengen hoeveel mensen wij
   doorsturen naar redacties en deze cijfers publiceren op de site zodat ze zelf zien wat FActiz ze opleverd", en "Ja, bouw
@@ -3352,12 +3292,7 @@ op een manier die juridisch schoon is en die de redacties zelf willen.
   meten, dan met de PO kiezen vanaf welk aantal ze er staan. Live sinds 2026-12-09 (Worker adc20d12, PO: "Ja, rol uit"); de
   eerste telling is een controleklik van Claude (FactCheck.org, nl, 1).
 - [ ] **36.5d Sparringsessie** *(roadmap)*: intern, in `docs/voorstellen/2026-12-13-plan-intern.md`.
-- [ ] **36.6 Week 1:** *sinds 2026-12-05 staan alle mails met hun stand in één document, `docs/voorstellen/MAILS.md` (60, in vijf golven; verstuurd tot dan alleen de brief aan het EFCSN, zonder antwoord); eerder in `docs/voorstellen/2026-11-18-alle-mails.md` (31, in vier golven; PO 2026-11-18:
-  "Wil je de complete lijst maken van mails die ik moet versturen").* Het bewijs van de licentie van Data Commons bewaren (alleen leesvragen aan de Wayback Machine en
-  eigen gedateerde kopieën) en het label rechtzetten na een ja van de PO; Google vragen naar de licentie en de toekomst
-  van de feed; de brief aan het EFCSN; de brieven aan FactCheck.org, DW, BR24 en dpa, en de vraag aan PolitiFact. Claude
-  schrijft, de PO verstuurt. Daarna week 2 tot 4 zoals in het voorstel (partnerpagina en toestemmingsformulier, de tweede
-  laag, de jurist, Maldita en Full Fact, de Nederlandstalige redacties en de omroepen).
+- [ ] **36.6 De eerste weken:** intern. Wat er voor gebouwd is:
   - [x] **36.6a De uitleg van de redactie** *(PO 2026-12-08: "Ja, bouw het", na de vraag van FactCheck.org)*: de zin uit
     `reviewRating.ratingExplanation` onder het oordeel (SPECS E9.S2 AC8). Het lab bewaart hem niet; `publiceren` leest hem
     uit de nieuwste feed in `data/vooruitblik/feed/` (`doublecheck/uitleg.py`), per link, en bij een artikel met meer
@@ -3371,36 +3306,9 @@ op een manier die juridisch schoon is en die de redacties zelf willen.
     geeft in `uitrol voorbereiden` elke rij het nummer van dezelfde rij (op sleutel, of op de hele rij) in de uitgave die
     live staat, en een nieuwe rij een nummer erachter; het controlegetal blijft, het verslag staat naast de uitgave
     (`rijnummers.json`). Daarna: 36.295 rijen tegen 2026-12-04b, 46.347 tegen 2026-12-04 (~5 minuten uitlijnen).
-- [ ] **36.7 Een openbaar overzicht van alle factcheckers** *(roadmap; PO 2026-12-05: "Zullen we een openbare pagina maken
-  op factiz met 'sources' en dan een overzicht maken van alle wereldwijde factcheckers, en erbij laten zien welke zijn
-  opgenomen in ons systeem, en met welke licentie, en er onder de mogelijkheid om contact op te nemen met onze redactie
-  als je verwijderd wil worden of een vraag hebt?")*. Een uitbreiding van de pagina *Sources* (`/sources/`,
-  `Bronnen.astro`, #34.2t), die nu alleen de vier bronnen van de uitgave noemt.
-  - *Wat erop staat:* per factcheckredactie in de wereld de naam, het land, de taal, de link naar de eigen site, of ze lid
-    is van het IFCN of het EFCSN, of haar checks op Factiz staan en hoeveel, via welke bron (de open feed van Google, een
-    eigen afspraak, EUvsDisinfo), onder welke licentie, en de datum van de nieuwste check. Wie er niet op staat, krijgt
-    een korte reden in gewone woorden: *geen open licentie gevonden*, *gestopt*, *we vragen het aan*.
-  - *Ook de grote die er niet op staan* (PO 2026-12-05: "bij de grote zoals Snopes ook zeggen, 'niet opgenomen' met de
-    reden en een link naar hun zelf"): Snopes, Lead Stories, Correctiv, Alt News, Teyit en de andere krijgen een rij met
-    *niet opgenomen*, de reden en een gewone link naar hun factchecks, zodat een lezer daar verder zoekt en zij een link
-    van Factiz krijgen. De reden neutraal en nagelezen, nooit een verwijt ("geen open licentie gevonden", niet "ze weigeren").
-    Dat het lab hun checks voor metingen las (route A, B56), staat er niet: wat niet gepubliceerd is, noemen we niet.
-  - *De lijst:* de vergelijking van 2026-12-05 als begin (`data/bronnen/wikipedia-factcheckers-2026-12-05.json`: 176
-    redacties van Wikipedia, 86 op Factiz, 89 nergens, Snopes alleen in het lab), aangevuld met de ledenlijsten van het
-    IFCN, het EFCSN en Duke (`data/bronnen/extern/`) en wat de feed meer heeft. Elke licentie met de bron en de datum
-    waarop we haar lazen; geen licentie als we die niet zelf zagen.
-  - *Contact:* onderaan drie vragen aan redacties, even groot en in deze volgorde (PO 2026-12-05: "'wil je opgenomen
-    worden' bij 'wil je verwijderd' worden, om het neutraal te houden"): *wil je opgenomen worden* (de aanmelding van
-    36.4), *wil je verwijderd worden*, of *heb je een vraag*; mail de redactie (info@factiz.org, als tekst met een kopieerknop: een mailto-link werkt niet overal). Een
-    verzoek om eruit te gaan voeren we uit in de eerstvolgende uitgave, zoals `content/waarom-niet.json` en
-    `content/namen-niet.json`, met een eigen lijst waar `publiceren` op weigert.
-  - *Waarom:* het laat zien dat Factiz eerlijk zegt waar alles vandaan komt (DR1), maakt de vraag van 36.2 en 36.6 aan
-    redacties concreet ("zo sta je erop, zo kun je erbij"), en is voor zoekmachines en AI-assistenten een nette lijst van
-    factcheckers (B95).
-  - *Eerst:* SPECS en DESIGN (de pagina, de velden, de vijftien talen), dan de gegevens als tabel in de uitgave, door
-    Python en TypeScript gelijk gelezen; de redenen en licenties door Claude, nagelezen door de PO vóór de livegang. Hangt
-    niet af van de besluiten over de import (de twee lekken van 2026-12-05: checks zonder naam van de uitgever en talen
-    die nog niet gemeten zijn); de pagina toont wat er is.
+- [ ] **36.7 Een openbaar overzicht van alle factcheckers** *(roadmap; PO 2026-12-05)*. Een uitbreiding van de pagina
+  *Sources*: elke factcheckredactie met een link naar haar eigen site, en hoe een redactie zich aanmeldt, zich laat
+  verwijderen of een vraag stelt. De uitwerking staat intern.
 - **Etappepoort:** acht weken achter elkaar elke week minstens 50 nieuwe westerse factchecks op factiz.org, elk met een
   bron die het toestaat.
 
@@ -3468,7 +3376,7 @@ pagina's na onze filters (toegelaten redacties, talen); echt vers worden vraagt 
     Hun database telt nu 19.873 gevallen (~5.400 nieuwer), de nieuwste van 16 november 2026, ~10 per week. De site weigert
     een ophaler die zich eerlijk noemt (403, ook een los geval en de sitemap) en robots.txt verbiedt het bladeren
     (`*/page/*`); omzeilen doen we niet. De officiële weg: hun MCP-server, via het formulier *GET ACCESS* op de pagina van de
-    database. Mail 16 in `docs/voorstellen/2026-11-18-alle-mails.md` vraagt nu om die toegang. Met toegang: één keer de
+    database. Met toegang: één keer de
     ~5.400 inhalen, daarna elke week de nieuwe als stap in `verversen`; de punten van *Waarom* met Sonnet, een bedrag vooraf
     aan de PO.
   - *Aangevraagd 2026-11-23:* de PO vulde het formulier *Request Access* in, met info@factiz.org (PO: "ok, verstuurd, kom ik
@@ -3502,8 +3410,7 @@ pagina's na onze filters (toegelaten redacties, talen); echt vers worden vraagt 
   - *Nog open:* de gevallen van 23 november 2022 tot en met 2025 (~5.100), zodra er budget is: `VANAF` vroeger zetten;
     bij dezelfde prijs per geval ~$25, dus de routine dan met `--grens 30` draaien. En het antwoord van EUvsDisinfo op de
     vraag via het feedbackformulier, als de PO die stuurt.
-- [ ] **35.4 Meer bronnen.** De partners die de PO mailt (AFP, Reuters, dpa en anderen), met hun voorwaarden; zelf
-  opgehaalde checks (route A) alleen met toestemming (B13, B56).
+- [ ] **35.4 Meer bronnen.** Alleen met een vrije licentie of met toestemming (B13, B56, B81).
 - **Etappepoort:** vier weken achter elkaar staat de nieuwste check op factiz.org hoogstens tien dagen achter op de feed.
 
 ## Etappe 34 — Het designsysteem *(PO 2026-11-12: "Zet op de roadmap een volledige ronde om design system te bouwen en 1 design md om alles te koppelen."; nog niet begonnen, de PO zegt wanneer)*
@@ -4012,9 +3919,6 @@ leent de look van factiz.org.
       - **Gebouwd (2026-11-12):** `strict-origin-when-cross-origin` als `meta` in de site (`Site.astro`) en als kop van het
         platform (`app.KOPPEN`); links naar redacties met `rel="noopener"`, zonder `noreferrer`; de zin
         `over_privacy_herkomst` op de privacypagina; een bewaker in `tests/test_site_opslag.py`.
-      - **Het verzoek:** `docs/voorstellen/2026-11-12-verzoek-redacties.md`, een mail aan een redactie en een aan de EFCSN,
-        in het Engels, voor de PO om zelf te versturen. Pas na de livegang van de site en met de punten van EUvsDisinfo als
-        voorbeeld; met wat de beloftes nog vragen (toestemming per redactie vastleggen, verwijderen binnen een werkdag).
 - [x] **34.2l De lijst rustiger: kaarten, kleur bij het oordeel, ruimte** *(PO 2026-11-12, bij een screenshot van de lijst:
       "Erg druk, weinig visuele hierarchie, onduidelijke labels door gebrek aan kleur (alle labels zijn neutraal) kleine
       afstand, veel verschillende talen dus daardoor erg druk. We moeten hier even wat Meer duidelijkheid scheppen door
@@ -6763,8 +6667,7 @@ Portugees (B47). Per taal worden stap 32.2, 32.4, 32.5 en 32.8 herhaald.
         - *Geen ClaimReview in de pagina:* Correctiv (0 van 296), Knack (0 van 216) en Polígrafo (0 van 283). Gestopt na
           die steekproef. Een route die het oordeel uit de kop of de tekst leest (zoals Full Fact, #32.38), kan ze nog
           binnenhalen.
-        - *Weigert ons (403):* AFP in alle talen en Observador. De conceptmail aan AFP is bijgewerkt (Frans erbij); de PO
-          vraagt toegang (2026-11-09).
+        - *Weigert ons (403):* AFP in alle talen en Observador.
         - *Geen sitemap gevonden:* dpa. In de database staan wel ~2.800 checks van dpa in het Duits, Frans en Nederlands,
           uit de feed.
         - *Frans:* in de database vooral dpa, PesaCheck en Radio-Canada, nauwelijks iets uit Frankrijk. Verkend:
@@ -8277,10 +8180,9 @@ Portugees (B47). Per taal worden stap 32.2, 32.4, 32.5 en 32.8 herhaald.
         kost ~$5. De artikelen van 2023–2026 (52.531) kosten ~$12, en vooral tijd voor het beleefd ophalen.
       - *Apart, de PO beslist:* de bronnenlijst. The Insider, EUvsDisinfo, DFRLab en CheckFirst hebben geen band, en
         juist die schrijven als eersten over een nieuwe campagne.
-- [x] **32.38 Route A terug in de tijd: de grote open factcheckers uit de VS en Europa in de database** *(afgesloten bij de opruiming van 2026-11-13: gedraaid, BENCHMARK §213 en §214, in het lab met herkomst `route-a`; de partnermails na de livegang horen bij 33.9)* *(plan, nog
+- [x] **32.38 Route A terug in de tijd: de grote open factcheckers uit de VS en Europa in de database** *(afgesloten bij de opruiming van 2026-11-13: gedraaid, BENCHMARK §213 en §214, in het lab met herkomst `route-a`)* *(plan, nog
       niet uitgevoerd; PO 2026-11-03: "maak een plan met kosten en doorlooptijd voor route A terug in de tijd (Snopes, Lead
-      Stories, Full Fact, Maldita, Newtral, EFE en andere open sites in de VS en Europa), nog niet uitvoeren, en schrijf een
-      conceptmail aan AFP die ik zelf verstuur.")*
+      Stories, Full Fact, Maldita, Newtral, EFE en andere open sites in de VS en Europa), nog niet uitvoeren")*
       - *Waarom:* in de database ontbreken bijna alle checks van Snopes (1), Lead Stories (0), Full Fact (1), Reuters (16),
         Correctiv (0) en AP (0), en er staan er maar 619 van Maldita en 1.602 van Newtral (#32.37). De feed van Data
         Commons heeft ze niet. Zonder die checks kan de snelle route (de database, zonder model) bij nepnieuws uit de VS en
@@ -8611,10 +8513,6 @@ Portugees (B47). Per taal worden stap 32.2, 32.4, 32.5 en 32.8 herhaald.
         *Volgende:* Maldita en Newtral (`ophalen --ronde tweede`, na de beeldoogst); de beelden van de nieuwe artikelen
         (stap 8); en daarna de screenshotset uit de VS en Europa (#32.37). *Geparkeerd, PO 2026-11-04:* Maldita,
         Newtral en stap 8, omdat het werk naar nepnieuws gaat dat nog in geen enkele check staat (#32.39).
-      - *AFP:* een conceptmail voor de PO staat in `docs/voorstellen/partnermails.md` (§4; sinds 2026-11-09 met de andere
-        partnermails in één document). Niet versturen vóór
-        factiz.org live staat; dan gaat dezelfde vraag naar elke bron die ons weert (ROUTEKAART-V1, *bedrijf*; PO
-        2026-11-03).
 - [ ] **32.37 Een gespreide screenshotset uit de VS en Europa, als maat voor V1** *(plan, nog niet uitgevoerd; PO
       2026-11-03: "maak daarna een plan voor een nieuwe, gespreide screenshotset als maat voor V1." en "Focus op VS en
       Europa wat mij betreft voor nu, want die zijn voor mijzelf het best te controleren")*
@@ -13724,9 +13622,7 @@ een PO-moment.
       zombie-cijfers cureren (de ruwe toplijsten bevatten junk-clusters:
       claimtekst "Facebook" met 11 uitgevers — redactieslag vóór publicatie),
       kop 1 (datastory) en kop 2 (screenshot/privacy) uitschrijven,
-      persbericht-concept, en een outreachlijst voor factcheckredacties
-      (EDMO/EFCSN/IFCN-netwerk) met het bondgenoot-verhaal: jullie werk,
-      jullie verkeer, ons geheugen. Proof: persbericht-concept plus gecureerde
+      persbericht-concept, en een lijst van wie het krijgt. Proof: persbericht-concept plus gecureerde
       cijferbijlage, beide herleidbaar tot queries op het corpus.
       *Klaargezet voor de PO: `docs/pers/CIJFERBIJLAGE.md` (hermetend op het
       verse corpus met curatieregel C1 — elke claim ≥ 25 tekens, 1.159→1.118
@@ -13734,12 +13630,11 @@ een PO-moment.
       query's en reproductie), `docs/pers/PERSBERICHT.md` (concept op
       merkttoon, DRAFT-stemprofiel in `docs/VOICE.md`, lint 97/100, open
       plekken in blokhaken: quote, plaats, datum, contact) en
-      `docs/pers/OUTREACH.md` (drie ringen: eerst de redacties, dan
-      EFCSN/EDMO/IFCN, dan vakpers; bondgenoot-pitch per ring). De
+      een lijst van wie het krijgt. De
       merkregisters zijn nagelopen (uitkomst bij B19: 3× KR Filed, 1×
       NL-handelsnaam andere branche, EU/Benelux/VS leeg). Verzenden,
       contactpersonen en de quote zijn aan de PO; de EN-vertaling staat als
-      open punt in de outreachlijst.*
+      open punt.*
 
 - [x] **22.7 Engelstalige lancering** *(PO 2026-10-04: "de hele site, PR,
       branding, persberichten etc moeten in het Engels; lancering gericht op
@@ -13754,7 +13649,7 @@ een PO-moment.
       traditionele media in het pregnante register. Buiten scope, bewust:
       de API-foutteksten op de draad (ontwikkelaarsgericht; eigen weging
       later). Proof: beide pagina's en hun tests in het Engels, EN-pers +
-      launch-kit gelint, outreach uitgebreid met de internationale ring.
+      launch-kit gelint.
       *Uitgevoerd: demo en dashboard volledig Engels (titel "has this been
       checked?", oordeel-weergavevertaling met ruwe-waarde-terugval,
       EN-getalnotatie), route `/numbers` met `/cijfers` als geteste alias;
@@ -13763,7 +13658,7 @@ een PO-moment.
       em-dashes), `PERSBERICHT.md` blijft als NL-editie voor ring 1,
       `LAUNCH-KIT.md` draagt Show HN (eerlijk-technisch, mét verwachte
       kritiekpunten en antwoorden), Product Hunt (tagline ≤60, maker-
-      comment) en de blogpitch; outreach kreeg ring 4 met de volgorde-
+      comment) en de blogpitch; de volgorde-
       regel: Show HN/PH pas als factiz.org live staat — HN klikt binnen
       één minuut en moet iets werkends zien.*
 
@@ -14004,11 +13899,7 @@ de conformantietoets op productie exit 0 geeft.
       `assessed`); demochips live naklikken; de voorbeeldvragen van
       `/ask` live naklikken (#24.10);
       beide kleurmodi op de live site.
-- [ ] **23.5 Verzenden** — volgens `docs/pers/OUTREACH.md`: eerst
-      redacties, dan Show HN en Product Hunt zodra factiz.org live is.
-      Open punt voor de standaard-ring: het protocol is Nederlandstalig;
-      een Engelse vertaling hoort vóór de standards-pitch, niet vóór de
-      launch.
+- [ ] **23.5 Verzenden**: intern. Open punt voor de standaard: een Engelse vertaling van het protocol.
 - [ ] **23.6 De week erna** — disputes lezen, uptime en rate limits
       volgen, en terug naar 21.6/21.7 (het residu voedt het "we publish
       our misses"-verhaal).
@@ -14642,7 +14533,7 @@ de conformantietoets op productie exit 0 geeft.
       gewichten van de rechter (2,3 GB) elke tekstvraag weigert en hoe je hem
       uitzet; How it works noemt 29,2% (met de vertalingen, §84) in plaats van
       16,5% (de modelkeuze van §74), aan de kaart via `data-kaart="parafrase"`.
-- [x] **23.17 Een tijdelijke site: het plan, de visie en waar we mee bezig zijn** *(afgesloten bij de opruiming van 2026-11-13: de placeholder staat sinds 2026-11-10 op factiz.org, sinds #34.2f stap 3b uit `site/`; de testmail en de partnermails horen bij 33.9)* *(PO 2026-11-09: "die mail
+- [x] **23.17 Een tijdelijke site: het plan, de visie en waar we mee bezig zijn** *(afgesloten bij de opruiming van 2026-11-13: de placeholder staat sinds 2026-11-10 op factiz.org, sinds #34.2f stap 3b uit `site/`; de testmail hoort bij 33.9)* *(PO 2026-11-09: "die mail
       gaan we versturen als de website live is. Dan starten we de website met ene placeholder van ons plan visie,
       en waar we mee bezig zijn, zodat we al partijen kunnen benaderen."; daarna: "Ja, bereid voor")*
   - *Wat:* één Engelse pagina op factiz.org. Die staat er tot de echte site (#23.11, #23.16) het verhaal van V1
@@ -14665,8 +14556,7 @@ de conformantietoets op productie exit 0 geeft.
     - het domein factiz.org eraan koppelen. Het staat al bij Cloudflare, maar heeft nog geen records;
     - Email Routing voor info@factiz.org.
 
-    De stappen staan in RUNBOOK, *De tijdelijke site live*. Daarna gaan de partnermails de deur uit:
-    `docs/voorstellen/partnermails.md` (PO 2026-11-09: "zet de mails op de roadmap in 1 doc voor partner mails").
+    De stappen staan in RUNBOOK, *De tijdelijke site live*.
   - *Niet:*
     - geen menu;
     - geen cijfers uit de metingen zonder de PO;
@@ -14680,7 +14570,7 @@ de conformantietoets op productie exit 0 geeft.
     - Email Routing aan sinds 2026-11-10: de drie MX-records, DKIM en SPF van Cloudflare; info@factiz.org stuurt door
       naar het adres van de PO. Door Claude ingesteld in het dashboard, PO: "is goed".
 
-    Nog open: een testmail aan info@factiz.org. Daarna gaan de partnermails de deur uit.
+    Nog open: een testmail aan info@factiz.org.
 - [x] **23.18 Het nieuwe logo op elke plek** *(afgesloten bij de opruiming van 2026-11-13: het logo staat op elke plek (`doublecheck.merkbeelden`); de vraag of labels en links oranje worden, hoort bij 34.3)* *(PO 2026-11-09: "Ik geef je ook het nieuwe logo en logo + text als
       svg, ook voor site icon, OG images, avatar, main menu etc.")*
   - *Wat:* het logo en het woordmerk van de PO komen op elke plek waar nu de tekst "Factiz." met de groene punt

@@ -398,8 +398,7 @@ Wat de PO doet, in het dashboard van Cloudflare:
    - een testmail aan info@factiz.org komt aan;
    - een link naar factiz.org in een chat toont het beeld bij delen (`merk/og.jpg`).
 
-try.factiz.org blijft uit: de controle staat uit tot de livegang van het product (B54). Daarna gaan de partnermails
-(`docs/voorstellen/partnermails.md`).
+try.factiz.org blijft uit: de controle staat uit tot de livegang van het product (B54). 
 
 ## Deploy: try.factiz.org op Hetzner (B21)
 

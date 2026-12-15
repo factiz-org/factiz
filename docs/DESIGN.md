@@ -909,9 +909,7 @@ gevonden en is er geen groen; twijfel versoepelt nooit. Rood en oranje verandere
 
 ### 4n. De tijdelijke site *(PO 2026-11-09, PLAN #23.17)*
 
-**Waarvoor.** Partijen benaderen vóór de echte site er is: factcheckers, onderzoekers naar beïnvloeding (CheckFirst,
-Alliance4Europe) en organisaties. Wie onze mail krijgt, moet op factiz.org zien wat we bouwen, waarom, en hoe ver
-we zijn.
+**Waarvoor.** Een pagina voor de echte site er is: wie op factiz.org komt, ziet wat we bouwen, waarom, en hoe ver we zijn.
 
 **Eén pagina, in het Engels**, in de look van §4h:
 - bovenaan een veld met de kop van de pagina erop;

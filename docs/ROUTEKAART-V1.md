@@ -155,7 +155,7 @@ wat in de tabel van de PO ontbrak.
 | | **evenwicht**: hoe vaak onterecht rood, per politieke kant en per onderwerp | ontbreekt |
 | | **een tegenspeler**: opdrachten verstopt in een screenshot, Factiz als oracle gebruiken (een leugen bijschaven tot ze niet meer rood is), een screenshot van een groene Factiz als bewijs voor een leugen, verse domeinen die elkaar bevestigen | ontbreekt |
 | **bedrijf** | bewaren bij het model: voor nu de standaard van Anthropic, hoogstens 30 dagen en geen training (B54); zero data retention opnieuw wegen bij de EU-server of een EU-regio (Amazon Bedrock met `data_retention_mode: none`) | besloten voor nu, opnieuw bij de EU-variant |
-| | **toegang tot factcheckers die ons weren**: per bron een mail met de vraag om de ClaimReview te mogen lezen, of een feed of API (concepten: `docs/voorstellen/partnermails.md`). Pas als factiz.org live staat, want de mail verwijst ernaar (PO 2026-11-03). Nu bekend: AFP (elke automatische toegang, in vier talen), PesaCheck (1.383 van 1.383 artikelen geweigerd in de beeldoogst), Tempo Cekfakta en Investigate Bel. Nog te verkennen: Reuters en AP. De lijst wordt bijgewerkt uit de beeldoogst en route A | na de livegang van de site |
+| | toegang tot factcheckers die geautomatiseerd lezen niet toelaten: intern | na de livegang van de site |
 | | **juridisch**: smaad bij "onwaar" over iemand met naam; een DPIA, want politieke opvattingen zijn bijzondere persoonsgegevens (AVG art. 9); een termijn voor correcties; uitleggen dat een oordeel niet na te spelen is als we niets bewaren | ontbreekt |
 | | **mensen**: nalezers met de taal als moedertaal voor Spaans, Duits en de vierde taal; toezicht zonder labels als het draait | ontbreekt |
 | | kosten | ~$0,04 per bericht live (§157); voor redacties haalbaar, voor platforms niet |
@@ -207,17 +207,9 @@ eisen die we kunnen bewijzen.
 | **4 Naar buiten** | de belofte (#23.16), klaarmaken (#31.16), de redacties van P2 als eerste gebruikers, juridisch rond | | |
 | **5 Versie 2** | platforms en AI-labs (de controle in bulk), beelden en video, netwerken in kaart, Chinees en Russisch | | |
 
-**Tussendoor: de tijdelijke site en de partnermails** *(PO 2026-11-09: "zet de mails op de roadmap in 1 doc voor
-partner mails")*. Dit loopt naast de fasen, niet erna:
+**Tussendoor: de tijdelijke site** *(PO 2026-11-09)*. Dit loopt naast de fasen, niet erna:
 1. de tijdelijke site live op factiz.org (PLAN #23.17), met een inbox die werkt op info@factiz.org;
-2. de partnermails (`docs/voorstellen/partnermails.md`), in deze volgorde:
-   - CheckFirst en Alliance4Europe;
-   - een redactie per taal;
-   - toegang bij AFP en de anderen die ons weren;
-   - de licentie bij Le Monde.
-
-De redacties per taal worden de eerste gebruikers van fase 4. De mail aan Brave over de zoekvragen hoort bij de DPIA
-en kan nu al.
+2. de mails aan partijen; volgorde en inhoud staan intern.
 
 **Later** *(PO 2026-11-10: "Zet op de roadmap, doen we later, nu eerst verder waar we waren")*:
 - de test van Factiz tegen Fable 5.2, en Fable 5.2 als kern of als derde laag (PLAN #32.67, RESEARCH §12). De opzet
