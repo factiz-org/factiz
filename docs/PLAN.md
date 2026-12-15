@@ -20688,7 +20688,7 @@ plaats van bouwen:
 - Onafhankelijk "Klopt dit?"-icoon als consumentenschil — positionering vastgelegd
   als **B12** (goedgekeurd 2026-08-27) → **naar voren gehaald als akte 2 / Factiz 2
   (B23, 2026-10-10)**: de plug-in met het labeltje in de tijdlijn
-- Claim-relatie/NLI-voorstel (DR8 + E3.S4, `docs/VOORSTELLEN-2026-08-27.md`)
+- Claim-relatie/NLI-voorstel (DR8 + E3.S4)
   **aangehouden** door PO; opnieuw ter tafel uiterlijk bij etappepoort 3
 - Open source als verlengstuk van B12: code open ná bewezen benchmark (G1) en
   naamkeuze; verdienmodel verschuift naar dienst/index/compliance. Open vragen:

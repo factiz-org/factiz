@@ -157,7 +157,7 @@ databases en de meting, en dat willen we vroeg weten.
 
 **Kosten:** per aanleiding ~$5. Bij een kandidaat die de voorronde haalt, komt
 daar ~$15–25 per taal bij. De eerste keer dat de poort draait, is de
-vergelijking Opus 5.5 tegen Sonnet 5.5 (`docs/V1-POSITIE.md`).
+vergelijking Opus 5.5 tegen Sonnet 5.5.
 
 ## Uitfasering: de belofte en het gat
 

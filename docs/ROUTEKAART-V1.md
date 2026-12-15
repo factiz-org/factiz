@@ -11,7 +11,7 @@
 > komt van een onafhankelijke beoordelaar: een tweede Claude die alleen de
 > documenten kreeg, niet mijn conclusies, met de opdracht te zoeken naar wat
 > ontbreekt, wat niet kan en waar het misgaat. Zijn feiten heb ik in de stukken
-> nagekeken. Bouwt voort op `docs/V1-POSITIE.md`, `docs/V1-MARKT.md`,
+> nagekeken. Bouwt voort op
 > `docs/V1-ROUTE.md` (B46) en RELEASES "Een nieuw model: de modelpoort".
 
 ## 0. Het overzicht (stand 2026-10-27, na het gesprek met de PO)
@@ -109,7 +109,7 @@ te streng zijn. Proef P11 zoekt het uit.
 
 ## 2. Wat er in de vorige stukken niet klopte
 
-- *V1-POSITIE liet twee uitkomsten van B46 weg:* **over een bewering** en
+- *Een eerder stuk liet twee uitkomsten van B46 weg:* **over een bewering** en
   **beeld nodig**. Juist die droegen de regels van ronde 5: ware artikelen van
   97% naar 99%, en beweringen over beelden van groen naar 0 van 50 (§159). Ze
   horen erin.

@@ -403,7 +403,7 @@ of van een andere-getallen-variant opgeplakt krijg.
 
 v0 is bewust deterministisch (geen extra model): een getalsignatuur en een
 negatiesignatuur per tekst, vergeleken tussen artefact en topkandidaat. Het
-NLI-deel van het oorspronkelijke voorstel (VOORSTELLEN-2026-08-27.md) blijft
+NLI-deel van het oorspronkelijke voorstel blijft
 aangehouden tot de v0-meting er is.
 
 **Acceptatiecriteria:**
