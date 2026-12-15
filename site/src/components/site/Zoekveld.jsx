@@ -48,8 +48,10 @@ export default function Zoekveld({ id, taal, tekst, lijst, actie, begin = '', gr
     regels, waarde, zetWaarde, stil, kies, rest, sluit: () => { if (!open || !regels.length) return false; zetOpen(false); return true; },
   });
 
+  // met een muis 50 px hoog (PO 2026-12-15: "zoekveld voelt voor mij net iets te hoog"); op een aanraakscherm 58, want
+  // daar moet de knop 44 px zijn
   const invoerKlasse = groot
-    ? 'h-11 min-w-0 w-full bg-transparent text-[15px] pointer-coarse:text-[16px] text-[var(--inkt)] outline-none placeholder:text-[var(--zacht)]'
+    ? 'h-9 pointer-coarse:h-11 min-w-0 w-full bg-transparent text-[15px] pointer-coarse:text-[16px] text-[var(--inkt)] outline-none placeholder:text-[var(--zacht)]'
     : 'invoer';
   return (
     <form ref={vak} role="search" method="post" action={actie} onSubmit={(e) => { e.preventDefault(); if (!samenstellen) kies(regels[actief]); }}
@@ -67,7 +69,7 @@ export default function Zoekveld({ id, taal, tekst, lijst, actie, begin = '', gr
                autoComplete="off" spellCheck="false" enterKeyHint="search" maxLength={1000} />
         <Spook invoer={invoer} waarde={waarde} rest={rest} />
       </div>
-      <button className={groot ? 'h-11 rounded-[7px] bg-[var(--primair)] px-4 text-[14px] font-medium text-[var(--primair-inkt)]' : 'knop'} type="submit">{knop}</button>
+      <button className={groot ? 'h-9 pointer-coarse:h-11 rounded-[7px] bg-[var(--primair)] px-4 text-[14px] font-medium text-[var(--primair-inkt)]' : 'knop'} type="submit">{knop}</button>
       {regels.length > 0 && plek && createPortal(
         <div className="fz-zoeklaag" style={{ left: plek.left, top: plek.top, width: plek.width }}>
           <SuggestieLijst id={lijstId} regels={regels} actief={actief} zetActief={zetActief} kies={kies} tekst={tekst} waarde={waarde} s={s} />

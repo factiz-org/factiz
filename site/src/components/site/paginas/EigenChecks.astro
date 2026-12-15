@@ -63,6 +63,8 @@ const gevonden = z ? [[t('filter_oordeel'), z.oordelen], [t('filter_soort'), z.s
             <a class="ck-link" href={z.archief}>{t('radar_archief')} <Pijl /></a>
           </section>
         )}
+        {/* de kolom is langer dan een scherm: alleen de dossiers en de tip blijven staan (PO 2026-12-15) */}
+        <div class="ck-rij zijblijft max-lg:contents">
         {z.dossiers.length > 0 && (
           <section class="ck" aria-labelledby="radar-dossiers">
             <h2 class="vakkop ck-vraag" id="radar-dossiers">{t('radar_dossiers_kop')}</h2>
@@ -75,6 +77,7 @@ const gevonden = z ? [[t('filter_oordeel'), z.oordelen], [t('filter_soort'), z.s
           <a class="knop knop-primair justify-self-start" href={z.tip.href}>{t('radar_tip_knop')}</a>
           <p class="ck-noot"><span class="font-[family-name:var(--mono)] select-all">{z.tip.adres}</span></p>
         </section>
+        </div>
       </aside>
     )}
     </div>

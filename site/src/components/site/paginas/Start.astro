@@ -67,12 +67,14 @@ const ld = JSON.stringify({
   <section class="baan mt-12" aria-labelledby="themas">
     <div class="sectiekop"><h2 id="themas">{t('nav_themas')}</h2><a class="link text-[13px]" href={pad(taal, 'themes')}>{t('start_alle_themas', { n: String(themas.length) })} <Pijl /></a></div>
     {/* een korte keuze (PO 2026-11-23: "vijf op een rij doen en er tien tonen"): de eerste tien in de vaste volgorde, de
-        rest onder Alle thema's */}
-    <ul class="grid grid-cols-2 gap-3 lg:grid-cols-5">
-      {themas.slice(0, 10).map((th) => (
-        <li><a class="kaart flex h-full flex-col overflow-hidden" href={pad(taal, 'themes', th.waarde)}>
+        rest onder Alle thema's. Op een tablet drie op een rij (PO 2026-12-15), en dan negen: een tiende stond alleen */}
+    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {themas.slice(0, 10).map((th, i) => (
+        <li class={i === 9 ? 'sm:max-lg:hidden' : undefined}><a class="kaart flex h-full flex-col overflow-hidden" href={pad(taal, 'themes', th.waarde)}>
           <span class={`knipselkaart knipselkaart-thema-${th.waarde} block aspect-[2/1]`} aria-hidden="true"></span>
-          <span class="flex flex-1 flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-3 py-2.5"><span class="flex min-w-0 items-center gap-2"><ThemaTegel thema={th.waarde} maat="midden" /><span class="min-w-0 font-medium leading-tight hyphens-auto [overflow-wrap:anywhere]">{th.naam}</span></span><span class="getal ms-auto text-[12px] text-[var(--zwak)]">{th.aantal}</span></span>
+          {/* op een smalle kaart staat het aantal altijd onder de naam, onderaan de kaart, dus in een rij op één lijn; vanaf
+              18 rem altijd ernaast (PO 2026-12-15: "Ja, lijn uit") */}
+          <span class="@container flex flex-1 flex-col"><span class="flex flex-1 flex-col justify-between gap-x-2 gap-y-1 px-3 py-2.5 @min-[18rem]:flex-row @min-[18rem]:items-center"><span class="flex min-w-0 items-start gap-2 @min-[18rem]:items-center"><ThemaTegel thema={th.waarde} maat="midden" /><span class="min-w-0 pt-px font-medium leading-tight hyphens-auto [overflow-wrap:anywhere] @min-[18rem]:pt-0">{th.naam}</span></span><span class="getal ps-7 text-[12px] text-[var(--zwak)] @min-[18rem]:ps-0">{th.aantal}</span></span></span>
         </a></li>
       ))}
     </ul>

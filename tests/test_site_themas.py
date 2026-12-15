@@ -119,7 +119,7 @@ def test_the_start_shows_ten_themes_five_in_a_row_then_the_latest_fact_checks_th
     from pathlib import Path
     start = (Path(__file__).resolve().parent.parent / "site" / "src" / "components" / "site" / "paginas" / "Start.astro"
              ).read_text(encoding="utf-8")
-    assert "themas.slice(0, 10).map(" in start and "lg:grid-cols-5" in start
+    assert "themas.slice(0, 10).map(" in start and "sm:grid-cols-3 lg:grid-cols-5" in start
     assert start.index('aria-labelledby="themas"') < start.index('aria-labelledby="nieuwste"') < start.index('aria-labelledby="dossiers"')
 
 

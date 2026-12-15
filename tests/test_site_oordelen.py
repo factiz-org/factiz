@@ -131,6 +131,17 @@ def test_the_fact_check_page_shows_the_answer_and_gives_search_engines_the_title
     assert "p.kop.antwoord.kop}" in pagina and "{p.kop.antwoord.zin}" in pagina   # bij een lange bewering staat de vraag boven (#37.28)
 
 
+def test_the_side_column_of_a_dossier_and_the_radar_stays_in_view():
+    """PO 2026-12-15: "Waar we een sidebar hebben, moet deze op een gegeven moment op de pagina ook sticky worden". Zonder
+    `self-start` is de kolom van een dossier zo hoog als de lijst ernaast en blijft er niets staan."""
+    paginas = SITE / "components" / "site" / "paginas"
+    assert '<aside class="ck-rij zijblijft content-start self-start"' in (paginas / "Dossier.astro").read_text(encoding="utf-8")
+    # de Radar heeft een langere kolom: alleen de dossiers en de tip blijven staan, zodat niets onder de rand verdwijnt
+    radar = (paginas / "EigenChecks.astro").read_text(encoding="utf-8")
+    blok = radar[radar.index('<div class="ck-rij zijblijft max-lg:contents">'):radar.index("</aside>")]
+    assert 'id="radar-dossiers"' in blok and 'id="radar-tip"' in blok and 'id="radar-gevonden"' not in blok
+
+
 def test_the_dossier_stays_in_view_beside_the_text_and_under_it_on_a_phone():
     """PLAN #34.2n, sinds #34.2an (SPECS E9.S21): in de zijkolom de contextkaarten uit het platform en de inhoud. Sinds
     #34.2cq (PO 2026-12-15: "Is het misschien niet makkelijker om die in de sidebar te plaatsen, zodat die beter in beeld

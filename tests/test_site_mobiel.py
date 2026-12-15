@@ -89,9 +89,14 @@ def test_long_words_and_long_buttons_wrap_instead_of_running_off_a_phone_screen(
     """Een lange themanaam in het Russisch werd afgekapt op de start; de knop naar alle factchecks met een naam liep in het
     Duits 29 px buiten het scherm."""
     start = (SRC / "components" / "site" / "paginas" / "Start.astro").read_text(encoding="utf-8")
-    assert re.search(r'<span class="min-w-0 [^"]*hyphens-auto \[overflow-wrap:anywhere\]">\{th\.naam\}', start)
+    assert re.search(r'<span class="min-w-0 [^"]*hyphens-auto \[overflow-wrap:anywhere\][^"]*">\{th\.naam\}', start)
     naam = (SRC / "components" / "site" / "paginas" / "Naam.astro").read_text(encoding="utf-8")
     assert '<a class="knop h-auto min-h-11 whitespace-normal py-2" href={n.alle}>' in naam
+
+
+def test_the_large_search_field_is_lower_with_a_mouse_and_keeps_its_44_px_on_a_touch_screen():
+    veld = (SRC / "components" / "site" / "Zoekveld.jsx").read_text(encoding="utf-8")
+    assert veld.count("'h-9 pointer-coarse:h-11 ") == 2
 
 
 def test_the_search_button_in_the_header_shows_a_short_word_on_a_phone_and_no_keys_on_a_touch_screen():

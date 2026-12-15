@@ -68,8 +68,9 @@ const ld = JSON.stringify({
           </section>
         ))}
       </div>
-      {/* de zijkolom met dezelfde contextkaarten als een factcheck en de Radar (PO 2026-11-21: "gelijk trekken") */}
-      <aside class="ck-rij content-start" aria-label={d.naam}>
+      {/* de zijkolom met dezelfde contextkaarten als een factcheck en de Radar (PO 2026-11-21: "gelijk trekken"); ze blijft op
+          een breed scherm naast de tijdlijn staan (PO 2026-12-15: "moet deze op een gegeven moment op de pagina ook sticky worden") */}
+      <aside class="ck-rij zijblijft content-start self-start" aria-label={d.naam}>
         {d.thema && <a class="ck ck-klik" href={pad(taal, 'themes', d.thema_sleutel)}><span class="vakkop ck-vraag">{t('filter_thema')}</span><span class="ck-naam flex items-center gap-2"><ThemaTegel thema={d.thema_sleutel} maat="midden" />{d.thema.naam}</span></a>}
         {d.verwant.length > 0 && (
           <nav class="ck" aria-labelledby="dossier-verwant">
