@@ -73,13 +73,13 @@ def test_internal_documents_and_unpublished_checks_never_reach_the_public_tree(l
 
 def test_a_reference_to_an_internal_document_loses_its_path(lab):
     _schrijf(lab, "docs/voorstellen/2026-01-02-prijs-lijst.md", "intern\n")
-    _schrijf(lab, "docs/PLAN.md", "Zie `docs/voorstellen/2026-01-02-prijs-lijst.md` §3b en `2026-01-02-prijs-lijst.md`.\n"
+    _schrijf(lab, "docs/PLAN.md", "Zie `docs/voorstellen/2026-01-02-prijs-lijst.md` §3b, `2026-01-02-prijs-lijst.md` §9.9 en §9.10 en `2026-01-02-prijs-lijst.md`.\n"
                                   "# (docs/voorstellen/\n# 2026-01-02-prijs-lijst.md), docs/voorstellen/2026-01-02-prijs-\n# lijst.md.\n"
                                   "Dat staat intern, in `docs/voorstellen/weg.md`. `docs/steekproeven/andere.json` blijft.\n")
     _git(lab, "add", "-A")
     _git(lab, "commit", "-q", "-m", "verwijzing")
     openbaar.maken(lab, van="werk")
-    assert _blob(lab, "docs/PLAN.md") == ("Zie een intern stuk en een intern stuk.\n# (een intern stuk), een intern stuk.\n"
+    assert _blob(lab, "docs/PLAN.md") == ("Zie een intern stuk, een intern stuk en een intern stuk.\n# (een intern stuk), een intern stuk.\n"
                                           "Dat staat intern. `docs/steekproeven/andere.json` blijft.\n")
 
 

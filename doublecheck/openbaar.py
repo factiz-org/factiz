@@ -138,7 +138,7 @@ def _verwijzing(boom):
     regel = r"(?:\n[ \t#>/]*)?"
     pad = (r"docs/(?:voorstellen|pers)/" + regel + r"[\w./-]+?(?:-\n[ \t#>/]*[\w./-]+?)?\.(?:md|html|json|py)\b")
     los = "".join(rf"|(?<![\w/.-]){re.escape(n)}\b" for n in namen)
-    return re.compile(rf"(?P<al>intern, in )?`?(?:{pad}|{re.escape(STRENG)}{los})`?(?: §\d+\w?)?")
+    return re.compile(rf"(?P<al>intern, in )?`?(?:{pad}|{re.escape(STRENG)}{los})`?(?: §\d+(?:\.\d+)?[a-z]?(?: en §\d+(?:\.\d+)?[a-z]?)?)?")
 
 
 def _zonder_verwijzing(inhoud, patroon, engels=False):
