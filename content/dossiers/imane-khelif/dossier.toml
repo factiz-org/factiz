@@ -1,0 +1,106 @@
+# Een dossier van het platform (PLAN #33.6, SPECS E9.S7). Een mens schrijft dit bestand; de factchecks die erbij
+# horen staan in factchecks.json en komen daar alleen na goedkeuring. `python -m doublecheck.dossiers` leest en keurt.
+# Voorgesteld door de PO op 2026-12-14 bij de eigen check over de bokser ("Gender is misschien ook nog wel een dossier
+# waardig"), afgebakend tot één verhaal ("Ja, start Khelif als concept"). De tekst is een concept van Claude.
+
+soort = "verhaal"            # verhaal of netwerk
+status = "akkoord"           # concept of akkoord; alleen akkoord gaat in een uitgave
+akkoord = '2026-12-14, PO: "Khelif akkoord"'
+thema = "people"
+onderdeel = "sport"
+
+[naam]
+nl = "Het verhaal over Imane Khelif en het olympische boksen"
+en = "The story of Imane Khelif and Olympic boxing"
+de = "Die Erzählung über Imane Khelif und das olympische Boxen"
+es = "El relato sobre Imane Khelif y el boxeo olímpico"
+fr = "Le récit sur Imane Khelif et la boxe olympique"
+pt = "A história de Imane Khelif e o boxe olímpico"
+ru = "История Иманы Хелиф и олимпийский бокс"
+uk = "Історія Іман Хеліф і олімпійський бокс"
+id = "Kisah Imane Khelif dan tinju Olimpiade"
+tr = "Imane Khelif ve olimpiyat boksunun hikâyesi"
+zh = "伊瑪內·赫莉芙與奧運拳擊的故事"
+ja = "イマネ・ヘリフ選手とオリンピックのボクシングをめぐる経緯"
+hi = "इमान खलीफ़ और ओलंपिक मुक्केबाज़ी की कहानी"
+ar = "قصة إيمان خليف والملاكمة الأولمبية"
+fa = "ماجرای ایمان خلیف و بوکس المپیک"
+
+[inleiding]
+nl = """
+Op de Olympische Spelen van Parijs in augustus 2024 won de Algerijnse bokser Imane Khelif goud bij de vrouwen. Nadat haar Italiaanse tegenstander Angela Carini na 46 seconden opgaf, ging rond dat Khelif een man of transgender zou zijn. Khelif is als meisje geboren en opgegroeid. Het IOC liet haar meedoen; de oude bokswereldbond IBA had haar in 2023 uitgesloten na een test waarvan de uitslag nooit openbaar werd. Sindsdien komt het verhaal steeds terug, met een verzonnen levenslange schorsing, een medisch rapport, nepbeelden en, in 2026, de vraag naar het SRY-gen. Dit dossier zet de versies die redacties hebben nagetrokken op een tijdlijn. Elke factcheck zegt wat die redactie vond; Factiz voegt geen eigen oordeel toe. In de lijst staan alleen factchecks die we mogen overnemen; ze is dus niet volledig."""
+en = """
+At the Paris Olympics in August 2024 the Algerian boxer Imane Khelif won gold in the women's event. After her Italian opponent Angela Carini gave up after 46 seconds, claims went round that Khelif was a man or transgender. Khelif was born and raised a girl. The IOC let her compete; the former world boxing body IBA had excluded her in 2023 after a test whose result was never made public. Since then the story keeps coming back, with an invented lifetime ban, a medical report, fake images and, in 2026, the question of the SRY gene. This dossier puts the versions that newsrooms checked on a timeline. Each fact-check says what that newsroom found; Factiz adds no verdict of its own. The list holds only fact-checks we may republish, so it is not complete."""
+de = """
+Bei den Olympischen Spielen in Paris im August 2024 gewann die algerische Boxerin Imane Khelif Gold bei den Frauen. Nachdem ihre italienische Gegnerin Angela Carini nach 46 Sekunden aufgab, verbreitete sich die Behauptung, Khelif sei ein Mann oder transgender. Khelif wurde als Mädchen geboren und ist als Mädchen aufgewachsen. Das IOC ließ sie antreten; der frühere Boxweltverband IBA hatte sie 2023 nach einem Test ausgeschlossen, dessen Ergebnis nie veröffentlicht wurde. Seitdem kehrt die Geschichte immer wieder, mit einer erfundenen lebenslangen Sperre, einem medizinischen Bericht, gefälschten Bildern und 2026 der Frage nach dem SRY-Gen. Dieses Dossier ordnet die Fassungen, die Redaktionen geprüft haben, auf einer Zeitleiste. Jeder Faktencheck sagt, was die jeweilige Redaktion herausfand; Factiz fügt kein eigenes Urteil hinzu. Die Liste enthält nur Faktenchecks, die wir übernehmen dürfen; sie ist also nicht vollständig."""
+es = """
+En los Juegos Olímpicos de París, en agosto de 2024, la boxeadora argelina Imane Khelif ganó el oro en la categoría femenina. Después de que su rival italiana Angela Carini abandonara a los 46 segundos, circuló que Khelif era un hombre o una persona transgénero. Khelif nació y se crió como niña. El COI la dejó competir; la antigua federación mundial de boxeo IBA la había excluido en 2023 tras una prueba cuyo resultado nunca se hizo público. Desde entonces la historia vuelve una y otra vez, con una suspensión de por vida inventada, un informe médico, imágenes falsas y, en 2026, la cuestión del gen SRY. Este dosier ordena en una cronología las versiones que las redacciones han verificado. Cada verificación dice lo que encontró esa redacción; Factiz no añade un veredicto propio. La lista solo contiene verificaciones que podemos reproducir, así que no está completa."""
+fr = """
+Aux Jeux olympiques de Paris, en août 2024, la boxeuse algérienne Imane Khelif a remporté l’or chez les femmes. Après l’abandon de son adversaire italienne Angela Carini au bout de 46 secondes, des affirmations ont circulé selon lesquelles Khelif serait un homme ou une personne transgenre. Khelif est née et a grandi fille. Le CIO l’a autorisée à concourir ; l’ancienne fédération mondiale de boxe IBA l’avait exclue en 2023 après un test dont le résultat n’a jamais été rendu public. Depuis, l’histoire revient sans cesse, avec une suspension à vie inventée, un rapport médical, de fausses images et, en 2026, la question du gène SRY. Ce dossier place sur une chronologie les versions que des rédactions ont vérifiées. Chaque vérification dit ce que cette rédaction a trouvé ; Factiz n’ajoute aucun verdict. La liste ne contient que des vérifications que nous pouvons reprendre ; elle n’est donc pas complète."""
+pt = '''
+Nas Olimpíadas de Paris, em agosto de 2024, a boxeadora argelina Imane Khelif ganhou o ouro na categoria feminina. Depois que a adversária italiana, Angela Carini, desistiu após 46 segundos, circularam alegações de que Khelif seria homem ou transgênero. Khelif nasceu e foi criada como menina. O COI permitiu que ela competisse; a antiga federação mundial de boxe, a IBA, a havia excluído em 2023 após um exame cujo resultado nunca foi divulgado. Desde então, a história volta sempre, com uma suspensão vitalícia inventada, um laudo médico, imagens falsas e, em 2026, a questão do gene SRY. Este dossiê coloca numa linha do tempo as versões que as agências checaram. Cada checagem diz o que aquela agência concluiu; o Factiz não acrescenta nenhuma classificação própria. A lista traz apenas checagens que podemos republicar, por isso não está completa.'''
+ru = '''
+На Олимпиаде в Париже в августе 2024 года алжирская боксёрка Имане Хелиф выиграла золото в женском турнире. После того как её соперница из Италии Анджела Карини сдалась через 46 секунд, стали распространяться утверждения, что Хелиф мужчина или трансгендер. Хелиф родилась и выросла девочкой. МОК допустил её к соревнованиям. Бывшая всемирная федерация бокса IBA отстранила её в 2023 году после теста, результат которого так и не обнародовали. С тех пор эта история возвращается снова и снова: с выдуманной пожизненной дисквалификацией, медицинским заключением, поддельными изображениями и, в 2026 году, вопросом о гене SRY. В этом досье версии, которые проверили редакции, расположены на временной шкале. В каждом фактчеке сказано, что нашла эта редакция. Factiz не выносит собственного вердикта. В список входят только фактчеки, которые нам разрешено republish, поэтому он не полон.'''
+uk = '''
+На Олімпіаді в Парижі в серпні 2024 року алжирська боксерка Іман Хеліф виграла золото у жіночих змаганнях. Після того як її італійська суперниця Анджела Каріні здалася через 46 секунд, поширилися твердження, що Хеліф чоловік або трансгендерна людина. Хеліф народилася і виросла дівчинкою. МОК допустив її до змагань; колишня світова боксерська організація IBA відсторонила її у 2023 році після тесту, результат якого так і не оприлюднили. Відтоді ця історія повертається знову і знову: з вигаданою довічною забороною, медичним звітом, підробленими зображеннями та, у 2026 році, питанням про ген SRY. Це досьє розміщує на хронології версії, які перевіряли редакції. Кожен фактчек показує, що виявила ця редакція; Factiz не додає власного вердикту. У списку лише фактчеки, які ми маємо право републікувати, тож він неповний.'''
+id = '''
+Pada Olimpiade Paris Agustus 2024, petinju Aljazair Imane Khelif meraih medali emas di nomor putri. Setelah lawannya dari Italia, Angela Carini, menyerah setelah 46 detik, beredar klaim bahwa Khelif adalah laki-laki atau transgender. Khelif lahir dan dibesarkan sebagai perempuan. IOC mengizinkannya bertanding; badan tinju dunia yang dulu, IBA, mendiskualifikasinya pada 2023 setelah sebuah tes yang hasilnya tidak pernah dipublikasikan. Sejak itu kisah ini terus muncul kembali, dengan larangan seumur hidup yang dikarang, sebuah laporan medis, gambar palsu, dan pada 2026 pertanyaan tentang gen SRY. Dosir ini menempatkan berbagai versi yang telah diperiksa oleh organisasi pemeriksa fakta dalam sebuah lini masa. Setiap cek fakta menyampaikan apa yang ditemukan oleh organisasi pemeriksa fakta tersebut; Factiz tidak menambahkan kesimpulan sendiri. Daftar ini hanya memuat cek fakta yang boleh kami terbitkan ulang, jadi daftar ini tidak lengkap.'''
+tr = '''
+Ağustos 2024'teki Paris Olimpiyatları'nda Cezayirli boksör Imane Khelif kadınlar kategorisinde altın madalya kazandı. İtalyan rakibi Angela Carini 46 saniye sonra maçı bırakınca, Khelif'in erkek ya da trans olduğu yönünde iddialar dolaşıma girdi. Khelif kız çocuğu olarak doğdu ve büyüdü. IOC onun yarışmasına izin verdi. Eski dünya boks federasyonu IBA ise 2023'te, sonucu hiç açıklanmayan bir testin ardından onu dışlamıştı. O zamandan beri hikâye tekrar tekrar gündeme geliyor: uydurma bir ömür boyu men cezası, bir tıbbi rapor, sahte görseller ve 2026'da SRY geni sorusu. Bu dosya, doğrulama kuruluşlarının incelediği anlatımları bir zaman çizelgesinde bir araya getiriyor. Her doğrulama, ilgili doğrulama kuruluşunun ne bulduğunu söyler. Factiz kendi başına bir karar eklemez. Liste yalnızca yeniden yayımlayabildiğimiz doğrulamaları içerir, bu yüzden eksiksiz değildir.'''
+zh = '''
+2024 年 8 月的巴黎奧運,阿爾及利亞拳擊選手伊瑪內·赫莉芙(Imane Khelif)拿下女子組金牌。她的義大利對手安潔拉·卡里尼(Angela Carini)在 46 秒後放棄比賽,隨後出現說赫莉芙是男性或跨性別者的查核訊息。赫莉芙出生時是女孩,也以女孩身分長大。國際奧委會允許她參賽;前世界拳擊組織 IBA 則在 2023 年於一項檢測後取消她的資格,但檢測結果從未公開。此後這個話題一再出現,包括捏造的終身禁賽、一份醫療報告、假圖片,以及 2026 年關於 SRY 基因的疑問。這個追蹤專題把各查核機構查核過的說法依時間順序排列。每則事實查核報告都說明該查核機構的發現,Factiz 不會另外加上自己的查核結果。這份清單只收錄我們可以轉載的事實查核報告,因此並不完整。'''
+ja = '''
+2024年8月のパリ五輪で、アルジェリアのボクサー、イマネ・ヘリフ選手が女子の種目で金メダルを獲得しました。イタリアの対戦相手アンジェラ・カリーニ選手が46秒で試合を棄権すると、ヘリフ選手は男性だ、またはトランスジェンダーだという言説が広まりました。ヘリフ選手は女の子として生まれ、育てられました。IOCは出場を認めました。一方、かつて世界のボクシングを統括していたIBAは、2023年に、結果が公表されなかった検査を理由に同選手を除外していました。その後もこの話は繰り返し出回り、でっち上げの永久追放処分、医療報告書、偽の画像、そして2026年にはSRY遺伝子をめぐる問題も出てきました。この特集では、ファクトチェック機関が検証した言説を時系列に並べています。各ファクトチェック記事には、そのファクトチェック機関が確認した内容が示されています。Factizが独自の判定を加えることはありません。一覧には、転載を認められているファクトチェック記事だけを載せているため、すべてを網羅しているわけではありません。'''
+hi = '''
+अगस्त 2024 के पेरिस ओलंपिक में अल्जीरिया की मुक्केबाज़ इमान खलीफ़ ने महिलाओं के मुकाबले में स्वर्ण पदक जीता। उनकी इतालवी प्रतिद्वंद्वी एंजेला कारिनी ने 46 सेकंड के बाद मुकाबला छोड़ दिया। इसके बाद यह दावे फैले कि खलीफ़ पुरुष हैं या ट्रांसजेंडर हैं। खलीफ़ का जन्म और पालन-पोषण लड़की के रूप में हुआ। IOC ने उन्हें खेलने दिया। मुक्केबाज़ी की पूर्व विश्व संस्था IBA ने 2023 में उन्हें एक जाँच के बाद बाहर कर दिया था, जिसका नतीजा कभी सार्वजनिक नहीं किया गया। तब से यह कहानी बार-बार लौटती रही है: आजीवन प्रतिबंध की मनगढ़ंत खबर, एक मेडिकल रिपोर्ट, नकली तस्वीरें और 2026 में SRY जीन का सवाल। यह डोसियर उन दावों को समयरेखा में रखता है जिन्हें न्यूज़रूम ने जाँचा। हर फैक्ट चेक बताता है कि उस न्यूज़रूम ने क्या पाया। Factiz अपना कोई निष्कर्ष नहीं जोड़ता। इस सूची में केवल वही फैक्ट चेक हैं जिन्हें हम दोबारा प्रकाशित कर सकते हैं, इसलिए यह सूची पूरी नहीं है।'''
+ar = '''
+في أولمبياد باريس في أغسطس 2024 فازت الملاكمة الجزائرية إيمان خليف بالميدالية الذهبية في فئة السيدات. بعد أن انسحبت منافستها الإيطالية أنجيلا كاريني بعد 46 ثانية، انتشرت ادعاءات بأن خليف رجل أو متحول جنسيًا. وُلدت خليف ونشأت فتاة. سمحت اللجنة الأولمبية الدولية لها بالمشاركة، بينما كان الاتحاد الدولي للملاكمة السابق (IBA) قد استبعدها في 2023 بعد اختبار لم تُنشر نتيجته قط. ومنذ ذلك الحين تعود القصة مرارًا، مع حظر مدى الحياة مختلق، وتقرير طبي، وصور مزيفة، وفي 2026 مع مسألة جين SRY. يعرض هذا الملف على خط زمني النسخ التي دققتها المنصات. يوضح كل تدقيق ما توصلت إليه المنصة التي أجرته، ولا تضيف Factiz أي حكم من عندها. تضم القائمة فقط التدقيقات التي يحق لنا إعادة نشرها، لذلك فهي غير كاملة.'''
+fa = '''
+در المپیک پاریس در اوت ۲۰۲۴، ایمان خلیف، بوکسور الجزایری، در بخش بانوان مدال طلا گرفت. پس از آنکه حریف ایتالیایی او، آنجلا کارینی، بعد از ۴۶ ثانیه تسلیم شد، ادعاهایی منتشر شد که خلیف مرد یا ترنسجندر است. خلیف دختر به دنیا آمده و دختر بزرگ شده است. کمیته بین‌المللی المپیک به او اجازه شرکت در مسابقات را داد؛ انجمن جهانی سابق بوکس، یعنی IBA، او را در سال ۲۰۲۳ پس از آزمایشی کنار گذاشته بود که نتیجه‌اش هرگز اعلام عمومی نشد. از آن زمان این ماجرا بارها دوباره مطرح شده است، با ادعای ساختگی محرومیت مادام‌العمر، یک گزارش پزشکی، تصاویر جعلی و در سال ۲۰۲۶ با پرسش درباره ژن SRY. این پرونده روایت‌هایی را که رسانه‌های راستی‌آزمایی بررسی کرده‌اند بر یک خط زمانی قرار می‌دهد. هر راستی‌آزمایی نشان می‌دهد که آن رسانه راستی‌آزمایی به چه نتیجه‌ای رسیده است؛ Factiz هیچ نتیجه‌گیری از خود اضافه نمی‌کند. این فهرست فقط شامل راستی‌آزمایی‌هایی است که اجازه انتشار دوباره‌شان را داریم، پس کامل نیست.'''
+
+# Las een moedertaallezer de tekst al? (B74) Geschreven door Claude; het Nederlands is de bron voor de PO.
+[nagelezen]
+nl = false
+en = false
+de = false
+es = false
+fr = false
+pt = false
+ru = false
+uk = false
+id = false
+tr = false
+zh = false
+ja = false
+hi = false
+ar = false
+fa = false
+
+[voorstel]
+woorden = [
+  "Khelif",
+  "Khalif",
+  "Imane",
+  "خليف",
+  "إيمان خليف",
+  "Хелиф",
+  "Хэлиф",
+  "खलीफ",
+  "ইমান",
+  "Lin Yu-ting",
+  "林郁婷",
+  "Carini",
+  "Algerian boxer",
+  "algerische Boxerin",
+  "boxeadora argelina",
+  "boxeuse algérienne",
+  "pugile algerina",
+  "boxeadora trans",
+  "Boxe Feminino",
+  "boxe-feminino",
+  "женскому боксу",
+  "box against women",
+  "very good boxer",
+]
+omschrijving = """
+Claims about the Algerian boxer Imane Khelif from the Paris Olympics of August 2024 onwards: that she is a man, transgender, intersex or biologically male, about her sex tests, the exclusion by the IBA in 2023 and her eligibility, her fight with Angela Carini, invented bans, stripped medals, lawsuits or medical reports, fake or manipulated images of her, and her statements about the SRY gene. It also includes the same claims about the Taiwanese boxer Lin Yu-ting, who faced the same accusations at the same Games. It does not include claims about transgender athletes in general, other sports, toilets, changing rooms or prisons, or about Algeria or the Olympics that do not concern these boxers."""

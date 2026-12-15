@@ -1,0 +1,359 @@
+/* Geschreven door `python -m doublecheck.knipsels maken` (PLAN #34.2ck); niet met de hand wijzigen. De browser haalt
+   alleen het beeld van zijn eigen stand en schrijfrichting op. */
+.fz .knipsel-start { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/start-kop-licht.webp?v=f3dd5b33); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-start { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/start-kop-donker.webp?v=a51f7331); } }
+:root[data-weergave="donker"] .fz .knipsel-start { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/start-kop-donker.webp?v=a51f7331); }
+.fz .knipsel-start:dir(rtl) { --collage: url(/static/knipsels/start-kop-licht-rtl.webp?v=13dbf36b); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-start:dir(rtl) { --collage: url(/static/knipsels/start-kop-donker-rtl.webp?v=8d847fd8); } }
+:root[data-weergave="donker"] .fz .knipsel-start:dir(rtl) { --collage: url(/static/knipsels/start-kop-donker-rtl.webp?v=8d847fd8); }
+.fz .knipsel-kaliningrad-blokkade { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/kaliningrad-blokkade-kop-licht.webp?v=8184171d); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-kaliningrad-blokkade { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/kaliningrad-blokkade-kop-donker.webp?v=efc43f2a); } }
+:root[data-weergave="donker"] .fz .knipsel-kaliningrad-blokkade { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/kaliningrad-blokkade-kop-donker.webp?v=efc43f2a); }
+.fz .knipsel-kaliningrad-blokkade:dir(rtl) { --collage: url(/static/knipsels/kaliningrad-blokkade-kop-licht-rtl.webp?v=ed1586b1); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-kaliningrad-blokkade:dir(rtl) { --collage: url(/static/knipsels/kaliningrad-blokkade-kop-donker-rtl.webp?v=4cbb8cd6); } }
+:root[data-weergave="donker"] .fz .knipsel-kaliningrad-blokkade:dir(rtl) { --collage: url(/static/knipsels/kaliningrad-blokkade-kop-donker-rtl.webp?v=4cbb8cd6); }
+.fz .knipselkaart-kaliningrad-blokkade { --beeld: url(/static/knipsels/kaliningrad-blokkade-kaart-licht.webp?v=32a2cfd3); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-kaliningrad-blokkade { --beeld: url(/static/knipsels/kaliningrad-blokkade-kaart-donker.webp?v=70a0f7fd); } }
+:root[data-weergave="donker"] .fz .knipselkaart-kaliningrad-blokkade { --beeld: url(/static/knipsels/kaliningrad-blokkade-kaart-donker.webp?v=70a0f7fd); }
+.fz .knipsel-chemtrails { --papier: #dbe2e2 url(/static/knipsels/papier-dbe2e2.webp?v=afb0e928); --collage: url(/static/knipsels/chemtrails-kop-licht.webp?v=2dbe2c09); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-chemtrails { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/chemtrails-kop-donker.webp?v=eba581ad); } }
+:root[data-weergave="donker"] .fz .knipsel-chemtrails { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/chemtrails-kop-donker.webp?v=eba581ad); }
+.fz .knipsel-chemtrails:dir(rtl) { --collage: url(/static/knipsels/chemtrails-kop-licht-rtl.webp?v=3a601bc9); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-chemtrails:dir(rtl) { --collage: url(/static/knipsels/chemtrails-kop-donker-rtl.webp?v=3775c48f); } }
+:root[data-weergave="donker"] .fz .knipsel-chemtrails:dir(rtl) { --collage: url(/static/knipsels/chemtrails-kop-donker-rtl.webp?v=3775c48f); }
+.fz .knipselkaart-chemtrails { --beeld: url(/static/knipsels/chemtrails-kaart-licht.webp?v=3141b2e8); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-chemtrails { --beeld: url(/static/knipsels/chemtrails-kaart-donker.webp?v=91e70a9a); } }
+:root[data-weergave="donker"] .fz .knipselkaart-chemtrails { --beeld: url(/static/knipsels/chemtrails-kaart-donker.webp?v=91e70a9a); }
+.fz .knipsel-duterte-icc { --papier: #e6dfd1 url(/static/knipsels/papier-e6dfd1.webp?v=040ed339); --collage: url(/static/knipsels/duterte-icc-kop-licht.webp?v=295731a6); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-duterte-icc { --papier: #211e1b url(/static/knipsels/papier-211e1b.webp?v=a169395c); --collage: url(/static/knipsels/duterte-icc-kop-donker.webp?v=9e8d4742); } }
+:root[data-weergave="donker"] .fz .knipsel-duterte-icc { --papier: #211e1b url(/static/knipsels/papier-211e1b.webp?v=a169395c); --collage: url(/static/knipsels/duterte-icc-kop-donker.webp?v=9e8d4742); }
+.fz .knipsel-duterte-icc:dir(rtl) { --collage: url(/static/knipsels/duterte-icc-kop-licht-rtl.webp?v=77b74e72); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-duterte-icc:dir(rtl) { --collage: url(/static/knipsels/duterte-icc-kop-donker-rtl.webp?v=0975646f); } }
+:root[data-weergave="donker"] .fz .knipsel-duterte-icc:dir(rtl) { --collage: url(/static/knipsels/duterte-icc-kop-donker-rtl.webp?v=0975646f); }
+.fz .knipselkaart-duterte-icc { --beeld: url(/static/knipsels/duterte-icc-kaart-licht.webp?v=6e20c57f); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-duterte-icc { --beeld: url(/static/knipsels/duterte-icc-kaart-donker.webp?v=be4243c4); } }
+:root[data-weergave="donker"] .fz .knipselkaart-duterte-icc { --beeld: url(/static/knipsels/duterte-icc-kaart-donker.webp?v=be4243c4); }
+.fz .knipsel-thema-politics { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/thema-politics-kop-licht.webp?v=ed6b1463); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-politics { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-politics-kop-donker.webp?v=840ce688); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-politics { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-politics-kop-donker.webp?v=840ce688); }
+.fz .knipsel-thema-politics:dir(rtl) { --collage: url(/static/knipsels/thema-politics-kop-licht-rtl.webp?v=a572647f); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-politics:dir(rtl) { --collage: url(/static/knipsels/thema-politics-kop-donker-rtl.webp?v=d8fae820); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-politics:dir(rtl) { --collage: url(/static/knipsels/thema-politics-kop-donker-rtl.webp?v=d8fae820); }
+.fz .knipselkaart-thema-politics { --beeld: url(/static/knipsels/thema-politics-kaart-licht.webp?v=b996d283); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-thema-politics { --beeld: url(/static/knipsels/thema-politics-kaart-donker.webp?v=237109fb); } }
+:root[data-weergave="donker"] .fz .knipselkaart-thema-politics { --beeld: url(/static/knipsels/thema-politics-kaart-donker.webp?v=237109fb); }
+.fz .knipsel-thema-elections { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/thema-elections-kop-licht.webp?v=3fb2b73a); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-elections { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-elections-kop-donker.webp?v=df619523); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-elections { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-elections-kop-donker.webp?v=df619523); }
+.fz .knipsel-thema-elections:dir(rtl) { --collage: url(/static/knipsels/thema-elections-kop-licht-rtl.webp?v=9c968839); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-elections:dir(rtl) { --collage: url(/static/knipsels/thema-elections-kop-donker-rtl.webp?v=2514f3fa); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-elections:dir(rtl) { --collage: url(/static/knipsels/thema-elections-kop-donker-rtl.webp?v=2514f3fa); }
+.fz .knipselkaart-thema-elections { --beeld: url(/static/knipsels/thema-elections-kaart-licht.webp?v=9c57e7fe); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-thema-elections { --beeld: url(/static/knipsels/thema-elections-kaart-donker.webp?v=fac1c3dc); } }
+:root[data-weergave="donker"] .fz .knipselkaart-thema-elections { --beeld: url(/static/knipsels/thema-elections-kaart-donker.webp?v=fac1c3dc); }
+.fz .knipsel-thema-war { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/thema-war-kop-licht.webp?v=d1e95044); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-war { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-war-kop-donker.webp?v=3bf76ec1); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-war { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-war-kop-donker.webp?v=3bf76ec1); }
+.fz .knipsel-thema-war:dir(rtl) { --collage: url(/static/knipsels/thema-war-kop-licht-rtl.webp?v=8caf47e8); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-war:dir(rtl) { --collage: url(/static/knipsels/thema-war-kop-donker-rtl.webp?v=eb208e98); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-war:dir(rtl) { --collage: url(/static/knipsels/thema-war-kop-donker-rtl.webp?v=eb208e98); }
+.fz .knipselkaart-thema-war { --beeld: url(/static/knipsels/thema-war-kaart-licht.webp?v=20846d20); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-thema-war { --beeld: url(/static/knipsels/thema-war-kaart-donker.webp?v=02b7de16); } }
+:root[data-weergave="donker"] .fz .knipselkaart-thema-war { --beeld: url(/static/knipsels/thema-war-kaart-donker.webp?v=02b7de16); }
+.fz .knipsel-thema-world { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/thema-world-kop-licht.webp?v=ce23bf71); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-world { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-world-kop-donker.webp?v=2d660e11); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-world { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-world-kop-donker.webp?v=2d660e11); }
+.fz .knipsel-thema-world:dir(rtl) { --collage: url(/static/knipsels/thema-world-kop-licht-rtl.webp?v=6ca7ac8c); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-world:dir(rtl) { --collage: url(/static/knipsels/thema-world-kop-donker-rtl.webp?v=7caacbe1); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-world:dir(rtl) { --collage: url(/static/knipsels/thema-world-kop-donker-rtl.webp?v=7caacbe1); }
+.fz .knipselkaart-thema-world { --beeld: url(/static/knipsels/thema-world-kaart-licht.webp?v=666f2573); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-thema-world { --beeld: url(/static/knipsels/thema-world-kaart-donker.webp?v=4597b0bd); } }
+:root[data-weergave="donker"] .fz .knipselkaart-thema-world { --beeld: url(/static/knipsels/thema-world-kaart-donker.webp?v=4597b0bd); }
+.fz .knipsel-thema-health { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/thema-health-kop-licht.webp?v=3d79bcfd); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-health { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-health-kop-donker.webp?v=de79f9b5); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-health { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-health-kop-donker.webp?v=de79f9b5); }
+.fz .knipsel-thema-health:dir(rtl) { --collage: url(/static/knipsels/thema-health-kop-licht-rtl.webp?v=03314869); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-health:dir(rtl) { --collage: url(/static/knipsels/thema-health-kop-donker-rtl.webp?v=d932c00d); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-health:dir(rtl) { --collage: url(/static/knipsels/thema-health-kop-donker-rtl.webp?v=d932c00d); }
+.fz .knipselkaart-thema-health { --beeld: url(/static/knipsels/thema-health-kaart-licht.webp?v=1aef7731); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-thema-health { --beeld: url(/static/knipsels/thema-health-kaart-donker.webp?v=029206cf); } }
+:root[data-weergave="donker"] .fz .knipselkaart-thema-health { --beeld: url(/static/knipsels/thema-health-kaart-donker.webp?v=029206cf); }
+.fz .knipsel-thema-crime { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/thema-crime-kop-licht.webp?v=e476929c); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-crime { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-crime-kop-donker.webp?v=4f4e9d2a); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-crime { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-crime-kop-donker.webp?v=4f4e9d2a); }
+.fz .knipsel-thema-crime:dir(rtl) { --collage: url(/static/knipsels/thema-crime-kop-licht-rtl.webp?v=1b89ae0c); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-crime:dir(rtl) { --collage: url(/static/knipsels/thema-crime-kop-donker-rtl.webp?v=fb527724); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-crime:dir(rtl) { --collage: url(/static/knipsels/thema-crime-kop-donker-rtl.webp?v=fb527724); }
+.fz .knipselkaart-thema-crime { --beeld: url(/static/knipsels/thema-crime-kaart-licht.webp?v=5428d0f8); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-thema-crime { --beeld: url(/static/knipsels/thema-crime-kaart-donker.webp?v=da3fe54e); } }
+:root[data-weergave="donker"] .fz .knipselkaart-thema-crime { --beeld: url(/static/knipsels/thema-crime-kaart-donker.webp?v=da3fe54e); }
+.fz .knipsel-thema-economy { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/thema-economy-kop-licht.webp?v=4e473e6a); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-economy { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-economy-kop-donker.webp?v=fd093492); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-economy { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-economy-kop-donker.webp?v=fd093492); }
+.fz .knipsel-thema-economy:dir(rtl) { --collage: url(/static/knipsels/thema-economy-kop-licht-rtl.webp?v=8ed5bee4); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-economy:dir(rtl) { --collage: url(/static/knipsels/thema-economy-kop-donker-rtl.webp?v=9981663f); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-economy:dir(rtl) { --collage: url(/static/knipsels/thema-economy-kop-donker-rtl.webp?v=9981663f); }
+.fz .knipselkaart-thema-economy { --beeld: url(/static/knipsels/thema-economy-kaart-licht.webp?v=1f3bf833); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-thema-economy { --beeld: url(/static/knipsels/thema-economy-kaart-donker.webp?v=adc2332b); } }
+:root[data-weergave="donker"] .fz .knipselkaart-thema-economy { --beeld: url(/static/knipsels/thema-economy-kaart-donker.webp?v=adc2332b); }
+.fz .knipsel-thema-disasters { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/thema-disasters-kop-licht.webp?v=beeb5d25); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-disasters { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-disasters-kop-donker.webp?v=53ae06ad); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-disasters { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-disasters-kop-donker.webp?v=53ae06ad); }
+.fz .knipsel-thema-disasters:dir(rtl) { --collage: url(/static/knipsels/thema-disasters-kop-licht-rtl.webp?v=03189763); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-disasters:dir(rtl) { --collage: url(/static/knipsels/thema-disasters-kop-donker-rtl.webp?v=9ead827f); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-disasters:dir(rtl) { --collage: url(/static/knipsels/thema-disasters-kop-donker-rtl.webp?v=9ead827f); }
+.fz .knipselkaart-thema-disasters { --beeld: url(/static/knipsels/thema-disasters-kaart-licht.webp?v=25238428); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-thema-disasters { --beeld: url(/static/knipsels/thema-disasters-kaart-donker.webp?v=e80a3661); } }
+:root[data-weergave="donker"] .fz .knipselkaart-thema-disasters { --beeld: url(/static/knipsels/thema-disasters-kaart-donker.webp?v=e80a3661); }
+.fz .knipsel-thema-climate { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/thema-climate-kop-licht.webp?v=5a6d08f6); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-climate { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-climate-kop-donker.webp?v=1c50b41b); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-climate { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-climate-kop-donker.webp?v=1c50b41b); }
+.fz .knipsel-thema-climate:dir(rtl) { --collage: url(/static/knipsels/thema-climate-kop-licht-rtl.webp?v=f1ab8b2a); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-climate:dir(rtl) { --collage: url(/static/knipsels/thema-climate-kop-donker-rtl.webp?v=e4332c0b); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-climate:dir(rtl) { --collage: url(/static/knipsels/thema-climate-kop-donker-rtl.webp?v=e4332c0b); }
+.fz .knipselkaart-thema-climate { --beeld: url(/static/knipsels/thema-climate-kaart-licht.webp?v=ef7ca07b); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-thema-climate { --beeld: url(/static/knipsels/thema-climate-kaart-donker.webp?v=2ee631f5); } }
+:root[data-weergave="donker"] .fz .knipselkaart-thema-climate { --beeld: url(/static/knipsels/thema-climate-kaart-donker.webp?v=2ee631f5); }
+.fz .knipsel-thema-migration { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/thema-migration-kop-licht.webp?v=9f728f7c); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-migration { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-migration-kop-donker.webp?v=091fdeb9); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-migration { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-migration-kop-donker.webp?v=091fdeb9); }
+.fz .knipsel-thema-migration:dir(rtl) { --collage: url(/static/knipsels/thema-migration-kop-licht-rtl.webp?v=99a0dc32); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-migration:dir(rtl) { --collage: url(/static/knipsels/thema-migration-kop-donker-rtl.webp?v=553623fe); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-migration:dir(rtl) { --collage: url(/static/knipsels/thema-migration-kop-donker-rtl.webp?v=553623fe); }
+.fz .knipselkaart-thema-migration { --beeld: url(/static/knipsels/thema-migration-kaart-licht.webp?v=50c7d3da); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-thema-migration { --beeld: url(/static/knipsels/thema-migration-kaart-donker.webp?v=f1f409d1); } }
+:root[data-weergave="donker"] .fz .knipselkaart-thema-migration { --beeld: url(/static/knipsels/thema-migration-kaart-donker.webp?v=f1f409d1); }
+.fz .knipsel-thema-society { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/thema-society-kop-licht.webp?v=17a146b0); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-society { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-society-kop-donker.webp?v=889c268e); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-society { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-society-kop-donker.webp?v=889c268e); }
+.fz .knipsel-thema-society:dir(rtl) { --collage: url(/static/knipsels/thema-society-kop-licht-rtl.webp?v=c86c3624); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-society:dir(rtl) { --collage: url(/static/knipsels/thema-society-kop-donker-rtl.webp?v=097791e8); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-society:dir(rtl) { --collage: url(/static/knipsels/thema-society-kop-donker-rtl.webp?v=097791e8); }
+.fz .knipselkaart-thema-society { --beeld: url(/static/knipsels/thema-society-kaart-licht.webp?v=a6a85d4c); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-thema-society { --beeld: url(/static/knipsels/thema-society-kaart-donker.webp?v=7788b911); } }
+:root[data-weergave="donker"] .fz .knipselkaart-thema-society { --beeld: url(/static/knipsels/thema-society-kaart-donker.webp?v=7788b911); }
+.fz .knipsel-thema-science { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/thema-science-kop-licht.webp?v=6124d4ad); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-science { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-science-kop-donker.webp?v=1d4cfadf); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-science { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-science-kop-donker.webp?v=1d4cfadf); }
+.fz .knipsel-thema-science:dir(rtl) { --collage: url(/static/knipsels/thema-science-kop-licht-rtl.webp?v=1c351e2a); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-science:dir(rtl) { --collage: url(/static/knipsels/thema-science-kop-donker-rtl.webp?v=d88e1ca0); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-science:dir(rtl) { --collage: url(/static/knipsels/thema-science-kop-donker-rtl.webp?v=d88e1ca0); }
+.fz .knipselkaart-thema-science { --beeld: url(/static/knipsels/thema-science-kaart-licht.webp?v=fc50af9c); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-thema-science { --beeld: url(/static/knipsels/thema-science-kaart-donker.webp?v=ebcde065); } }
+:root[data-weergave="donker"] .fz .knipselkaart-thema-science { --beeld: url(/static/knipsels/thema-science-kaart-donker.webp?v=ebcde065); }
+.fz .knipsel-thema-people { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/thema-people-kop-licht.webp?v=0fb142c3); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-people { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-people-kop-donker.webp?v=cf347dfc); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-people { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/thema-people-kop-donker.webp?v=cf347dfc); }
+.fz .knipsel-thema-people:dir(rtl) { --collage: url(/static/knipsels/thema-people-kop-licht-rtl.webp?v=c20f576d); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-thema-people:dir(rtl) { --collage: url(/static/knipsels/thema-people-kop-donker-rtl.webp?v=069b312c); } }
+:root[data-weergave="donker"] .fz .knipsel-thema-people:dir(rtl) { --collage: url(/static/knipsels/thema-people-kop-donker-rtl.webp?v=069b312c); }
+.fz .knipselkaart-thema-people { --beeld: url(/static/knipsels/thema-people-kaart-licht.webp?v=fa00d4bb); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-thema-people { --beeld: url(/static/knipsels/thema-people-kaart-donker.webp?v=c6425e91); } }
+:root[data-weergave="donker"] .fz .knipselkaart-thema-people { --beeld: url(/static/knipsels/thema-people-kaart-donker.webp?v=c6425e91); }
+.fz .knipsel-air-india-ahmedabad { --papier: #dbe2e2 url(/static/knipsels/papier-dbe2e2.webp?v=afb0e928); --collage: url(/static/knipsels/air-india-ahmedabad-kop-licht.webp?v=f831b7f1); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-air-india-ahmedabad { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/air-india-ahmedabad-kop-donker.webp?v=5f062a21); } }
+:root[data-weergave="donker"] .fz .knipsel-air-india-ahmedabad { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/air-india-ahmedabad-kop-donker.webp?v=5f062a21); }
+.fz .knipsel-air-india-ahmedabad:dir(rtl) { --collage: url(/static/knipsels/air-india-ahmedabad-kop-licht-rtl.webp?v=26401588); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-air-india-ahmedabad:dir(rtl) { --collage: url(/static/knipsels/air-india-ahmedabad-kop-donker-rtl.webp?v=1eaee54e); } }
+:root[data-weergave="donker"] .fz .knipsel-air-india-ahmedabad:dir(rtl) { --collage: url(/static/knipsels/air-india-ahmedabad-kop-donker-rtl.webp?v=1eaee54e); }
+.fz .knipselkaart-air-india-ahmedabad { --beeld: url(/static/knipsels/air-india-ahmedabad-kaart-licht.webp?v=bf872d69); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-air-india-ahmedabad { --beeld: url(/static/knipsels/air-india-ahmedabad-kaart-donker.webp?v=26471158); } }
+:root[data-weergave="donker"] .fz .knipselkaart-air-india-ahmedabad { --beeld: url(/static/knipsels/air-india-ahmedabad-kaart-donker.webp?v=26471158); }
+.fz .knipsel-biolabs-oekraine { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/biolabs-oekraine-kop-licht.webp?v=7c5f327d); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-biolabs-oekraine { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/biolabs-oekraine-kop-donker.webp?v=8137ed78); } }
+:root[data-weergave="donker"] .fz .knipsel-biolabs-oekraine { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/biolabs-oekraine-kop-donker.webp?v=8137ed78); }
+.fz .knipsel-biolabs-oekraine:dir(rtl) { --collage: url(/static/knipsels/biolabs-oekraine-kop-licht-rtl.webp?v=8acc34d0); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-biolabs-oekraine:dir(rtl) { --collage: url(/static/knipsels/biolabs-oekraine-kop-donker-rtl.webp?v=e5b29ad1); } }
+:root[data-weergave="donker"] .fz .knipsel-biolabs-oekraine:dir(rtl) { --collage: url(/static/knipsels/biolabs-oekraine-kop-donker-rtl.webp?v=e5b29ad1); }
+.fz .knipselkaart-biolabs-oekraine { --beeld: url(/static/knipsels/biolabs-oekraine-kaart-licht.webp?v=75795d13); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-biolabs-oekraine { --beeld: url(/static/knipsels/biolabs-oekraine-kaart-donker.webp?v=d0299382); } }
+:root[data-weergave="donker"] .fz .knipselkaart-biolabs-oekraine { --beeld: url(/static/knipsels/biolabs-oekraine-kaart-donker.webp?v=d0299382); }
+.fz .knipsel-boerenprotest-india { --papier: #e6dfd1 url(/static/knipsels/papier-e6dfd1.webp?v=040ed339); --collage: url(/static/knipsels/boerenprotest-india-kop-licht.webp?v=acacaf08); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-boerenprotest-india { --papier: #211e1b url(/static/knipsels/papier-211e1b.webp?v=a169395c); --collage: url(/static/knipsels/boerenprotest-india-kop-donker.webp?v=1df36dea); } }
+:root[data-weergave="donker"] .fz .knipsel-boerenprotest-india { --papier: #211e1b url(/static/knipsels/papier-211e1b.webp?v=a169395c); --collage: url(/static/knipsels/boerenprotest-india-kop-donker.webp?v=1df36dea); }
+.fz .knipsel-boerenprotest-india:dir(rtl) { --collage: url(/static/knipsels/boerenprotest-india-kop-licht-rtl.webp?v=64022ff1); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-boerenprotest-india:dir(rtl) { --collage: url(/static/knipsels/boerenprotest-india-kop-donker-rtl.webp?v=ebff77fd); } }
+:root[data-weergave="donker"] .fz .knipsel-boerenprotest-india:dir(rtl) { --collage: url(/static/knipsels/boerenprotest-india-kop-donker-rtl.webp?v=ebff77fd); }
+.fz .knipselkaart-boerenprotest-india { --beeld: url(/static/knipsels/boerenprotest-india-kaart-licht.webp?v=9ba6569b); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-boerenprotest-india { --beeld: url(/static/knipsels/boerenprotest-india-kaart-donker.webp?v=3dc66027); } }
+:root[data-weergave="donker"] .fz .knipselkaart-boerenprotest-india { --beeld: url(/static/knipsels/boerenprotest-india-kaart-donker.webp?v=3dc66027); }
+.fz .knipsel-epstein-stukken { --papier: #e6dfd1 url(/static/knipsels/papier-e6dfd1.webp?v=040ed339); --collage: url(/static/knipsels/epstein-stukken-kop-licht.webp?v=77b3fe36); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-epstein-stukken { --papier: #211e1b url(/static/knipsels/papier-211e1b.webp?v=a169395c); --collage: url(/static/knipsels/epstein-stukken-kop-donker.webp?v=233696b5); } }
+:root[data-weergave="donker"] .fz .knipsel-epstein-stukken { --papier: #211e1b url(/static/knipsels/papier-211e1b.webp?v=a169395c); --collage: url(/static/knipsels/epstein-stukken-kop-donker.webp?v=233696b5); }
+.fz .knipsel-epstein-stukken:dir(rtl) { --collage: url(/static/knipsels/epstein-stukken-kop-licht-rtl.webp?v=01b564e7); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-epstein-stukken:dir(rtl) { --collage: url(/static/knipsels/epstein-stukken-kop-donker-rtl.webp?v=a06f4409); } }
+:root[data-weergave="donker"] .fz .knipsel-epstein-stukken:dir(rtl) { --collage: url(/static/knipsels/epstein-stukken-kop-donker-rtl.webp?v=a06f4409); }
+.fz .knipselkaart-epstein-stukken { --beeld: url(/static/knipsels/epstein-stukken-kaart-licht.webp?v=94d19702); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-epstein-stukken { --beeld: url(/static/knipsels/epstein-stukken-kaart-donker.webp?v=6377854d); } }
+:root[data-weergave="donker"] .fz .knipselkaart-epstein-stukken { --beeld: url(/static/knipsels/epstein-stukken-kaart-donker.webp?v=6377854d); }
+.fz .knipsel-gates-vaccins-chips { --papier: #dbe2e2 url(/static/knipsels/papier-dbe2e2.webp?v=afb0e928); --collage: url(/static/knipsels/gates-vaccins-chips-kop-licht.webp?v=b2cde94c); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-gates-vaccins-chips { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/gates-vaccins-chips-kop-donker.webp?v=72f5f96a); } }
+:root[data-weergave="donker"] .fz .knipsel-gates-vaccins-chips { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/gates-vaccins-chips-kop-donker.webp?v=72f5f96a); }
+.fz .knipsel-gates-vaccins-chips:dir(rtl) { --collage: url(/static/knipsels/gates-vaccins-chips-kop-licht-rtl.webp?v=07c8d993); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-gates-vaccins-chips:dir(rtl) { --collage: url(/static/knipsels/gates-vaccins-chips-kop-donker-rtl.webp?v=bad455ac); } }
+:root[data-weergave="donker"] .fz .knipsel-gates-vaccins-chips:dir(rtl) { --collage: url(/static/knipsels/gates-vaccins-chips-kop-donker-rtl.webp?v=bad455ac); }
+.fz .knipselkaart-gates-vaccins-chips { --beeld: url(/static/knipsels/gates-vaccins-chips-kaart-licht.webp?v=78ec086e); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-gates-vaccins-chips { --beeld: url(/static/knipsels/gates-vaccins-chips-kaart-donker.webp?v=858359fb); } }
+:root[data-weergave="donker"] .fz .knipselkaart-gates-vaccins-chips { --beeld: url(/static/knipsels/gates-vaccins-chips-kaart-donker.webp?v=858359fb); }
+.fz .knipsel-gaza-oorlog { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/gaza-oorlog-kop-licht.webp?v=5d78a003); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-gaza-oorlog { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/gaza-oorlog-kop-donker.webp?v=a82bc0ae); } }
+:root[data-weergave="donker"] .fz .knipsel-gaza-oorlog { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/gaza-oorlog-kop-donker.webp?v=a82bc0ae); }
+.fz .knipsel-gaza-oorlog:dir(rtl) { --collage: url(/static/knipsels/gaza-oorlog-kop-licht-rtl.webp?v=57f6c672); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-gaza-oorlog:dir(rtl) { --collage: url(/static/knipsels/gaza-oorlog-kop-donker-rtl.webp?v=a47e27bd); } }
+:root[data-weergave="donker"] .fz .knipsel-gaza-oorlog:dir(rtl) { --collage: url(/static/knipsels/gaza-oorlog-kop-donker-rtl.webp?v=a47e27bd); }
+.fz .knipselkaart-gaza-oorlog { --beeld: url(/static/knipsels/gaza-oorlog-kaart-licht.webp?v=d1f0a052); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-gaza-oorlog { --beeld: url(/static/knipsels/gaza-oorlog-kaart-donker.webp?v=ddb6e6c8); } }
+:root[data-weergave="donker"] .fz .knipselkaart-gaza-oorlog { --beeld: url(/static/knipsels/gaza-oorlog-kaart-donker.webp?v=ddb6e6c8); }
+.fz .knipsel-great-reset-wef { --papier: #dbe2e2 url(/static/knipsels/papier-dbe2e2.webp?v=afb0e928); --collage: url(/static/knipsels/great-reset-wef-kop-licht.webp?v=3f5408eb); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-great-reset-wef { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/great-reset-wef-kop-donker.webp?v=e3040fef); } }
+:root[data-weergave="donker"] .fz .knipsel-great-reset-wef { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/great-reset-wef-kop-donker.webp?v=e3040fef); }
+.fz .knipsel-great-reset-wef:dir(rtl) { --collage: url(/static/knipsels/great-reset-wef-kop-licht-rtl.webp?v=5692487c); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-great-reset-wef:dir(rtl) { --collage: url(/static/knipsels/great-reset-wef-kop-donker-rtl.webp?v=0149b96f); } }
+:root[data-weergave="donker"] .fz .knipsel-great-reset-wef:dir(rtl) { --collage: url(/static/knipsels/great-reset-wef-kop-donker-rtl.webp?v=0149b96f); }
+.fz .knipselkaart-great-reset-wef { --beeld: url(/static/knipsels/great-reset-wef-kaart-licht.webp?v=25aff748); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-great-reset-wef { --beeld: url(/static/knipsels/great-reset-wef-kaart-donker.webp?v=e6934f88); } }
+:root[data-weergave="donker"] .fz .knipselkaart-great-reset-wef { --beeld: url(/static/knipsels/great-reset-wef-kaart-donker.webp?v=e6934f88); }
+.fz .knipsel-herkomst-coronavirus { --papier: #dbe2e2 url(/static/knipsels/papier-dbe2e2.webp?v=afb0e928); --collage: url(/static/knipsels/herkomst-coronavirus-kop-licht.webp?v=e11c662f); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-herkomst-coronavirus { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/herkomst-coronavirus-kop-donker.webp?v=c6dc2020); } }
+:root[data-weergave="donker"] .fz .knipsel-herkomst-coronavirus { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/herkomst-coronavirus-kop-donker.webp?v=c6dc2020); }
+.fz .knipsel-herkomst-coronavirus:dir(rtl) { --collage: url(/static/knipsels/herkomst-coronavirus-kop-licht-rtl.webp?v=0d0be8a3); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-herkomst-coronavirus:dir(rtl) { --collage: url(/static/knipsels/herkomst-coronavirus-kop-donker-rtl.webp?v=39721fef); } }
+:root[data-weergave="donker"] .fz .knipsel-herkomst-coronavirus:dir(rtl) { --collage: url(/static/knipsels/herkomst-coronavirus-kop-donker-rtl.webp?v=39721fef); }
+.fz .knipselkaart-herkomst-coronavirus { --beeld: url(/static/knipsels/herkomst-coronavirus-kaart-licht.webp?v=96f15600); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-herkomst-coronavirus { --beeld: url(/static/knipsels/herkomst-coronavirus-kaart-donker.webp?v=679b1bac); } }
+:root[data-weergave="donker"] .fz .knipselkaart-herkomst-coronavirus { --beeld: url(/static/knipsels/herkomst-coronavirus-kaart-donker.webp?v=679b1bac); }
+.fz .knipsel-hindoes-bangladesh { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/hindoes-bangladesh-kop-licht.webp?v=fe7d979b); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-hindoes-bangladesh { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/hindoes-bangladesh-kop-donker.webp?v=ad577f61); } }
+:root[data-weergave="donker"] .fz .knipsel-hindoes-bangladesh { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/hindoes-bangladesh-kop-donker.webp?v=ad577f61); }
+.fz .knipsel-hindoes-bangladesh:dir(rtl) { --collage: url(/static/knipsels/hindoes-bangladesh-kop-licht-rtl.webp?v=f41a0491); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-hindoes-bangladesh:dir(rtl) { --collage: url(/static/knipsels/hindoes-bangladesh-kop-donker-rtl.webp?v=04880566); } }
+:root[data-weergave="donker"] .fz .knipsel-hindoes-bangladesh:dir(rtl) { --collage: url(/static/knipsels/hindoes-bangladesh-kop-donker-rtl.webp?v=04880566); }
+.fz .knipselkaart-hindoes-bangladesh { --beeld: url(/static/knipsels/hindoes-bangladesh-kaart-licht.webp?v=082f0ca7); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-hindoes-bangladesh { --beeld: url(/static/knipsels/hindoes-bangladesh-kaart-donker.webp?v=76cc7c03); } }
+:root[data-weergave="donker"] .fz .knipselkaart-hindoes-bangladesh { --beeld: url(/static/knipsels/hindoes-bangladesh-kaart-donker.webp?v=76cc7c03); }
+.fz .knipsel-imane-khelif { --papier: #e6dfd1 url(/static/knipsels/papier-e6dfd1.webp?v=040ed339); --collage: url(/static/knipsels/imane-khelif-kop-licht.webp?v=353c4e94); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-imane-khelif { --papier: #211e1b url(/static/knipsels/papier-211e1b.webp?v=a169395c); --collage: url(/static/knipsels/imane-khelif-kop-donker.webp?v=eed1b58f); } }
+:root[data-weergave="donker"] .fz .knipsel-imane-khelif { --papier: #211e1b url(/static/knipsels/papier-211e1b.webp?v=a169395c); --collage: url(/static/knipsels/imane-khelif-kop-donker.webp?v=eed1b58f); }
+.fz .knipsel-imane-khelif:dir(rtl) { --collage: url(/static/knipsels/imane-khelif-kop-licht-rtl.webp?v=493912d6); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-imane-khelif:dir(rtl) { --collage: url(/static/knipsels/imane-khelif-kop-donker-rtl.webp?v=fe18e3b1); } }
+:root[data-weergave="donker"] .fz .knipsel-imane-khelif:dir(rtl) { --collage: url(/static/knipsels/imane-khelif-kop-donker-rtl.webp?v=fe18e3b1); }
+.fz .knipselkaart-imane-khelif { --beeld: url(/static/knipsels/imane-khelif-kaart-licht.webp?v=e5f96487); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-imane-khelif { --beeld: url(/static/knipsels/imane-khelif-kaart-donker.webp?v=6dcc9ab7); } }
+:root[data-weergave="donker"] .fz .knipselkaart-imane-khelif { --beeld: url(/static/knipsels/imane-khelif-kaart-donker.webp?v=6dcc9ab7); }
+.fz .knipsel-iran-oorlog { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/iran-oorlog-kop-licht.webp?v=e8a8ea11); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-iran-oorlog { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/iran-oorlog-kop-donker.webp?v=2fa88727); } }
+:root[data-weergave="donker"] .fz .knipsel-iran-oorlog { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/iran-oorlog-kop-donker.webp?v=2fa88727); }
+.fz .knipsel-iran-oorlog:dir(rtl) { --collage: url(/static/knipsels/iran-oorlog-kop-licht-rtl.webp?v=49c58a47); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-iran-oorlog:dir(rtl) { --collage: url(/static/knipsels/iran-oorlog-kop-donker-rtl.webp?v=8a1be8b2); } }
+:root[data-weergave="donker"] .fz .knipsel-iran-oorlog:dir(rtl) { --collage: url(/static/knipsels/iran-oorlog-kop-donker-rtl.webp?v=8a1be8b2); }
+.fz .knipselkaart-iran-oorlog { --beeld: url(/static/knipsels/iran-oorlog-kaart-licht.webp?v=b112a68a); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-iran-oorlog { --beeld: url(/static/knipsels/iran-oorlog-kaart-donker.webp?v=5b4475cb); } }
+:root[data-weergave="donker"] .fz .knipselkaart-iran-oorlog { --beeld: url(/static/knipsels/iran-oorlog-kaart-donker.webp?v=5b4475cb); }
+.fz .knipsel-kennedy-vaccins { --papier: #dbe2e2 url(/static/knipsels/papier-dbe2e2.webp?v=afb0e928); --collage: url(/static/knipsels/kennedy-vaccins-kop-licht.webp?v=1b82e220); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-kennedy-vaccins { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/kennedy-vaccins-kop-donker.webp?v=1ae39a28); } }
+:root[data-weergave="donker"] .fz .knipsel-kennedy-vaccins { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/kennedy-vaccins-kop-donker.webp?v=1ae39a28); }
+.fz .knipsel-kennedy-vaccins:dir(rtl) { --collage: url(/static/knipsels/kennedy-vaccins-kop-licht-rtl.webp?v=759fd455); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-kennedy-vaccins:dir(rtl) { --collage: url(/static/knipsels/kennedy-vaccins-kop-donker-rtl.webp?v=49d6486f); } }
+:root[data-weergave="donker"] .fz .knipsel-kennedy-vaccins:dir(rtl) { --collage: url(/static/knipsels/kennedy-vaccins-kop-donker-rtl.webp?v=49d6486f); }
+.fz .knipselkaart-kennedy-vaccins { --beeld: url(/static/knipsels/kennedy-vaccins-kaart-licht.webp?v=565695e3); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-kennedy-vaccins { --beeld: url(/static/knipsels/kennedy-vaccins-kaart-donker.webp?v=d22c930b); } }
+:root[data-weergave="donker"] .fz .knipselkaart-kennedy-vaccins { --beeld: url(/static/knipsels/kennedy-vaccins-kaart-donker.webp?v=d22c930b); }
+.fz .knipsel-migranten-zondebok { --papier: #e6dfd1 url(/static/knipsels/papier-e6dfd1.webp?v=040ed339); --collage: url(/static/knipsels/migranten-zondebok-kop-licht.webp?v=e8c1126a); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-migranten-zondebok { --papier: #211e1b url(/static/knipsels/papier-211e1b.webp?v=a169395c); --collage: url(/static/knipsels/migranten-zondebok-kop-donker.webp?v=a6f0ab28); } }
+:root[data-weergave="donker"] .fz .knipsel-migranten-zondebok { --papier: #211e1b url(/static/knipsels/papier-211e1b.webp?v=a169395c); --collage: url(/static/knipsels/migranten-zondebok-kop-donker.webp?v=a6f0ab28); }
+.fz .knipsel-migranten-zondebok:dir(rtl) { --collage: url(/static/knipsels/migranten-zondebok-kop-licht-rtl.webp?v=4c27d5b8); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-migranten-zondebok:dir(rtl) { --collage: url(/static/knipsels/migranten-zondebok-kop-donker-rtl.webp?v=6c92bfb9); } }
+:root[data-weergave="donker"] .fz .knipsel-migranten-zondebok:dir(rtl) { --collage: url(/static/knipsels/migranten-zondebok-kop-donker-rtl.webp?v=6c92bfb9); }
+.fz .knipselkaart-migranten-zondebok { --beeld: url(/static/knipsels/migranten-zondebok-kaart-licht.webp?v=ad906f76); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-migranten-zondebok { --beeld: url(/static/knipsels/migranten-zondebok-kaart-donker.webp?v=eafd8a78); } }
+:root[data-weergave="donker"] .fz .knipselkaart-migranten-zondebok { --beeld: url(/static/knipsels/migranten-zondebok-kaart-donker.webp?v=eafd8a78); }
+.fz .knipsel-migratie-europa { --papier: #dbe2e2 url(/static/knipsels/papier-dbe2e2.webp?v=afb0e928); --collage: url(/static/knipsels/migratie-europa-kop-licht.webp?v=d3bd29d5); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-migratie-europa { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/migratie-europa-kop-donker.webp?v=e71101a4); } }
+:root[data-weergave="donker"] .fz .knipsel-migratie-europa { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/migratie-europa-kop-donker.webp?v=e71101a4); }
+.fz .knipsel-migratie-europa:dir(rtl) { --collage: url(/static/knipsels/migratie-europa-kop-licht-rtl.webp?v=4d538edb); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-migratie-europa:dir(rtl) { --collage: url(/static/knipsels/migratie-europa-kop-donker-rtl.webp?v=1bed1dad); } }
+:root[data-weergave="donker"] .fz .knipsel-migratie-europa:dir(rtl) { --collage: url(/static/knipsels/migratie-europa-kop-donker-rtl.webp?v=1bed1dad); }
+.fz .knipselkaart-migratie-europa { --beeld: url(/static/knipsels/migratie-europa-kaart-licht.webp?v=a798d50d); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-migratie-europa { --beeld: url(/static/knipsels/migratie-europa-kaart-donker.webp?v=3f8988e5); } }
+:root[data-weergave="donker"] .fz .knipselkaart-migratie-europa { --beeld: url(/static/knipsels/migratie-europa-kaart-donker.webp?v=3f8988e5); }
+.fz .knipsel-navo-uitbreiding { --papier: #e6dfd1 url(/static/knipsels/papier-e6dfd1.webp?v=040ed339); --collage: url(/static/knipsels/navo-uitbreiding-kop-licht.webp?v=85428d7d); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-navo-uitbreiding { --papier: #211e1b url(/static/knipsels/papier-211e1b.webp?v=a169395c); --collage: url(/static/knipsels/navo-uitbreiding-kop-donker.webp?v=54283609); } }
+:root[data-weergave="donker"] .fz .knipsel-navo-uitbreiding { --papier: #211e1b url(/static/knipsels/papier-211e1b.webp?v=a169395c); --collage: url(/static/knipsels/navo-uitbreiding-kop-donker.webp?v=54283609); }
+.fz .knipsel-navo-uitbreiding:dir(rtl) { --collage: url(/static/knipsels/navo-uitbreiding-kop-licht-rtl.webp?v=6f58fd0c); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-navo-uitbreiding:dir(rtl) { --collage: url(/static/knipsels/navo-uitbreiding-kop-donker-rtl.webp?v=3de326a6); } }
+:root[data-weergave="donker"] .fz .knipsel-navo-uitbreiding:dir(rtl) { --collage: url(/static/knipsels/navo-uitbreiding-kop-donker-rtl.webp?v=3de326a6); }
+.fz .knipselkaart-navo-uitbreiding { --beeld: url(/static/knipsels/navo-uitbreiding-kaart-licht.webp?v=1708469e); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-navo-uitbreiding { --beeld: url(/static/knipsels/navo-uitbreiding-kaart-donker.webp?v=e554cea5); } }
+:root[data-weergave="donker"] .fz .knipselkaart-navo-uitbreiding { --beeld: url(/static/knipsels/navo-uitbreiding-kaart-donker.webp?v=e554cea5); }
+.fz .knipsel-nazi-oekraine { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/nazi-oekraine-kop-licht.webp?v=f2829021); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-nazi-oekraine { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/nazi-oekraine-kop-donker.webp?v=34641704); } }
+:root[data-weergave="donker"] .fz .knipsel-nazi-oekraine { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/nazi-oekraine-kop-donker.webp?v=34641704); }
+.fz .knipsel-nazi-oekraine:dir(rtl) { --collage: url(/static/knipsels/nazi-oekraine-kop-licht-rtl.webp?v=8dd4f9be); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-nazi-oekraine:dir(rtl) { --collage: url(/static/knipsels/nazi-oekraine-kop-donker-rtl.webp?v=3e407bcc); } }
+:root[data-weergave="donker"] .fz .knipsel-nazi-oekraine:dir(rtl) { --collage: url(/static/knipsels/nazi-oekraine-kop-donker-rtl.webp?v=3e407bcc); }
+.fz .knipselkaart-nazi-oekraine { --beeld: url(/static/knipsels/nazi-oekraine-kaart-licht.webp?v=ce58c789); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-nazi-oekraine { --beeld: url(/static/knipsels/nazi-oekraine-kaart-donker.webp?v=88d20efb); } }
+:root[data-weergave="donker"] .fz .knipselkaart-nazi-oekraine { --beeld: url(/static/knipsels/nazi-oekraine-kaart-donker.webp?v=88d20efb); }
+.fz .knipsel-oorlog-oekraine-2025-2026 { --papier: #e6dfd1 url(/static/knipsels/papier-e6dfd1.webp?v=040ed339); --collage: url(/static/knipsels/oorlog-oekraine-2025-2026-kop-licht.webp?v=97736442); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-oorlog-oekraine-2025-2026 { --papier: #211e1b url(/static/knipsels/papier-211e1b.webp?v=a169395c); --collage: url(/static/knipsels/oorlog-oekraine-2025-2026-kop-donker.webp?v=6109bfae); } }
+:root[data-weergave="donker"] .fz .knipsel-oorlog-oekraine-2025-2026 { --papier: #211e1b url(/static/knipsels/papier-211e1b.webp?v=a169395c); --collage: url(/static/knipsels/oorlog-oekraine-2025-2026-kop-donker.webp?v=6109bfae); }
+.fz .knipsel-oorlog-oekraine-2025-2026:dir(rtl) { --collage: url(/static/knipsels/oorlog-oekraine-2025-2026-kop-licht-rtl.webp?v=af98238b); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-oorlog-oekraine-2025-2026:dir(rtl) { --collage: url(/static/knipsels/oorlog-oekraine-2025-2026-kop-donker-rtl.webp?v=adcb94e4); } }
+:root[data-weergave="donker"] .fz .knipsel-oorlog-oekraine-2025-2026:dir(rtl) { --collage: url(/static/knipsels/oorlog-oekraine-2025-2026-kop-donker-rtl.webp?v=adcb94e4); }
+.fz .knipselkaart-oorlog-oekraine-2025-2026 { --beeld: url(/static/knipsels/oorlog-oekraine-2025-2026-kaart-licht.webp?v=bdb73109); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-oorlog-oekraine-2025-2026 { --beeld: url(/static/knipsels/oorlog-oekraine-2025-2026-kaart-donker.webp?v=85007b48); } }
+:root[data-weergave="donker"] .fz .knipselkaart-oorlog-oekraine-2025-2026 { --beeld: url(/static/knipsels/oorlog-oekraine-2025-2026-kaart-donker.webp?v=85007b48); }
+.fz .knipsel-operation-sindoor { --papier: #dbe2e2 url(/static/knipsels/papier-dbe2e2.webp?v=afb0e928); --collage: url(/static/knipsels/operation-sindoor-kop-licht.webp?v=00926463); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-operation-sindoor { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/operation-sindoor-kop-donker.webp?v=84de23d1); } }
+:root[data-weergave="donker"] .fz .knipsel-operation-sindoor { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/operation-sindoor-kop-donker.webp?v=84de23d1); }
+.fz .knipsel-operation-sindoor:dir(rtl) { --collage: url(/static/knipsels/operation-sindoor-kop-licht-rtl.webp?v=b4e27090); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-operation-sindoor:dir(rtl) { --collage: url(/static/knipsels/operation-sindoor-kop-donker-rtl.webp?v=a0448b6a); } }
+:root[data-weergave="donker"] .fz .knipsel-operation-sindoor:dir(rtl) { --collage: url(/static/knipsels/operation-sindoor-kop-donker-rtl.webp?v=a0448b6a); }
+.fz .knipselkaart-operation-sindoor { --beeld: url(/static/knipsels/operation-sindoor-kaart-licht.webp?v=f9f65c26); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-operation-sindoor { --beeld: url(/static/knipsels/operation-sindoor-kaart-donker.webp?v=85d9ba0a); } }
+:root[data-weergave="donker"] .fz .knipselkaart-operation-sindoor { --beeld: url(/static/knipsels/operation-sindoor-kaart-donker.webp?v=85d9ba0a); }
+.fz .knipsel-ram-mandir { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/ram-mandir-kop-licht.webp?v=5eabbb31); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-ram-mandir { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/ram-mandir-kop-donker.webp?v=6f9ead57); } }
+:root[data-weergave="donker"] .fz .knipsel-ram-mandir { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/ram-mandir-kop-donker.webp?v=6f9ead57); }
+.fz .knipsel-ram-mandir:dir(rtl) { --collage: url(/static/knipsels/ram-mandir-kop-licht-rtl.webp?v=33d3a2a8); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-ram-mandir:dir(rtl) { --collage: url(/static/knipsels/ram-mandir-kop-donker-rtl.webp?v=d2b40fb4); } }
+:root[data-weergave="donker"] .fz .knipsel-ram-mandir:dir(rtl) { --collage: url(/static/knipsels/ram-mandir-kop-donker-rtl.webp?v=d2b40fb4); }
+.fz .knipselkaart-ram-mandir { --beeld: url(/static/knipsels/ram-mandir-kaart-licht.webp?v=c099e198); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-ram-mandir { --beeld: url(/static/knipsels/ram-mandir-kaart-donker.webp?v=0a42b3b8); } }
+:root[data-weergave="donker"] .fz .knipselkaart-ram-mandir { --beeld: url(/static/knipsels/ram-mandir-kaart-donker.webp?v=0a42b3b8); }
+.fz .knipsel-turbokanker { --papier: #dbe2e2 url(/static/knipsels/papier-dbe2e2.webp?v=afb0e928); --collage: url(/static/knipsels/turbokanker-kop-licht.webp?v=35c98e41); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-turbokanker { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/turbokanker-kop-donker.webp?v=e49c59fe); } }
+:root[data-weergave="donker"] .fz .knipsel-turbokanker { --papier: #182024 url(/static/knipsels/papier-182024.webp?v=30502cfd); --collage: url(/static/knipsels/turbokanker-kop-donker.webp?v=e49c59fe); }
+.fz .knipsel-turbokanker:dir(rtl) { --collage: url(/static/knipsels/turbokanker-kop-licht-rtl.webp?v=a1f951b7); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-turbokanker:dir(rtl) { --collage: url(/static/knipsels/turbokanker-kop-donker-rtl.webp?v=4e6deb1e); } }
+:root[data-weergave="donker"] .fz .knipsel-turbokanker:dir(rtl) { --collage: url(/static/knipsels/turbokanker-kop-donker-rtl.webp?v=4e6deb1e); }
+.fz .knipselkaart-turbokanker { --beeld: url(/static/knipsels/turbokanker-kaart-licht.webp?v=835a5196); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-turbokanker { --beeld: url(/static/knipsels/turbokanker-kaart-donker.webp?v=9c48807f); } }
+:root[data-weergave="donker"] .fz .knipselkaart-turbokanker { --beeld: url(/static/knipsels/turbokanker-kaart-donker.webp?v=9c48807f); }
+.fz .knipsel-verkiezing-vs-2020 { --papier: #e6dfd1 url(/static/knipsels/papier-e6dfd1.webp?v=040ed339); --collage: url(/static/knipsels/verkiezing-vs-2020-kop-licht.webp?v=f1d3d471); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-verkiezing-vs-2020 { --papier: #211e1b url(/static/knipsels/papier-211e1b.webp?v=a169395c); --collage: url(/static/knipsels/verkiezing-vs-2020-kop-donker.webp?v=46f57009); } }
+:root[data-weergave="donker"] .fz .knipsel-verkiezing-vs-2020 { --papier: #211e1b url(/static/knipsels/papier-211e1b.webp?v=a169395c); --collage: url(/static/knipsels/verkiezing-vs-2020-kop-donker.webp?v=46f57009); }
+.fz .knipsel-verkiezing-vs-2020:dir(rtl) { --collage: url(/static/knipsels/verkiezing-vs-2020-kop-licht-rtl.webp?v=b0fa1ad2); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-verkiezing-vs-2020:dir(rtl) { --collage: url(/static/knipsels/verkiezing-vs-2020-kop-donker-rtl.webp?v=2991e2c3); } }
+:root[data-weergave="donker"] .fz .knipsel-verkiezing-vs-2020:dir(rtl) { --collage: url(/static/knipsels/verkiezing-vs-2020-kop-donker-rtl.webp?v=2991e2c3); }
+.fz .knipselkaart-verkiezing-vs-2020 { --beeld: url(/static/knipsels/verkiezing-vs-2020-kaart-licht.webp?v=1108856d); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-verkiezing-vs-2020 { --beeld: url(/static/knipsels/verkiezing-vs-2020-kaart-donker.webp?v=8a5c8806); } }
+:root[data-weergave="donker"] .fz .knipselkaart-verkiezing-vs-2020 { --beeld: url(/static/knipsels/verkiezing-vs-2020-kaart-donker.webp?v=8a5c8806); }
+.fz .knipsel-zelensky-luxury { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --collage: url(/static/knipsels/zelensky-luxury-kop-licht.webp?v=624267e9); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-zelensky-luxury { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/zelensky-luxury-kop-donker.webp?v=2ba7b3aa); } }
+:root[data-weergave="donker"] .fz .knipsel-zelensky-luxury { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --collage: url(/static/knipsels/zelensky-luxury-kop-donker.webp?v=2ba7b3aa); }
+.fz .knipsel-zelensky-luxury:dir(rtl) { --collage: url(/static/knipsels/zelensky-luxury-kop-licht-rtl.webp?v=0731d79a); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipsel-zelensky-luxury:dir(rtl) { --collage: url(/static/knipsels/zelensky-luxury-kop-donker-rtl.webp?v=9d71fcd6); } }
+:root[data-weergave="donker"] .fz .knipsel-zelensky-luxury:dir(rtl) { --collage: url(/static/knipsels/zelensky-luxury-kop-donker-rtl.webp?v=9d71fcd6); }
+.fz .knipselkaart-zelensky-luxury { --beeld: url(/static/knipsels/zelensky-luxury-kaart-licht.webp?v=4b4628a1); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkaart-zelensky-luxury { --beeld: url(/static/knipsels/zelensky-luxury-kaart-donker.webp?v=c48ca7c6); } }
+:root[data-weergave="donker"] .fz .knipselkaart-zelensky-luxury { --beeld: url(/static/knipsels/zelensky-luxury-kaart-donker.webp?v=c48ca7c6); }
+:is(.fz .voet-b, .fz .knipselbeeld) { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --rand: url(/static/knipsels/rand-voet-licht.webp?v=f75417cd); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) :is(.fz .voet-b, .fz .knipselbeeld) { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --rand: url(/static/knipsels/rand-voet-donker.webp?v=810f6403); } }
+:root[data-weergave="donker"] :is(.fz .voet-b, .fz .knipselbeeld) { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --rand: url(/static/knipsels/rand-voet-donker.webp?v=810f6403); }
+.fz .strook { --papier: #e4ddcf url(/static/knipsels/papier-e4ddcf.webp?v=300474bb); --rand: url(/static/knipsels/rand-kop-licht.webp?v=2287282c); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .strook { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --rand: url(/static/knipsels/rand-kop-donker.webp?v=a1b17401); } }
+:root[data-weergave="donker"] .fz .strook { --papier: #211f1c url(/static/knipsels/papier-211f1c.webp?v=0f20a310); --rand: url(/static/knipsels/rand-kop-donker.webp?v=a1b17401); }
+.fz .knipselkop { --rand: url(/static/knipsels/rand-onder-licht.webp?v=08bdedb4); }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkop { --rand: url(/static/knipsels/rand-onder-donker.webp?v=b3c222b1); } }
+:root[data-weergave="donker"] .fz .knipselkop { --rand: url(/static/knipsels/rand-onder-donker.webp?v=b3c222b1); }

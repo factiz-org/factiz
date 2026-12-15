@@ -1,10 +1,13 @@
 {
- "toelichting": "Een voorstel van Claude (PLAN #37.5): de eigen check over de sms'jes van Fauci en de factchecks uit het archief over wat Robert F. Kennedy jr. sinds 2019 over vaccins en autisme zei of wat hem werd toegeschreven, en over het vaccinbeleid van zijn ministerie in 2025 en 2026. Claude las elke kaart van het model en voegde 18 checks toe die het model miste omdat de bewering Kennedy niet noemt; de lezing staat in docs/steekproeven/33.6-dossier-kennedy-vaccins.json. De PO las het dossier en gaf akkoord op 2026-11-19. Strenge keuze (SPECS E9.S7 AC10): de 57 beweringen die het vaakst rondgingen, hoogstens 25 per jaar, van de 86; de rest in data/dossiers/kennedy-vaccins/inkorten.json.",
+ "toelichting": "Een voorstel van Claude (PLAN #37.5): de eigen check over de sms'jes van Fauci en de factchecks uit het archief over wat Robert F. Kennedy jr. sinds 2019 over vaccins en autisme zei of wat hem werd toegeschreven, en over het vaccinbeleid van zijn ministerie in 2025 en 2026. Claude las elke kaart van het model en voegde 18 checks toe die het model miste omdat de bewering Kennedy niet noemt; de lezing staat in docs/steekproeven/33.6-dossier-kennedy-vaccins.json. De PO las het dossier en gaf akkoord op 2026-11-19. Strenge keuze (SPECS E9.S7 AC10): de 58 beweringen die het vaakst rondgingen, hoogstens 25 per jaar, van de 86; de rest in data/dossiers/kennedy-vaccins/inkorten.json.",
  "goedgekeurd_door": "Claude en PO",
  "datum": "2026-11-19",
  "factchecks": [
   {
    "nummer": "da260d64c8a8d873"
+  },
+  {
+   "nummer": "7d16b3fc8564ad24"
   },
   {
    "nummer": "b39ce296386ea996"

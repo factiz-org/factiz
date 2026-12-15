@@ -222,7 +222,7 @@ export default function Bibliotheek({ begin, tekst, beginVraag, beginParen, acti
           )}
           {gegevens.ingangen?.length > 0 && (
             <div className="paneel mb-3 flex flex-wrap items-center gap-2 px-3 py-2">
-              <span className="text-[12px] font-semibold text-[var(--zacht)]">{tekst.ingang_kop}</span>
+              <span className="vakkop">{tekst.ingang_kop}</span>
               {gegevens.ingangen.map((i) => <a key={i.href} className="knop" href={naarSite(i.href)}>{i.naam}</a>)}
             </div>
           )}

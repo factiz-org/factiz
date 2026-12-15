@@ -109,7 +109,7 @@ def test_on_a_phone_the_answer_starts_in_the_first_screen():
     rij = rij[:rij.index("</div>")]
     assert 'class="thema"' in rij and "kenmerk-knop" in rij
     assert pagina.count("text-[clamp(1.375rem,3vw,2.1rem)]") == 2
-    origineel = re.search(r'<p (?:data-nosnippet )?class="([^"]*)">\{p\.vertaling\.regel\}', pagina)
+    origineel = re.search(r'<p (?:data-nosnippet )?class="(fz-origineel [^"]*)">\{p\.vertaling\.regel\}', pagina)
     assert origineel and "max-md:order-last" in origineel.group(1)
     # in de broncode blijft het origineel direct onder de kop: breed en voor een schermlezer verandert de volgorde niet
     assert pagina.index("{p.vertaling.regel}") < pagina.index('aria-labelledby="antwoord"')
@@ -128,20 +128,27 @@ def test_the_fact_check_page_shows_the_answer_and_gives_search_engines_the_title
     pagina = (SITE / "components" / "site" / "paginas" / "Factcheck.astro").read_text(encoding="utf-8")
     assert "titel={p.kop.titel}" in pagina and "omschrijving={p.kop.omschrijving}" in pagina
     assert 'type="application/ld+json"' in pagina and "set:html={p.kop.ld}" in pagina
-    assert "{p.kop.antwoord.kop}" in pagina and "{p.kop.antwoord.zin}" in pagina
+    assert "p.kop.antwoord.kop}" in pagina and "{p.kop.antwoord.zin}" in pagina   # bij een lange bewering staat de vraag boven (#37.28)
 
 
-def test_beside_the_contents_stand_the_context_cards_and_the_field_of_a_dossier_stays_under_connections():
-    """PLAN #34.2n, sinds #34.2an (SPECS E9.S21): in de zijkolom de inhoud en de contextkaarten uit het platform, het dossier
-    als eerste kaart met zijn jaren; het veld van het dossier staat alleen nog onder *Verbanden*, leeg, met de naam
-    ernaast. De inhoud alleen op een breed scherm; de kaarten op een telefoon onder het artikel."""
+def test_the_dossier_stays_in_view_beside_the_text_and_under_it_on_a_phone():
+    """PLAN #34.2n, sinds #34.2an (SPECS E9.S21): in de zijkolom de contextkaarten uit het platform en de inhoud. Sinds
+    #34.2cq (PO 2026-12-15: "Is het misschien niet makkelijker om die in de sidebar te plaatsen, zodat die beter in beeld
+    blijft, omdat die sticky is?") staat het dossier in het blok dat blijft staan, boven de inhoud; op een telefoon, zonder
+    zijkolom, onder *Verbanden*. Nooit twee keer op één scherm."""
     pagina = (SITE / "components" / "site" / "paginas" / "Factcheck.astro").read_text(encoding="utf-8")
     kolom = pagina[pagina.index("<aside"):pagina.index("</aside>")]
-    assert "<ContextKaarten kaarten={p.context} />" in kolom and "kaartveld" not in kolom and "max-lg:hidden" in kolom
+    assert "<ContextKaarten kaarten={overige} />" in kolom and "knipselkaart" not in kolom
+    blijft = kolom[kolom.index('<div class="zijblijft max-lg:hidden">'):]
+    assert blijft.index("kaarten={hetDossier}") < blijft.index('<nav class="inhoud"')
+    verbanden = pagina[pagina.index('<section id="verbanden"'):]
+    assert 'p-3 lg:hidden" href={pad(taal, \'dossiers\', d.sleutel)}' in verbanden
+    css = (SITE / "styles" / "site.css").read_text(encoding="utf-8")
+    assert re.search(r"\.fz \.zijblijft \{ position: sticky;[^}]*max-height[^}]*overflow-y: auto", css)
     assert '<aside class="max-lg:hidden"' not in pagina
     assert pagina.count("p.dossiers.map(") == 1             # onder Verbanden
-    veld = re.search(r'<span class=\{`kaartveld[^`]*`\}[^>]*></span>', pagina)
-    assert veld and 'aria-hidden="true"' in veld.group(0)    # het veld is leeg: de naam staat ernaast, nooit erop
+    veld = re.search(r'<span class=\{`[^\n]*knipselkaart[^\n]*aria-hidden="true"></span>', pagina)
+    assert veld and 'aria-hidden="true"' in veld.group(0)    # het beeld is leeg: de naam staat ernaast, nooit erop
 
 
 def test_the_fact_check_page_says_how_many_similar_fact_checks_exist_and_translates_a_newsrooms_words():
@@ -243,3 +250,17 @@ def test_with_one_check_the_language_sits_against_the_button_also_for_an_archive
     assert '<p class="mono ms-auto">{k.taal}</p>' in eigen
     for knop in re.findall(r"<a class=(\{`[^`]*`\}|\"[^\"]*\")", eigen):
         assert "ms-auto" not in knop or "enkel ? '' : 'ms-auto'" in knop, knop
+
+
+def test_a_long_claim_gets_the_search_question_as_heading_and_is_folded_without_script():
+    """PLAN #37.28, SPECS E9.S8 AC14: boven 280 tekens de zoekvraag als kop, de bewering klein en ingeklapt als citaat;
+    zonder vraag blijft zij de kop, ingeklapt. `details` werkt zonder script; de tekst staat er één keer."""
+    import re
+    pagina = (SITE / "components" / "site" / "paginas" / "Factcheck.astro").read_text(encoding="utf-8")
+    assert "const LANG = 280;" in pagina and "const vraagKop = lang && vraag;" in pagina
+    assert pagina.count('<details class="fz-heel">') == 2
+    assert pagina.count("<MetWeg tekst={getoond}") == 1                        # het citaat één keer, niet twee keer
+    assert "vraagKop ? t('antwoord_kop') : p.kop.antwoord.kop" in pagina        # de vraag niet twee keer als kop
+    css = (SITE / "styles" / "site.css").read_text(encoding="utf-8")
+    assert re.search(r"\.fz-lang:not\(:has\(details\[open\]\)\) :is\(h1, \.fz-voorproef\)", css)
+    assert ".fz-lang:not(:has(details[open])) .fz-origineel { display: none; }" in css

@@ -970,7 +970,9 @@ dan een commit. Niets gaat live zonder een ja van de PO.
 - [ ] **33.8 Trucs en rapporten**: een uitlegpagina per truc, pas als de labels 90% halen (nu 84%, #32.39); het formaat
       van een rapport en het eerste rapport.
       - *Materiaal (2026-11-15):* het dossierconcept `aardbeving-verkeerde-ramp` is een truc en geen verhaal (de PO bij het
-        akkoord); het wordt het eerste patroon (33.11).
+        akkoord). Verwijderd op 2026-12-13 (PO: "wat betreft de A en B met de verkeerde foto hadden we afgesproken om die
+        helemaal te verwijderen. Die is ook niet specifiek genoeg, en die hangt af van het plaatje erbij"); de lezing blijft
+        in `docs/steekproeven/33.6-dossier-aardbeving-verkeerde-ramp.json`.
 - [ ] **33.9 Harden en uitrollen** *(E9.S8, E9.S9)*: Google in stappen (uitgewerkt in 34.2bt); een proefomgeving; een belastingproef; de
       beveiligingslijst; de juridische toets op namen in beweringen; de releasekaart. De PO zegt ja per handeling aan
       een server of een account.
@@ -984,8 +986,8 @@ dan een commit. Niets gaat live zonder een ja van de PO.
       nieuwe idee: 'pattern', we kunnen patronen gaan spotten, en zo ook een 'education maken met 'how to spot
       disinformation' etc als we de patronen gaan ontleden"; nog niet begonnen, eerst een voorstel)*. Een patroon is een
       truc die in heel verschillende verhalen terugkomt; een verhaal (dossier) is één bewering die terugkomt.
-      - *Wat er ligt:* het eerste patroon als concept (`content/dossiers/aardbeving-verkeerde-ramp/`, 301 nagelezen
-        factchecks: een oud of ander beeld na een ramp); de soort volgens de redactie (34.2ak: context 1.873, bewerkt
+      - *Wat er ligt:* de lezing van 301 factchecks met een oud of ander beeld na een ramp
+        (`docs/steekproeven/33.6-dossier-aardbeving-verkeerde-ramp.json`; het concept zelf is weg, PO 2026-12-13); de soort volgens de redactie (34.2ak: context 1.873, bewerkt
         1.186, AI 113); hoe factcheckers het ontdekten (#32.39, BENCHMARK §216: bij de bron zelf 46%, het echte nieuws
         36%, officiële cijfers 35%, omgekeerd zoeken op het beeld 32%); en de tweede lijn van B62 (netwerkdomeinen,
         klonen, nagemaakte merken).
@@ -2124,6 +2126,117 @@ dan een commit. Niets gaat live zonder een ja van de PO.
       wijziging al in de bouw. Live als Worker b837bef1 op dezelfde uitgave (PO: "Ja, live en pushen"), nagekeken op
       factiz.org: vijf pagina's op 320 px zonder overloop of te klein tikdoel, en de kaarten van een factcheck.
 
+- [x] **37.35 De sitemap legt de database niet meer stil** *(PO 2026-12-15: "bouw de sitemap-fix en zoek die storingen uit")*.
+      De storingen van 2026-12-15, per minuut en adres uit de cijfers van Cloudflare (alleen lezen): 12:25 tot 12:27 UTC één
+      iPhone die een zoekvraag typte (opgelost met #37.30); 16:14 en 18:09, vlak na de twee uitrollen, `/sitemap.xml` zelf met
+      in dezelfde minuut een paar gewone pagina's. De index vroeg 21 tellingen na elkaar, elk ~215.000 rijen en 0,3 s: 37 van
+      de 142 s databasetijd van die dag. De aantallen staan nu als één stuk in het geheugen van de uitgave
+      (`sitemap:tellingen`, verplicht in `geheugen-nodig.mjs`): de index vraagt de database niets meer, een deel nog één
+      keer (~0,13 s). `uitrol live` vraagt `/sitemap.xml` op en slaagt alleen met een 200. Geen nieuwe uitgave nodig, alleen
+      de Worker met het nieuwe geheugen.
+      Live sinds 2026-12-15 (PO: "Ja, zet live"), Worker `1a0f7f1c-a4f4-41eb-8f0a-b297b622cc1e` (terug:
+      `25e6a40b-0a74-42f1-9bb0-c819f0a83a57`), zelfde uitgave en database. Een verse vraag, niet uit de cache: 0,37 s (was 503 na
+      9 s of 4,7 s), geen telling meer in D1, alle 39 delen 200, de langste 1,9 s, geen storing erbij.
+- [x] **37.34 Rustiger typen, een grens per bezoeker, synoniemen, en elke goedgekeurde factcheck aan haar dossier** *(PO
+      2026-12-15: "akkoord en start met de zoekfucntie")*.
+      - Typen: suggesties na 200 ms pauze (was 110), een ouder verzoek wordt afgebroken, wat al gevraagd is komt uit het
+        geheugen van de pagina, en na een 429 of 503 tien seconden stil (`useSuggesties`).
+      - Grens: per bezoeker per tien seconden 20 keer zoeken en 100 keer suggesties (`site/src/lib/limiet.js`, `ratelimits`
+        in wrangler.jsonc); de sleutel is een vingerafdruk van het adres, elke dag anders, en wij bewaren niets. Een pagina
+        lezen heeft geen grens, dus robots die citeren merken er niets van.
+      - Synoniemen: `factiz_site/teksten/synoniemen.json`, met de hand, in twaalf talen; gelijk in Python en TypeScript.
+        Gemeten op de uitgave: prik 26 naar 3.277, physician 26 naar 732, atoombom 38 naar 156; 22 woorden met vier nieuwe
+        treffers gelezen, vrijwel alles over hetzelfde. Niet: cop (de klimaattop), arts (Engels voor kunst), injectie
+        (doodstraf), vluchteling en asielzoeker (in het recht niet hetzelfde), Hindi (het register knipt die woorden).
+      - Dossiers: 3.770 goedgekeurde factchecks in `content/dossiers/*/ook.json`, schema 24 (`dossier_ook`, SPECS E9.S7 AC14).
+      - Live sinds 2026-12-15 (PO: "Ja, zet live"), met #34.2cs: uitgave 2026-12-15b op `factiz-2026-12-04b`, 33.108 rijen
+        bijgewerkt, Worker `25e6a40b-0a74-42f1-9bb0-c819f0a83a57` (terug: `2633add9-33de-4017-8d03-5924eae086ea`, uitgave 2026-12-14d op
+        `factiz-2026-12-04`). De commit e75f687f noemt dit nog #37.31; dat nummer was al van "Naar de eerste pagina".
+      - Op factiz.org gemeten: de grens telt bij Cloudflare met vertraging. Honderd snelle zoekvragen gaan er nog door; bij 700
+        achter elkaar wordt vanaf ~200 steeds meer geweigerd, aan het eind ~80%. Goed tegen wie doorgaat, niet tegen een korte piek.
+      - De eerste vraag naar `/sitemap.xml` na een uitrol was zwaar (één keer 503 na 9 s): #37.35.
+- [x] **34.2cs Op een telefoon de foto bovenaan** *(PO 2026-12-15: "Mobiel graag de columns wisselen, dus de foto
+      bovenaan")*: op de start, een thema en een dossier, tot 1024 px; in de code blijft de tekst eerst.
+      En een titel breekt pas af als het moet *(PO: "deze titel [neemt] niet de ruimte in die hij krijgt op één regel")*: geen vaste
+      breedte meer op de titel van de start en op die in `.paginakop`; gemeten op 22 pagina's, 414 tot 1600 px.
+- [x] **37.30 Zoeken dat niet meer vastloopt** *(PO 2026-12-15: "graag naar een structurele en robuuste oplossing, zodat we in
+      het vervolg geen crashes meer krijgen bij het invoeren van zoekopdrachten")*. De database haalde van elke treffer de
+      hele tekst op om haar nummer te lezen, en dat bij elke toets. Nu geeft ze per vraag één lijst rijnummers (in één rij);
+      tellen, filteren en ordenen gebeurt in het geheugen (`Zoeker.lijst`, `Kolommen.rij`), en alleen de rijen van het blad
+      komen uit de database. Gelijke treffers staan op rijnummer, ook in Python. Suggesties zoeken niet op een deel van de
+      woorden en lezen nooit elke tekst door (`licht`); losse Latijnse letters die geen woord zijn ook niet. Is de database te
+      druk, dan wijken de suggesties als eerste (`wijkend`, tien seconden) en probeert alleen zoeken zelf het opnieuw. De
+      telling per land staat vooraf in het geheugen.
+      Gemeten op de uitgave 2026-12-14d: één keer "Is Jane Doe a real person?" typen kostte de database 142 s, nu
+      1,5 s; "the" 9,6 s, nu 0,1 s. De Worker lokaal op de hele uitgave: dertig mensen die tegelijk typen, 810 verzoeken,
+      geen fout, de langste 2,0 s. Randproef 89 van 92, zoals ervoor. De zoekproef haalt 44 van 50 (eis 45), met de oude code
+      precies dezelfde zes: het archief groeide, en een vraag als "the territory of" staat dan niet meer op het eerste blad.
+      Niet opgelost. Voor de uitrol: het geheugen van de uitgave is opnieuw gemaakt (`kolommen:kern` met `rij`).
+      Live sinds 2026-12-15 (PO: "Ja, zet live"), Worker `2633add9-33de-4017-8d03-5924eae086ea` (terug: `b276f529-88a1-4459-94c6-7c8eef72f7ee`),
+      met #34.2co tot #34.2cr en #37.29. Vooraf: 2.782 van 2.782 verzoeken gelijk aan Python, en de 106.321 rijnummers in D1
+      gelijk aan de uitgave. Nog niet gebouwd: oude verzoeken afbreken tijdens het typen, een limiet per bezoeker, synoniemen.
+- [x] **37.29 Een vraag met gewone woorden legt de database niet meer plat** *(2026-12-15; een bezoeker vroeg "Is
+      Jane Doe a real person?" en kreeg "We are too busy right now")*. Om 13:26 las D1 in één minuut 12,4 miljoen rijen
+      (normaal ~30.000). Geen factcheck heeft al die woorden, en dan zocht Factiz op één ervan: met "is" en "a" 94.123
+      factchecks, en daarnaast las het elke tekst door op die twee stukjes. Nu tellen woorden in meer dan 2% van de
+      beweringen daar niet mee (tenzij er niets anders is), en wordt er niet meer doorgelezen als een langer woord al niets
+      gaf. Dezelfde vraag: 16,7 naar 0,65 s, 3.551 factchecks, dezelfde bovenaan. Python en TypeScript gelijk.
+- [x] **34.2cr Wie en wat genoemd worden, in plaats van Namen** *(PO 2026-12-15: "bedoelen wij niet eerder 'begrippen'?",
+      en bij *People, places and organisations*: "lastig toe te passen op de rest van de site")*. Het register heeft personen,
+      plaatsen en organisaties, geen begrippen. Een zin in plaats van een etiket, dezelfde woorden als de kaart naast een
+      factcheck: *Who and what is named* (het register, de voet, het kruimelpad) en *Who and what is named together* (het
+      netwerk en elke link ernaartoe). De adressen blijven.
+- [x] **34.2cq Het dossier blijft naast een factcheck in beeld** *(PO 2026-12-15: "Is het misschien niet makkelijker om die
+      in de sidebar te plaatsen, zodat die beter in beeld blijft, omdat die sticky is?")*. In het blok dat blijft staan, boven
+      *Op deze pagina*, met de collage; dus niet meer als eerste kaart bovenaan en niet meer onder *Verbanden*. Op een
+      telefoon is er geen zijkolom, daar blijft het onder *Verbanden*. Ook bij de eigen checks.
+- [x] **34.2cp Het zoekveld van de dossiers herkenbaar, en chips per thema** *(PO 2026-12-15: "hoe zorg je dat je dit niet
+      verward met het algemene zoekveld ... Of werk je eerder aan chips die je kan klikken?")*. Zoeken in een deel van een site
+      misleidt als je het deel niet ziet (NN/g, *scoped search*), en bij een korte lijst werkt kiezen beter dan zoeken. Dus een
+      zichtbaar label, een loep, een voorbeeld in elke taal en de breedte van één kaart, met daaronder een chip per thema
+      met het aantal. Een woord of een thema, nooit samen: "nato" bij Gezondheid liep dood.
+- [x] **34.2co Eén kopje op de hele site** *(PO 2026-12-15: "Wil je ze overal gelijk trekken?"; DESIGNSYSTEEM §4)*. Zeven
+      varianten (mono, grijs, groen, hoofdletters, 11 tot 13,5 px) zijn er twee: 15 px boven een deel van een pagina, 13 px
+      in een vak, allebei vet en in de inkt.
+- [x] **34.2cn Tekst groter en breder** *(PO 2026-12-15: "de max width van de teksten komt op mij nog steeds erg smal over,
+      overal. Wil jij dit nog eens een keer tegen de best practices aanleggen"; DESIGNSYSTEEM §3.3)*. Een volle regel haalde
+      gemiddeld 63 tot 65 tekens, onder het ideaal van 66; nu 68 tot 73, hoogstens 80. De letter van 17 naar 18 px, de kolom
+      van 541 naar 632 px; op een telefoon blijft de letter 17. Arabisch en Perzisch een eigen maat.
+      **Live sinds 2026-12-15 15:22** *(PO: "Ja, zet live")*, samen met #34.2ck tot #34.2cm en de cache en bewaking van
+      #34.2bv: alleen de Worker (versie b276f529), op dezelfde uitgave 2026-12-14d. Terug: versie 0032a394.
+      Open: de bewaking telde die dag 82 storingen; volgens Cloudflare viel de piek tussen 13:15 en 13:30, ruim een uur vóór
+      de uitrol, toen D1 14 miljoen rijen las in plaats van ~1 miljoen per kwartier. Welke vraag dat deed, is niet uitgezocht.
+- [x] **34.2cm De kop met collage over de volle breedte** *(PO 2026-12-15: "niet meer in een container zetten, maar de gehele
+      bovenkant gebruiken (full bleed) en de onderkant van de hero ook een gerafelde rand geven", en "de teksten weer links
+      ... uitlijnen op de rest van de container"; SPECS E9.S37, DESIGNSYSTEEM §3.7)*. De start, elk dossier en elk thema: het
+      papier van rand tot rand, de tekst en het kruimelpad in de baan van de pagina, en onderaan de gescheurde rand van de
+      pagina over papier en collage (`rand-onder`, `knipsels._randen`). Op een telefoon overal eerst de titel, dan de
+      collage. Op deze pagina's geen strook onder het menu meer (PO: "die is nu volgens mij niet meer nodig"). Lokaal.
+- [x] **34.2cl Verhalen die blijven terugkomen** *(PO 2026-12-15: "We willen niet weten hoe vaak mensen weer beginnen over die
+      NAVO-uitbreiding", "Ja, bouw dit", en na het zien: "Ik wil geen extra groot ding bovenaan ... de eerste de Story of NATO
+      Expansion"; SPECS E9.S7 AC13)*. Een vaste groep bovenaan de dossiers: NAVO-uitbreiding (11 jaren), nazi's in Oekraïne
+      (10), Gates en chemtrails (9), biolabs (8) en de Great Reset (7). Migranten als zondebok (12 jaren) ging er op verzoek
+      van de PO weer uit, te vaag, en staat bij zijn thema. Python en TypeScript gelijk, in vijftien talen. De hele
+      pagina met twee kaarten naast elkaar, dus *Laatst aangevuld* met vier. Lokaal.
+- [ ] **34.2ck De site in de stijl van een knipselarchief** *(PO 2026-12-15: "Oh, wat een fantastische stijl!", "Hoe zouden we
+      deze stijl kunnen doortrekken naar de hele website?", "Wil je deze stijl beschrijven en vastleggen in ons design
+      systeem en een aparte pagina maken met *Photos and licences* voor de bronnen?"; SPECS E9.S37, DESIGNSYSTEEM §3.7)*.
+      Collages van foto's uit open archieven in plaats van de wazige velden. Elke stap eerst lokaal, live alleen met een ja.
+      - [x] *1. Ontwerp:* drie dossiers, de start, acht thema's en drie deelplaatjes, licht en donker, op het canvas.
+      - [x] *2. De stijl beschreven* in DESIGNSYSTEEM §3.7.
+      - [x] *3. Photos and licences* (`/photos/`), in vijftien talen, uit `content/fotos.json` (74 foto's). In de voet en de sitemap zodra er een collage is.
+      - [x] *4. Het script in de code:* `doublecheck/knipsels.py`, met tests op bron, grootte en contrast.
+      - [x] *5. De start en de drie dossiers* (PO 2026-12-15: "Ja, bouw ze"): de kop, de kaart en het kleine beeld bij een
+        factcheck, licht en donker, ook van rechts naar links, zonder overloop op 320 en 414 px. Lokaal; live wacht op een ja.
+      - [x] *6. De dertien thema's* (PO 2026-12-15: "Ja, de thema's"): één voorwerp (bij politiek, economie en sport en media twee) op een vel in de
+        kleur van de familie, in de kop van een thema en zijn onderdelen en op de tegels van de start en het overzicht. Lokaal.
+      - [x] *7. De deelplaatjes* (PO: "Eerst de rest"): het vaste beeld (`og.jpg`), en thema, dossier en factcheck in Python én TypeScript,
+        uit dezelfde kant-en-klare banden (`static/knipsels/deel/`). Lokaal.
+      - [x] *8. De andere 21 dossiers* en het concept over het coronavirus: elk zijn onderwerp, nooit de bewering. Een nieuw dossier
+        krijgt zolang de collage van zijn thema. De oude tekeningen (`Plaat`, `platen`) zijn weg. Lokaal.
+      - [x] *9. De voet, de strook onder de kop en de tijdelijke pagina* op papier met een gescheurde rand; de velden per thema en
+        dossier weg (8 MB). De basisvelden blijven voor de demo van de API en het openbare repo. Lokaal.
+      - [ ] *10. Live,* met een ja van de PO: alleen de Worker, geen nieuwe uitgave in D1.
 - [x] **34.2cj Eén schaal voor tekst, en geen wit op pikzwart** *(PO 2026-11-24, bij een eigen check: "Ook bij body text heb
       ik nog het gevoel dat de maximale breedte oncomfortabel smal is", na een proef "17 pixels", dan "Doe maar even gewoon
       een full sweep op alle teksten en regels en de breedte van blokken tekst" en "Kijk ook even naar de best practices
@@ -2991,6 +3104,55 @@ een proef van vier weken zonder te publiceren.
   uit zijn naam; bij *klaus schwab*, *wef* of *gates patent* niet. Nu ook als minstens 40% van de treffers erin zit (SPECS
   E9.S14 AC10): waar een dossier bij hoort 46 tot 100%, bij brede woorden hooguit 5%. Zonder extra vraag aan de database per
   zoekopdracht: de leden van de dossiers staan in het geheugen. Daarbij *Mail de redactie* in de voet.
+- [ ] **37.31 Naar de eerste pagina: de juiste taal** *(PO 2026-12-14: "Ons doel moet eigenlijk worden op de eerste pagina te
+  komen"; voorstel `docs/voorstellen/2026-12-14-eerste-pagina.md` §1)*. 1a de sitemap met de pagina's in de taal van de
+  bewering eerst, het Engels in een eigen bestand bovenaan; 1b interne links naar de taal van de bewering en op elke vertaling
+  een zichtbare link naar het origineel; 1c indexering aanvragen (de PO, met de lijst uit Search Console, later); 1d na twee
+  weken meten of Google de Engelse pagina toont.
+  **Stand 2026-12-14** (PO: "Je mag alles doorvoeren"): 1a gebouwd. De vertalingen in de open talen staan niet meer in de
+  bestanden van de factchecks maar in `<taal>-vertalingen-N.xml` achteraan de index (stand 4 = stand 3 min stand 2,
+  `sitemapWaar`, Python en TypeScript gelijk). 1b gebouwd: op een vertaling is de originele bewering een link naar de pagina
+  in haar eigen taal, met `hreflang`. 1c en 1d open.
+- [ ] **37.32 Naar de eerste pagina: titels in de woorden van de zoeker** *(voorstel §2)*. 2a de zoekvraag in elke taal waarin
+  de pagina vindbaar is (proef van 100, dan de Batch API, $5 tot $15, met een ja); 2b zoekvragen voor de pagina's zonder
+  (routine); 2c de omschrijving begint met het oordeel en de eerste zin van de uitleg; 2d meten in Search Console.
+  **Stand 2026-12-14**: 2a gebouwd (`doublecheck/zoekvraagvertaling.py`, `zoekvraagvertaling-v1`, Haiku, 25 per vraag). Proef
+  van 100: 91 goed, 5 klein, 1 fout van de 97 (`docs/steekproeven/37.32-zoekvraag-vertaling.json`), de poort open. Na de proef
+  weigert `schrift_heel` een woord in twee schriften. De volle ronde: 309.162 vragen in hi, ru, tr, ja, ar en nl: 278.765
+  vertaald, 30.397 geweigerd, $12,65 (geschat $4,64; de grens was $15). In de uitgave staat de tabel `zoekvraag_vertaling` (schema 23), alleen naast precies de vraag waaruit ze kwam en een
+  vertaling die zoekmachines zien; de titel gebruikt haar waar de eigen vraag in een andere taal is. 2b: `verversen` heeft
+  de stap `zoekvraagvertaling` na `zoekvragen`. 2c gebouwd: met één check in de taal van de site begint de omschrijving met
+  het oordeel en de eerste zin van de redactie. 2d open.
+- [ ] **37.33 Naar de eerste pagina: dossiers als ankerpagina** *(voorstel §3)*. 3a titels in zoekwoorden, eerst Gates met het
+  patent (de PO kiest); 3b *Wat mensen vragen* bovenaan een dossier (akkoord van de PO); 3c elke factcheck in een dossier linkt
+  er bovenaan naar, dossiers in de sitemap met `lastmod`; 3d nieuwe dossiers volgens de wachtrij, gezochte onderwerpen eerst.
+  **Stand 2026-12-14**: 3a voor Gates gedaan, met *het coronapatent* in de naam in de vijftien talen. 3b gebouwd: drie tot
+  vijf zoekvragen van de factchecks met de meeste redacties, eigen of vertaald, met het oordeel van de redacties en een link;
+  geen model nodig. 3c gebouwd: een knop *Deel van* bovenaan de factcheck, en `lastmod` uit de laatste aanvulling. 3d loopt.
+- [ ] **37.30 Ware factchecks in de dossiers** *(PO 2026-12-14, SPECS E9.S7 AC10)*. De sweep: van 154.086 checks in het lab
+  is 5,2% waar, in de uitgave 2,5% (5.262 ware zijn zelf opgehaald en mogen er niet in), bij de kandidaten voor dossiers 0,6%,
+  in de dossiers 0,3%. Het inkorten haalde 21 ware en 43 deels ware factchecks weg die de lezing goedkeurde. Nu blijven ze
+  (`dossiers.WAAR`); opnieuw ingekort: gaza-oorlog, iran-oorlog, migratie-europa, migranten-zondebok, kennedy-vaccins. Daarna
+  nog: een rij *Bleek waar* op de start- en themapagina's (voorstel).
+  Eén bron (PO 2026-12-14: "We moeten oppassen met alles uit één bron geven", "doe beide voor EUvsDisinfo"): in een dossier
+  hoogstens 5 beweringen per jaar die alleen EUvsDisinfo checkte (`MAX_EEN_BRON_PER_JAAR`), een andere redactie eerst; opnieuw
+  ingekort: navo-uitbreiding 485 naar 55, biolabs-oekraine 148 naar 38, nazi-oekraine 397 naar 64, migratie-europa 282 naar
+  211, migranten-zondebok 231 naar 185. Een lijst op datum zet er nooit twee na elkaar (`db.spreid`, `spreid` in TypeScript);
+  op de start van 10 van de nieuwste 25 naar om en om. *Wat mensen vragen* noemt elke redactie hoogstens één keer (#37.33).
+- [ ] **37.28 Lange beweringen: de vraag als kop** *(PO 2026-12-14, SPECS E9.S8 AC14)*. Boven 280 tekens de zoekvraag (B87)
+  als kop en de bewering klein en ingeklapt eronder, zonder script; de zoekvragen als stap van `verversen` voor nieuwe
+  pagina's, binnen de grens van de routine. Daarna: de zoekvraag ook in de andere sitetalen (een vertaalronde, eerst een
+  schatting en een ja van de PO).
+- [ ] **37.29 De titel: een van de meest bezochte factcheckmachines** *(PO 2026-12-14, roadmap)*. Na zes maanden draaien
+  (rond juni 2027) nagaan of Factiz bij de meest bezochte factcheckmachines hoort, gemeten met eigen tellingen en een
+  openbare vergelijking, en dat dan in de kop en titel zeggen.
+- [ ] **37.27 Zoeken op de dossierpagina, stap 1** *(PO 2026-12-14: "Yes, step 1"; voorstel
+  `docs/voorstellen/2026-12-14-zoeken-en-filteren-dossiers.md`, SPECS E9.S7 AC11)*. `/api/<taal>/dossiers` geeft per kaart
+  de naam van het thema en een zoektekst (naam, inleiding, begrippen, in de taal van de site en het Engels, zonder
+  accenten), en daarbij de groepen per thema en de drie laatst aangevulde; Python en TypeScript gelijk. De pagina toont de
+  groepen en een zoekveld dat in de browser filtert, zonder script de groepen zoals ze zijn. Een begrip van een dossier is
+  een ingang in het grote zoekveld, na de bestaande, nooit een doorverwijzing. Stap 2 (filters op thema, regio, jaar)
+  rond 40 dossiers.
 - [ ] **37.22 Verkennen op een dossier: nuttige termen** *(PO 2026-12-04: "Klaus met achternaam", "Noah Harari en Yuval Noah zijn
   dezelfde persoon", "deze hele verkennen werkt heel slecht")*. De telling gaf losse woorden (beveelt, verklaart) en sloot de
   woorden uit de naam van het dossier uit. Nu gekozen begrippen per dossier in vijftien talen (Nederlands en Engels door
@@ -3177,6 +3339,19 @@ op een manier die juridisch schoon is en die de redacties zelf willen.
   Fact Check Cyprus en Science Feedback. De brief en de bijlage van één pagina staan klaar in
   `docs/voorstellen/2026-11-18-efcsn-brief.md`, naar contact@efcsn.com; de PO verstuurt. Een kans om elkaar te spreken:
   GlobalFact 2027 in Antwerpen.
+- [ ] **36.5b Factcheckers belonen** *(roadmap)*: intern, in `docs/voorstellen/2026-12-13-plan-intern.md`.
+- [x] **36.5c Hoeveel lezers Factiz naar een redactie stuurt** *(PO 2026-12-09: "in kaart brengen hoeveel mensen wij
+  doorsturen naar redacties en deze cijfers publiceren op de site zodat ze zelf zien wat FActiz ze opleverd", en "Ja, bouw
+  de teller")*. De knop naar het artikel blijft een directe link (goed voor de redactie in zoekmachines, en hij werkt ook
+  als factiz.org even weg is); de browser meldt de klik met `ping` aan `/<taal>/api/uit/<nummer>`, en de site telt alleen
+  als het adres in `Ping-To` het artikel van een check op die pagina is, nooit een eigen check of een robot
+  (`site/src/lib/doorverwijzingen.js`). Per dag, redactie en sitetaal één getal in de tabel `doorverwijzing` van
+  `factiz-tellingen` (B78); `python -m factiz_site.tellen --d1 factiz-tellingen --doorverwijzingen` toont per redactie de
+  laatste 30 dagen. Een ondergrens: Firefox stuurt standaard geen ping, en sommige blokkers houden hem tegen. Op Over
+  Factiz in vijftien talen (`over_privacy_doorklik`). Nog niet: de cijfers op de pagina van een redactie; eerst vier weken
+  meten, dan met de PO kiezen vanaf welk aantal ze er staan. Live sinds 2026-12-09 (Worker adc20d12, PO: "Ja, rol uit"); de
+  eerste telling is een controleklik van Claude (FactCheck.org, nl, 1).
+- [ ] **36.5d Sparringsessie** *(roadmap)*: intern, in `docs/voorstellen/2026-12-13-plan-intern.md`.
 - [ ] **36.6 Week 1:** *sinds 2026-12-05 staan alle mails met hun stand in één document, `docs/voorstellen/MAILS.md` (60, in vijf golven; verstuurd tot dan alleen de brief aan het EFCSN, zonder antwoord); eerder in `docs/voorstellen/2026-11-18-alle-mails.md` (31, in vier golven; PO 2026-11-18:
   "Wil je de complete lijst maken van mails die ik moet versturen").* Het bewijs van de licentie van Data Commons bewaren (alleen leesvragen aan de Wayback Machine en
   eigen gedateerde kopieën) en het label rechtzetten na een ja van de PO; Google vragen naar de licentie en de toekomst

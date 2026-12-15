@@ -49,14 +49,14 @@ export default function Zoekveld({ id, taal, tekst, lijst, actie, begin = '', gr
   });
 
   const invoerKlasse = groot
-    ? 'h-11 min-w-0 w-full bg-transparent text-[15px] pointer-coarse:text-[16px] text-[#171717] outline-none placeholder:text-[#8b908d]'
+    ? 'h-11 min-w-0 w-full bg-transparent text-[15px] pointer-coarse:text-[16px] text-[var(--inkt)] outline-none placeholder:text-[var(--zacht)]'
     : 'invoer';
   return (
     <form ref={vak} role="search" method="post" action={actie} onSubmit={(e) => { e.preventDefault(); if (!samenstellen) kies(regels[actief]); }}
           className={groot
-            ? 'mt-7 flex max-w-[36rem] items-center gap-2 rounded-[10px] bg-white p-1.5 ps-3 text-[#171717] shadow-[0_10px_30px_-10px_rgb(0_0_0/.5)]'
+            ? 'mt-7 flex max-w-[36rem] items-center gap-2 rounded-[10px] border border-[var(--lijn-sterk)] bg-[var(--paneel)] p-1.5 ps-3 text-[var(--inkt)] shadow-[0_8px_24px_-12px_rgb(0_0_0/.4)]'
             : 'flex w-full max-w-[26rem] gap-2'}>
-      {groot && <Loep className="size-4 flex-none text-[#8b908d]" />}
+      {groot && <Loep className="size-4 flex-none text-[var(--zacht)]" />}
       <label htmlFor={id} className="sr-only">{label}</label>
       <div className="relative min-w-0 flex-1">
         <input ref={invoer} id={id} name="q" type="search" dir="auto" {...opties} className={invoerKlasse} value={waarde} placeholder={hint}
@@ -67,7 +67,7 @@ export default function Zoekveld({ id, taal, tekst, lijst, actie, begin = '', gr
                autoComplete="off" spellCheck="false" enterKeyHint="search" maxLength={1000} />
         <Spook invoer={invoer} waarde={waarde} rest={rest} />
       </div>
-      <button className={groot ? 'h-11 rounded-[7px] bg-[#171717] px-4 text-[14px] font-medium text-white' : 'knop'} type="submit">{knop}</button>
+      <button className={groot ? 'h-11 rounded-[7px] bg-[var(--primair)] px-4 text-[14px] font-medium text-[var(--primair-inkt)]' : 'knop'} type="submit">{knop}</button>
       {regels.length > 0 && plek && createPortal(
         <div className="fz-zoeklaag" style={{ left: plek.left, top: plek.top, width: plek.width }}>
           <SuggestieLijst id={lijstId} regels={regels} actief={actief} zetActief={zetActief} kies={kies} tekst={tekst} waarde={waarde} s={s} />

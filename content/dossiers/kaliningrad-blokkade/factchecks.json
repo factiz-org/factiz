@@ -1,0 +1,88 @@
+{
+ "toelichting": "De factchecks die Claude en de PO bij dit dossier goedkeurden: Claude las elke kaart, de PO besliste over zijn twijfel (PLAN #33.6, SPECS E9.S7 AC3). Geschreven door `python -m doublecheck.dossiers goedkeuren`; de hele lezing staat in docs/steekproeven/33.6-dossier-kaliningrad-blokkade.json. De eigen check van Factiz over het nepgesprek (a73e2968c05a6376) is er met de hand bij gezet: ze staat niet tussen de kandidaten omdat de zoekwoorden alleen het archief van de redacties doorzoeken. Strenge keuze (SPECS E9.S7 AC10): de 27 beweringen die het vaakst rondgingen, hoogstens 25 per jaar, van de 35; de rest in data/dossiers/kaliningrad-blokkade/inkorten.json.",
+ "goedgekeurd_door": "Claude en PO",
+ "datum": "2026-12-14",
+ "factchecks": [
+  {
+   "nummer": "172db109186df8c7"
+  },
+  {
+   "nummer": "a09c0875bcc20c61"
+  },
+  {
+   "nummer": "2306c1224bebcfe3"
+  },
+  {
+   "nummer": "a0f049cfed889a0a"
+  },
+  {
+   "nummer": "09dfa18515122030"
+  },
+  {
+   "nummer": "2656aacbb0234d0f"
+  },
+  {
+   "nummer": "5380a69e86faac9f"
+  },
+  {
+   "nummer": "1afbb9beb6eaf6f0"
+  },
+  {
+   "nummer": "5278055b66f00b5a"
+  },
+  {
+   "nummer": "b5df1194dc5f14a7"
+  },
+  {
+   "nummer": "8abbc34bf4436bc6"
+  },
+  {
+   "nummer": "8b913cbc6bd3bd02"
+  },
+  {
+   "nummer": "c81fcd945bd6b6c0"
+  },
+  {
+   "nummer": "43f82d69adc38f16"
+  },
+  {
+   "nummer": "7d979629173d82ad"
+  },
+  {
+   "nummer": "eb2451033f25d30d"
+  },
+  {
+   "nummer": "1ba244ea2fc59fea"
+  },
+  {
+   "nummer": "8cb58ff33bb4c7ef"
+  },
+  {
+   "nummer": "96f39e7e5366cd78"
+  },
+  {
+   "nummer": "a4a4299b8d854895"
+  },
+  {
+   "nummer": "be8cf973488b0967"
+  },
+  {
+   "nummer": "2e2ade71a039a1ee"
+  },
+  {
+   "nummer": "3767c9dbcda79296"
+  },
+  {
+   "nummer": "478cabe60472ab55"
+  },
+  {
+   "nummer": "62ec951d91af9bf0"
+  },
+  {
+   "nummer": "b1043d29137cb486"
+  },
+  {
+   "nummer": "a73e2968c05a6376"
+  }
+ ]
+}

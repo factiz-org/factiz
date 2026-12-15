@@ -279,14 +279,13 @@ taak 3.3. `ingest` vereist `GOOGLE_FACTCHECK_API_KEY` in `.env`)*
   `waarom` en `waarom-lezing` voor de nieuwe pagina's, binnen de grens van de routine)*
 - De placeholder van factiz.org, ook voor onderhoud (#34.2f, stap 3b): `npm --prefix site run build:placeholder` *(één
   stille pagina uit de site, statisch: bron in `site/placeholder/`, uitvoer in `site/dist-placeholder/`, zo te uploaden naar
-  Cloudflare Pages; de tekst uit de woordenlijsten (`wacht_kop`, `wacht_tekst`) in de vijf talen, het woordmerk en het veld
-  corpus van de site, geen script, `noindex`; lokaal bekijken met `npm --prefix site run dev:placeholder` (poort 8798);
+  Cloudflare Pages; de tekst uit de woordenlijsten (`wacht_kop`, `wacht_tekst`) in de vijf talen, het woordmerk en het
+  papier van de collages, geen script, `noindex`; lokaal bekijken met `npm --prefix site run dev:placeholder` (poort 8798);
   `tests/test_placeholder.py` houdt haar op één pagina met alleen een mailto-link)*
 - Het deelplaatje per factcheck (#34.2aq, SPECS E9.S23): het platform tekent het op verzoek (`factiz_site/deelbeeld.py`,
   `/api/<taal>/deelbeeld/<nummer>.jpg`, de site op `/deelbeeld/<taal>/<nummer>.jpg`; voor een thema, onderdeel en
-  dossier `.../thema/<thema>[/<onderdeel>].jpg` en `.../dossier/<sleutel>.jpg`, #34.2ar), niets vooraf. Na een wijziging
-  van de tekeningen in `site/src/lib/platen.js`: `npm --prefix site run platen` *(schrijft `factiz_site/static/platen.json`;
-  `tests/test_site_platen.py` weigert als het niet meer past)*
+  dossier `.../thema/<thema>[/<onderdeel>].jpg` en `.../dossier/<sleutel>.jpg`, #34.2ar), niets vooraf. De band met de
+  collage komt uit `factiz_site/static/knipsels/deel/` (`doublecheck.knipsels maken`, #34.2ck)
 - Tien sitetalen erbij (#34.2be, B79): de talen staan in `factiz_site/teksten/sitetalen.json`; namen van landen en talen,
   maanden en datumvorm uit CLDR met `doublecheck/cldr.swift`; de vaste teksten, thema's en dossiers met `python -m
   doublecheck.sitevertaling teksten|themas|dossiers|korter [--taal pt,ru]` *(Sonnet 5.5, direct, grens $5 per keer;
@@ -300,11 +299,13 @@ taak 3.3. `ingest` vereist `GOOGLE_FACTCHECK_API_KEY` in `.env`)*
 - Het gebruik van D1 (PO 2026-12-04, na $63,57 boven het budget): `uitrol live` werkt de vorige database bij met alleen
   wat anders is (`d1uitgave.schrijf_verschil`, `bijwerken`; de uitgave staat als `FACTIZ_UITGAVE` in `vars`); helemaal
   opnieuw inlezen (~7,8 miljoen rijen) alleen na overleg, met `--vol`, en dan eerst de oudste weg om onder de 5 GB te
-  blijven. Met de hand bij groot werk: `python -m factiz_site.d1gebruik` *(opslag, geschreven en gelezen rijen tegen wat
-  inbegrepen is; geen dagelijkse controle)*. RUNBOOK, *Een nieuwe uitgave naar factiz.org*
+  blijven. Met de hand bij groot werk: `python -m factiz_site.d1gebruik` *(opslag, geschreven en gelezen rijen, en sinds de factuur van
+  2026-12-14 de rekentijd en verzoeken van de Workers, tegen wat inbegrepen is; geen dagelijkse controle)*. RUNBOOK, *Een nieuwe uitgave naar factiz.org*
 - Bewaking van factiz.org (#34.2bv): `python -m factiz_site.bewaking [--n 12] [--zonder-d1] [--melding]` *(de vaste
   pagina's, robots.txt bij de stand en nieuwe factchecks en deelplaatjes, niet uit de cache, als robot; de storingen die de
-  Worker telt (500 of hoger, `telStoring`) uit `factiz-tellingen`, alleen lezen; één regel in `data/bewaking/log.jsonl`;
+  Worker telt (500 of hoger, `telStoring`) uit `factiz-tellingen`, alleen lezen; sinds 2026-12-15 ook wat veranderde zonder dat wij het deden: een uitrol
+  die niet op deze Mac gebouwd is, een vaste pagina die anders is bij dezelfde uitrol, een script, frame of formulier van een
+  ander, een factcheck zonder de bewering uit de uitgave; één regel in `data/bewaking/log.jsonl`;
   elke dag om 9:07 met `deploy/org.factiz.bewaking.plist`)*
 - Open voor zoekmachines (#34.2bt, SPECS E9.S8): de stand in `site/wrangler.jsonc`, `"vars": { "FACTIZ_VINDBAAR": "0" }`
   *(0 dicht, 1 de kern van B73: meer dan één redactie, Ook gecheckt door of in een dossier, 2 elke factcheck één keer in de
@@ -313,6 +314,11 @@ taak 3.3. `ingest` vereist `GOOGLE_FACTCHECK_API_KEY` in `.env`)*
   stand: `/sitemap.xml` uit `/api/<taal>/sitemap` (Python en TypeScript gelijk), een open robots.txt, `/llms.txt` en het
   sleutelbestand van IndexNow; `uitrol live` meldt dan de nieuwe adressen (`doublecheck/indexnow.py`). Hoe het gaat:
   `docs/RUNBOOK.md`, *Open voor zoekmachines*.
+- De collages van de site (#34.2ck, DESIGNSYSTEEM §3.7, SPECS E9.S37): `python -m doublecheck.knipsels maken` *(knipt, scheurt
+  en legt de foto's uit open archieven (`data/knipsels/`, buiten git) tot collages in `factiz_site/static/knipsels/`, licht,
+  donker en gespiegeld voor van rechts naar links, met `site/src/styles/knipsels.css` en `site/src/lib/knipsels.json`; $0, ~4 min;
+  elke foto eerst met maker, licentie en link in `content/fotos.json`, want dat is de pagina `/photos/`;
+  `tests/test_site_fotos.py` weigert een collage met een foto die daar niet staat; daarna de site opnieuw bouwen)*
 - De site op een telefoon (#34.2by, #34.2ci): `node site/scripts/mobiel.mjs http://localhost:8796 320,414 / /fact-checks/ /#palet ...`
   *(headless Chrome als telefoon, elke pagina in een lege context: wat de pagina breder maakt dan het scherm, een veld
   onder 16 px (iOS zoomt dan in), een tikdoel onder 44 px en afgekapte tekst; `#palet`, `#menu`, `#taal` en `#filter`
@@ -329,7 +335,7 @@ taak 3.3. `ingest` vereist `GOOGLE_FACTCHECK_API_KEY` in `.env`)*
   opnieuw; `tests/test_factiz_deelbeeld.py` eist dezelfde bytes)*
 - Het logo als beelden: `python -m doublecheck.merkbeelden` *(#23.18, DESIGN §4h: uit `logo.svg` en `woordmerk.svg` van
   de PO in `factiz_site/static/merk/` het icoon, `favicon.ico`, `apple-touch-icon.png`, de avatar, het beeld bij delen
-  (`og.jpg`) en het witte woordmerk, in dezelfde map, en het woordmerk voor kop en voet in
+  (`og.jpg`, met de collage van de start: opnieuw draaien na `knipsels maken`) en het witte woordmerk, in dezelfde map, en het woordmerk voor kop en voet in
   `factiz_site/static/merk/woordmerk-inline.svg`, met Pillow uit de vormen in de SVG; één plek voor de site en het platform
   (#34.2f); `tests/test_merkbeelden.py` tekent ze opnieuw en eist dezelfde bytes)*
 - Community Notes: `python -m doublecheck.communitynotes` *(meten;
@@ -930,7 +936,8 @@ taak 3.3. `ingest` vereist `GOOGLE_FACTCHECK_API_KEY` in `.env`)*
   Een vraag aan D1 kost ~20 ms heen en terug (de SQL zelf 0 tot 1 ms): vragen die tegelijk gaan, bundelt de Worker in één
   batch (`site/src/lib/gegevens-worker.js`), dus stel onafhankelijke vragen met `Promise.all`, nooit na elkaar.
   Een pagina die klaar is, gaat in de cache van Cloudflare (`site/src/lib/paginacache.js`, via `site/src/middleware.js`):
-  alleen GET zonder vraagteken, status 200, HTML of een deelplaatje, met de versie van de uitrol in de sleutel; een bezoek
+  alleen GET zonder vraagteken (wat de pagina niet leest, zoals `utm_source` of `?x=1`, haalt `site/src/lib/adresvraag.js`
+  er eerst uit; een nieuwe sleutel in een adres hoort daar dus bij), status 200, HTML of een deelplaatje, met de versie van de uitrol in de sleutel; een bezoek
   uit de cache telt via `Astro.locals.telling`. Kijk met de kop `x-factiz-cache` (`hit` of `miss`).
 - Het platform in TypeScript naast Python (#34.2bo stap 3, B80): `python -m factiz_site.gelijk [<publicatie.db>]` *(stuurt
   dezelfde adressen naar de Python-app (TestClient) en naar `site/src/platform/api.ts` (in Node via
@@ -1105,13 +1112,6 @@ taak 3.3. `ingest` vereist `GOOGLE_FACTCHECK_API_KEY` in `.env`)*
   `deels`), `db.ingangen` (een thema, dossier, redactie of naam die zo heet), `app.markeer` en `app.fragment` (de
   woorden van de vraag gemarkeerd, het stuk rond het gevonden woord)
 
-- De look van de site op het platform (#33.6d, SPECS E9.S13, DESIGN §4w): `python -m doublecheck.velden platform`
-  *(tekent per thema en per dossier een veld als band en als kaart, in de vijf families van factiz.org (familie en seed
-  in `velden.THEMA_VELDEN`, een dossier uit zijn sleutel), naast de basisvelden in dezelfde map, en schrijft
-  `factiz_site/static/velden.css` en `static/beeld/HERKOMST.md`; na een nieuw thema of dossier opnieuw draaien, ~2,5 s
-  per veld. Bovenaan elke pagina een veld met de kop erop (in de site: `.kaartveld` in `site.css`), nooit achter een bewering,
-  label of bron (D11); `tests/test_velden_platform.py` meet het contrast en eist de kopieën gelijk)*
-
 - De site in Astro (B76, #34.2b, #34.2c, #34.2f): `npm ci --prefix site && npm --prefix site run build`, dan de preview `factiz`
   in `.claude/launch.json` (poort 8796) *(Astro 7 op de server met React, Tailwind 4 en Radix;
   de gegevens van het platform via `/api/<taal>/…`, dezelfde functies als het platform; `public/static` wijst naar
@@ -1133,7 +1133,8 @@ taak 3.3. `ingest` vereist `GOOGLE_FACTCHECK_API_KEY` in `.env`)*
   `/api/tel` niet door)*; `--zoekvragen [--dagen 7]` toont per taal wat mensen zochten, alleen wat minstens drie keer kwam
   *(B94, PLAN #37.17: de site bewaart een gewone getypte zoekvraag van een mens, opgeteld per dag, in de tabel `zoekvraag`
   van dezelfde database (`site/src/lib/zoekvragen.js`, `telZoekvraag`); wat in zeven dagen minder dan drie keer kwam, ruimt
-  de Worker één keer per dag op; nooit letterlijk op de site)*
+  de Worker één keer per dag op; nooit letterlijk op de site)*; `--doorverwijzingen [--dagen 30]` toont per redactie hoeveel lezers via een knop naar haar artikel gingen
+  *(PLAN #36.5c: de browser meldt de klik met `ping`, `site/src/lib/doorverwijzingen.js`, tabel `doorverwijzing`)*
 
 - De zoekproef van het platform (#33.3): `python -m factiz_site.zoekproef [<publicatie.db>]` *(50 zoekvragen uit de
   beweringen zelf, tien per groep van schriften, vast zaad; eis 45 van 50 en 8 van 10 per groep; zoeken staat in

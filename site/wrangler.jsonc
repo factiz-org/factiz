@@ -27,12 +27,18 @@
   // 2026-11-22 (PO: "En ik denk dat we ook etappe 2 live kunnen gaan zetten, we hoeven niet te wachten").
   // FACTIZ_GA: het meet-ID van Google Analytics, property Factiz in het account Ideelab (B88, SPECS E9.S36); zonder geen
   // banner en niets van Google
-  "vars": { "FACTIZ_UITGAVE": "2026-12-09", "FACTIZ_VINDBAAR": "2", "FACTIZ_TALEN_OPEN": "hi,ru,tr,ja,ar,nl", "FACTIZ_GA": "G-S5L1VZM1WK" },
+  "vars": { "FACTIZ_UITGAVE": "2026-12-15b", "FACTIZ_VINDBAAR": "2", "FACTIZ_TALEN_OPEN": "hi,ru,tr,ja,ar,nl", "FACTIZ_GA": "G-S5L1VZM1WK" },
   // DB: de uitgave, per release een eigen database. TELLINGEN: de anonieme tellingen (PO 2026-11-16: "Yes, counting D1";
   // dezelfde tabel als factiz_site/tellen.py, B78), blijft over releases heen; lezen met `python -m factiz_site.tellen --d1`.
   "d1_databases": [
-    { "binding": "DB", "database_name": "factiz-2026-12-04", "database_id": "8da1b1d8-326a-416a-8fb2-3fe43e178d99" },
+    { "binding": "DB", "database_name": "factiz-2026-12-04b", "database_id": "8e3bb1ff-c15d-4017-b6dc-79aed431a6ca" },
     { "binding": "TELLINGEN", "database_name": "factiz-tellingen", "database_id": "eb27ad4d-8b89-482c-adc2-31944946ebdd" }
+  ],
+  // de grens per bezoeker op het zoeken (PLAN #37.34, `src/lib/limiet.js`): per tien seconden 20 keer zoeken en 100 keer
+  // suggesties; de nummers zijn alleen namen voor de twee tellers
+  "ratelimits": [
+    { "name": "LIMIET_ZOEK", "namespace_id": "37311", "simple": { "limit": 20, "period": 10 } },
+    { "name": "LIMIET_SUGGESTIE", "namespace_id": "37312", "simple": { "limit": 100, "period": 10 } }
   ],
   // wat alleen de Worker zelf leest (het geheugen, de lettertypen) gaat niet als bestand naar buiten
   "assets": { "binding": "ASSETS", "directory": "./dist-worker/client", "run_worker_first": ["/_geheugen/*", "/_deelbeeld/*"] }

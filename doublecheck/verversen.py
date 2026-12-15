@@ -154,6 +154,11 @@ BATCHSTAPPEN = {                    # stap: (module, opdracht indienen, opdracht
     "waarom": ("doublecheck.waarom", ["indienen"], ["ophalen"], WORTEL / "data" / "waarom" / "batches.jsonl"),
     "waarom-lezing": ("doublecheck.waarom", ["lezing-indienen"], ["lezing-ophalen"],
                       WORTEL / "data" / "waarom" / "lezing-batches.jsonl"),
+    # #37.28: de vraag zoals een zoeker haar typt (B87), de kop boven een lange bewering, ook voor de nieuwe pagina's
+    "zoekvragen": ("doublecheck.zoekvragen", ["indienen"], ["ophalen"], WORTEL / "data" / "zoekvragen" / "batches.jsonl"),
+    # de zoekvraag in de open talen (#37.32): leest de vragen uit de vorige bouw, dus een nieuwe pagina een week later
+    "zoekvraagvertaling": ("doublecheck.zoekvraagvertaling", ["indienen"], ["ophalen"],
+                           WORTEL / "data" / "zoekvraagvertaling" / "batches.jsonl"),
 }
 
 
@@ -256,6 +261,8 @@ def maak_stappen(release: str, grens: float, wacht: int) -> dict[str, Callable[[
         "namen-kiezen": batchstap("namen-kiezen"),
         "namen-kenmerken": gewoon("namen-kenmerken", ["doublecheck.namen", "kenmerken"]),
         "vertalingen": batchstap("vertalingen"),
+        "zoekvragen": batchstap("zoekvragen"),
+        "zoekvraagvertaling": batchstap("zoekvraagvertaling"),
         "privepersonen": batchstap("privepersonen"),
         "relevantie": batchstap("relevantie"),
         "relevantie-tweede": gewoon("relevantie-tweede", ["doublecheck.relevantie", "tweede"]),

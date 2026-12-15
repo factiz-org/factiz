@@ -1,14 +1,25 @@
 ---
 // De site, het overzicht van de dossiers (PLAN #34.2s, DESIGN §4w): eerst wat een dossier is, dan elk dossier van de
-// uitgave als dezelfde kaart als op de start, de nieuwste aanvulling boven. Een dossier heeft zijn naam en inleiding in
-// elke taal van de site, dus het overzicht is in elke taal vindbaar.
+// uitgave als dezelfde kaart als op de start. Een dossier heeft zijn naam en inleiding in elke taal van de site, dus het
+// overzicht is in elke taal vindbaar.
+// Zoeken en groepen (PLAN #37.27, SPECS E9.S7 AC11, DESIGN §4r): zonder zoekvraag eerst de verhalen die blijven terugkomen (#34.2cl), dan Laatst aangevuld, dan per thema,
+// het grootste eerst. Het zoekveld staat er alleen met script (het is `hidden` tot het script het toont) en zoekt in de
+// browser in de zoektekst van elke kaart: elk woord van de vraag is het begin van een woord daarin. Met een vraag één
+// lijst; niets gevonden zegt dat, met de vraag als zoekopdracht in het hele archief (gepost, nooit in het adres).
 import Site from '../../../layouts/Site.astro';
 import Kruimel from '../Kruimel.astro';
 import DossierKaart from '../DossierKaart.astro';
+import { Loep } from '../zoeken.jsx';
 import { maakT } from '../../../lib/teksten.js';
 import { TALEN, pad } from '../../../lib/talen.js';
 const { taal, g } = Astro.props;
 const t = maakT(taal);
+const per = new Map(g.dossiers.map((d) => [d.sleutel, d]));
+const terug = (g.terug?.dossiers ?? []).map((x) => ({ d: per.get(x.sleutel), jaren: x.jaren })).filter((x) => x.d);
+// de chips (PLAN #34.2cp): elk thema met een dossier, het grootste eerst; een dossier weet bij welk thema het hoort
+const themaVan = new Map(g.groepen.flatMap((gr) => gr.dossiers.map((s) => [s, gr.thema])));
+const chips = g.groepen.filter((gr) => gr.naam);
+const recent = (g.recent ?? []).map((s) => per.get(s)).filter(Boolean);
 ---
 <Site titel={g.titel} omschrijving={g.inleiding} hier="dossier" taal={taal} delen={['dossiers']} aangeboden={TALEN}>
   <div class="baan pt-4">
@@ -17,8 +28,104 @@ const t = maakT(taal);
       <h1 class="groot-kop">{g.titel}</h1>
       <p class="leestekst text-[var(--zacht)]">{g.inleiding}</p>
     </header>
-    <ul class="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2">
-      {g.dossiers.map((d) => <li><DossierKaart d={d} href={pad(taal, 'dossiers', d.sleutel)} taal={taal} /></li>)}
-    </ul>
+
+    <form id="dossierzoek" role="search" class="mt-8" hidden>
+      <label class="kopje block" for="dossierzoek-q">{g.zoek_label}</label>
+      {/* zo breed als één kaart, met een loep en een voorbeeld: herkenbaar als zoekveld, en door het label en de chips
+          eronder alleen voor de dossiers (PLAN #34.2cp) */}
+      <div class="relative mt-2 md:w-[calc(50%-.375rem)]">
+        <Loep className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-[var(--zacht)]" />
+        <input id="dossierzoek-q" type="search" autocomplete="off" class="invoer dossierveld" placeholder={g.zoek_hint} dir="auto" />
+      </div>
+      <div class="chips mt-3" role="group" aria-label={t('nav_themas')}>
+        <button type="button" class="chip" data-thema="" aria-pressed="true">{t('start_alle_dossiers', { n: String(g.dossiers.length) })}</button>
+        {chips.map((gr) => <button type="button" class="chip" data-thema={gr.thema} aria-pressed="false">{gr.naam} <span class="getal">{gr.dossiers.length}</span></button>)}
+      </div>
+      <p id="dossierzoek-aantal" class="mono mt-2" aria-live="polite" data-een={g.zoek_een} data-meer={g.zoek_meer}></p>
+    </form>
+
+    <div id="dossiers-alles">
+      {/* bovenaan wat nooit weggaat: verhalen die redacties jaar na jaar opnieuw checken (PLAN #34.2cl) */}
+      {terug.length > 0 && (
+        <section class="mt-8" aria-labelledby="dossiers-terug">
+          <h2 id="dossiers-terug" class="kopje">{g.terug.kop}</h2>
+          <ul class="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+            {terug.map((x) => <li><DossierKaart d={x.d} jaren={x.jaren} href={pad(taal, 'dossiers', x.d.sleutel)} taal={taal} /></li>)}
+          </ul>
+        </section>
+      )}
+      {recent.length > 0 && (
+        <section class="mt-8">
+          <h2 class="kopje">{g.recent_kop}</h2>
+          <ul class="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+            {recent.map((d) => <li><DossierKaart d={d} href={pad(taal, 'dossiers', d.sleutel)} taal={taal} /></li>)}
+          </ul>
+        </section>
+      )}
+      {g.groepen.map((gr) => (
+        <section class="mt-10">
+          {gr.naam && <h2 class="kopje"><a class="link" href={gr.href}>{gr.naam}</a></h2>}
+          <ul class="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+            {gr.dossiers.map((s) => per.get(s)).filter(Boolean).map((d) => <li><DossierKaart d={d} href={pad(taal, 'dossiers', d.sleutel)} taal={taal} /></li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <div id="dossiers-treffers" hidden>
+      <ul class="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2">
+        {g.dossiers.map((d) => <li data-zoek={d.zoek} data-thema={themaVan.get(d.sleutel)}><DossierKaart d={d} href={pad(taal, 'dossiers', d.sleutel)} taal={taal} /></li>)}
+      </ul>
+      <form id="dossiers-geen" method="post" action={pad(taal, 'fact-checks')} class="mt-6 grid justify-items-start gap-3" hidden>
+        <p class="leestekst">{g.zoek_geen}</p>
+        <input type="hidden" name="q" value="" />
+        <button class="knop" type="submit">{g.zoek_archief}</button>
+      </form>
+    </div>
   </div>
+  <script>
+    // Zoeken in de dossiers, in de browser: de vraag gaat nergens heen (#37.27).
+    const vorm = (s: string) => s.toLocaleLowerCase().normalize('NFKD').replace(/\p{Mn}/gu, '');
+    const stukken = (s: string) => vorm(s).split(/[^\p{L}\p{N}\p{M}]+/u).filter(Boolean);
+    const formulier = document.getElementById('dossierzoek') as HTMLFormElement | null;
+    const veld = document.getElementById('dossierzoek-q') as HTMLInputElement | null;
+    const aantal = document.getElementById('dossierzoek-aantal');
+    const alles = document.getElementById('dossiers-alles');
+    const treffers = document.getElementById('dossiers-treffers');
+    const geen = document.getElementById('dossiers-geen') as HTMLFormElement | null;
+    if (formulier && veld && aantal && alles && treffers && geen) {
+      const rijen = [...treffers.querySelectorAll<HTMLElement>('li[data-zoek]')]
+        .map((li) => ({ li, woorden: stukken(li.dataset.zoek ?? '') }));
+      formulier.hidden = false;
+      formulier.addEventListener('submit', (e) => e.preventDefault());   // Enter zoekt al, er gaat niets weg
+      const chips = [...formulier.querySelectorAll<HTMLButtonElement>('button[data-thema]')];
+      let thema = '';
+      const toon = () => {
+        const vraag = stukken(veld.value);
+        const zoekt = vraag.length > 0 || thema !== '';
+        alles.hidden = zoekt;
+        treffers.hidden = !zoekt;
+        let n = 0;
+        for (const r of rijen) {
+          const past = (!thema || r.li.dataset.thema === thema) && vraag.every((v) => r.woorden.some((w) => w.startsWith(v)));
+          r.li.hidden = !past;
+          if (past) n += 1;
+        }
+        geen.hidden = !zoekt || n > 0;
+        (geen.elements.namedItem('q') as HTMLInputElement).value = veld.value.trim();
+        const tekst = (n === 1 ? aantal.dataset.een : aantal.dataset.meer) ?? '';
+        aantal.textContent = zoekt ? tekst.replace('{n}', new Intl.NumberFormat(document.documentElement.lang).format(n)) : '';
+      };
+      const kies = (nieuw: string) => {
+        thema = nieuw;
+        for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.thema === nieuw));
+        toon();
+      };
+      // een woord óf een thema, nooit samen: samen liep "nato" bij Gezondheid dood, terwijl er drie dossiers over zijn
+      veld.addEventListener('input', () => kies(''));
+      for (const chip of chips) chip.addEventListener('click', () => { veld.value = ''; kies(chip.dataset.thema ?? ''); });
+      // terug naar deze pagina: de browser vult het veld soms weer in
+      if (veld.value) toon();
+    }
+  </script>
 </Site>

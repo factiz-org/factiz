@@ -1,0 +1,40 @@
+{
+ "toelichting": "De factchecks die Claude en de PO bij dit dossier goedkeurden: Claude las elke kaart, de PO besliste over zijn twijfel (PLAN #33.6, SPECS E9.S7 AC3). Geschreven door `python -m doublecheck.dossiers goedkeuren`; de hele lezing staat in docs/steekproeven/33.6-dossier-air-india-ahmedabad.json. Strenge keuze (SPECS E9.S7 AC10): de 11 beweringen die het vaakst rondgingen, hoogstens 25 per jaar, van de 37; de rest in data/dossiers/air-india-ahmedabad/inkorten.json.",
+ "goedgekeurd_door": "Claude en PO",
+ "datum": "2026-12-14",
+ "factchecks": [
+  {
+   "nummer": "04fa45a6f3f59dd9"
+  },
+  {
+   "nummer": "109cdddd2f86dd8b"
+  },
+  {
+   "nummer": "e00fa6c160415045"
+  },
+  {
+   "nummer": "8e35b74047fe4542"
+  },
+  {
+   "nummer": "aae09fe512904e39"
+  },
+  {
+   "nummer": "e1c8906fbaeee0e5"
+  },
+  {
+   "nummer": "83f3266c7430ec2c"
+  },
+  {
+   "nummer": "53d7dcae12a5638a"
+  },
+  {
+   "nummer": "3c6b47c04b5c61cf"
+  },
+  {
+   "nummer": "b77e4bff50d4350d"
+  },
+  {
+   "nummer": "d97654d0f1c13d88"
+  }
+ ]
+}

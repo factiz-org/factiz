@@ -11,7 +11,7 @@ export function taalVan(adres) {
 
 const vlucht = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-export function storingspagina(adres) {
+export function storingspagina(adres, status = 503) {
   const taal = taalVan(adres);
   const t = maakT(taal);
   const html = `<!doctype html><html lang="${BCP47[taal]}" dir="${richting(taal)}"><head><meta charset="utf-8">`
@@ -22,6 +22,6 @@ export function storingspagina(adres) {
     + '@media(prefers-color-scheme:dark){body{color:#eee;background:#16161a}}</style></head>'
     + `<body><main><h1>${vlucht(t('druk_titel'))}</h1><p>${vlucht(t('druk_tekst'))}</p>`
     + `<p><a href="${pad(taal)}">${vlucht(t('fout_terug'))}</a></p></main></body></html>`;
-  return new Response(html, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8', 'retry-after': '10',
+  return new Response(html, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'retry-after': '10',
     'cache-control': 'no-store' } });
 }

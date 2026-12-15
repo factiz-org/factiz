@@ -3,6 +3,7 @@
     python -m factiz_site.tellen [<bestand>] [--dagen 14]
     python -m factiz_site.tellen --d1 factiz-tellingen [--dagen 14]
     python -m factiz_site.tellen [<bestand> | --d1 factiz-tellingen] --zoekvragen [--dagen 7]
+    python -m factiz_site.tellen [<bestand> | --d1 factiz-tellingen] --doorverwijzingen [--dagen 30]
 
 De site op factiz.org (de Worker, PLAN #34.2bo stap 8) telt in een eigen D1-database met dezelfde tabel; `--d1` leest die
 met wrangler, alleen lezen.
@@ -15,6 +16,10 @@ meerdere serverprocessen in hetzelfde bestand optellen. Zonder bestand telt niet
 Sinds B94 (PLAN #37.17) telt de site ook wat mensen zoeken, in de tabel `zoekvraag` van dezelfde database: per dag en taal
 de getypte vraag met haar aantal (`site/src/lib/zoekvragen.js`). `--zoekvragen` leest daaruit per taal alleen wat in de
 laatste dagen minstens drie keer kwam; wat zeldzaam bleef, ruimt de site zelf na zeven dagen op. Alleen voor intern gebruik.
+
+Sinds PLAN #36.5c telt de site ook hoeveel lezers via een knop naar het artikel van een redactie gingen, in de tabel
+`doorverwijzing`: per dag, redactie en sitetaal één getal (`site/src/lib/doorverwijzingen.js`). `--doorverwijzingen` toont
+per redactie het totaal van de laatste dagen (standaard 30), met de talen.
 """
 
 from __future__ import annotations
@@ -25,13 +30,13 @@ import subprocess
 import sys
 import threading
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from factiz_site.i18n import TALEN
 
 # de soorten pagina van de site (de router in `site/src/pages/[...pad].astro`)
-SOORTEN = frozenset({"start", "lijst", "factcheck", "dossiers", "dossier", "namen", "naam", "redacties", "bronnen", "over",
+SOORTEN = frozenset({"start", "lijst", "factcheck", "dossiers", "dossier", "namen", "naam", "redacties", "bronnen", "fotos", "over",
                      "platform", "themas", "thema", "verkennen", "netwerk", "fout", "eigens", "eigen"})
 ZOEK = ("zoek", "zoek-zonder", "zoek-bericht")
 WAT = SOORTEN | {"robot", *ZOEK, "storing"}     # storing: een antwoord van 500 of hoger (PLAN #34.2bv)
@@ -154,6 +159,43 @@ def zoekvragen_d1(database: str, dagen: int = 7, voer_uit=None) -> str:
     return _vraagregels([(r["taal"], r["vraag"], r["n"]) for r in uit[-1]["results"]])
 
 
+def _lees_doorverwijzingen(vandaag_: str, dagen: int) -> str:
+    """Per redactie en taal het aantal lezers dat in de laatste `dagen` (tot en met vandaag) doorklikte (PLAN #36.5c)."""
+    vanaf = (datetime.fromisoformat(vandaag_) - timedelta(days=dagen - 1)).date().isoformat()
+    return (f"SELECT redactie, taal, SUM(n) AS n FROM doorverwijzing WHERE dag >= '{vanaf}' "
+            "GROUP BY redactie, taal ORDER BY redactie, taal")
+
+
+def _verwijsregels(rijen: list[tuple], dagen: int) -> str:
+    per: dict[str, Counter] = {}
+    for redactie, taal, n in rijen:
+        per.setdefault(redactie, Counter())[taal] += n
+    if not per:
+        return "nog geen doorverwijzingen"
+    regels = [f"lezers naar een redactie, laatste {dagen} dagen: {sum(sum(c.values()) for c in per.values())}"]
+    for redactie, c in sorted(per.items(), key=lambda x: (-sum(x[1].values()), x[0])):
+        talen = ", ".join(f"{t} {n}" for t, n in sorted(c.items(), key=lambda x: (-x[1], x[0])))
+        regels.append(f"  {redactie}: {sum(c.values())} ({len(c)} {'taal' if len(c) == 1 else 'talen'}: {talen})")
+    return "\n".join(regels)
+
+
+def doorverwijzingen(bestand: str | Path, dagen: int = 30) -> str:
+    """Hoeveel lezers Factiz per redactie doorstuurde (PLAN #36.5c), uit een bestand."""
+    with sqlite3.connect(f"{Path(bestand).resolve().as_uri()}?mode=ro", uri=True) as c:
+        if not c.execute("SELECT 1 FROM sqlite_master WHERE name = 'doorverwijzing'").fetchone():
+            return "nog geen doorverwijzingen"
+        return _verwijsregels(list(c.execute(_lees_doorverwijzingen(vandaag(), dagen))), dagen)
+
+
+def doorverwijzingen_d1(database: str, dagen: int = 30, voer_uit=None) -> str:
+    """Hetzelfde uit de D1-database van de Worker: één leesvraag via wrangler."""
+    uit = json.loads((voer_uit or _wrangler)(["d1", "execute", database, "--remote", "--json", "--command",
+                                              _lees_doorverwijzingen(vandaag(), dagen)]))
+    if not uit or not uit[-1].get("success"):
+        raise SystemExit(f"D1 ({database}) gaf geen doorverwijzingen")
+    return _verwijsregels([(r["redactie"], r["taal"], r["n"]) for r in uit[-1]["results"]], dagen)
+
+
 def _wrangler(args: list[str]) -> str:  # pragma: no cover - roept wrangler aan
     if not WRANGLER.exists():
         raise SystemExit("wrangler ontbreekt: eerst npm ci --prefix site")
@@ -184,17 +226,21 @@ def main() -> None:  # pragma: no cover - CLI
 
     argumenten = [a for a in sys.argv[1:] if not a.startswith("--")]
     vragen = "--zoekvragen" in sys.argv
-    dagen = int(sys.argv[sys.argv.index("--dagen") + 1]) if "--dagen" in sys.argv else (7 if vragen else 14)
+    verwijzingen = "--doorverwijzingen" in sys.argv
+    dagen = (int(sys.argv[sys.argv.index("--dagen") + 1]) if "--dagen" in sys.argv
+             else 7 if vragen else 30 if verwijzingen else 14)
     argumenten = [a for a in argumenten if a != str(dagen)]
     if "--d1" in sys.argv:
         database = sys.argv[sys.argv.index("--d1") + 1]
         argumenten = [a for a in argumenten if a != database]
-        print(zoekvragen_d1(database, dagen) if vragen else overzicht_d1(database, dagen))
+        print(zoekvragen_d1(database, dagen) if vragen else doorverwijzingen_d1(database, dagen) if verwijzingen
+              else overzicht_d1(database, dagen))
         return
     bestand = argumenten[0] if argumenten else os.environ.get("FACTIZ_TELLINGEN")
     if not bestand or not Path(bestand).exists():
         raise SystemExit("geen tellingen: geef het bestand, of zet FACTIZ_TELLINGEN")
-    print(zoekvragen(bestand, dagen) if vragen else overzicht(bestand, dagen))
+    print(zoekvragen(bestand, dagen) if vragen else doorverwijzingen(bestand, dagen) if verwijzingen
+          else overzicht(bestand, dagen))
 
 
 if __name__ == "__main__":  # pragma: no cover

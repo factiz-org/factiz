@@ -5,26 +5,27 @@
 soort = "verhaal"            # verhaal of netwerk
 status = "akkoord"           # concept of akkoord; alleen akkoord gaat in een uitgave
 akkoord = '2026-11-15, PO: "Alle dossiers zijn akkoord, behalve: Beelden van een aardbeving bij de verkeerde ramp"'
+# het patent in de naam (PLAN #37.33, 3a): gezocht op "bill gates coronavirus patent"; 2026-12-14, PO: "Je mag alles doorvoeren"
 thema = "health"
 onderdeel = "vaccines"
 verwant = []
 
 [naam]
-nl = "Het verhaal over Bill Gates, vaccins en microchips"
-en = "The story of Bill Gates, vaccines and microchips"
-de = "Die Erzählung über Bill Gates, Impfstoffe und Mikrochips"
-es = "El relato sobre Bill Gates, las vacunas y los microchips"
-fr = "Le récit sur Bill Gates, les vaccins et les puces électroniques"
-pt = "A história de Bill Gates, vacinas e microchips"
-ru = "История о Билле Гейтсе, вакцинах и микрочипах"
-uk = "Історія про Білла Гейтса, вакцини та мікрочипи"
-id = "Kisah Bill Gates, vaksin, dan mikrocip"
-tr = "Bill Gates, aşılar ve mikroçipler hikâyesi"
-zh = "比爾·蓋茲、疫苗與微晶片的傳言"
-ja = "ビル・ゲイツ、ワクチン、マイクロチップをめぐる話"
-hi = "बिल गेट्स, वैक्सीन और माइक्रोचिप की कहानी"
-ar = "قصة بيل غيتس واللقاحات والرقائق الإلكترونية"
-fa = "ماجرای بیل گیتس، واکسن‌ها و ریزتراشه‌ها"
+nl = "Het verhaal over Bill Gates, vaccins, microchips en het coronapatent"
+en = "The story of Bill Gates, vaccines, microchips and the coronavirus patent"
+de = "Die Erzählung über Bill Gates, Impfstoffe, Mikrochips und das Coronavirus-Patent"
+es = "El relato sobre Bill Gates, las vacunas, los microchips y la patente del coronavirus"
+fr = "Le récit sur Bill Gates, les vaccins, les puces et le brevet du coronavirus"
+pt = "A história de Bill Gates, vacinas, microchips e a patente do coronavírus"
+ru = "История о Билле Гейтсе, вакцинах, микрочипах и патенте на коронавирус"
+uk = "Історія про Білла Гейтса, вакцини, мікрочипи та патент на коронавірус"
+id = "Kisah Bill Gates, vaksin, mikrocip, dan paten virus corona"
+tr = "Bill Gates, aşılar, mikroçipler ve koronavirüs patenti hikâyesi"
+zh = "比爾·蓋茲、疫苗、微晶片與冠狀病毒專利的傳言"
+ja = "ビル・ゲイツ、ワクチン、マイクロチップ、コロナウイルス特許をめぐる話"
+hi = "बिल गेट्स, वैक्सीन, माइक्रोचिप और कोरोनावायरस पेटेंट की कहानी"
+ar = "قصة بيل غيتس واللقاحات والرقائق الإلكترونية وبراءة اختراع فيروس كورونا"
+fa = "ماجرای بیل گیتس، واکسن‌ها، ریزتراشه‌ها و حق ثبت اختراع ویروس کرونا"
 
 [inleiding]
 nl = """

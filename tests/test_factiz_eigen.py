@@ -423,3 +423,15 @@ def test_a_radar_list_gives_each_check_the_same_card_as_the_archive(tmp_path):
     assert en["tekst"].startswith("EN ") and en["taal"] == "en"
     assert en["origineel"]["tekst"] == tr2._check()["kop"] and en["origineel"]["taal"] == "nl"
     assert en["origineel"]["regel"] == "Machine-translated from Dutch. Original:"
+
+
+def test_a_source_behind_a_paywall_reaches_the_page_with_its_label(tmp_path):
+    """PO 2026-12-14: een bron achter een betaalmuur krijgt een label; de andere niet."""
+    bron = tr._check()["bron"]
+    check = _gepubliceerd(bron=[{**bron[0], "betaalmuur": True}] + bron[1:])
+    manifest = _bouw(tmp_path, [check])
+    d = TestClient(fa.maak_app(manifest["bestand"])).get("/api/nl/eigen/gepubliceerd").json()
+    assert d["bronnen"][0]["betaalmuur"] is True
+    assert all(b["betaalmuur"] is False for b in d["bronnen"][1:])
+    pagina = (pb.WORTEL / "site" / "src" / "components" / "site" / "paginas" / "EigenCheck.astro").read_text(encoding="utf-8")
+    assert "b.betaalmuur" in pagina and "t('eigen_betaalmuur')" in pagina

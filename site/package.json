@@ -12,7 +12,6 @@
     "worker:lokaal": "wrangler dev --config dist-worker/server/wrangler.json --port 8795 --persist-to .wrangler/lokaal",
     "build:placeholder": "astro build --config astro.placeholder.config.mjs",
     "dev:placeholder": "astro dev --config astro.placeholder.config.mjs --port 8798",
-    "platen": "node scripts/platen.mjs",
     "lettertypen": "node scripts/lettertypen.mjs"
   },
   "dependencies": {

@@ -1,12 +1,38 @@
 // De lijsten en ingangen van het platform in TypeScript (B80, PLAN #34.2bo stap 3): archief, bronnen, redacties, thema's,
 // dossiers, namen, een naam, een thema en een dossier; hetzelfde antwoord als `factiz_site/app.py`.
 import { getal, opsomming, pad, tekst, datum } from './i18n.ts';
-import { NAAMSOORTEN, PER_BLAD, type Filters, type Publicatie } from './publicatie.ts';
-import { begin, nieuwsteDatum } from './factcheck-gegevens.ts';
-import { casefold, link, paren, urlencode } from './tekst.ts';
+import { NAAMSOORTEN, PER_BLAD, type Dossier, type Filters, type Publicatie } from './publicatie.ts';
+import { begin, dossierJaren, nieuwsteDatum } from './factcheck-gegevens.ts';
+import { alfabet, casefold, link, paren, urlencode, vergelijk } from './tekst.ts';
 import { eigenIn } from './eigentaal.ts';
+import terugkerendLijst from '../../../factiz_site/teksten/terugkerend.json' with { type: 'json' };
+
+const DOSSIERVRAGEN = [3, 5];   // Wat mensen vragen op een dossier: minstens en hoogstens zoveel (`app.DOSSIERVRAGEN`)
 import { BIJNA_GEEN, GROTE_REDACTIES, NIET_GEVONDEN, type Ingang, aantal, actiefVan, dossierkaart, filterdelen, landnaam,
   leesLijstvraag, lijstUrl, rijGegevens, themakaart, themanaam } from './gedeeld.ts';
+
+// Waarin het zoekveld op het overzicht zoekt (`app.dossierzoek`, #37.27): naam, inleiding en begrippen, in de taal van de
+// site en in het Engels, zonder hoofdletters en accenten.
+function dossierzoek(taal: string, d: Dossier): string {
+  const delen: string[] = [];
+  for (const t of new Set([taal, 'en'])) {
+    delen.push(d.naam[t], d.inleiding[t], ...(d.begrippen[t] ?? d.begrippen.en ?? []));
+  }
+  return alfabet([...new Set(delen.filter(Boolean))].join('\n'));
+}
+
+// De verhalen die blijven terugkomen (`app.terugkerend`, PLAN #34.2cl): aangewezen, met checks in genoeg verschillende jaren.
+async function terugkerend(pub: Publicatie, taal: string, dossiers: Dossier[]) {
+  const aan = dossiers.filter((d) => terugkerendLijst.dossiers.includes(d.sleutel) && !d.concept);
+  const rij = (await Promise.all(aan.map(async (d) => ({ d, jaren: (await dossierJaren(pub, d.sleutel)).map(([j]) => j) }))))
+    .filter((x) => x.jaren.length >= terugkerendLijst.jaren)
+    .sort((a, b) => (b.jaren.length - a.jaren.length) || (b.d.stand.factchecks - a.d.stand.factchecks)
+      || vergelijk(a.d.sleutel, b.d.sleutel));
+  if (!rij.length) return null;
+  return { kop: tekst(taal, 'dossiers_terug'),
+           dossiers: rij.map(({ d, jaren }) => ({ sleutel: d.sleutel, jaren: tekst(taal, 'dossiers_terug_jaren',
+             { n: getal(taal, jaren.length), van: jaren[0], tot: jaren[jaren.length - 1] }) })) };
+}
 
 // De dag van een uitgave uit haar naam (`db.uitgave_dag`): `2026-11-16b` is van 16 november; anders leeg.
 export function uitgaveDag(release: string | null | undefined): string {
@@ -148,10 +174,31 @@ export const ingangen: Record<string, Ingang> = {
       } else Object.assign(regel, { titel: it.titel[taal], bron: it.bron, url: link(it.url) });
       jaren[jaren.length - 1].regels.push(regel);
     }
+    // Wat mensen vragen (#37.33, `app.api_dossier`): de zoekvragen van de factchecks die de meeste redacties checkten
+    // elke redactie hoogstens één keer (`app.api_dossier`, PO 2026-12-14)
+    const bij = await pub.dossiervragen(sleutel, taal);
+    const items = (await pub.tijdlijn(sleutel, taal)).filter((it) => it.rij)
+      .sort((a, b) => (Number(b.rij!.redacties) || 0) - (Number(a.rij!.redacties) || 0) || (Number(b.rij!.checks) || 0) - (Number(a.rij!.checks) || 0)
+        || vergelijk(a.rij!.nummer as string, b.rij!.nummer as string));
+    const vragen: Record<string, unknown>[] = [];
+    const gezien = new Set<string>();
+    const gebruikt = new Set<string>();
+    for (const it of items) {
+      const r = it.rij!;
+      const wie = it.redacties ?? [];
+      const vraag = bij.get(r.nummer as string);
+      if (!vraag || gezien.has(vraag) || wie.some((w) => gebruikt.has(w))) continue;
+      gezien.add(vraag);
+      for (const w of wie) gebruikt.add(w);
+      const g = await rijGegevens(pub, taal, r);
+      vragen.push({ vraag, href: g.href, stempel: g.stempel, soort: g.soort, volgens: g.volgens });
+      if (vragen.length === DOSSIERVRAGEN[1]) break;
+    }
     const s = d.stand;
     const themaNaam = await themanaam(pub, taal, d.thema);
     const deelNaam = d.thema && d.onderdeel ? await themanaam(pub, taal, d.thema, d.onderdeel) : '';
     return { status: 200, body: {
+      vragen: vragen.length >= DOSSIERVRAGEN[0] ? vragen : [], vragen_kop: t('dossier_vragen'),
       sleutel, naam: d.naam[taal], soort: d.soort, soort_tekst: t(`dossier_soort_${d.soort}`),
       deelbeeld: { src: `/deelbeeld/${taal}/dossier/${sleutel}.jpg?v=${await pub.release()}`,
                    alt: `${t(`dossier_soort_${d.soort}`)} · ${d.naam[taal]}` },
@@ -210,8 +257,28 @@ export const ingangen: Record<string, Ingang> = {
   dossiers: { async f(pub, taal) {
     const dossiers = await pub.dossiers();
     if (!dossiers.length) return NIET_GEVONDEN;
+    // zoeken en groepen (#37.27, `api_dossiers`): per thema, het grootste eerst, en de vier laatst aangevulde
+    const perThema = new Map<string, string[]>();
+    for (const d of dossiers) {
+      const th = d.thema ?? '';
+      if (!perThema.has(th)) perThema.set(th, []);
+      perThema.get(th)!.push(d.sleutel);
+    }
+    const groepen = [];
+    for (const [thema, sleutels] of perThema) {
+      const th = thema ? await pub.thema(thema) : null;
+      groepen.push({ thema, naam: th ? th.naam[taal] : '', href: th ? pad(taal, 'themes', thema) : '', dossiers: sleutels });
+    }
+    groepen.sort((a, b) => (b.dossiers.length - a.dossiers.length) || (Number(!a.naam) - Number(!b.naam))
+      || vergelijk(alfabet(a.naam), alfabet(b.naam)));
     return { status: 200, body: { titel: tekst(taal, 'nav_dossiers'), inleiding: tekst(taal, 'dossiers_inleiding'),
-                                  laatste_kop: tekst(taal, 'dossier_laatste'),
-                                  dossiers: dossiers.map((d) => dossierkaart(taal, d)) } };
+                                  laatste_kop: tekst(taal, 'dossier_laatste'), recent_kop: tekst(taal, 'dossiers_recent'),
+                                  terug: await terugkerend(pub, taal, dossiers),
+                                  recent: dossiers.slice(0, 4).map((d) => d.sleutel), groepen,
+                                  zoek_label: tekst(taal, 'dossiers_zoek'), zoek_hint: tekst(taal, 'dossiers_zoek_hint'),
+                                  zoek_geen: tekst(taal, 'dossiers_zoek_geen'),
+                                  zoek_archief: tekst(taal, 'db_zoeken'), zoek_een: tekst(taal, 'zoek_een'),
+                                  zoek_meer: tekst(taal, 'zoek_meer'),
+                                  dossiers: dossiers.map((d) => ({ ...dossierkaart(taal, d), zoek: dossierzoek(taal, d) })) } };
   } },
 };

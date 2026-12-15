@@ -636,6 +636,25 @@ def test_the_limit_holds_per_year_so_every_year_keeps_its_strongest_claims():
     assert ds.inkorten(kandidaten, per_jaar=1) == ["a1", "c1", "d1"]
 
 
+def test_a_claim_that_proved_true_or_partly_true_always_stays_outside_the_limit():
+    """PO 2026-12-14 (#37.30): "dat toont een bepaalde onafhankelijkheid"; wat de lezing goedkeurde en waar of deels waar is,
+    blijft staan, hoe weinig het ook rondging; binnen zo'n bewering de ware factcheck."""
+    kandidaten = [_bewering("a1", "x", 9, 20), _bewering("b1", "y", 4, 4), {**_bewering("w1", "w", 1), "label": "waar"},
+                  {**_bewering("v1", "v", 1), "label": "deels-waar"}, {**_bewering("v2", "v", 1), "label": "onwaar"},
+                  {**_bewering("o1", "o", 1), "label": "onwaar"}]
+    assert ds.inkorten(kandidaten, per_jaar=1) == ["w1", "v1", "a1"]
+
+
+def test_claims_only_euvsdisinfo_checked_count_for_at_most_five_a_year_and_another_newsroom_goes_first():
+    """PO 2026-12-14: "We moeten oppassen met alles uit één bron geven": binnen de grens per jaar hoogstens `een_bron`
+    beweringen die alleen EUvsDisinfo checkte; binnen een bewering gaat een factcheck van een andere redactie voor."""
+    eu = [{**_bewering(f"e{i}", f"e{i}", 9 - i, 20), "alleen_eu": True} for i in range(4)]
+    anders = [_bewering("a1", "a", 1), _bewering("b1", "b", 1)]
+    assert ds.inkorten(eu + anders, per_jaar=25, een_bron=2) == ["e0", "e1", "a1", "b1"]
+    zelfde = [{**_bewering("x1", "x", 5, 20), "alleen_eu": True, "eigen_redacties": 1}, {**_bewering("x2", "x", 5, 20), "eigen_redacties": 1}]
+    assert ds.inkorten(zelfde, per_jaar=25, een_bron=0) == ["x2"]
+
+
 def test_within_one_claim_the_fact_check_with_its_own_most_newsrooms_represents_it():
     kandidaten = [{**_bewering("a1", "x", 9, 20), "eigen_redacties": 1}, {**_bewering("a2", "x", 9, 20), "eigen_redacties": 3}]
     assert ds.inkorten(kandidaten, per_jaar=5) == ["a2"]
@@ -727,3 +746,13 @@ def test_the_main_names_of_a_dossier_come_first():
     from doublecheck import publiceren as pb
 
     assert pb.samengestelde_begrippen(["Davos"], ["Harari"], [], ["World Economic Forum"]) == ["World Economic Forum", "Davos", "Harari"]
+
+
+def test_claude_yes_on_a_candidate_the_model_rejected_still_enters_the_dossier():
+    """Claude leest elke kandidaat, ook wat Haiku *nee* noemde en dus geen kaart werd (PO 2026-12-14, Khelif)."""
+    dossier = {"sleutel": "d", "soort": "verhaal", "factchecks": []}
+    kaarten_ = [{"id": "a1", "voorstel": "ja"}]
+    claude = {"labels": {"a1": "ja", "b1": "ja", "c1": "nee"}}
+    goed, _ = ds.goedkeuring_met_claude(dossier, kaarten_, claude, {}, {}, datum="2026-12-14",
+                                        akkoord='2026-12-14, PO: "Ja"')
+    assert [f["nummer"] for f in goed["factchecks"]] == ["a1", "b1"]

@@ -4,26 +4,24 @@
 // - de lettertypen van het platform (`factiz_site/fonts/`, dezelfde bestanden als Pillow) van WOFF2 naar TTF, ongewijzigd
 //   van inhoud: HarfBuzz leest geen WOFF2. Elk deelbestand blijft apart, zodat een stuk tekst hetzelfde bestand krijgt als
 //   in Python en een verzoek alleen de stukken laadt die het nodig heeft;
-// - per veld (`static/beeld/*-band.webp` en `delen.jpg`) de band van 1200 bij 228, verkleind en uitgesneden zoals
-//   `deelbeeld._band` dat doet, als JPEG: resvg leest geen WebP;
+// - de banden met de collages (`static/knipsels/deel/`), zoals ze zijn: JPEG, want resvg leest geen WebP;
 // - het woordmerk, en `voorraad.json` met per lettertype de tekens die het dekt, in de volgorde van `deelbeeld._bereik`;
 //   die van Chinees, Japans en Koreaans apart in `bereik/<pakket>.json`: groot, en alleen nodig voor een teken dat geen
 //   ander lettertype heeft. Een reeks staat er kort in: het begin in grondtal 36, en `+` met de lengte min één;
 // - `teken.wasm`, het kleine wasm-blok waarmee HarfBuzz de omtrek van een teken teruggeeft (`deelbeeld-hb.ts`), voor een
 //   Worker die het als module importeert.
-// Opnieuw draaien na `python -m factiz_site.lettertypen` of `python -m doublecheck.velden platform`.
+// Opnieuw draaien na `python -m factiz_site.lettertypen` of `python -m doublecheck.knipsels maken`.
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
 import decompress from 'wawoff2/decompress.js';
 import { TEKEN_WASM } from '../src/platform/deelbeeld-hb.ts';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const FACTIZ = join(HIER, '..', '..', 'factiz_site');
 const FONTS = join(FACTIZ, 'fonts');
-const BEELD = join(FACTIZ, 'static', 'beeld');
+const BANDEN = join(FACTIZ, 'static', 'knipsels', 'deel');
 const UIT = process.argv[2] ?? join(HIER, '..', '..', 'data', 'deelbeeld');
 
 // gelijk aan `deelbeeld.LETTERTYPES` en `deelbeeld.NOTO`
@@ -33,8 +31,6 @@ const NOTO = ['noto-sans', 'noto-sans-arabic', 'noto-sans-hebrew', 'noto-sans-de
   'noto-sans-gurmukhi', 'noto-sans-sinhala', 'noto-sans-thai', 'noto-sans-khmer', 'noto-sans-ethiopic',
   'noto-sans-sc', 'noto-sans-tc', 'noto-sans-jp', 'noto-sans-kr'];
 const CJK = ['noto-sans-sc', 'noto-sans-tc', 'noto-sans-jp', 'noto-sans-kr'];
-const BREED = 1200;
-const BAND = 228;
 
 function reeksen(tekst: string): [number, number][] {
   return tekst.split(',').map((deel) => {
@@ -82,24 +78,13 @@ for (const [bestand] of lettertypen) {
   bytes += inhoud.length;
 }
 
-// de band zoals `_band` haar uitsnijdt: zo groot dat ze 1200 bij 228 vult, dan het midden
+// de banden met de collages: kant-en-klaar, 1200 bij 228, uit `python -m doublecheck.knipsels maken` (PLAN #34.2ck)
 const banden: string[] = [];
-const velden = readdirSync(BEELD).filter((n) => n.endsWith('-band.webp')).map((n) => [n, n.slice(0, -'-band.webp'.length)]);
-for (const [naam, sleutel] of [...velden, ['delen.jpg', 'delen']]) {
-  const bron = readFileSync(join(BEELD, naam));
+for (const naam of readdirSync(BANDEN).filter((n) => n.endsWith('.jpg')).sort()) {
+  const bron = readFileSync(join(BANDEN, naam));
   vingerafdruk.update(naam).update(bron);
-  const { width: w = 0, height: h = 0 } = await sharp(bron).metadata();
-  const schaal = Math.max(BREED / w, BAND / h);
-  const [nw, nh] = [Math.round(w * schaal), Math.round(h * schaal)];
-  const links = Math.floor((nw - BREED) / 2);
-  const boven = Math.floor((nh - BAND) / 2);
-  let beeld = sharp(bron).removeAlpha();
-  if (nw !== w || nh !== h) beeld = beeld.resize(nw, nh, { kernel: 'lanczos3', fit: 'fill' });
-  // eerst verkleinen, dan uitsnijden: een tweede sharp, want sharp snijdt anders vóór het verkleinen
-  const groot = await beeld.png().toBuffer();
-  await sharp(groot).extract({ left: links, top: boven, width: BREED, height: BAND })
-    .jpeg({ quality: 95, chromaSubsampling: '4:4:4' }).toFile(join(UIT, 'beeld', `${sleutel}.jpg`));
-  banden.push(sleutel);
+  writeFileSync(join(UIT, 'beeld', naam), bron);
+  banden.push(naam.slice(0, -'.jpg'.length));
 }
 copyFileSync(join(FACTIZ, 'static', 'merk', 'woordmerk-deel.png'), join(UIT, 'woordmerk-deel.png'));
 vingerafdruk.update(readFileSync(join(UIT, 'woordmerk-deel.png')));

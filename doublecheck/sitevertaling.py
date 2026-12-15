@@ -274,9 +274,13 @@ def dossiers(client, talen: list[str]) -> None:
         for n, it in enumerate(ruw.get("item", [])):
             bron[f"item.{n}"] = it["titel"]["en"]
         maxima = {k: (ds.MAX_NAAM if k == "naam" else ds.MAX_ALINEA if k == "inleiding" else ds.MAX_TITEL) for k in bron}
-        per_taal = {taal: vertaal(client, taal, "the name, introduction and timeline item titles of a dossier (a name stays under "
-                                  f"{ds.MAX_NAAM} characters, an item title under {ds.MAX_TITEL})", bron, maxima=maxima)
-                    for taal in talen}
+        try:                     # één titel die te lang blijft, houdt de andere dossiers niet op; dit dossier blijft Engels
+            per_taal = {taal: vertaal(client, taal, "the name, introduction and timeline item titles of a dossier (a name stays "
+                                      f"under {ds.MAX_NAAM} characters, an item title under {ds.MAX_TITEL})", bron, maxima=maxima)
+                        for taal in talen}
+        except SystemExit as fout_:
+            print(f"{map_.name}: overgeslagen, {fout_}")
+            continue
         vertalingen = {k: {taal: per_taal[taal][k] for taal in talen} for k in bron}
         nieuw = voeg_talen_toe(tekst, vertalingen, talen)
         gelezen = tomllib.loads(nieuw)

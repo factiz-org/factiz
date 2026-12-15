@@ -43,10 +43,12 @@ def test_a_pasted_message_finds_the_fact_check_on_its_rare_words_and_counts_hone
     assert not {"the", "this", "people", "share"} & {t.casefold() for t in uit["termen"]}
 
 
-def test_without_the_new_way_the_message_falls_back_on_every_word(pub_en_app):
+def test_without_the_new_way_the_message_falls_back_on_its_rare_words(pub_en_app):
+    """Tot 2026-12-15 op elk woord, dus met "the" en "people" op meer dan vijftig; nu telt een gewoon woord niet mee (#37.29)."""
     pub, _, _ = pub_en_app
     uit = pub.zoek_ruim(BERICHT, 1, "en")
-    assert uit["deels"] and not uit.get("bericht") and uit["totaal"] > 50
+    assert uit["deels"] and not uit.get("bericht") and 0 < uit["totaal"] <= 50
+    assert "microchip" in uit["rijen"][0]["bewering"]
 
 
 def test_an_ordinary_message_gets_no_hit_and_at_most_ten_marked_as_weak(pub_en_app):

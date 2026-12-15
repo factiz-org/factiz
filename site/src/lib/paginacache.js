@@ -15,16 +15,15 @@ const MERK = 'x-factiz-tel';
 // alleen met een uitrol, dus met de sleutel
 const SOORTEN = /^(text\/html|image\/jpeg|application\/xml|text\/plain)\b/;
 
-// Een deelplaatje heeft bij delen `?v=<uitgave>` in zijn adres (zodat een app een nieuwe versie ophaalt); alleen die ene
-// vraag, in de vorm van een uitgave, gaat mee in de sleutel (#34.2bq). Elke andere vraag in een adres: nooit in de cache.
-const UITGAVE = /^\?v=\d{4}-\d{2}-\d{2}[a-z]?$/;
-
+// Wat een pagina niet leest, is al uit het adres (`adresvraag.js`, in de middleware). Een deelplaatje heeft bij delen
+// `?v=<uitgave>` in zijn adres (zodat een app een nieuwe versie ophaalt), maar is per uitrol altijd hetzelfde beeld: die
+// vraag valt dus ook weg, anders tekent elke verzonnen datum het opnieuw.
 function bewaarbaar(adres) {
-  return !adres.search || (adres.pathname.startsWith('/deelbeeld/') && UITGAVE.test(adres.search));
+  return !adres.search;
 }
 
 function sleutel(adres, versie) {
-  return new Request(`${adres.origin}/__pagina/${encodeURIComponent(versie)}${adres.pathname}${adres.search}`);
+  return new Request(`${adres.origin}/__pagina/${encodeURIComponent(versie)}${adres.pathname}`);
 }
 
 // `maak` maakt de pagina (Astro); `locals.telling` is [soort, taal] als de pagina zichzelf telde. `omgeving`:

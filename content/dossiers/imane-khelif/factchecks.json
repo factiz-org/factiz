@@ -1,0 +1,88 @@
+{
+ "toelichting": "De factchecks die Claude en de PO bij dit dossier goedkeurden: Claude las elke kaart, de PO besliste over zijn twijfel (PLAN #33.6, SPECS E9.S7 AC3). Geschreven door `python -m doublecheck.dossiers goedkeuren`; de hele lezing staat in docs/steekproeven/33.6-dossier-imane-khelif.json. De eigen check van Factiz Radar over Khelif (d37b558beddd79a1, 22 november 2026) staat er met de hand bij; een eigen check is geen kandidaat van de woordzoeker.",
+ "goedgekeurd_door": "Claude en PO",
+ "datum": "2026-12-14",
+ "factchecks": [
+  {
+   "nummer": "0692c8d7cc867b5a"
+  },
+  {
+   "nummer": "4805b3eacdc51419"
+  },
+  {
+   "nummer": "a6a5902ddc00a36e"
+  },
+  {
+   "nummer": "1555cd2e5adfdd8a"
+  },
+  {
+   "nummer": "38df04a22432c890"
+  },
+  {
+   "nummer": "2b59531d301f34b4"
+  },
+  {
+   "nummer": "837ab8ffa5b67789"
+  },
+  {
+   "nummer": "ab2b0da34953185c"
+  },
+  {
+   "nummer": "e37d759b80eac7f9"
+  },
+  {
+   "nummer": "712b4c4dded39278"
+  },
+  {
+   "nummer": "f28ababfdc168125"
+  },
+  {
+   "nummer": "98866bdac0ff45c7"
+  },
+  {
+   "nummer": "57456f902a42711b"
+  },
+  {
+   "nummer": "a8a879a57b536525"
+  },
+  {
+   "nummer": "e15b1ca6f4ab48df"
+  },
+  {
+   "nummer": "01976664647f57bd"
+  },
+  {
+   "nummer": "af9f20d0d845891f"
+  },
+  {
+   "nummer": "3f7c0084c5bb15ce"
+  },
+  {
+   "nummer": "7588176da2e3159d"
+  },
+  {
+   "nummer": "c8c38f4d2a1156bf"
+  },
+  {
+   "nummer": "0f1ae0b77a42c168"
+  },
+  {
+   "nummer": "8d4180327c4ef148"
+  },
+  {
+   "nummer": "1110d8ec89ffbd83"
+  },
+  {
+   "nummer": "cc7cc9106948a98e"
+  },
+  {
+   "nummer": "1b5158586a0e05ad"
+  },
+  {
+   "nummer": "c112772fdc91ae4e"
+  },
+  {
+   "nummer": "d37b558beddd79a1"
+  }
+ ]
+}

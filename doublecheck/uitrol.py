@@ -384,6 +384,10 @@ def live(release: str, akkoord_tekst: str, vol: bool = False) -> dict:  # pragma
             status, html = _haal(f"{SITE}/fact-checks/{nummer}/")
             problemen = live_klopt(status, html, _haal(f"{SITE}/robots.txt")[1], release, indexnow.stand_uit(
                 CONFIG.read_text(encoding="utf-8")))
+            # de sitemap legde op 2026-12-15 na twee uitrollen de database stil (PLAN #37.35): nu hoort hij meteen te antwoorden
+            if not problemen and indexnow.stand_uit(CONFIG.read_text(encoding="utf-8")) and \
+                    _haal(f"{SITE}/sitemap.xml")[0] != 200:
+                problemen = ["/sitemap.xml antwoordt niet met 200"]
             if not problemen:
                 return {"pagina": nummer}
             time.sleep(10)

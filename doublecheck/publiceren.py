@@ -34,7 +34,7 @@ from doublecheck.feed import HERDISTRIBUEERBAAR
 
 WORTEL = Path(__file__).resolve().parent.parent
 VOORBEELD = WORTEL / "data" / "voorbeeld"   # een bestand met concepten: voor de eigen computer, geen uitgave
-SCHEMA_VERSIE = 22           # 22: de uitleg van de redactie bij haar oordeel, `check_uitleg` (#36.6); 21: elke vertaling in het zoekregister en de woordenlijst als tabel `woord` (#37.16); 20: voorlopige vertalingen met een banner (B93); 19: de zinnen van de wereldlijst per taal (#37.12 punt 5); 18: de wereldlijst, wat de redacties vonden en waar het rondging (#37.12, B91); 17: pagina's buiten zoekmachines om een privépersoon (#34.2bw); 16: de zoekvraag per factcheck (#34.2cf, B87); 15: het adres van een eigen check met jaar en maand, en de vertalingen die de redactie las (#37.11); 14: de begrippen van een dossier (#34.2ca) en wie het oordeel draagt (#34.2cc); 13: de eigen factchecks (#37.4, B82); 12: dezelfde bewering bij een andere redactie (#34.2bp); 11: een kolom per sitetaal, vijftien talen (#34.2be, B79); 2: thema's en land per pagina (#33.4); 3: dossiers (#33.6); 4: versies in een dossier;
+SCHEMA_VERSIE = 24           # 24: de factchecks die naar een dossier verwijzen zonder erin te staan (#37.34); 23: de zoekvraag in de open talen, `zoekvraag_vertaling` (#37.32); 22: de uitleg van de redactie bij haar oordeel, `check_uitleg` (#36.6); 21: elke vertaling in het zoekregister en de woordenlijst als tabel `woord` (#37.16); 20: voorlopige vertalingen met een banner (B93); 19: de zinnen van de wereldlijst per taal (#37.12 punt 5); 18: de wereldlijst, wat de redacties vonden en waar het rondging (#37.12, B91); 17: pagina's buiten zoekmachines om een privépersoon (#34.2bw); 16: de zoekvraag per factcheck (#34.2cf, B87); 15: het adres van een eigen check met jaar en maand, en de vertalingen die de redactie las (#37.11); 14: de begrippen van een dossier (#34.2ca) en wie het oordeel draagt (#34.2cc); 13: de eigen factchecks (#37.4, B82); 12: dezelfde bewering bij een andere redactie (#34.2bp); 11: een kolom per sitetaal, vijftien talen (#34.2be, B79); 2: thema's en land per pagina (#33.4); 3: dossiers (#33.6); 4: versies in een dossier;
 #                              5: namen (#33.7); 6: de vertaalde woorden van een redactie en lijkt op (#34.2o, #34.2p);
 #                              7: waarom het niet klopt, de punten van EUvsDisinfo (#34.2j, B77); 8: de andere
 #                              schrijfwijzen van een naam volgens Wikidata, voor het zoeken (#34.2z); 9: een bewering
@@ -57,9 +57,9 @@ def releasenaam(waarde: str | None = None) -> str:
         raise Weigering(f"een uitgave heet naar haar dag, met hoogstens een letter erachter: {naam!r}")
     return naam
 TABELLEN = ("bron", "thema", "land", "pagina", "formulering", "check_", "verwijzing", "opgedoken", "vertaling",
-            "dossier", "dossier_item", "dossier_verwant", "naam", "pagina_naam", "naam_vorm", "oordeel_glos", "lijkt_op",
+            "dossier", "dossier_item", "dossier_verwant", "dossier_ook", "naam", "pagina_naam", "naam_vorm", "oordeel_glos", "lijkt_op",
             "zelfde", "waarom", "bewering_normaal", "kenmerk", "eigen_check", "dossier_begrip", "zoekvraag", "afscherming",
-            "samenvatting", "woord", "check_uitleg")
+            "samenvatting", "woord", "check_uitleg", "zoekvraag_vertaling")
 # De talen van de site zonder spaties tussen de woorden: hun vertalingen gaan ook in het register op drietallen (`zoek3`),
 # want daar zoekt een vraag in zo'n schrift (`db._zoekbron`, #37.16).
 ZONDER_SPATIES = ("ja", "zh")
@@ -121,6 +121,9 @@ CREATE TABLE bewering_normaal (pagina TEXT PRIMARY KEY REFERENCES pagina(nummer)
 CREATE TABLE zoekvraag (
     pagina TEXT PRIMARY KEY REFERENCES pagina(nummer), taal TEXT NOT NULL, vraag TEXT NOT NULL CHECK (vraag <> ''),
     onderwerp TEXT NOT NULL) STRICT;
+CREATE TABLE zoekvraag_vertaling (
+    pagina TEXT NOT NULL REFERENCES pagina(nummer), taal TEXT NOT NULL, vraag TEXT NOT NULL CHECK (vraag <> ''),
+    onderwerp TEXT NOT NULL, PRIMARY KEY (pagina, taal)) STRICT;
 CREATE TABLE afscherming (
     pagina TEXT PRIMARY KEY REFERENCES pagina(nummer),
     reden TEXT NOT NULL CHECK (reden IN ('privepersoon', 'niet_gelezen'))) STRICT;
@@ -141,6 +144,9 @@ CREATE TABLE dossier_item (
 CREATE TABLE dossier_verwant (
     dossier TEXT NOT NULL REFERENCES dossier(sleutel), verwant TEXT NOT NULL REFERENCES dossier(sleutel),
     PRIMARY KEY (dossier, verwant)) STRICT;
+-- goedgekeurd voor een dossier maar er niet in, want een dossier blijft kort: haar pagina verwijst ernaar (E9.S7 AC14)
+CREATE TABLE dossier_ook (
+    pagina TEXT PRIMARY KEY REFERENCES pagina(nummer), dossier TEXT NOT NULL REFERENCES dossier(sleutel)) STRICT;
 CREATE TABLE dossier_begrip (
     dossier TEXT NOT NULL REFERENCES dossier(sleutel), taal TEXT NOT NULL, volg INTEGER NOT NULL, begrip TEXT NOT NULL,
     PRIMARY KEY (dossier, taal, volg)) STRICT;
@@ -225,7 +231,7 @@ def richting(taal: str) -> str:
 # De eigen redactie als bron van het archief (#37.4, B82, SPECS E10.S4 AC2): haar checks staan als redactie Factiz tussen
 # de andere, met een link naar de eigen pagina. De licentie is een voorstel; de PO beslist vóór de eerste publicatie.
 EIGEN_BRON = {"bron": "factiz-redactie", "naam": "Factiz", "licentie": "CC BY 4.0",
-              "naamsvermelding": "Factiz, eigen factcheck (CC BY 4.0)", "url": "https://factiz.org/"}
+              "naamsvermelding": "Fact-check by Factiz", "url": "https://factiz.org/"}
 # de schaal van de eigen redactie in de oordelen van het archief (`verdicts`): ontbrekende context telt als misleidend
 EIGEN_NORMAAL = {"onwaar": "onwaar", "misleidend": "misleidend", "context": "misleidend", "grotendeels": "deels-waar",
                  "klopt": "waar", "onbewezen": "onbewezen"}
@@ -717,6 +723,18 @@ def _dossiers_erin(pub: sqlite3.Connection, dossiers: list[dict], concepten: boo
         verslag[d["sleutel"]] = {"soort": d["soort"], "concept": d["status"] != "akkoord", "factchecks": len(factchecks),
                                  "items": len(d["items"]), "weggevallen": sorted(weg),
                                  "versies": len({r[versie] for r in factchecks if r[versie]})}
+    # wat de lezing goedkeurde maar niet in het dossier staat, verwijst ernaar (AC14): niet als de factcheck al in een
+    # dossier staat, en bij twee dossiers alleen naar het kleinste, dat het dichtst bij de bewering ligt
+    vast = {r[0] for r in pub.execute("SELECT pagina FROM dossier_item WHERE soort = 'factcheck'")}
+    ook: dict[str, str] = {}
+    for d in sorted(mee, key=lambda d: (len(d["factchecks"]) + len(d.get("ook", ())), d["sleutel"])):
+        for n in d.get("ook", ()):
+            nr = samen["verwijzingen"].get(n, n)
+            if nr in eerste and nr not in vast:
+                ook.setdefault(nr, d["sleutel"])
+    pub.executemany("INSERT INTO dossier_ook VALUES (?, ?)", sorted(ook.items()))
+    for s in verslag:
+        verslag[s]["ook"] = sum(x == s for x in ook.values())
     return verslag
 
 
@@ -822,7 +840,8 @@ def bouw(conn: sqlite3.Connection, uit: Path, *, register: dict[str, str] | None
          wereldlijst: list[dict] | None = None, voorlopig: dict[str, dict[str, str]] | None = None,
          voorlopig_maker: dict[str, str] | None = None,
          afscherming: dict[str, dict] | None = None, particulier: dict[str, dict] | None = None,
-         uitleg: dict[str, list[tuple[str, str]]] | None = None) -> dict:
+         uitleg: dict[str, list[tuple[str, str]]] | None = None,
+         zoekvraag_vertalingen: dict[tuple[str, str], dict] | None = None) -> dict:
     """Bouwt `publicatie.db` en `manifest.json` in de map `uit`, uit de database van het lab (die alleen gelezen
     wordt). `register`, `vaag` en `datum` zijn in te vullen voor tests; anders het register, de lijst met vage
     beweringen en de dag van vandaag. `indeling` (per pagina het thema en het land), `themas` (de lijst) en `landen`
@@ -974,7 +993,7 @@ def bouw(conn: sqlite3.Connection, uit: Path, *, register: dict[str, str] | None
     pub.executemany(f"INSERT INTO land VALUES {_plekken(1 + len(SITETALEN))}", [
         (code, *(landen[code].get(taal) or landen[code]["en"] for taal in SITETALEN)) for code in sorted({i[3] for i in ingedeeld.values() if i[3]})])
     n_letters = {"beweringen": 0, "vertalingen": 0}
-    n_vragen = {"mee": 0, "verouderd": 0}
+    n_vragen = {"mee": 0, "verouderd": 0, "vertaald": 0}
     n_afscherming = {"privepersoon": 0, "niet_gelezen": 0, "weggelaten": 0}
     n_kenmerk = {"versie": sv.VERSIE if soortwoorden else "", "soort": 0, "vorm": 0}
     n_voorlopig: dict[str, int] = {}
@@ -1045,6 +1064,15 @@ def bouw(conn: sqlite3.Connection, uit: Path, *, register: dict[str, str] | None
                 vraag, onderwerp = (_maskeer(zv["vraag"], naam), _maskeer(zv["onderwerp"], naam)) if naam else (zv["vraag"], zv["onderwerp"])
                 pub.execute("INSERT INTO zoekvraag VALUES (?, ?, ?, ?)", (p["nummer"], zv["taal"], vraag, onderwerp))
                 n_vragen["mee"] += 1
+                # dezelfde vraag in een taal waarin de pagina een vertaling heeft die zoekmachines zien (#37.32): alleen bij
+                # precies de vraag waaruit ze kwam, nooit bij een weggelaten naam
+                if not naam:
+                    for taal in sorted(per_taal):
+                        zvv = (zoekvraag_vertalingen or {}).get((p["nummer"], taal))
+                        if zvv and taal != zv["taal"] and taal not in hier_voorlopig and zvv["van_vraag"] == zv["vraag"]:
+                            pub.execute("INSERT INTO zoekvraag_vertaling VALUES (?, ?, ?, ?)",
+                                        (p["nummer"], taal, zvv["vraag"], zvv["onderwerp"]))
+                            n_vragen["vertaald"] += 1
             else:
                 n_vragen["verouderd"] += 1
         tekst = "\n".join([p["bewering"]] + [f["tekst"] for f in p["formuleringen"]])
@@ -1219,6 +1247,11 @@ def controleer(bestand: str | Path, concepten: bool = False, namen_niet: frozens
                 ("SELECT COUNT(*) FROM zoekvraag WHERE pagina NOT IN (SELECT nummer FROM pagina) OR length(vraag) > 160 "
                  "OR NOT (vraag LIKE '%?' OR vraag LIKE '%？' OR vraag LIKE '%؟')",
                  "een zoekvraag zonder bewering, te lang of zonder vraagteken"),
+                ("SELECT COUNT(*) FROM zoekvraag_vertaling z WHERE length(z.vraag) > 160 "
+                 "OR NOT (z.vraag LIKE '%?' OR z.vraag LIKE '%？' OR z.vraag LIKE '%؟') "
+                 "OR NOT EXISTS (SELECT 1 FROM zoekvraag o WHERE o.pagina = z.pagina AND o.taal <> z.taal) "
+                 "OR NOT EXISTS (SELECT 1 FROM vertaling v WHERE v.pagina = z.pagina AND v.taal = z.taal AND v.voorlopig = 0)",
+                 "een vertaalde zoekvraag te lang, zonder vraagteken, zonder zoekvraag of zonder vertaling in haar taal"),
                 # een weggelaten naam (#34.2bw) alleen op een pagina die om een privépersoon buiten zoekmachines blijft
                 ("SELECT COUNT(*) FROM pagina p WHERE NOT EXISTS (SELECT 1 FROM afscherming a WHERE a.pagina = p.nummer AND "
                  "a.reden = 'privepersoon') AND (instr(p.bewering, '\u27e6redacted\u27e7') OR EXISTS (SELECT 1 FROM "
@@ -1253,6 +1286,9 @@ def controleer(bestand: str | Path, concepten: bool = False, namen_niet: frozens
                  "(SELECT sleutel FROM thema WHERE ouder IS NULL)", "dossiers met een thema dat het bestand niet kent"),
                 ("SELECT COUNT(*) FROM dossier d WHERE onderdeel <> '' AND onderdeel NOT IN "
                  "(SELECT sleutel FROM thema t WHERE t.ouder = d.thema)", "dossiers met een onderdeel buiten hun thema"),
+                ("SELECT COUNT(*) FROM dossier_ook WHERE pagina NOT IN (SELECT nummer FROM pagina) OR dossier NOT IN "
+                 "(SELECT sleutel FROM dossier) OR pagina IN (SELECT pagina FROM dossier_item WHERE soort = 'factcheck')",
+                 "verwijzingen naar een dossier zonder pagina, zonder dossier of dubbel"),
                 ("SELECT COUNT(*) FROM dossier_verwant WHERE dossier NOT IN (SELECT sleutel FROM dossier) OR verwant NOT IN "
                  "(SELECT sleutel FROM dossier) OR dossier = verwant", "verwijzingen tussen dossiers naar niets"),
                 ("SELECT COUNT(*) FROM pagina_naam WHERE pagina NOT IN (SELECT nummer FROM pagina) OR naam NOT IN "
@@ -1426,6 +1462,11 @@ def main() -> None:  # pragma: no cover - CLI
             vragen = zv_.alles()
         extra["zoekvragen"] = vragen
         print("zoekvragen:", vraagreden, f"({len(vragen)})")
+        from doublecheck import zoekvraagvertaling as zvv_
+
+        vertaald, vertaalreden = zvv_.voor_de_uitgave()
+        extra["zoekvraag_vertalingen"] = vertaald
+        print("zoekvragen vertaald:", vertaalreden, f"({len(vertaald)})")
         from doublecheck import privepersonen as pp_
 
         extra["afscherming"] = pp_.voor_de_uitgave()

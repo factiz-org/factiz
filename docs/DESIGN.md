@@ -1054,6 +1054,13 @@ Engelse.
 - **Een themapagina** opent met de naam en één zin, dan de dossiers, dan de
   nieuwste factchecks, dan de rapporten.
 
+**Het overzicht van de dossiers** *(PO 2026-12-14, PLAN #37.27, SPECS E9.S7 AC11)*. Boven: de kop en één zin, dan
+een zoekveld (alleen met script; zonder script valt het weg en blijven de groepen). Daaronder
+*Verhalen die blijven terugkomen*, zes kaarten met het aantal jaren (#34.2cl), dan *Laatst aangevuld* met vier, altijd twee
+naast elkaar: zo past een titel op twee regels en is de inleiding te lezen. Daarna per thema een mono-label met de naam van het thema als link en de kaarten eronder, het
+grootste thema eerst. Typt iemand, dan verdwijnen de groepen en *Laatst aangevuld* en staat er één lijst met wat past,
+met het aantal; niets gevonden zegt dat in één zin, met een link naar zoeken in het hele archief met dezelfde vraag.
+
 ### 4r. Het dossier
 
 Naar de dossiers die de PO voor de Sportraad Amsterdam bouwde. Van boven naar
@@ -1232,6 +1239,13 @@ script, de beelden van de eigen site (`img-src 'self'`), en het platform draagt 
 **Hoe het getest wordt.** Per veld de herkomstregel en de seed, opnieuw getekend op een steekproef; wit in elke
 tekstzone na de sluier van de pagina, ook als het veld schuift; geen rood; hooguit 200 KB; elk thema en dossier heeft
 zijn band en kaart; een factcheck draagt nooit een veld achter haar bewering, label of bronnen; geen inline opmaak.
+
+### 4x2. Een lange bewering *(PO 2026-12-14, PLAN #37.28, SPECS E9.S8 AC14)*
+
+Boven 280 tekens: de zoekvraag in de serif van de kop, dan een mono-label *Zoals het rondging* en de bewering als citaat in
+gewone tekstgrootte met een lijn links, drie regels en dan *Lees het hele bericht*. Uitgeklapt verdwijnt de voorproef en staat
+de hele tekst er, met het origineel van een vertaling. Wie het leest, ziet zo eerst de vraag en het oordeel, en ploegt niet
+eerst door de desinformatie.
 
 ### 4y. Het oordeel als stempel, met wie het zegt *(PO 2026-11-19; PLAN #34.2cc)*
 

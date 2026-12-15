@@ -76,6 +76,13 @@ function omveld(taal: string, p: Pagina, ookAls: Ookals[], toe: Toeschrijving[],
 // antwoord van de redacties eerst, en de bewering als `Claim` in JSON-LD met de artikelen van de redacties als `citation`.
 const TITEL_BEWERING = 45;
 
+// de eerste zin van een tekst (PLAN #37.32, `app._eerste_zin`)
+function eersteZin(tekst: string): string {
+  const heel = tekst.split(/\s+/u).filter(Boolean).join(' ');
+  const m = /^(.+?[.!?])\s/su.exec(heel + ' ');
+  return m ? m[1] : heel;
+}
+
 function kopgegevens(taal: string, nummer: string, p: Pagina, g: { vertaling: { tekst: string } | null; bewering: string; label: string }) {
   const t = (s: string, w: Record<string, unknown> = {}) => tekst(taal, s, w);
   // een weggelaten naam (#34.2bw) in een titel en omschrijving als [naam weggelaten]; boven het antwoord de sticker
@@ -85,7 +92,8 @@ function kopgegevens(taal: string, nummer: string, p: Pagina, g: { vertaling: { 
   // sinds 2026-11-19 het stempel met wie het zegt (PLAN #34.2cc, `app.kopgegevens`): *Onwaar volgens Vera Files: ‘…’*
   const kop = oordeelKop(taal, p.label as string | null, volgensNamen(p.volgens));
   // de vraag zoals een zoeker haar typt (#34.2cf, B87), alleen in haar eigen taal (`app.kopgegevens`)
-  const vraagKop = p.zoekvraag && p.zoekvraag.taal === taal ? p.zoekvraag.vraag : '';
+  // in haar eigen taal, of vertaald naar de taal van de site (#37.32)
+  const vraagKop = p.zoekvraag && p.zoekvraag.taal === taal ? p.zoekvraag.vraag : (p.zoekvraag_vertaald?.[taal]?.vraag ?? '');
   const vraag = plat(taal, vraagKop);
   const titel = vraag ? t('factcheck_titel_vraag', { oordeel: kop, vraag })
     : t('factcheck_titel', { oordeel: kop, bewering: kort(getoond, TITEL_BEWERING) });
@@ -110,6 +118,15 @@ function kopgegevens(taal: string, nummer: string, p: Pagina, g: { vertaling: { 
     const voorop = labelTekst ? `${labelTekst}.` : '';
     const opties = [[voorop, vraag, zin], [voorop, vraag]].map((x) => x.filter(Boolean).join(' '));
     omschrijving = opties.find((x) => Array.from(x).length <= 160) ?? omschrijving;
+  }
+  // het waarom van de redactie zelf (PLAN #37.32, 2c; `app.kopgegevens`): bij één check met een uitleg in de taal van de site
+  // het oordeel en de eerste zin van hun uitleg, dan wie het wanneer checkte als dat past; hun woorden, nooit een eigen (DR2)
+  const reden = n <= 1 && checks.length === 1 && String(checks[0].taal || '').split('-')[0].toLowerCase() === taal
+    ? eersteZin(plat(taal, String(checks[0].uitleg || ''))) : '';
+  if (reden) {
+    const voorop = labelTekst ? `${labelTekst}.` : '';
+    const opties = [[voorop, reden, zin], [voorop, reden]].map((x) => x.filter(Boolean).join(' '));
+    omschrijving = opties.find((x) => Array.from(x).length <= 160) ?? kort(opties[1], 158);
   }
 
   const adres = BASIS + pad(taal, 'fact-checks', nummer);

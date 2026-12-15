@@ -109,7 +109,7 @@ def test_a_number_that_is_not_in_the_release_drops_out_and_is_named_in_the_manif
     m = _bouw(lab, tmp_path, dossiers=[_dossier("zelensky-luxury", [n["villa"], n["eigen"], "00000000000000ff"])])
     assert [i["pagina"] for i in _items(_pub(m), "zelensky-luxury")] == [n["villa"]]
     assert m["dossiers"]["zelensky-luxury"] == {"soort": "verhaal", "concept": False, "factchecks": 1, "items": 0,
-                                                "weggevallen": sorted([n["eigen"], "00000000000000ff"]), "versies": 0}
+                                                "weggevallen": sorted([n["eigen"], "00000000000000ff"]), "versies": 0, "ook": 0}
     pb.controleer(m["bestand"])
 
 
@@ -263,3 +263,23 @@ def test_the_checker_refuses_a_version_where_it_does_not_belong(tmp_path, breek,
     conn.close()
     with pytest.raises(pb.Weigering, match=waarom):
         pb.controleer(kopie)
+
+
+def test_an_approved_fact_check_left_out_of_a_short_dossier_still_points_to_it(tmp_path):
+    """PO 2026-12-15: "NIet alles rondom NAVO uitbreiding lijkt nog gekoppelde aan het dossier" (SPECS E9.S7 AC14)."""
+    lab, n = _basis(tmp_path)
+    groot = _dossier("zelensky-luxury", [n["villa"]]) | {"ook": [n["jacht"], n["zonder_datum"], "00000000000000ff"]}
+    klein = _dossier("bugatti", []) | {"ook": [n["zonder_datum"], n["villa"]]}
+    pub = _pub(_bouw(lab, tmp_path, dossiers=[groot, klein]))
+    # een factcheck die al in een dossier staat niet nog eens, bij twee dossiers het kleinste, en een onbekende valt weg
+    assert dict(pub.execute("SELECT pagina, dossier FROM dossier_ook")) == {
+        n["jacht"]: "zelensky-luxury", n["zonder_datum"]: "bugatti"}
+    assert [i["pagina"] for i in _items(pub, "zelensky-luxury")] == [n["villa"]]        # het dossier zelf blijft kort
+
+
+def test_the_list_of_left_out_fact_checks_holds_no_one_from_the_dossier_itself():
+    for m in sorted(ds.MAP.iterdir()):
+        if (m / "ook.json").exists():
+            lijst = json.loads((m / "ook.json").read_text(encoding="utf-8"))["factchecks"]
+            vast = {f["nummer"] for f in json.loads((m / "factchecks.json").read_text(encoding="utf-8"))["factchecks"]}
+            assert lijst and not vast & set(lijst), m.name

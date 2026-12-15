@@ -1,0 +1,48 @@
+{
+ "_meta": "Machinevertaling (en naar tr) van de eigen factcheck macron-burnham-nepgesprek van Factiz, eigen werk van de redactie (B82, B84), door claude-sonnet-5-5, eigenvertaling-v2; doublecheck/eigenvertaling.py, PLAN #37.8.",
+ "taal": "tr",
+ "brontaal": "en",
+ "vingerafdruk": "5c653fd3c49f5e3e",
+ "veldafdrukken": {
+  "kop": "f191a46a5ebafdd4",
+  "oordeel_zin": "07955c0e38175cf9",
+  "bewering": "32c33ff9a57d72e7",
+  "kort": "d0d40920b9d74e3c",
+  "tekst": "5e2feb3fe5c54c84",
+  "niet_weten": "2f428ee794e827c8",
+  "bereik": "7a07ef6785a1c0cf",
+  "nog_uitzoeken": "272d7b7eadc0c8fd",
+  "tijdlijn": "8e6453e309a8d81f",
+  "beeld_bijschrift": "15ef662a7f6fb756",
+  "beeld_alt": "df1f73bda0fdf132"
+ },
+ "maker": "claude-sonnet-5-5, eigenvertaling-v2",
+ "velden": {
+  "kop": "Macron ve Burnham arasında böyle bir görüşme hiç yapılmadı: Kaliningrad ile ilgili döküm sahte",
+  "oordeel_zin": "Londra ve Paris görüşmenin yapıldığını yalanlıyor, Macron o gün Brüksel'deki bir Avrupa zirvesindeydi ve metin ilk kez kaynak ya da kayıt içermeyen anonim bir blogda ortaya çıktı [2] [3] [5] [9].",
+  "bewering": "Fransa Cumhurbaşkanı ile Birleşik Krallık Başbakanı arasında 16 Ekim 2026 tarihli telefon görüşmesi. [...] Kaliningrad'ı tamamen kaybetmeleri gerekiyor, Kırım'ı da, ve ardından Akdeniz'e erişimlerini de kaybetmeleri gerekiyor.",
+  "kort": "Fransa Cumhurbaşkanı Emmanuel Macron ile İngiltere Başbakanı Andy Burnham bu dökümdeki telefon görüşmesini hiç yapmadı: iki hükümet de bunu yalanlıyor ve Downing Street iki liderin 16 Ekim'de konuşmadığını söylüyor [2] [3] [4]. Metin ilk kez, kaynağı ya da kaydı olmayan anonim bir blogda, Japonca olarak ve İngilizce bir versiyonla birlikte ortaya çıktı [5] [8]. Rus yetkililer buna rağmen metni gerçek diye sundu ve Avrupa'nın Ukrayna barış görüşmelerindeki yerini sorgulamak için kullandı; bir hafta sonra Putin, Rusya'nın Batı'nın ablukaya almak ya da ilhak etmek istediğini söylediği Kaliningrad için yeni askeri unsurlar konuşlandıracağını açıkladı [4] [5] [10].",
+  "tekst": "30 Kasım'da Well-wisher81 adlı bir hesap, Medium'da Macron ile Burnham arasında 16 Ekim 2026'da yapılan bir telefon görüşmesinin dökümü olduğunu söylediği bir metin yayımladı [1] [8]. Aynı metin, yani Japonca iki ekran görüntüsü ve bir İngilizce çeviri, o gün herkesin yayın yapabildiği bir site olan Telegraph'ta da göründü [8]. İngilizce metinde iki lider Ukrayna'nın en az 2029'a kadar savaşmaya devam etmesi gerektiği konusunda anlaşıyor, Macron Rusların “hiçbir zaman kendilerine ait bir kültürü olmadığını” söylüyor ve Burnham Rusya'nın Kaliningrad'ı, Kırım'ı ve Akdeniz'e erişimini kaybetmesi gerektiğini söylüyor [1]. Paylaşım hiçbir kaynak belirtmiyor, kayıt sunmuyor ve görüşmenin nasıl dinlendiğini ya da neden Japonca yazıldığını söylemiyor [8].\n\nBu, o hesabın tek paylaşımıydı ve Medium hesabı sonradan askıya aldı [5] [6]. 2 Aralık'ta Güney Afrika'daki hesaplar ve haber siteleri metni ilk kez geniş çapta yaydı; bunlar arasında franceinfo'nun daha önce Rus propagandası yaptığını söylediği haber ajansı CAJ News Africa da vardı [8]. O akşam Fransa saatiyle 19.14'te Telegram kanalı WarGonzo metni paylaştı; iki dakikadan kısa bir süre sonra Komsomolskaya Pravda'dan savaş muhabiri Alexander Kots da aynısını yaptı ve çeyrek saat içinde devlet haber ajansları TASS ve RIA Novosti de onları izledi [8]. Dışişleri Bakanlığı sözcüsü Maria Zakharova 19.27'de tepki verdi [8]. Rus yayın organı Agentstvo, yaklaşık üç saat içinde Telegram'da 1.900'den fazla paylaşım saydı [8].\n\nRus yetkililer hiçbir kanıt göstermeden metne gerçekmiş gibi davrandı [7] [8]. Kremlin sözcüsü Dmitry Peskov şunları söyledi: “Bu konuşmanın gerçekliğinden şüphe etmiyoruz.” [4] Dışişleri Bakanı Sergei Lavrov, iki lider ile anlamlı bir diyalogun mümkün olmadığını söyledi [6] [11]. Savunma Bakanlığı, Londra ve Paris'i Baltık'ta Rusya'yla karşı karşıya gelmek için yeni bir koalisyon kurmakla suçladı [4] ve Moskova İngiliz ve Fransız büyükelçilerini bakanlığa çağırdı [5]. İngiltere Büyükelçisi Nigel Casey şunları söyledi: “Evet, tabii ki sahte.” [5] Devlet Başkanı Vladimir Putin 10 Aralık'ta, “hiç kimse Kaliningrad'ı ilhak etme planlarını aklından bile geçirmesin” diye Rusya'nın Kaliningrad'a modernize edilmiş askeri unsurlar konuşlandıracağını söyledi [10].\n\nLondra ve Paris görüşmeyi yalanlıyor. Downing Street ve Élysée Sarayı 4 Aralık'ta “Bu görüşmenin varlığını şiddetle yalanlıyoruz” diyerek bunu, Ukrayna'da barışa ulaşma çabalarından dikkati dağıtmayı amaçlayan “kaba bir dezenformasyon girişimi” olarak nitelendirdi [2] [3]. Downing Street, BBC Russian'a başbakanın diğer liderlerle yaptığı tüm görüşmelerin özetlerinin GOV.UK'te yayımlandığını ve iki liderin 16 Ekim'de birbiriyle konuşmadığını söyledi [4]. Macron o gün, kendi ofisine göre, bir Avrupa Konseyi zirvesinin ikinci günü için Brüksel'deydi [9].\n\nMetnin kendisi gerçek bir görüşmeye benzemiyor. Agentstvo Japoncada dil bilgisi hataları buldu, franceinfo ise hem Japoncada hem İngilizcede dil hataları olduğunu bildiriyor [4] [8]. BBC dili “olası değil” olarak niteliyor [4]. CNN, içeriğin Rusya'nın Avrupa'ya yönelik olağan propaganda çizgilerini, örneğin Avrupa'nın savaşı uzatmak istediği iddiasını izlediğini yazıyor [6]. İki kaynak Meduza'ya fikrin, Ilya Gambashidze'nin yönettiği bir siyasi danışmanlar grubu olan Social Design Agency'den geldiğini söyledi ve biri bunun Avrupa'yı barış görüşmelerinin dışına itmeyi amaçladığını belirtti [12]; araştırma grubu Alliance4Europe bunun doğrulanamadığını söylüyor ve Rus kanallarının, RT'nin ve Pravda ağının haberi birlikte başlattığını tespit etti [13].\n\nBBC zamanlamaya dikkat çekiyor: Avrupalı liderler barış görüşmelerinde yer almak için bastırıyordu ve Moskova bunu uzun süredir reddediyor [4]. Le Monde, dökümün bir Rus operasyonunun tüm belirtilerini taşıdığını yazdı [15]. Hollanda'da NOS bunu diplomatik bir krize yol açan belirsiz bir paylaşım olarak nitelendirdi, de Volkskrant ise Rusların, Fransa cumhurbaşkanının onlara kendilerine ait kültürü olmayan köylüler dediği sahte bir haber yüzünden çılgına döndüğünü yazdı [14] [16].",
+  "niet_weten": "Metni kimin yazdığını ya da ilk olarak hangi dilde yazıldığını bilmiyoruz [8] [13]. Arkasında Social Design Agency'nin olduğu bilgisi iki anonim kaynağa dayanıyor ve doğrulanmadı [12] [13]. Dolaşıma giren bazı versiyonlarda tarih 16 Ekim 2008 olarak geçiyor; arşivlenmiş Medium paylaşımında 2026 yazıyor ve diğer tarihin nereden geldiğini belirleyemedik [1].",
+  "bereik": "Günlerce Rus devlet medyasının başlıca haberi oldu ve Moskova İngiliz ve Fransız büyükelçilerini bakanlığa çağırdı",
+  "nog_uitzoeken": [
+   "Döküm metnini kimin yazdığı ve ilk olarak hangi dilde yazıldığı.",
+   "Meduza'ya iki kaynağın söylediği gibi, arkasında Social Design Agency'nin olup olmadığı.",
+   "16 Ekim 2008 tarihli versiyonların nereden geldiği."
+  ],
+  "tijdlijn": [
+   "Görüşmenin iddia edilen tarihi. Macron Brüksel'de Avrupa Konseyi'nde [9].",
+   "Döküm Medium ve Telegraph'ta, Japonca ve İngilizce çeviriyle birlikte ortaya çıkıyor [1] [8].",
+   "Güney Afrika'daki hesaplar ve haber siteleri metni yayıyor; akşam WarGonzo, Kots, TASS, RIA Novosti ve Zakharova izliyor [8].",
+   "Peskov ve Lavrov metni gerçek olarak nitelendiriyor; Savunma Bakanlığı Baltık'ta Rusya'ya karşı bir koalisyondan söz ediyor [4] [11].",
+   "Moskova İngiliz ve Fransız büyükelçilerini çağırıyor; Londra ve Paris ortak bir açıklamayla görüşmeyi yalanlıyor [2] [3] [5].",
+   "Putin, Rusya'nın Kaliningrad'a modernize edilmiş askeri unsurlar konuşlandıracağını söylüyor [10]."
+  ],
+  "beeld_bijschrift": [
+   "Rusya Dışişleri Bakanlığı'nın X'teki paylaşımı, 3 Aralık 2026."
+  ],
+  "beeld_alt": [
+   "Rusya Dışişleri Bakanlığı'nın X'te Dışişleri Bakanı Lavrov'dan alıntı yapan bir paylaşımı: Burnham ile Macron arasındaki 16 Ekim görüşmesinin kaydının gerçek olduğuna inanmak için her türlü neden var. Damga: YANLIŞ."
+  ]
+ }
+}

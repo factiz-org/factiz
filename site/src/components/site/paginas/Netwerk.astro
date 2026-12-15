@@ -40,7 +40,7 @@ const k = g.gekozen;
               <a class="knop" href={k.pagina}>{k.pagina_tekst}</a>
             </div>
             <div>
-              <p class="text-[12px] font-semibold">{k.buren_kop}</p>
+              <p class="vakkop">{k.buren_kop}</p>
               {k.buren.length > 0
                 ? <ul class="mt-1.5 grid gap-0.5">{k.buren.map((b) => (
                     <li><a class="nw-buur" href={b.href} title={b.samen_tekst}><span class="min-w-0 flex-1 truncate">{b.naam}</span><span class="mono flex-none" aria-hidden="true">{b.samen_getal}</span><span class="sr-only">{b.samen_tekst}</span></a></li>

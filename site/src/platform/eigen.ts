@@ -128,7 +128,9 @@ function check(taal: string, c: EigenCheck, nummer: string) {
       nr: b.nr, soort_tekst: t(`eigen_bron_${b.soort}`), uitgever: b.uitgever, titel: b.titel, datum: datum(taal, b.datum),
       url: b.prive ? '' : link(b.url), host: b.prive ? '' : host(link(b.url)), archief: link(b.archief), prive: Boolean(b.prive),
       // een post die niet meer te zien is, zonder kopie (B84), of waarvan geen kopie te maken was
-      weg: Boolean(b.weg), geen_kopie: String(b.geen_kopie ?? '') })),
+      weg: Boolean(b.weg), geen_kopie: String(b.geen_kopie ?? ''),
+      // achter een betaalmuur, met een label op de pagina (PO 2026-12-14, `app.api_eigen`)
+      betaalmuur: Boolean(b.betaalmuur) })),
     auteur: c.auteur, nalezer: c.nalezer || '', nagelezen_in: c.nagelezen_in || '', gepubliceerd: datum(taal, c.gepubliceerd ?? ''),
     gepubliceerd_iso: c.gepubliceerd || '',
     nog_doen: c.concept ? (c.nog_doen ?? []).map((n) => stukken(n)) : [],

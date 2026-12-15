@@ -15,6 +15,16 @@ en = "The war between Iran, Israel and the US: what has circulated since 2024"
 de = "Der Krieg zwischen Iran, Israel und den USA: was seit 2024 kursiert"
 es = "La guerra entre Irán, Israel y EE. UU.: lo que circula desde 2024"
 fr = "La guerre entre l’Iran, Israël et les États-Unis : ce qui circule depuis 2024"
+pt = "A guerra entre Irã, Israel e EUA: o que circula desde 2024"
+ru = "Война между Ираном, Израилем и США: что распространяется с 2024 года"
+uk = "Війна між Іраном, Ізраїлем і США: що поширювалося з 2024 року"
+id = "Perang antara Iran, Israel, dan AS: apa yang beredar sejak 2024"
+tr = "İran, İsrail ve ABD arasındaki savaş: 2024'ten bu yana dolaşıma giren içerikler"
+zh = "伊朗、以色列與美國之間的戰爭：2024 年以來流傳的訊息"
+ja = "イランとイスラエル・アメリカの戦争：2024年以降に出回った情報"
+hi = "ईरान, इज़रायल और अमेरिका के बीच युद्ध: 2024 से अब तक क्या फैला"
+ar = "الحرب بين إيران وإسرائيل والولايات المتحدة: ما الذي انتشر منذ 2024"
+fa = "جنگ ایران، اسرائیل و آمریکا: آنچه از ۲۰۲۴ تاکنون دست‌به‌دست شده است"
 
 [inleiding]
 nl = """
@@ -68,6 +78,34 @@ d’une autre attaque ou d’une autre année, ou faites avec l’IA, et des aff
 nucléaires et les dirigeants iraniens. Ce dossier place sur une chronologie les vérifications qui les concernent.
 Chaque vérification dit qui l’a faite et ce qu’elle a trouvé. La liste ne contient que des vérifications que nous
 pouvons reprendre ; elle n’est donc pas complète. La guerre à Gaza a son propre dossier."""
+pt = '''
+Em abril de 2024, o Irã atacou Israel diretamente pela primeira vez, com centenas de drones e mísseis. Outras rodadas
+se seguiram: em outubro de 2024; em junho de 2025, uma guerra de doze dias em que os Estados Unidos também bombardearam instalações nucleares iranianas;
+e em 28 de fevereiro de 2026, uma nova guerra dos EUA e de Israel contra o Irã. No primeiro dia, o Líder Supremo Ali Khamenei foi
+morto, e seu filho Mojtaba o sucedeu. O Irã revidou contra Israel, contra bases dos EUA e contra países vizinhos do Golfo. Um
+cessar-fogo veio em abril, mas os combates voltaram a se intensificar depois, em torno do Estreito de Ormuz e no Golfo. A
+cada rodada, circulam imagens que pertencem a outro ataque, a outro ano ou que foram feitas com IA, além de alegações
+sobre os mortos, os danos, as instalações nucleares e os líderes do Irã. Este dossiê reúne as checagens sobre esse material em uma
+linha do tempo. Cada checagem mostra quem a fez e o que encontrou. A lista inclui apenas checagens que podemos republicar, então
+ela não está completa. A guerra em Gaza tem um dossiê próprio.'''
+ru = '''
+В апреле 2024 года Иран впервые напрямую атаковал Израиль сотнями дронов и ракет. Затем последовали новые раунды: в октябре 2024 года, в июне 2025 года (двенадцатидневная война, в ходе которой США также bombили иранские ядерные объекты) и 28 февраля 2026 года (новая война США и Израиля с Ираном). В первый же день был убит верховный лидер Али Хаменеи, его преемником стал сын Моджтаба. Иран нанёс ответные удары по Израилю, американским базам и соседним странам Персидского залива. В апреле было заключено перемирие, но потом бои вспыхнули снова, в районе Ормузского пролива и в Персидском заливе. С каждым раундом распространяются кадры, которые относятся к другой атаке или другому году либо созданы с помощью ИИ, а также утверждения о погибших, разрушениях, ядерных объектах и лидерах Ирана. В этом досье фактчеки на эту тему выстроены на временной шкале. В каждом фактчеке указано, кто его сделал и к чему пришёл. В список вошли только те фактчеки, которые мы вправе републиковать, поэтому он неполный. У войны в Газе есть отдельное досье.'''
+uk = '''
+У квітні 2024 року Іран уперше напав на Ізраїль напряму, використавши сотні дронів і ракет. Були й наступні раунди: у жовтні 2024 року, у червні 2025 року (дванадцятиденна війна, під час якої США також бомбили іранські ядерні об'єкти) та 28 лютого 2026 року, коли почалася нова війна США та Ізраїлю з Іраном. Першого дня загинув верховний лідер Алі Хаменеї, а його наступником став син Моджтаба. Іран завдав удару у відповідь по Ізраїлю, американських базах і сусідніх країнах Перської затоки. У квітні було оголошено припинення вогню, але згодом бої спалахнули знову, навколо Ормузької протоки та в Перській затоці. З кожним раундом поширюються зображення, які стосуються іншого удару чи іншого року або створені за допомогою ШІ, а також твердження про загиблих, руйнування, ядерні об'єкти та іранських лідерів. У цьому досьє фактчеки про них розміщено на часовій шкалі. У кожному фактчеку вказано, хто його зробив і до чого дійшов. У списку лише ті фактчеки, які ми маємо право републікувати, тому він неповний. Війна в Газі має окреме досьє.'''
+id = '''
+Pada April 2024 Iran untuk pertama kalinya menyerang Israel secara langsung, dengan ratusan drone dan rudal. Babak-babak berikutnya menyusul: pada Oktober 2024, pada Juni 2025 perang dua belas hari yang juga membuat Amerika Serikat membom situs nuklir Iran, dan pada 28 Februari 2026 perang baru AS dan Israel melawan Iran. Pada hari pertama, Pemimpin Tertinggi Ali Khamenei tewas; putranya, Mojtaba, menggantikannya. Iran membalas dengan menyerang Israel, pangkalan AS, dan negara-negara Teluk tetangga. Gencatan senjata tercapai pada April, tetapi pertempuran kembali berkobar setelahnya, di sekitar Selat Hormuz dan di Teluk. Di setiap babak, beredar gambar yang berasal dari serangan atau tahun lain, atau dibuat dengan AI, beserta klaim tentang korban tewas, kerusakan, situs nuklir, dan para pemimpin Iran. Dosir ini menempatkan cek fakta tentang hal-hal tersebut pada satu lini masa. Setiap cek fakta menyebutkan siapa yang membuatnya dan apa temuannya. Daftar ini hanya memuat cek fakta yang boleh kami terbitkan ulang, jadi tidak lengkap. Perang di Gaza punya dosir tersendiri.'''
+tr = '''
+Nisan 2024'te İran, yüzlerce insansız hava aracı ve füzeyle İsrail'e ilk kez doğrudan saldırdı. Ardından başka turlar geldi: Ekim 2024'te, Haziran 2025'te ise on iki gün süren ve Amerika Birleşik Devletleri'nin de İran'ın nükleer tesislerini bombaladığı bir savaş, ve 28 Şubat 2026'da ABD ile İsrail'in İran'a karşı yeni bir savaşı. İlk gün Dini Lider Ali Hamaney öldürüldü; yerine oğlu Mücteba geçti. İran, İsrail'e, ABD üslerine ve komşu Körfez ülkelerine karşılık verdi. Nisan'da bir ateşkes sağlandı, ancak çatışmalar sonrasında Hürmüz Boğazı çevresinde ve Körfez'de yeniden alevlendi. Her turda, başka bir saldırıya ya da başka bir yıla ait olan veya yapay zekâyla üretilen görüntüler dolaşıma giriyor; ölenler, hasar, nükleer tesisler ve İran'ın liderleri hakkında iddialar da öyle. Bu dosya, bunlarla ilgili doğrulamaları bir zaman çizelgesinde sunuyor. Her doğrulama, kimin yaptığını ve neyi tespit ettiğini gösteriyor. Listede yalnızca yeniden yayımlama iznimiz olan doğrulamalar yer alıyor, bu yüzden liste eksiksiz değildir. Gazze'deki savaşın ayrı bir dosyası var.'''
+zh = '''
+2024 年 4 月，伊朗首次以數百架無人機和飛彈直接攻擊以色列。之後又有幾輪衝突：2024 年 10 月；2025 年 6 月爆發為期十二天的戰爭，美國也轟炸了伊朗的核設施；2026 年 2 月 28 日，美國和以色列再度與伊朗開戰。第一天，最高領袖哈米尼（Ali Khamenei）遇害，由他的兒子穆吉塔巴（Mojtaba）接任。伊朗隨後反擊以色列、美軍基地和鄰近的海灣國家。4 月達成停火，但之後戰事再度升溫，地點在荷莫茲海峽和海灣一帶。每一輪衝突都會有一些圖像流傳，它們其實來自另一次攻擊、另一個年份，或是用 AI 製作的，同時也有關於死者、損失、核設施和伊朗領導人的查核訊息。這個追蹤專題把相關的事實查核報告依時間排列。每一份事實查核報告都會說明是誰做的，以及查核結果是什麼。清單中只收錄我們可以轉載的事實查核報告，所以並不完整。加薩的戰爭另有專屬的追蹤專題。'''
+ja = '''
+2024年4月、イランは初めてイスラエルを直接攻撃し、数百機のドローンとミサイルを使いました。その後も攻撃が続きました。2024年10月に続き、2025年6月には12日間の戦争があり、アメリカはイランの核施設も爆撃しました。そして2026年2月28日、アメリカとイスラエルによるイランとの新たな戦争が始まりました。初日に最高指導者アリ・ハメネイ師が殺害され、息子のモジタバ師が後を継ぎました。イランはイスラエル、米軍基地、近隣の湾岸諸国に反撃しました。4月に停戦となりましたが、その後、ホルムズ海峡や湾岸で再び戦闘が激しくなりました。攻撃のたびに、別の攻撃や別の年の画像、AIで作られた画像が出回り、死者、被害、核施設、イランの指導者についての言説も広がります。この特集では、それらに関するファクトチェック記事を時系列で並べています。各ファクトチェック記事には、誰が作成し、何が分かったかが示されています。一覧に載せているのは、Factizが転載を認められているファクトチェック記事だけなので、すべてを網羅しているわけではありません。ガザでの戦争には別の特集があります。'''
+hi = '''
+अप्रैल 2024 में ईरान ने पहली बार सीधे इज़रायल पर हमला किया, सैकड़ों ड्रोन और मिसाइलों के साथ। इसके बाद और दौर आए: अक्टूबर 2024 में, जून 2025 में बारह दिन का युद्ध, जिसमें अमेरिका ने ईरान के परमाणु ठिकानों पर भी बमबारी की, और 28 फ़रवरी 2026 को अमेरिका और इज़रायल का ईरान के साथ नया युद्ध शुरू हुआ। पहले ही दिन सर्वोच्च नेता अली खामेनेई मारे गए। उनके बेटे मोजतबा उनके उत्तराधिकारी बने। ईरान ने इज़रायल, अमेरिकी ठिकानों और पड़ोसी खाड़ी देशों पर पलटवार किया। अप्रैल में संघर्ष विराम हुआ, लेकिन बाद में होर्मुज़ जलडमरूमध्य और खाड़ी में लड़ाई फिर भड़क उठी। हर दौर में ऐसी तस्वीरें फैलती हैं जो किसी दूसरे हमले या किसी दूसरे साल की होती हैं, या एआई से बनाई गई होती हैं। साथ ही मृतकों, नुकसान, परमाणु ठिकानों और ईरान के नेताओं को लेकर दावे भी फैलते हैं। यह डोसियर इनके बारे में फैक्ट चेक को एक टाइमलाइन में रखता है। हर फैक्ट चेक बताता है कि उसे किसने किया और उन्हें क्या मिला। सूची में केवल वही फैक्ट चेक हैं जिन्हें हम दोबारा प्रकाशित कर सकते हैं, इसलिए यह पूरी नहीं है। गाज़ा में युद्ध का अपना अलग डोसियर है।'''
+ar = '''
+في أبريل 2024 هاجمت إيران إسرائيل مباشرة لأول مرة، بمئات الطائرات المسيّرة والصواريخ. ثم تتابعت جولات أخرى: في أكتوبر 2024، ثم في يونيو 2025 في حرب استمرت اثني عشر يومًا قصفت فيها الولايات المتحدة أيضًا مواقع نووية إيرانية، وفي 28 فبراير 2026 اندلعت حرب جديدة شنتها الولايات المتحدة وإسرائيل على إيران. في اليوم الأول قُتل المرشد الأعلى علي خامنئي، وخلفه ابنه مجتبى. وردت إيران بضرب إسرائيل والقواعد الأمريكية ودول الخليج المجاورة. جاء وقف لإطلاق النار في أبريل، لكن القتال اشتعل من جديد بعد ذلك، حول مضيق هرمز وفي الخليج. ومع كل جولة تنتشر صور تعود إلى هجوم آخر أو إلى سنة أخرى أو صُنعت بالذكاء الاصطناعي، إلى جانب ادعاءات عن القتلى والأضرار والمواقع النووية وقادة إيران. يضع هذا الملف التدقيقات المتعلقة بها على خط زمني. يبيّن كل تدقيق من أعدّه وما توصل إليه. تضم القائمة فقط التدقيقات التي يحق لنا إعادة نشرها، لذلك فهي غير كاملة. وللحرب في غزة ملف خاص بها.'''
+fa = '''
+در آوریل ۲۰۲۴ ایران برای نخستین بار با صدها پهپاد و موشک مستقیماً به اسرائیل حمله کرد. دورهای بعدی از پی آمد: در اکتبر ۲۰۲۴، در ژوئن ۲۰۲۵ جنگی دوازده‌روزه که در آن ایالات متحده نیز سایت‌های هسته‌ای ایران را بمباران کرد، و در ۲۸ فوریه ۲۰۲۶ جنگی تازه میان آمریکا و اسرائیل با ایران. در همان روز نخست، علی خامنه‌ای، رهبر ایران، کشته شد و پسرش مجتبی جانشین او شد. ایران به اسرائیل، به پایگاه‌های آمریکا و به کشورهای همسایه در خلیج فارس پاسخ داد. در آوریل آتش‌بسی برقرار شد، اما بعد از آن دوباره درگیری‌ها بالا گرفت، در اطراف تنگه هرمز و در خلیج فارس. با هر دور از جنگ، تصاویری دست‌به‌دست می‌شود که به حمله‌ای دیگر یا سالی دیگر مربوط است یا با هوش مصنوعی ساخته شده است، در کنار ادعاهایی درباره کشته‌شدگان، خسارت‌ها، سایت‌های هسته‌ای و رهبران ایران. این پرونده راستی‌آزمایی‌های مربوط به این موضوع‌ها را روی یک خط زمانی می‌آورد. هر راستی‌آزمایی نشان می‌دهد چه کسی آن را انجام داده و به چه نتیجه‌ای رسیده است. فهرست فقط شامل راستی‌آزمایی‌هایی است که اجازه بازنشر آن‌ها را داریم، پس کامل نیست. جنگ غزه پرونده‌ای جداگانه دارد.'''
 
 [nagelezen]
 nl = false
@@ -75,6 +113,16 @@ en = false
 de = false
 es = false
 fr = false
+pt = false
+ru = false
+uk = false
+id = false
+tr = false
+zh = false
+ja = false
+hi = false
+ar = false
+fa = false
 
 # De tijdlijn naast de factchecks: persstukken over de aanvallen en over de nepbeelden, elk door Claude geopend en
 # gelezen op 2026-11-19.
@@ -90,6 +138,16 @@ en = "At the Security Council, Israel demands punishment for Iran's attack with 
 de = "Im Sicherheitsrat fordert Israel eine Strafe für den Angriff Irans mit 170 Drohnen, 120 ballistischen und 30 Marschflugkörpern"
 es = "En el Consejo de Seguridad, Israel exige castigar el ataque de Irán con 170 drones, 120 misiles balísticos y 30 de crucero"
 fr = "Au Conseil de sécurité, Israël exige une sanction pour l’attaque de l’Iran avec 170 drones, 120 missiles balistiques et 30 de croisière"
+pt = "No Conselho de Segurança, Israel exige punição para o Irã pelo ataque com 170 drones, 120 mísseis balísticos e 30 mísseis de cruzeiro"
+ru = "В Совете Безопасности Израиль требует наказать Иран за атаку с 170 дронами, 120 баллистическими и 30 крылатыми ракетами"
+uk = "В Раді Безпеки Ізраїль вимагає покарати Іран за атаку 170 дронами, 120 балістичними та 30 крилатими ракетами"
+id = "Di Dewan Keamanan, Israel menuntut hukuman bagi Iran atas serangan dengan 170 drone, 120 rudal balistik, dan 30 rudal jelajah"
+tr = "İsrail, Güvenlik Konseyi'nde İran'ın 170 insansız hava aracı, 120 balistik ve 30 seyir füzesiyle yaptığı saldırının cezalandırılmasını talep ediyor"
+zh = "以色列在安理會要求懲罰伊朗，指伊朗以 170 架無人機、120 枚彈道飛彈和 30 枚巡弋飛彈發動攻擊"
+ja = "イスラエルは安全保障理事会で、ドローン170機、弾道ミサイル120発、巡航ミサイル30発によるイランの攻撃への処罰を求める"
+hi = "सुरक्षा परिषद में इज़रायल ने ईरान के 170 ड्रोन, 120 बैलिस्टिक और 30 क्रूज़ मिसाइलों के हमले के लिए सज़ा की मांग की"
+ar = "في مجلس الأمن، تطالب إسرائيل بمعاقبة إيران على هجومها بـ170 طائرة مسيّرة و120 صاروخًا باليستيًا و30 صاروخ كروز"
+fa = "اسرائیل در شورای امنیت خواستار مجازات ایران به‌خاطر حمله با ۱۷۰ پهپاد، ۱۲۰ موشک بالستیک و ۳۰ موشک کروز می‌شود"
 
 [[item]]
 soort = "pers"
@@ -102,6 +160,16 @@ en = "Fact-checkers at European broadcasters find old footage and AI videos circ
 de = "Faktenchecker europäischer Sender finden alte Aufnahmen und KI-Videos, die als Bilder des Kriegs zwischen Israel und Iran kursieren"
 es = "Verificadores de emisoras europeas encuentran imágenes antiguas y vídeos de IA que circulan como imágenes de la guerra entre Israel e Irán"
 fr = "Des vérificateurs de radiodiffuseurs européens trouvent de vieilles images et des vidéos d’IA présentées comme la guerre entre Israël et l’Iran"
+pt = "Verificadores de emissoras europeias encontram imagens antigas e vídeos feitos com IA circulando como se fossem da guerra entre Israel e Irã"
+ru = "Фактчекеры европейских телекомпаний находят старые кадры и видео, созданные ИИ, которые выдают за съёмки войны между Израилем и Ираном"
+uk = "Фактчекери європейських мовників з'ясовують, що за кадри війни між Ізраїлем та Іраном видають старі відео та відео, створені ШІ"
+id = "Pemeriksa fakta di lembaga penyiaran Eropa menemukan rekaman lama dan video AI beredar sebagai gambar perang antara Israel dan Iran"
+tr = "Avrupalı yayıncı kuruluşların doğrulama ekipleri, İsrail ile İran arasındaki savaşın görüntüleri olarak dolaşan eski görüntüler ve yapay zekâ videoları buluyor"
+zh = "歐洲廣播機構的查核人員發現，有舊影片和 AI 影片被當成以色列與伊朗戰爭的畫面流傳"
+ja = "欧州の放送局のファクトチェック担当者が、古い映像やAI動画がイスラエルとイランの戦争の映像として出回っていることを確認"
+hi = "यूरोपीय प्रसारकों के फैक्ट चेकर्स को पता चला कि पुराने फ़ुटेज और एआई वीडियो इज़रायल और ईरान के युद्ध की तस्वीरों के रूप में फैल रहे हैं"
+ar = "مدققون في هيئات بث أوروبية يجدون مقاطع قديمة وفيديوهات بالذكاء الاصطناعي تنتشر على أنها صور للحرب بين إسرائيل وإيران"
+fa = "راستی‌آزمایان رسانه‌های اروپایی پخش‌شده پیدا می‌کنند که تصاویر قدیمی و ویدیوهای ساخته‌شده با هوش مصنوعی به‌عنوان تصاویر جنگ میان اسرائیل و ایران دست‌به‌دست می‌شوند"
 
 [[item]]
 soort = "pers"
@@ -114,6 +182,16 @@ en = "The head of the IAEA sees craters at Fordow after the US strike and asks f
 de = "Der Chef der IAEO sieht nach dem US-Angriff Krater in Fordo und fordert Zugang zu den beschädigten Atomanlagen"
 es = "El jefe del OIEA ve cráteres en Fordo tras el ataque de EE. UU. y pide acceso a las instalaciones nucleares dañadas"
 fr = "Le chef de l’AIEA voit des cratères à Fordo après la frappe américaine et demande l’accès aux sites nucléaires endommagés"
+pt = "O chefe da AIEA vê crateras em Fordow após o ataque dos EUA e pede acesso às instalações nucleares danificadas"
+ru = "Глава МАГАТЭ видит воронки в Фордо после удара США и просит допустить его к повреждённым ядерным объектам"
+uk = "Голова МАГАТЕ бачить кратери у Фордо після удару США та просить доступу до пошкоджених ядерних об'єктів"
+id = "Kepala IAEA melihat kawah di Fordow setelah serangan AS dan meminta akses ke situs nuklir yang rusak"
+tr = "UAEA başkanı, ABD saldırısından sonra Fordo'da kraterler görüyor ve hasar gören nükleer tesislere erişim talep ediyor"
+zh = "國際原子能總署署長表示，美國空襲後在福爾道看到彈坑，並要求進入受損的核設施查看"
+ja = "IAEAの事務局長が、米国の攻撃後のフォルドゥにクレーターが見えると述べ、損傷した核施設への立ち入りを求める"
+hi = "आईएईए प्रमुख को अमेरिकी हमले के बाद फ़ोर्दो में गड्ढे दिखे और उन्होंने क्षतिग्रस्त परमाणु ठिकानों तक पहुंच मांगी"
+ar = "رئيس الوكالة الدولية للطاقة الذرية يرى حفرًا في فوردو بعد الضربة الأمريكية ويطلب السماح بالوصول إلى المواقع النووية المتضررة"
+fa = "رئیس آژانس بین‌المللی انرژی اتمی پس از حمله آمریکا حفره‌هایی در فردو می‌بیند و برای دسترسی به سایت‌های هسته‌ای آسیب‌دیده درخواست می‌کند"
 
 [[item]]
 soort = "pers"
@@ -126,6 +204,16 @@ en = "The UN warns of a regional war after the US and Israeli strikes on Iran, i
 de = "Die UN warnen vor einem regionalen Krieg nach den Angriffen der USA und Israels auf Iran, bei denen Chamenei getötet wurde"
 es = "La ONU advierte de una guerra regional tras los ataques de EE. UU. e Israel contra Irán, en los que murió Jamenei"
 fr = "L’ONU met en garde contre une guerre régionale après les frappes américaines et israéliennes sur l’Iran, où Khamenei a été tué"
+pt = "A ONU alerta para uma guerra regional após os ataques dos EUA e de Israel ao Irã, nos quais Khamenei foi morto"
+ru = "ООН предупреждает о региональной войне после ударов США и Израиля по Ирану, в которых погиб Хаменеи"
+uk = "ООН застерігає від регіональної війни після ударів США та Ізраїлю по Ірану, під час яких загинув Хаменеї"
+id = "PBB memperingatkan perang regional setelah serangan AS dan Israel terhadap Iran, yang menewaskan Khamenei"
+tr = "BM, ABD ve İsrail'in İran'a yönelik, Hamaney'in öldürüldüğü saldırılarının ardından bölgesel savaş uyarısı yapıyor"
+zh = "美國和以色列空襲伊朗並造成哈米尼死亡後，聯合國警告可能爆發區域戰爭"
+ja = "米国とイスラエルによるイランへの攻撃でハメネイ師が殺害され、国連は地域戦争になると警告"
+hi = "ईरान पर अमेरिकी और इज़रायली हमलों के बाद, जिनमें खामेनेई मारे गए, संयुक्त राष्ट्र ने क्षेत्रीय युद्ध की चेतावनी दी"
+ar = "الأمم المتحدة تحذر من حرب إقليمية بعد الضربات الأمريكية والإسرائيلية على إيران التي قُتل فيها خامنئي"
+fa = "سازمان ملل پس از حملات آمریکا و اسرائیل به ایران، که در آن خامنه‌ای کشته شد، درباره جنگ منطقه‌ای هشدار می‌دهد"
 
 [[item]]
 soort = "pers"
@@ -138,6 +226,16 @@ en = "According to BBC Verify, the new war with Iran may have set a record for A
 de = "Laut BBC Verify kursieren im neuen Krieg mit Iran womöglich mehr KI-Bilder als je zuvor in einem Konflikt"
 es = "Según BBC Verify, en la nueva guerra con Irán quizá circulan más imágenes de IA que nunca en un conflicto"
 fr = "Selon BBC Verify, la nouvelle guerre avec l’Iran a peut-être battu le record d’images d’IA virales dans un conflit"
+pt = "Segundo a BBC Verify, a nova guerra com o Irã pode ter batido o recorde de imagens de IA viralizando em um conflito"
+ru = "По данным BBC Verify, новая война с Ираном, возможно, стала рекордной по числу вирусных изображений, созданных ИИ, в ходе конфликта"
+uk = "За даними BBC Verify, нова війна з Іраном, можливо, поставила рекорд за кількістю вірусних зображень, створених ШІ, у конфлікті"
+id = "Menurut BBC Verify, perang baru dengan Iran mungkin memecahkan rekor gambar AI yang viral dalam sebuah konflik"
+tr = "BBC Verify'a göre İran'la yaşanan yeni savaş, bir çatışmada yapay zekâ görüntülerinin viral olması bakımından rekor kırmış olabilir"
+zh = "根據 BBC Verify，這場與伊朗的新戰爭可能創下衝突期間 AI 圖像大量瘋傳的紀錄"
+ja = "BBC Verifyによると、イランとの新たな戦争は、紛争でAI画像が拡散した件数で過去最多になった可能性がある"
+hi = "बीबीसी वेरिफ़ाई के अनुसार, ईरान के साथ नए युद्ध में किसी संघर्ष के दौरान एआई तस्वीरों के वायरल होने का रिकॉर्ड बना हो सकता है"
+ar = "بحسب BBC Verify، قد تكون الحرب الجديدة مع إيران سجلت رقمًا قياسيًا في انتشار صور الذكاء الاصطناعي في نزاع ما"
+fa = "به گفته بی‌بی‌سی وریفای، جنگ تازه با ایران ممکن است رکورد وایرال‌شدن تصاویر هوش مصنوعی در یک درگیری را زده باشد"
 
 [[item]]
 soort = "pers"
@@ -150,6 +248,16 @@ en = "The US and Iran agree a two-week ceasefire, on condition that the Strait o
 de = "Die USA und Iran vereinbaren eine Waffenruhe von zwei Wochen, unter der Bedingung, dass die Straße von Hormus wieder öffnet"
 es = "EE. UU. e Irán acuerdan un alto el fuego de dos semanas, con la condición de que se reabra el estrecho de Ormuz"
 fr = "Les États-Unis et l’Iran conviennent d’un cessez-le-feu de deux semaines, à condition que le détroit d’Ormuz rouvre"
+pt = "EUA e Irã concordam com um cessar-fogo de duas semanas, com a condição de que o Estreito de Ormuz seja reaberto"
+ru = "США и Иран договариваются о двухнедельном перемирии при условии, что Ормузский пролив будет вновь открыт"
+uk = "США та Іран погоджують двотижневе припинення вогню за умови, що Ормузька протока знову відкриється"
+id = "AS dan Iran menyepakati gencatan senjata dua minggu, dengan syarat Selat Hormuz dibuka kembali"
+tr = "ABD ve İran, Hürmüz Boğazı'nın yeniden açılması şartıyla iki haftalık ateşkes üzerinde anlaşıyor"
+zh = "美國和伊朗同意為期兩週的停火，條件是重新開放荷莫茲海峽"
+ja = "米国とイランが2週間の停戦で合意。条件はホルムズ海峡の再開"
+hi = "अमेरिका और ईरान दो हफ़्ते के संघर्ष विराम पर सहमत हुए, इस शर्त पर कि होर्मुज़ जलडमरूमध्य फिर से खुले"
+ar = "الولايات المتحدة وإيران تتفقان على وقف لإطلاق النار لمدة أسبوعين، بشرط إعادة فتح مضيق هرمز"
+fa = "آمریکا و ایران بر سر آتش‌بس دو هفته‌ای توافق می‌کنند، به این شرط که تنگه هرمز دوباره باز شود"
 
 [[item]]
 soort = "pers"
@@ -162,6 +270,16 @@ en = "After about two months of calm, Iran again attacks US radars in Bahrain, i
 de = "Nach etwa zwei Monaten Ruhe greift Iran erneut US-Radaranlagen in Bahrain an, im achten Monat des Kriegs"
 es = "Tras unos dos meses de calma, Irán vuelve a atacar radares estadounidenses en Baréin, en el octavo mes de la guerra"
 fr = "Après environ deux mois de calme, l’Iran attaque de nouveau des radars américains à Bahreïn, au huitième mois de la guerre"
+pt = "Após cerca de dois meses de calmaria, o Irã volta a atacar radares dos EUA no Bahrein, no oitavo mês da guerra"
+ru = "После примерно двух месяцев затишья Иран снова атакует американские радары в Бахрейне на восьмом месяце войны"
+uk = "Після приблизно двох місяців затишшя Іран знову атакує американські радари в Бахрейні на восьмому місяці війни"
+id = "Setelah sekitar dua bulan tenang, Iran kembali menyerang radar AS di Bahrain, pada bulan kedelapan perang"
+tr = "Yaklaşık iki aylık sakin dönemin ardından İran, savaşın sekizinci ayında Bahreyn'deki ABD radarlarına yeniden saldırıyor"
+zh = "在平靜約兩個月後，伊朗在戰爭進入第八個月時再度攻擊美國在巴林的雷達"
+ja = "約2か月の落ち着いた期間のあと、戦争8か月目にイランが再びバーレーンの米軍レーダーを攻撃"
+hi = "करीब दो महीने की शांति के बाद, युद्ध के आठवें महीने में ईरान ने बहरीन में अमेरिकी रडारों पर फिर हमला किया"
+ar = "بعد نحو شهرين من الهدوء، إيران تهاجم من جديد رادارات أمريكية في البحرين، في الشهر الثامن من الحرب"
+fa = "پس از حدود دو ماه آرامش، ایران در ماه هشتم جنگ دوباره به رادارهای آمریکا در بحرین حمله می‌کند"
 
 # Voor het voorstellen van factchecks (`python -m doublecheck.dossiers`); dit deel gaat niet in de uitgave.
 [voorstel]

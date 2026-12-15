@@ -1,0 +1,46 @@
+---
+// De site, foto's en licenties (PLAN #34.2ck, SPECS E9.S37): elke foto in de collages met maker, licentie en origineel, per
+// plek waar ze staat. De titel is die van het archief, dus in elke taal en elk schrift gelijk.
+import Site from '../../../layouts/Site.astro';
+import Kruimel from '../Kruimel.astro';
+import { maakT } from '../../../lib/teksten.js';
+import { TALEN, pad } from '../../../lib/talen.js';
+import { PLEKKEN, FOTOS_OPEN } from '../../../lib/fotos.js';
+const { taal, g } = Astro.props;
+const t = maakT(taal);
+// de naam van een plek in de taal van de pagina; een dossier of thema dat deze uitgave niet heeft, valt weg
+const naam = (plek) => {
+  if (plek === 'start') return { naam: t('nav_start'), href: pad(taal) };
+  const [soort, sleutel] = plek.split(':');
+  return (soort === 'thema' ? g.themas : g.dossiers).find((x) => x.sleutel === sleutel);
+};
+const groepen = PLEKKEN.map((p) => ({ ...p, kop: naam(p.plek) })).filter((p) => p.kop);
+---
+<Site titel={t('fotos_titel')} omschrijving={t('fotos_inleiding')} taal={taal} delen={['photos']} aangeboden={FOTOS_OPEN ? TALEN : []}>
+  <div class="baan pt-4">
+    <Kruimel taal={taal} stappen={[[t('nav_bronnen'), pad(taal, 'sources')], [t('fotos_titel')]]} />
+    <header class="paginakop">
+      <h1 class="groot-kop">{t('fotos_titel')}</h1>
+      <p class="leestekst text-[var(--zacht)]">{t('fotos_inleiding')}</p>
+      <p class="leestekst text-[var(--zacht)]">{t('fotos_hergebruik')}</p>
+    </header>
+    {groepen.map((p) => (
+      <section class="mt-10">
+        <h2 class="leeskop"><a class="link" href={p.kop.href}>{p.kop.naam}</a></h2>
+        <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {p.fotos.map((f) => (
+            <li class="kaart flex min-w-0 gap-4 p-3">
+              <img src={`/static/knipsels/foto/${f.sleutel}.webp`} alt="" width={f.breed} height={f.hoog} loading="lazy" class="size-24 flex-none rounded-md object-cover" />
+              <div class="grid min-w-0 content-start gap-1 text-[13.5px]">
+                <p class="foto-titel font-medium" dir="auto">{f.titel}</p>
+                <p class="text-[var(--zacht)]">{f.maker ? <>{t('fotos_maker')}: <bdi>{f.maker}</bdi></> : t('fotos_onbekend')}</p>
+                <p>{f.licentie_url ? <a class="link" href={f.licentie_url} rel="noopener license"><bdi>{f.licentie}</bdi></a> : <bdi>{f.licentie}</bdi>}</p>
+                <p><a class="link" href={f.bron} rel="noopener">{t('fotos_origineel')}<span class="sr-only">: <bdi>{f.titel}</bdi></span></a></p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Site>

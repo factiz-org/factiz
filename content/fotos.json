@@ -1,0 +1,992 @@
+{
+  "_meta": {
+    "wat": "Elke foto in de collages van de site, met maker, licentie en bron (PLAN #34.2ck, SPECS E9.S37). Alles van Wikimedia Commons; plek is start, dossier:<sleutel> of thema:<sleutel>."
+  },
+  "plekken": [
+    {
+      "plek": "start",
+      "fotos": [
+        {
+          "sleutel": "hom-kaarten",
+          "titel": "Card Division of the Library of Congress 3c18631u original",
+          "maker": null,
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Card_Division_of_the_Library_of_Congress_3c18631u_original.jpg",
+          "breed": 320,
+          "hoog": 255
+        },
+        {
+          "sleutel": "hom-man",
+          "titel": "Newsman at Center Square on a rainy market day3c31146v",
+          "maker": "Marjory Collins",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Newsman_at_Center_Square_on_a_rainy_market_day3c31146v.jpg",
+          "breed": 320,
+          "hoog": 255
+        },
+        {
+          "sleutel": "hom-loep3",
+          "titel": "Magnifying Glass MET ADA5941",
+          "maker": "Louis Comfort Tiffany / Tiffany Studios (photo: The Metropolitan Museum of Art)",
+          "licentie": "CC0",
+          "licentie_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "bron": "https://commons.wikimedia.org/wiki/File:Magnifying_Glass_MET_ADA5941.jpg",
+          "breed": 214,
+          "hoog": 320
+        },
+        {
+          "sleutel": "hom-type",
+          "titel": "1946 Smith Corona Speedline Sterling Typewriter",
+          "maker": "Resizement",
+          "licentie": "CC0",
+          "licentie_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "bron": "https://commons.wikimedia.org/wiki/File:1946_Smith_Corona_Speedline_Sterling_Typewriter.jpg",
+          "breed": 320,
+          "hoog": 240
+        }
+      ]
+    },
+    {
+      "plek": "dossier:kaliningrad-blokkade",
+      "fotos": [
+        {
+          "sleutel": "kal-kaart",
+          "titel": "Karte des Deutschen Reichs (Vogel) - Section 05 - Königsberg",
+          "maker": "Carl Vogel (1828–1897)",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Karte_des_Deutschen_Reichs_(Vogel)_-_Section_05_-_K%C3%B6nigsberg.png",
+          "breed": 320,
+          "hoog": 278
+        },
+        {
+          "sleutel": "kal-dom",
+          "titel": "Kaliningrad 05-2017 img04 Kant Island",
+          "maker": "A.Savin",
+          "licentie": "Free Art License 1.3",
+          "licentie_url": "https://artlibre.org/licence/lal/en",
+          "bron": "https://commons.wikimedia.org/wiki/File:Kaliningrad_05-2017_img04_Kant_Island.jpg",
+          "breed": 240,
+          "hoog": 320
+        },
+        {
+          "sleutel": "kal-schip",
+          "titel": "AK-130 on destroyer «Nastoychivyy» in Baltiysk, 2008 (1)",
+          "maker": "Mr. Jack",
+          "licentie": "CC BY 3.0",
+          "licentie_url": "https://creativecommons.org/licenses/by/3.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:AK-130_on_destroyer_%C2%ABNastoychivyy%C2%BB_in_Baltiysk,_2008_(1).jpg",
+          "breed": 320,
+          "hoog": 240
+        },
+        {
+          "sleutel": "kal-grens",
+          "titel": "Border marker of Lithuania (near Lazdijai)",
+          "maker": "Pudelek",
+          "licentie": "CC BY-SA 4.0",
+          "licentie_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Border_marker_of_Lithuania_(near_Lazdijai).jpg",
+          "breed": 213,
+          "hoog": 320
+        },
+        {
+          "sleutel": "kal-brief",
+          "titel": "Letter Pillau 1869 B002",
+          "maker": "Postal administration of the North German Confederation",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Letter_Pillau_1869_B002.jpg",
+          "breed": 320,
+          "hoog": 184
+        }
+      ]
+    },
+    {
+      "plek": "dossier:chemtrails",
+      "fotos": [
+        {
+          "sleutel": "che-streep",
+          "titel": "Contrails 3May 2025 (3)",
+          "maker": "M. Cristian-Ioan",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Contrails_3May_2025_(3).jpg",
+          "breed": 320,
+          "hoog": 213
+        },
+        {
+          "sleutel": "che-duster",
+          "titel": "World first crop duster aircraft",
+          "maker": null,
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:World_first_crop_duster_aircraft.jpg",
+          "breed": 320,
+          "hoog": 224
+        },
+        {
+          "sleutel": "che-ballon",
+          "titel": "Photo Meteorology. Launching weather balloons 1954 - Touring Club Italiano 07 0498",
+          "maker": null,
+          "licentie": "CC BY-SA 4.0",
+          "licentie_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Photo_Meteorology._Launching_weather_balloons_1954_-_Touring_Club_Italiano_07_0498.jpg",
+          "breed": 320,
+          "hoog": 260
+        },
+        {
+          "sleutel": "che-csiro",
+          "titel": "CSIRO Cloud Seeding from Wagga Airport 1958",
+          "maker": "kenhodge13",
+          "licentie": "CC BY 2.0",
+          "licentie_url": "https://creativecommons.org/licenses/by/2.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:CSIRO_Cloud_Seeding_from_Wagga_Airport_1958.jpg",
+          "breed": 320,
+          "hoog": 320
+        }
+      ]
+    },
+    {
+      "plek": "dossier:duterte-icc",
+      "fotos": [
+        {
+          "sleutel": "dut-portret",
+          "titel": "President Rodrigo Duterte portrait",
+          "maker": "Government of the Philippines",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:President_Rodrigo_Duterte_portrait.jpg",
+          "breed": 213,
+          "hoog": 320
+        },
+        {
+          "sleutel": "dut-icc",
+          "titel": "International Criminal Court at The Hague (ICC) (54032051190)",
+          "maker": "Tony Webster",
+          "licentie": "CC BY 2.0",
+          "licentie_url": "https://creativecommons.org/licenses/by/2.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:International_Criminal_Court_at_The_Hague_(ICC)_(54032051190).jpg",
+          "breed": 320,
+          "hoog": 210
+        },
+        {
+          "sleutel": "dut-kaart",
+          "titel": "Atlas of the Philippine Islands (1900) map 06",
+          "maker": "Observatorio de Manila (director: P. José Algué, S. J.); U.S. Coast and Geodetic Survey",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Atlas_of_the_Philippine_Islands_(1900)_map_06.jpg",
+          "breed": 267,
+          "hoog": 320
+        },
+        {
+          "sleutel": "dut-rally",
+          "titel": "Protest against the arrest of Rodrigo Duterte in The Hague",
+          "maker": "Office of the Vice President of the Philippines",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Protest_against_the_arrest_of_Rodrigo_Duterte_in_The_Hague.jpg",
+          "breed": 320,
+          "hoog": 180
+        }
+      ]
+    },
+    {
+      "plek": "dossier:air-india-ahmedabad",
+      "fotos": [
+        {
+          "sleutel": "dos-indie",
+          "titel": "A new general map of the East Indies - exhibiting in the Peninsula on this side of the Ganges, or Hindoostan, the several partitions of the Mogul's Empire ; and the dominions of the English East India LOC 2011589604",
+          "maker": "Thomas Jefferys and James Rennell",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:A_new_general_map_of_the_East_Indies_-_exhibiting_in_the_Peninsula_on_this_side_of_the_Ganges,_or_Hindoostan,_the_several_partitions_of_the_Mogul%27s_Empire_;_and_the_dominions_of_the_English_East_India_LOC_2011589604.jpg",
+          "breed": 320,
+          "hoog": 270
+        },
+        {
+          "sleutel": "dos-vliegtuig",
+          "titel": "Air Indian Boeing 787-8 Dreamliner VT-ANY 20221121-1",
+          "maker": "Premkudva",
+          "licentie": "CC BY-SA 4.0",
+          "licentie_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Air_Indian_Boeing_787-8_Dreamliner_VT-ANY_20221121-1.jpg",
+          "breed": 320,
+          "hoog": 180
+        }
+      ]
+    },
+    {
+      "plek": "dossier:biolabs-oekraine",
+      "fotos": [
+        {
+          "sleutel": "dos-kolf",
+          "titel": "Glass Conical Flask",
+          "maker": "Srini297",
+          "licentie": "CC BY-SA 4.0",
+          "licentie_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Glass_Conical_Flask.jpg",
+          "breed": 212,
+          "hoog": 320
+        },
+        {
+          "sleutel": "dos-micro2",
+          "titel": "Binocular compound microscope, Carl Zeiss Jena, 1914 (6779276516)",
+          "maker": "Chad Anderson, staff photographer for SFO Museum",
+          "licentie": "CC BY-SA 2.0",
+          "licentie_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Binocular_compound_microscope,_Carl_Zeiss_Jena,_1914_(6779276516).jpg",
+          "breed": 213,
+          "hoog": 320
+        },
+        {
+          "sleutel": "dos-oekraine",
+          "titel": "Haute Volhynie, ou palatinat de Lusuc, tiré de la grande carte d'Ukraine du Sr Le Vasseur de Beauplan - par le Sr Sanson... - btv1b525107473 (1 of 2)",
+          "maker": "Nicolas Sanson",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Haute_Volhynie,_ou_palatinat_de_Lusuc,_tir%C3%A9_de_la_grande_carte_d%27Ukraine_du_Sr_Le_Vasseur_de_Beauplan_-_par_le_Sr_Sanson..._-_btv1b525107473_(1_of_2).jpg",
+          "breed": 320,
+          "hoog": 238
+        }
+      ]
+    },
+    {
+      "plek": "dossier:boerenprotest-india",
+      "fotos": [
+        {
+          "sleutel": "dos-kasjmir",
+          "titel": "Plate 25. Sect. IV- East Punjab and Kashmir from maps of constantine 1893 hand atlas",
+          "maker": "Archibald Constable",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Plate_25._Sect._IV-_East_Punjab_and_Kashmir_from_maps_of_constantine_1893_hand_atlas.jpg",
+          "breed": 320,
+          "hoog": 260
+        },
+        {
+          "sleutel": "dos-tractor",
+          "titel": "Massey Ferguson 290 Tractor Daya Chiker Nov25 A7CR 09518",
+          "maker": "Timothy A. Gonsalves",
+          "licentie": "CC BY-SA 4.0",
+          "licentie_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Massey_Ferguson_290_Tractor_Daya_Chiker_Nov25_A7CR_09518.jpg",
+          "breed": 320,
+          "hoog": 240
+        }
+      ]
+    },
+    {
+      "plek": "dossier:epstein-stukken",
+      "fotos": [
+        {
+          "sleutel": "dos-hof",
+          "titel": "Thurgood Marshall United States Courthouse 002",
+          "maker": "Kidfly182",
+          "licentie": "CC BY-SA 4.0",
+          "licentie_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Thurgood_Marshall_United_States_Courthouse_002.jpg",
+          "breed": 320,
+          "hoog": 240
+        },
+        {
+          "sleutel": "dos-lade",
+          "titel": "Entiat NFH filing cabint old files 19 May 2022",
+          "maker": "Julia Pinnix/USFWS",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Entiat_NFH_filing_cabint_old_files_19_May_2022.png",
+          "breed": 320,
+          "hoog": 213
+        }
+      ]
+    },
+    {
+      "plek": "dossier:gates-vaccins-chips",
+      "fotos": [
+        {
+          "sleutel": "dos-flesje",
+          "titel": "COVID-19 vaccine vial (2024)",
+          "maker": "Whispyhistory",
+          "licentie": "CC0",
+          "licentie_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "bron": "https://commons.wikimedia.org/wiki/File:COVID-19_vaccine_vial_(2024).jpg",
+          "breed": 240,
+          "hoog": 320
+        },
+        {
+          "sleutel": "dos-gates",
+          "titel": "Bill Gates, speaking at the UK-hosted GAVI immunisation Alliance pledging event",
+          "maker": "DFID - UK Department for International Development",
+          "licentie": "CC BY 2.0",
+          "licentie_url": "https://creativecommons.org/licenses/by/2.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Bill_Gates,_speaking_at_the_UK-hosted_GAVI_immunisation_Alliance_pledging_event.jpg",
+          "breed": 320,
+          "hoog": 241
+        }
+      ]
+    },
+    {
+      "plek": "dossier:gaza-oorlog",
+      "fotos": [
+        {
+          "sleutel": "dos-moskee",
+          "titel": "Grande mosquée de Gaza Great mosque of Gaza - - Bonfils. LCCN2004670436 (cropped)",
+          "maker": "Maison Bonfils (Beirut, Lebanon), photographer",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Grande_mosqu%C3%A9e_de_Gaza_Great_mosque_of_Gaza_-_-_Bonfils._LCCN2004670436_(cropped).jpg",
+          "breed": 320,
+          "hoog": 246
+        },
+        {
+          "sleutel": "dos-palestina",
+          "titel": "1836 Tanner Map of Palestine - Israel - Holy Land - Geographicus - Palestine-tanner-1836",
+          "maker": "Samuel Augustus Mitchell",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:1836_Tanner_Map_of_Palestine_-_Israel_-_Holy_Land_-_Geographicus_-_Palestine-tanner-1836.jpg",
+          "breed": 261,
+          "hoog": 320
+        }
+      ]
+    },
+    {
+      "plek": "dossier:great-reset-wef",
+      "fotos": [
+        {
+          "sleutel": "dos-davos",
+          "titel": "Deutsche Heilstätte Davos Fel 006133-RE",
+          "maker": null,
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Deutsche_Heilst%C3%A4tte_Davos_Fel_006133-RE.jpg",
+          "breed": 320,
+          "hoog": 202
+        },
+        {
+          "sleutel": "dos-wef",
+          "titel": "Davos Congress Center",
+          "maker": "MadGeographer",
+          "licentie": "CC BY-SA 3.0",
+          "licentie_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Davos_Congress_Center.jpg",
+          "breed": 320,
+          "hoog": 259
+        }
+      ]
+    },
+    {
+      "plek": "dossier:herkomst-coronavirus",
+      "fotos": [
+        {
+          "sleutel": "dos-virus",
+          "titel": "SARS-CoV-2 (CDC-23312)",
+          "maker": "CDC/ Alissa Eckert, MS; Dan Higgins, MAM",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:SARS-CoV-2_(CDC-23312).png",
+          "breed": 320,
+          "hoog": 304
+        },
+        {
+          "sleutel": "dos-wuhan",
+          "titel": "WuhanSkyline",
+          "maker": "AndrewHorne",
+          "licentie": "CC BY-SA 3.0",
+          "licentie_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "bron": "https://commons.wikimedia.org/wiki/File:WuhanSkyline.jpg",
+          "breed": 320,
+          "hoog": 240
+        }
+      ]
+    },
+    {
+      "plek": "dossier:hindoes-bangladesh",
+      "fotos": [
+        {
+          "sleutel": "dos-bengalen",
+          "titel": "1776 Rennell - Dury Wall Map of Bihar and Bengal, India - Geographicus - BaharBengal-dury-1776",
+          "maker": "James Rennell",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:1776_Rennell_-_Dury_Wall_Map_of_Bihar_and_Bengal,_India_-_Geographicus_-_BaharBengal-dury-1776.jpg",
+          "breed": 320,
+          "hoog": 211
+        },
+        {
+          "sleutel": "dos-kantajew",
+          "titel": "Kantanji's Temple fornt view in Dinajpur",
+          "maker": "Wiki naogaon",
+          "licentie": "CC BY-SA 3.0",
+          "licentie_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "bron": "https://commons.wikimedia.org/wiki/File:Kantanji%27s_Temple_fornt_view_in_Dinajpur.jpg",
+          "breed": 320,
+          "hoog": 240
+        }
+      ]
+    },
+    {
+      "plek": "dossier:imane-khelif",
+      "fotos": [
+        {
+          "sleutel": "dos-eiffel",
+          "titel": "Louis-Emile Durandelle, The Eiffel Tower - State of the Construction, 1888",
+          "maker": "Louis-Emile Durandelle",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Louis-Emile_Durandelle,_The_Eiffel_Tower_-_State_of_the_Construction,_1888.jpg",
+          "breed": 252,
+          "hoog": 320
+        },
+        {
+          "sleutel": "dos-handschoen",
+          "titel": "Black boxing gloves",
+          "maker": "Airman 1st Class Kerelin Molina",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Black_boxing_gloves.jpg",
+          "breed": 320,
+          "hoog": 196
+        }
+      ]
+    },
+    {
+      "plek": "dossier:iran-oorlog",
+      "fotos": [
+        {
+          "sleutel": "dos-azadi",
+          "titel": "Azadi Tower, Tehran",
+          "maker": "Bernard Gagnon",
+          "licentie": "CC BY-SA 4.0",
+          "licentie_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Azadi_Tower,_Tehran.jpg",
+          "breed": 320,
+          "hoog": 213
+        },
+        {
+          "sleutel": "dos-perzie",
+          "titel": "1860 Map of Persia, Turkey in Asia, Afghanistan, Beloochistan",
+          "maker": "Samuel Augustus Mitchell",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:1860_Map_of_Persia,_Turkey_in_Asia,_Afghanistan,_Beloochistan.jpg",
+          "breed": 320,
+          "hoog": 261
+        }
+      ]
+    },
+    {
+      "plek": "dossier:kennedy-vaccins",
+      "fotos": [
+        {
+          "sleutel": "dos-hhs",
+          "titel": "Hubert H. Humphrey Building",
+          "maker": "APK",
+          "licentie": "CC BY 4.0",
+          "licentie_url": "https://creativecommons.org/licenses/by/4.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Hubert_H._Humphrey_Building.jpg",
+          "breed": 320,
+          "hoog": 247
+        },
+        {
+          "sleutel": "dos-kennedy",
+          "titel": "Robert F. Kennedy Jr. is sworn in as Secretary of the Department of Health and Human Services at the White House on 13 February 2025",
+          "maker": "The White House",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Robert_F._Kennedy_Jr._is_sworn_in_as_Secretary_of_the_Department_of_Health_and_Human_Services_at_the_White_House_on_13_February_2025.jpg",
+          "breed": 240,
+          "hoog": 320
+        }
+      ]
+    },
+    {
+      "plek": "dossier:migranten-zondebok",
+      "fotos": [
+        {
+          "sleutel": "dos-europa",
+          "titel": "1818 Pinkerton Map of Europe - Geographicus - Europe-pinkerton-1818",
+          "maker": "John Pinkerton",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:1818_Pinkerton_Map_of_Europe_-_Geographicus_-_Europe-pinkerton-1818.jpg",
+          "breed": 320,
+          "hoog": 234
+        },
+        {
+          "sleutel": "hom-pers",
+          "titel": "Afbeelding van een rotatiepers, Bestanddeelnr 252-0366",
+          "maker": "Willem van de Poll",
+          "licentie": "CC0",
+          "licentie_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "bron": "https://commons.wikimedia.org/wiki/File:Afbeelding_van_een_rotatiepers,_Bestanddeelnr_252-0366.jpg",
+          "breed": 320,
+          "hoog": 229
+        }
+      ]
+    },
+    {
+      "plek": "dossier:migratie-europa",
+      "fotos": [
+        {
+          "sleutel": "dos-middellandse",
+          "titel": "1680s map - The Mediterranean Sea, divided into its Principall Parts or Seas",
+          "maker": "Nicolas Sanson",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:1680s_map_-_The_Mediterranean_Sea,_divided_into_its_Principall_Parts_or_Seas.tif",
+          "breed": 320,
+          "hoog": 209
+        },
+        {
+          "sleutel": "dos-ring",
+          "titel": "Port buoy Rivedoux, Ré island, Charente-Maritime, France",
+          "maker": "Jebulon",
+          "licentie": "CC0",
+          "licentie_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "bron": "https://commons.wikimedia.org/wiki/File:Port_buoy_Rivedoux,_R%C3%A9_island,_Charente-Maritime,_France.jpg",
+          "breed": 320,
+          "hoog": 270
+        }
+      ]
+    },
+    {
+      "plek": "dossier:navo-uitbreiding",
+      "fotos": [
+        {
+          "sleutel": "dos-europa",
+          "titel": "1818 Pinkerton Map of Europe - Geographicus - Europe-pinkerton-1818",
+          "maker": "John Pinkerton",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:1818_Pinkerton_Map_of_Europe_-_Geographicus_-_Europe-pinkerton-1818.jpg",
+          "breed": 320,
+          "hoog": 234
+        },
+        {
+          "sleutel": "dos-gorbatsjov",
+          "titel": "RIAN archive 330109 Soviet President Mikhail Gorbachev and U.S. President George Bush",
+          "maker": "Yuryi Abramochkin / Юрий Абрамочкин",
+          "licentie": "CC BY-SA 3.0",
+          "licentie_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:RIAN_archive_330109_Soviet_President_Mikhail_Gorbachev_and_U.S._President_George_Bush.jpg",
+          "breed": 320,
+          "hoog": 213
+        },
+        {
+          "sleutel": "dos-navo",
+          "titel": "160211-D-DT527-007 NATO country flags wave at the entrance of NATO headquarters in Brussels 2016",
+          "maker": "Senior Master Sgt. Adrian Cadiz",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:160211-D-DT527-007_NATO_country_flags_wave_at_the_entrance_of_NATO_headquarters_in_Brussels_2016.JPG",
+          "breed": 320,
+          "hoog": 214
+        }
+      ]
+    },
+    {
+      "plek": "dossier:nazi-oekraine",
+      "fotos": [
+        {
+          "sleutel": "dos-kozak",
+          "titel": "Kyiv and Zhytomyr Polissia on Beauplan map",
+          "maker": "Guillaume Le Vasseur de Beauplan",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Kyiv_and_Zhytomyr_Polissia_on_Beauplan_map.jpg",
+          "breed": 320,
+          "hoog": 215
+        },
+        {
+          "sleutel": "dos-sofia",
+          "titel": "St. Sophia's Cathedral, St. Sophia's Cathedral (43340551951)",
+          "maker": "Andrew Milligan sumo",
+          "licentie": "CC BY 2.0",
+          "licentie_url": "https://creativecommons.org/licenses/by/2.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:St._Sophia%27s_Cathedral,_St._Sophia%27s_Cathedral_(43340551951).jpg",
+          "breed": 320,
+          "hoog": 213
+        }
+      ]
+    },
+    {
+      "plek": "dossier:oorlog-oekraine-2025-2026",
+      "fotos": [
+        {
+          "sleutel": "dos-egel",
+          "titel": "War damages in Kyiv, 15 March 2022 (51)",
+          "maker": "Kyiv City State Administration",
+          "licentie": "CC BY 4.0",
+          "licentie_url": "https://creativecommons.org/licenses/by/4.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:War_damages_in_Kyiv,_15_March_2022_(51).jpg",
+          "breed": 320,
+          "hoog": 214
+        },
+        {
+          "sleutel": "dos-maidan",
+          "titel": "Maidan Square with mist, Kiev. Ukraine (32125790998)",
+          "maker": "Juan Antonio Segal",
+          "licentie": "CC BY 2.0",
+          "licentie_url": "https://creativecommons.org/licenses/by/2.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Maidan_Square_with_mist,_Kiev._Ukraine_(32125790998).jpg",
+          "breed": 320,
+          "hoog": 213
+        }
+      ]
+    },
+    {
+      "plek": "dossier:operation-sindoor",
+      "fotos": [
+        {
+          "sleutel": "dos-dalmeer",
+          "titel": "Dal Lake Hazratbal Srinagar",
+          "maker": "Suhail Skindar Sofi",
+          "licentie": "CC BY-SA 4.0",
+          "licentie_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Dal_Lake_Hazratbal_Srinagar.jpg",
+          "breed": 320,
+          "hoog": 213
+        },
+        {
+          "sleutel": "dos-kasjmir",
+          "titel": "Plate 25. Sect. IV- East Punjab and Kashmir from maps of constantine 1893 hand atlas",
+          "maker": "Archibald Constable",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Plate_25._Sect._IV-_East_Punjab_and_Kashmir_from_maps_of_constantine_1893_hand_atlas.jpg",
+          "breed": 320,
+          "hoog": 260
+        }
+      ]
+    },
+    {
+      "plek": "dossier:ram-mandir",
+      "fotos": [
+        {
+          "sleutel": "dos-indie",
+          "titel": "A new general map of the East Indies - exhibiting in the Peninsula on this side of the Ganges, or Hindoostan, the several partitions of the Mogul's Empire ; and the dominions of the English East India LOC 2011589604",
+          "maker": "Thomas Jefferys and James Rennell",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:A_new_general_map_of_the_East_Indies_-_exhibiting_in_the_Peninsula_on_this_side_of_the_Ganges,_or_Hindoostan,_the_several_partitions_of_the_Mogul%27s_Empire_;_and_the_dominions_of_the_English_East_India_LOC_2011589604.jpg",
+          "breed": 320,
+          "hoog": 270
+        },
+        {
+          "sleutel": "dos-ram",
+          "titel": "Ram Mandir, Ayodhya",
+          "maker": "Narendra Modi",
+          "licentie": "CC BY 3.0",
+          "licentie_url": "https://creativecommons.org/licenses/by/3.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Ram_Mandir,_Ayodhya.png",
+          "breed": 320,
+          "hoog": 188
+        }
+      ]
+    },
+    {
+      "plek": "dossier:turbokanker",
+      "fotos": [
+        {
+          "sleutel": "dos-cel",
+          "titel": "Melanoma 03",
+          "maker": "Richard Lee, National Cancer Institute",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Melanoma_03.jpg",
+          "breed": 320,
+          "hoog": 241
+        },
+        {
+          "sleutel": "dos-micro2",
+          "titel": "Binocular compound microscope, Carl Zeiss Jena, 1914 (6779276516)",
+          "maker": "Chad Anderson, staff photographer for SFO Museum",
+          "licentie": "CC BY-SA 2.0",
+          "licentie_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Binocular_compound_microscope,_Carl_Zeiss_Jena,_1914_(6779276516).jpg",
+          "breed": 213,
+          "hoog": 320
+        }
+      ]
+    },
+    {
+      "plek": "dossier:verkiezing-vs-2020",
+      "fotos": [
+        {
+          "sleutel": "dos-capitool",
+          "titel": "US Capitol Dome in 2018",
+          "maker": "Office of Ivanka Trump, Senior Advisor to the President",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:US_Capitol_Dome_in_2018.jpg",
+          "breed": 308,
+          "hoog": 320
+        },
+        {
+          "sleutel": "dos-stemmachine",
+          "titel": "Example voting booth from USA (Connecticut)",
+          "maker": "Kenneth C. Zirkel",
+          "licentie": "CC0",
+          "licentie_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "bron": "https://commons.wikimedia.org/wiki/File:Example_voting_booth_from_USA_(Connecticut).jpg",
+          "breed": 235,
+          "hoog": 320
+        }
+      ]
+    },
+    {
+      "plek": "dossier:zelensky-luxury",
+      "fotos": [
+        {
+          "sleutel": "dos-maidan",
+          "titel": "Maidan Square with mist, Kiev. Ukraine (32125790998)",
+          "maker": "Juan Antonio Segal",
+          "licentie": "CC BY 2.0",
+          "licentie_url": "https://creativecommons.org/licenses/by/2.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Maidan_Square_with_mist,_Kiev._Ukraine_(32125790998).jpg",
+          "breed": 320,
+          "hoog": 213
+        },
+        {
+          "sleutel": "dos-zelensky",
+          "titel": "Volodymyr Zelensky 2022 official portrait (cropped)",
+          "maker": "Press Service of the President of Ukraine",
+          "licentie": "CC BY 4.0",
+          "licentie_url": "https://creativecommons.org/licenses/by/4.0",
+          "bron": "https://commons.wikimedia.org/wiki/File:Volodymyr_Zelensky_2022_official_portrait_(cropped).jpg",
+          "breed": 247,
+          "hoog": 320
+        }
+      ]
+    },
+    {
+      "plek": "thema:politics",
+      "fotos": [
+        {
+          "sleutel": "the-tempel",
+          "titel": "Parthenon from west",
+          "maker": "Mountain",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Parthenon_from_west.jpg",
+          "breed": 320,
+          "hoog": 240
+        },
+        {
+          "sleutel": "the-roeper",
+          "titel": "Man with Megaphone (flipped)",
+          "maker": null,
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Man_with_Megaphone_(flipped).png",
+          "breed": 249,
+          "hoog": 320
+        }
+      ]
+    },
+    {
+      "plek": "thema:elections",
+      "fotos": [
+        {
+          "sleutel": "the-urn",
+          "titel": "Wahlurne Deutsches Reich bis 1918",
+          "maker": "Julia Roessing",
+          "licentie": "CC0",
+          "licentie_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "bron": "https://commons.wikimedia.org/wiki/File:Wahlurne_Deutsches_Reich_bis_1918.jpg",
+          "breed": 240,
+          "hoog": 320
+        }
+      ]
+    },
+    {
+      "plek": "thema:war",
+      "fotos": [
+        {
+          "sleutel": "the-helm",
+          "titel": "Romania steel helmet, Model 1915 Adrian type - National World War I Museum - Kansas City, MO - DSC07506",
+          "maker": "Daderot",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Romania_steel_helmet,_Model_1915_Adrian_type_-_National_World_War_I_Museum_-_Kansas_City,_MO_-_DSC07506.JPG",
+          "breed": 240,
+          "hoog": 320
+        }
+      ]
+    },
+    {
+      "plek": "thema:world",
+      "fotos": [
+        {
+          "sleutel": "the-globe",
+          "titel": "Antique chinese pewter globe inkwell - Wah Lee Swatow - btv1b10060949m (04 of 12)",
+          "maker": "Wah Lee, Swatow (photo: Bibliothèque nationale de France)",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Antique_chinese_pewter_globe_inkwell_-_Wah_Lee_Swatow_-_btv1b10060949m_(04_of_12).jpg",
+          "breed": 230,
+          "hoog": 320
+        }
+      ]
+    },
+    {
+      "plek": "thema:health",
+      "fotos": [
+        {
+          "sleutel": "the-steth2",
+          "titel": "Littmann Stethoscope",
+          "maker": "Hanabishi",
+          "licentie": "CC0",
+          "licentie_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "bron": "https://commons.wikimedia.org/wiki/File:Littmann_Stethoscope.jpg",
+          "breed": 320,
+          "hoog": 240
+        }
+      ]
+    },
+    {
+      "plek": "thema:crime",
+      "fotos": [
+        {
+          "sleutel": "the-hamer",
+          "titel": "Air Force gavel",
+          "maker": "U.S. Air Force, Airman 1st Class Grace Lee",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Air_Force_gavel.JPG",
+          "breed": 320,
+          "hoog": 214
+        }
+      ]
+    },
+    {
+      "plek": "thema:economy",
+      "fotos": [
+        {
+          "sleutel": "the-kassa",
+          "titel": "National cash register, Le Cirio, Brussels, 2014",
+          "maker": "DimiTalen",
+          "licentie": "CC0",
+          "licentie_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "bron": "https://commons.wikimedia.org/wiki/File:National_cash_register,_Le_Cirio,_Brussels,_2014.jpg",
+          "breed": 320,
+          "hoog": 320
+        },
+        {
+          "sleutel": "the-munt",
+          "titel": "Monnaie de Bactriane, Eucratide I, pile",
+          "maker": "Kingdom of Eucratides I, 2nd century BC (photo: Bibliothèque nationale de France)",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Monnaie_de_Bactriane,_Eucratide_I,_pile.jpg",
+          "breed": 320,
+          "hoog": 306
+        }
+      ]
+    },
+    {
+      "plek": "thema:disasters",
+      "fotos": [
+        {
+          "sleutel": "the-seismo",
+          "titel": "Seismometer at Lick Observatory",
+          "maker": "Oleg Alexandrov",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Seismometer_at_Lick_Observatory.JPG",
+          "breed": 262,
+          "hoog": 320
+        }
+      ]
+    },
+    {
+      "plek": "thema:climate",
+      "fotos": [
+        {
+          "sleutel": "the-molen",
+          "titel": "Greenpark wind turbine arp",
+          "maker": "Adrian Pingstone",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Greenpark_wind_turbine_arp.jpg",
+          "breed": 239,
+          "hoog": 320
+        }
+      ]
+    },
+    {
+      "plek": "thema:migration",
+      "fotos": [
+        {
+          "sleutel": "the-koffer",
+          "titel": "Betty Ford's travel trunk",
+          "maker": null,
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Betty_Ford%27s_travel_trunk.JPG",
+          "breed": 320,
+          "hoog": 256
+        }
+      ]
+    },
+    {
+      "plek": "thema:society",
+      "fotos": [
+        {
+          "sleutel": "the-kandelaar",
+          "titel": "Tripod Candlestick MET DP246682",
+          "maker": "France, 14th century (photo: The Metropolitan Museum of Art)",
+          "licentie": "CC0",
+          "licentie_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "bron": "https://commons.wikimedia.org/wiki/File:Tripod_Candlestick_MET_DP246682.jpg",
+          "breed": 320,
+          "hoog": 306
+        }
+      ]
+    },
+    {
+      "plek": "thema:science",
+      "fotos": [
+        {
+          "sleutel": "the-micro",
+          "titel": "Microscope MET DP108688",
+          "maker": "Claude Siméon Passemant (photo: The Metropolitan Museum of Art)",
+          "licentie": "CC0",
+          "licentie_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "bron": "https://commons.wikimedia.org/wiki/File:Microscope_MET_DP108688.jpg",
+          "breed": 270,
+          "hoog": 320
+        }
+      ]
+    },
+    {
+      "plek": "thema:people",
+      "fotos": [
+        {
+          "sleutel": "the-camera",
+          "titel": "Bell & Howell Eyemo camera",
+          "maker": "U.S. Marine Corps",
+          "licentie": "Public domain",
+          "licentie_url": null,
+          "bron": "https://commons.wikimedia.org/wiki/File:Bell_%26_Howell_Eyemo_camera.jpg",
+          "breed": 223,
+          "hoog": 320
+        },
+        {
+          "sleutel": "the-beker",
+          "titel": "Peter Bateman (British, 1740-1825), Anne Bateman (British, 1748-1813) - Cup - 1968.30.a - Cleveland Museum of Art",
+          "maker": "Peter and Anne Bateman (photo: Cleveland Museum of Art)",
+          "licentie": "CC0",
+          "licentie_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "bron": "https://commons.wikimedia.org/wiki/File:Peter_Bateman_(British,_1740-1825),_Anne_Bateman_(British,_1748-1813)_-_Cup_-_1968.30.a_-_Cleveland_Museum_of_Art.jpg",
+          "breed": 282,
+          "hoog": 320
+        }
+      ]
+    }
+  ]
+}

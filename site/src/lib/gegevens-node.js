@@ -9,6 +9,7 @@ import { join, resolve } from 'node:path';
 import { openDb } from '../../scripts/platform-node.ts';
 import { zetTeller, zetVraagteller } from '../platform/api.ts';
 import { ERBIJ as VRAAG_ERBIJ, OPRUIMEN, SCHEMA as VRAAG_SCHEMA, opruimdag } from './zoekvragen.js';
+import { ERBIJ as UIT_ERBIJ, SCHEMA as UIT_SCHEMA, zetDoorverwijzer } from './doorverwijzingen.js';
 import { zetMiddelen } from '../platform/deelbeeld.ts';
 import { TEKEN_WASM } from '../platform/deelbeeld-hb.ts';
 
@@ -50,6 +51,8 @@ let db = null;
 
 // In Node mag werk tussen verzoeken gedeeld worden; alleen de Worker heeft een eigen context per verzoek nodig (#34.2bq).
 export const perVerzoek = (fn) => fn();
+export const suggestiesOfNiets = (fn) => fn();
+export const limieten = () => null;
 
 export function gegevens() {
   if (!db) {
@@ -61,6 +64,10 @@ export function gegevens() {
       const erbij = t.prepare(ERBIJ);
       zetTeller((dag, wat, taal) => { try { erbij.run(dag, wat, taal); } catch { /* een teller breekt nooit een pagina */ } });
       // wat mensen zoeken (B94): opgeteld per dag, en één keer per dag opruimen wat zeldzaam bleef
+      // hoeveel lezers naar een redactie gingen (PLAN #36.5c): per dag, redactie en taal
+      t.exec(UIT_SCHEMA);
+      const uitErbij = t.prepare(UIT_ERBIJ);
+      zetDoorverwijzer((dag, redactie, taal) => { try { uitErbij.run(dag, redactie, taal); } catch { /* breekt niets */ } });
       t.exec(VRAAG_SCHEMA);
       const vraagErbij = t.prepare(VRAAG_ERBIJ);
       let opgeruimd = null;

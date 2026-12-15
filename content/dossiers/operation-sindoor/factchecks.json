@@ -1,0 +1,94 @@
+{
+ "toelichting": "De factchecks die Claude en de PO bij dit dossier goedkeurden: Claude las elke kaart, de PO besliste over zijn twijfel (PLAN #33.6, SPECS E9.S7 AC3). Geschreven door `python -m doublecheck.dossiers goedkeuren`; de hele lezing staat in docs/steekproeven/33.6-dossier-operation-sindoor.json. Strenge keuze (SPECS E9.S7 AC10): de 29 beweringen die het vaakst rondgingen, hoogstens 25 per jaar, van de 90; de rest in data/dossiers/operation-sindoor/inkorten.json.",
+ "goedgekeurd_door": "Claude en PO",
+ "datum": "2026-12-14",
+ "factchecks": [
+  {
+   "nummer": "09642d9f7ea0f3e3"
+  },
+  {
+   "nummer": "1ea792d35b934348"
+  },
+  {
+   "nummer": "044b72d0c80e52d4"
+  },
+  {
+   "nummer": "3de93b6e9b52f26c"
+  },
+  {
+   "nummer": "09f761f8fd1df2f0"
+  },
+  {
+   "nummer": "0d2474aa68af0952"
+  },
+  {
+   "nummer": "b690119e8f8622a1"
+  },
+  {
+   "nummer": "0f3eea752a5b6526"
+  },
+  {
+   "nummer": "277db1cb69340e12"
+  },
+  {
+   "nummer": "8d8ea691db2f6cd5"
+  },
+  {
+   "nummer": "4fbcde1916c25c25"
+  },
+  {
+   "nummer": "7ca3f5ce24850d75"
+  },
+  {
+   "nummer": "2a6a849e8ebc49a8"
+  },
+  {
+   "nummer": "8b310bc290b06e72"
+  },
+  {
+   "nummer": "a0720a4ffdd4f6d0"
+  },
+  {
+   "nummer": "37b06b6a8364d672"
+  },
+  {
+   "nummer": "8c9c9d635bbf4f5c"
+  },
+  {
+   "nummer": "fab3db3d29527925"
+  },
+  {
+   "nummer": "c0f8543a0b0d2bb0"
+  },
+  {
+   "nummer": "7503c73f7855d9d8"
+  },
+  {
+   "nummer": "84650b25df76c30d"
+  },
+  {
+   "nummer": "533a7414491c4af5"
+  },
+  {
+   "nummer": "a0094d07aa7b25bc"
+  },
+  {
+   "nummer": "614823855c3ed676"
+  },
+  {
+   "nummer": "7b6d947c0ad26fcf"
+  },
+  {
+   "nummer": "3952135464ff064a"
+  },
+  {
+   "nummer": "651ff990e555e273"
+  },
+  {
+   "nummer": "6f4797c597c34451"
+  },
+  {
+   "nummer": "cdf175936b600593"
+  }
+ ]
+}

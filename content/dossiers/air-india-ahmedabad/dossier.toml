@@ -1,0 +1,103 @@
+# Een dossier van het platform (PLAN #33.6, SPECS E9.S7). Een mens schrijft dit bestand; de factchecks die erbij
+# horen staan in factchecks.json en komen daar alleen na goedkeuring. `python -m doublecheck.dossiers` leest en keurt.
+# Gevonden in het eigen archief en gekozen door de PO op 2026-12-14 ("Approve, start Air India"; docs/voorstellen/
+# 2026-12-13-zoekverkeer-en-dossiers.md §5b). De tekst is een concept van Claude; data en aantallen worden bij de bron
+# nagelezen.
+
+soort = "verhaal"            # verhaal of netwerk
+status = "akkoord"           # concept of akkoord; alleen akkoord gaat in een uitgave
+akkoord = '2026-12-14, PO: "Approve, start Duterte"'
+thema = "disasters"
+onderdeel = "accidents"
+
+[naam]
+nl = "De beweringen over de vliegramp van Air India in Ahmedabad"
+en = "Claims about the Air India crash in Ahmedabad"
+de = "Die Behauptungen über den Absturz der Air India in Ahmedabad"
+es = "Las afirmaciones sobre el accidente de Air India en Ahmedabad"
+fr = "Les affirmations sur l’accident d’Air India à Ahmedabad"
+pt = "Alegações sobre a queda do avião da Air India em Ahmedabad"
+ru = "Утверждения о крушении самолёта Air India в Ахмадабаде"
+uk = "Твердження про авіакатастрофу Air India в Ахмедабаді"
+id = "Klaim seputar kecelakaan Air India di Ahmedabad"
+tr = "Air India'nın Ahmedabad'daki kazasına dair iddialar"
+zh = "關於艾哈邁達巴德印度航空空難的查核內容"
+ja = "アーメダバードのエア・インディア機墜落事故をめぐる検証対象の言説"
+hi = "अहमदाबाद में एयर इंडिया विमान हादसे को लेकर किए गए दावे"
+ar = "الادعاءات حول تحطم طائرة إير إنديا في أحمد آباد"
+fa = "ادعاها درباره سقوط هواپیمای ایر ایندیا در احمدآباد"
+
+[inleiding]
+nl = """
+Op 12 juni 2025 stortte vlucht AI171 van Air India, een Boeing 787 op weg naar Londen, kort na de start neer in Ahmedabad, op gebouwen van een medische hogeschool. Op één passagier na kwamen alle mensen aan boord om, en ook op de grond vielen doden. Het voorlopige rapport van het Indiase onderzoeksbureau van juli 2025 meldde dat de brandstofschakelaars kort na de start werden omgezet. In de uren, dagen en maanden daarna ging veel rond dat redacties natrokken: beelden van andere ongelukken of uit een simulator, een laatste video van passagiers, verzonnen namen en uitspraken, en beweringen over de piloten, het vliegtuig en de oorzaak. Dit dossier zet die versies op een tijdlijn. Elke factcheck zegt wat die redactie vond; Factiz voegt geen eigen oordeel toe. In de lijst staan alleen factchecks die we mogen overnemen; ze is dus niet volledig."""
+en = """
+On 12 June 2025 Air India flight AI171, a Boeing 787 bound for London, crashed shortly after take-off in Ahmedabad, onto buildings of a medical college. All but one of the people on board were killed, and people on the ground died too. The preliminary report of India's investigation bureau in July 2025 said the fuel control switches were moved shortly after take-off. In the hours, days and months that followed, much went round that newsrooms checked: footage of other accidents or from a simulator, a supposed last video of passengers, invented names and quotes, and claims about the pilots, the aircraft and the cause. This dossier puts those versions on a timeline. Each fact-check says what that newsroom found; Factiz adds no verdict of its own. The list holds only fact-checks we may republish, so it is not complete."""
+de = """
+Am 12. Juni 2025 stürzte Air-India-Flug AI171, eine Boeing 787 auf dem Weg nach London, kurz nach dem Start in Ahmedabad auf Gebäude einer medizinischen Hochschule. Bis auf einen Passagier kamen alle Menschen an Bord ums Leben, und auch am Boden gab es Tote. Der vorläufige Bericht der indischen Untersuchungsbehörde vom Juli 2025 meldete, dass die Kraftstoffschalter kurz nach dem Start umgelegt wurden. In den Stunden, Tagen und Monaten danach verbreitete sich vieles, das Redaktionen prüften: Aufnahmen anderer Unfälle oder aus einem Simulator, ein angebliches letztes Video von Passagieren, erfundene Namen und Zitate sowie Behauptungen über die Piloten, das Flugzeug und die Ursache. Dieses Dossier ordnet diese Fassungen auf einer Zeitleiste. Jeder Faktencheck sagt, was die jeweilige Redaktion herausfand; Factiz fügt kein eigenes Urteil hinzu. Die Liste enthält nur Faktenchecks, die wir übernehmen dürfen; sie ist also nicht vollständig."""
+es = """
+El 12 de junio de 2025, el vuelo AI171 de Air India, un Boeing 787 con destino a Londres, se estrelló poco después de despegar en Ahmedabad, sobre edificios de una facultad de medicina. Murieron todas las personas a bordo salvo un pasajero, y también hubo muertos en tierra. El informe preliminar de la oficina de investigación de la India, de julio de 2025, indicó que los interruptores de combustible se movieron poco después del despegue. En las horas, días y meses siguientes circuló mucho contenido que las redacciones verificaron: imágenes de otros accidentes o de un simulador, un supuesto último vídeo de pasajeros, nombres y citas inventados, y afirmaciones sobre los pilotos, el avión y la causa. Este dosier ordena esas versiones en una cronología. Cada verificación dice lo que encontró esa redacción; Factiz no añade un veredicto propio. La lista solo contiene verificaciones que podemos reproducir, así que no está completa."""
+fr = """
+Le 12 juin 2025, le vol AI171 d’Air India, un Boeing 787 à destination de Londres, s’est écrasé peu après le décollage à Ahmedabad, sur des bâtiments d’une faculté de médecine. Toutes les personnes à bord sauf un passager ont été tuées, et il y a aussi eu des morts au sol. Le rapport préliminaire du bureau d’enquête indien, en juillet 2025, a indiqué que les interrupteurs de carburant avaient été basculés peu après le décollage. Dans les heures, les jours et les mois suivants, beaucoup de contenus ont circulé que des rédactions ont vérifiés : images d’autres accidents ou d’un simulateur, prétendue dernière vidéo de passagers, noms et citations inventés, affirmations sur les pilotes, l’avion et la cause. Ce dossier place ces versions sur une chronologie. Chaque vérification dit ce que cette rédaction a trouvé ; Factiz n’ajoute aucun verdict. La liste ne contient que des vérifications que nous pouvons reprendre ; elle n’est donc pas complète."""
+pt = '''
+Em 12 de junho de 2025, o voo AI171 da Air India, um Boeing 787 com destino a Londres, caiu pouco depois da decolagem em Ahmedabad, sobre prédios de uma faculdade de medicina. Todas as pessoas a bordo morreram, com exceção de uma, e também houve mortes em solo. O relatório preliminar do órgão de investigação da Índia, em julho de 2025, disse que as chaves de controle de combustível foram movidas pouco depois da decolagem. Nas horas, dias e meses seguintes, circulou muita coisa que as agências checaram: imagens de outros acidentes ou de um simulador, um suposto último vídeo de passageiros, nomes e falas inventados, e alegações sobre os pilotos, a aeronave e a causa. Este dossiê coloca essas versões em uma linha do tempo. Cada checagem diz o que aquela agência encontrou; a Factiz não acrescenta nenhuma classificação própria. A lista traz apenas checagens que podemos republicar, então ela não está completa.'''
+ru = '''
+12 июня 2025 года самолёт Boeing 787 авиакомпании Air India, выполнявший рейс AI171 в Лондон, разбился вскоре после взлёта в Ахмадабаде и упал на здания медицинского колледжа. Погибли все, кто был на борту, кроме одного человека, а также люди на земле. В предварительном докладе бюро расследований Индии в июле 2025 года говорилось, что переключатели подачи топлива были переведены вскоре после взлёта. В последующие часы, дни и месяцы распространялось многое из того, что проверяли редакции: кадры других аварий или с авиатренажёра, якобы последнее видео пассажиров, выдуманные имена и цитаты, утверждения о пилотах, самолёте и причине катастрофы. В этом досье такие версии расположены на временной шкале. В каждом фактчеке указано, что нашла эта редакция, а собственного вердикта Factiz не добавляет. В список входят только фактчеки, которые мы вправе republish, поэтому он неполный.'''
+uk = '''
+12 червня 2025 року рейс Air India AI171, Boeing 787 з маршрутом до Лондона, зазнав катастрофи невдовзі після зльоту в Ахмедабаді та впав на будівлі медичного коледжу. Загинули всі, хто був на борту, крім однієї людини, а також люди на землі. У попередньому звіті бюро розслідувань Індії у липні 2025 року сказано, що перемикачі подачі пального були переведені невдовзі після зльоту. Упродовж наступних годин, днів і місяців поширювалося багато такого, що перевіряли редакції: відео інших аварій або з тренажера, нібито останнє відео пасажирів, вигадані імена та цитати, а також твердження про пілотів, літак і причину катастрофи. Це досьє розміщує ці версії на часовій шкалі. Кожен фактчек показує, що виявила відповідна редакція; Factiz не додає власного вердикту. У списку лише ті фактчеки, які ми маємо право републікувати, тому він не повний.'''
+id = '''
+Pada 12 Juni 2025, pesawat Air India nomor penerbangan AI171, sebuah Boeing 787 tujuan London, jatuh tak lama setelah lepas landas di Ahmedabad, menimpa bangunan sebuah perguruan tinggi kedokteran. Semua orang di dalam pesawat tewas kecuali satu orang, dan korban juga jatuh di darat. Laporan awal biro investigasi India pada Juli 2025 menyebutkan bahwa sakelar kontrol bahan bakar berpindah posisi tak lama setelah lepas landas. Pada jam-jam, hari-hari, dan bulan-bulan berikutnya, banyak kabar beredar yang diperiksa oleh organisasi pemeriksa fakta: rekaman dari kecelakaan lain atau dari simulator, video terakhir para penumpang yang konon asli, nama dan kutipan karangan, serta klaim tentang para pilot, pesawat, dan penyebabnya. Dosir ini menyusun berbagai versi tersebut dalam sebuah lini masa. Setiap cek fakta menyampaikan apa yang ditemukan oleh organisasi pemeriksa fakta tersebut; Factiz tidak menambahkan kesimpulan sendiri. Daftar ini hanya memuat cek fakta yang boleh kami terbitkan ulang, jadi daftarnya tidak lengkap.'''
+tr = '''
+12 Haziran 2025'te Londra'ya giden bir Boeing 787 olan Air India'nın AI171 sefer sayılı uçağı, Ahmedabad'da kalkıştan kısa süre sonra bir tıp fakültesinin binalarının üzerine düştü. Uçaktakilerin biri dışında hepsi hayatını kaybetti, yerdeki bazı kişiler de öldü. Hindistan soruşturma kurumunun Temmuz 2025'teki ön raporu, yakıt kontrol anahtarlarının kalkıştan kısa süre sonra hareket ettirildiğini belirtti. Sonraki saatlerde, günlerde ve aylarda kuruluşların doğruladığı pek çok şey dolaşıma girdi: başka kazalara ya da bir simülatöre ait görüntüler, yolcuların sözde son videosu, uydurma isimler ve alıntılar, ayrıca pilotlar, uçak ve kazanın nedeni hakkındaki iddialar. Bu dosya söz konusu anlatımları bir zaman çizelgesinde bir araya getiriyor. Her doğrulama, ilgili kuruluşun ne tespit ettiğini aktarır; Factiz kendi adına bir karar eklemez. Listede yalnızca yeniden yayımlayabildiğimiz doğrulamalar yer aldığı için liste eksiksiz değildir.'''
+zh = '''
+2025 年 6 月 12 日，印度航空 AI171 航班（一架飛往倫敦的波音 787）在艾哈邁達巴德起飛後不久墜毀，撞上一所醫學院的建築。機上除一人外全數罹難，地面上也有人死亡。印度調查局在 2025 年 7 月發布的初步報告指出，燃油控制開關在起飛後不久被撥動。在隨後的數小時、數天和數個月裡，網路上流傳許多內容，並經查核機構查核，包括其他事故或模擬器的影片、所謂乘客的最後影片、捏造的姓名和引述，以及關於機師、飛機和起因的說法。這個專題把這些說法依時間順序排列。每則查核報告都說明該查核機構的查核結果，Factiz 不另外加上自己的查核結果。清單只收錄我們可以轉載的查核報告，因此並不完整。'''
+ja = '''
+2025年6月12日、ロンドン行きのエア・インディアAI171便（ボーイング787）が、アーメダバードで離陸直後に墜落し、医科大学の建物に突っ込みました。搭乗者は1人を除いて全員が死亡し、地上でも犠牲者が出ました。2025年7月に出たインドの事故調査当局の中間報告は、離陸直後に燃料制御スイッチが動かされたと述べています。その後の数時間、数日、数か月のあいだに、ファクトチェック機関が検証した情報が多数出回りました。他の事故やシミュレーターの映像、乗客の最後の動画とされるもの、でっち上げられた名前や発言、そして操縦士、機体、原因についての言説です。この特集では、それらを時系列で並べています。各ファクトチェック記事は、そのファクトチェック機関が確認した内容を伝えるもので、Factiz独自の判定は加えていません。一覧には、再掲載が認められているファクトチェック記事のみを載せているため、すべてを網羅しているわけではありません。'''
+hi = '''
+12 जून 2025 को एयर इंडिया की फ्लाइट AI171, लंदन जा रहा एक बोइंग 787, अहमदाबाद में उड़ान भरने के कुछ ही देर बाद एक मेडिकल कॉलेज की इमारतों पर गिर गया। विमान में सवार एक व्यक्ति को छोड़कर बाकी सभी की मौत हो गई, और ज़मीन पर भी लोगों की जान गई। जुलाई 2025 में भारत के जांच ब्यूरो की शुरुआती रिपोर्ट में कहा गया कि उड़ान भरने के कुछ ही देर बाद ईंधन नियंत्रण स्विच हिलाए गए थे। इसके बाद के घंटों, दिनों और महीनों में बहुत कुछ फैला, जिसे न्यूज़रूम ने जांचा: दूसरे हादसों या सिम्युलेटर के वीडियो, यात्रियों का कथित आखिरी वीडियो, गढ़े गए नाम और बयान, और पायलटों, विमान और कारण को लेकर किए गए दावे। यह डोज़ियर इन सभी बातों को एक टाइमलाइन में रखता है। हर फैक्ट चेक बताता है कि उस न्यूज़रूम ने क्या पाया। Factiz अपनी ओर से कोई निष्कर्ष नहीं जोड़ता। इस सूची में केवल वही फैक्ट चेक हैं जिन्हें हम दोबारा प्रकाशित कर सकते हैं, इसलिए यह सूची पूरी नहीं है।'''
+ar = '''
+في 12 يونيو 2025 تحطمت الرحلة AI171 التابعة لشركة إير إنديا، وهي طائرة بوينغ 787 متجهة إلى لندن، بعد وقت قصير من إقلاعها في أحمد آباد، وسقطت على مبانٍ تابعة لكلية طب. لقي جميع من كانوا على متنها حتفهم باستثناء شخص واحد، كما توفي أشخاص كانوا على الأرض. وذكر التقرير الأولي لمكتب التحقيق في الهند في يوليو 2025 أن مفتاحي التحكم في الوقود جرى تحريكهما بعد وقت قصير من الإقلاع. وفي الساعات والأيام والأشهر التي تلت ذلك، انتشر الكثير مما دققته منصات التدقيق: مقاطع من حوادث أخرى أو من جهاز محاكاة، وما قيل إنه آخر مقطع مصور للركاب، وأسماء وأقوال مختلقة، وادعاءات عن الطيارين والطائرة والسبب. يضع هذا الملف تلك الروايات على خط زمني. يوضح كل تقرير تدقيق ما توصلت إليه منصة التدقيق التي أعدته، ولا يضيف Factiz أي حكم من عنده. تضم القائمة فقط تقارير التدقيق التي يحق لنا إعادة نشرها، لذلك فهي غير شاملة.'''
+fa = '''
+در ۱۲ ژوئن ۲۰۲۵ پرواز AI171 ایر ایندیا، یک بوئینگ ۷۸۷ در مسیر لندن، اندکی پس از برخاستن در احمدآباد سقوط کرد و روی ساختمان‌های یک دانشکده پزشکی افتاد. همه سرنشینان جز یک نفر کشته شدند و در زمین هم افرادی جان باختند. گزارش اولیه دفتر تحقیقات هند در ژوئیه ۲۰۲۵ اعلام کرد که کلیدهای کنترل سوخت اندکی پس از برخاستن جابه‌جا شده‌اند. در ساعت‌ها، روزها و ماه‌های پس از آن، مطالب زیادی دست‌به‌دست شد که رسانه‌های راستی‌آزما آن‌ها را بررسی کردند: تصاویر حوادث دیگر یا شبیه‌ساز پرواز، یک ویدیوی ادعایی از لحظات آخر مسافران، نام‌ها و نقل‌قول‌های ساختگی، و ادعاهایی درباره خلبان‌ها، هواپیما و علت سقوط. این پرونده این روایت‌ها را روی یک خط زمانی قرار می‌دهد. هر راستی‌آزمایی نشان می‌دهد که آن رسانه راستی‌آزما چه یافته است؛ Factiz نتیجه‌گیری خاص خودش را اضافه نمی‌کند. این فهرست فقط شامل راستی‌آزمایی‌هایی است که اجازه بازنشر آن‌ها را داریم، پس کامل نیست.'''
+
+# Las een moedertaallezer de tekst al? (B74) Geschreven door Claude; het Nederlands is de bron voor de PO.
+[nagelezen]
+nl = false
+en = false
+de = false
+es = false
+fr = false
+pt = false
+ru = false
+uk = false
+id = false
+tr = false
+zh = false
+ja = false
+hi = false
+ar = false
+fa = false
+
+[voorstel]
+woorden = [
+  "Air India",
+  "एयर इंडिया",
+  "AI171",
+  "AI 171",
+  "Ahmedabad",
+  "अहमदाबाद",
+  "Dreamliner",
+  "Boeing 787",
+  "787-8",
+  "Vishwash",
+  "Sumeet Sabharwal",
+  "Sabharwal",
+  "Clive Kunder",
+  "Vijay Rupani",
+  "विजय रूपाणी",
+  "fuel switch",
+  "fuel control switch",
+  "plane crash India",
+  "Meghani Nagar",
+]
+omschrijving = """
+Claims about the crash of Air India flight AI171 in Ahmedabad on 12 June 2025 and its aftermath: footage or photos said to show the crash, the last moments or the victims; claims about passengers, crew, the sole survivor, victims on the ground and former Gujarat chief minister Vijay Rupani; claims about the pilots, the aircraft, Boeing, the cause, sabotage, the investigation and its reports, compensation, and statements by officials, Air India or Tata about it. It does not include other plane crashes or incidents (also other Air India incidents), other Boeing 787 issues, or general claims about aviation in India unless they are presented as being about this crash."""

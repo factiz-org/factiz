@@ -426,7 +426,12 @@ def _indienen() -> None:  # pragma: no cover - de Batch API, op openbare bewerin
         print("niets te vragen")
         return
     schatting = SCHATTING_BATCH * len(werk)
-    if _uitgegeven() + schatting > GRENS:
+    from doublecheck import routinegrens as rg
+
+    if rg.uitgave():            # onder de routine van elke week telt haar ruimte (PLAN #37.28)
+        if not rg.past(schatting):
+            raise Weigering(f"geschat ${schatting:.2f} past niet in de ruimte van de routine (${rg.ruimte():.2f})")
+    elif _uitgegeven() + schatting > GRENS:
         raise Weigering(f"geweigerd: ${_uitgegeven():.2f} uitgegeven plus ${schatting:.2f} is meer dan ${GRENS:.2f}")
     laad_sleutel()
     client = anthropic.Anthropic(max_retries=6)
@@ -437,8 +442,8 @@ def _indienen() -> None:  # pragma: no cover - de Batch API, op openbare bewerin
     (MAP / f"batch-{batch.id}.json").write_text(json.dumps({f"g{i}": g for i, g in enumerate(groepen)}, ensure_ascii=False),
                                                 encoding="utf-8")
     with BATCHES.open("a", encoding="utf-8") as f:
-        f.write(json.dumps({"id": batch.id, "paginas": [k["pagina"] for k in werk], "schatting": round(schatting, 4),
-                            "versie": VERSIE, "dag": date.today().isoformat(), "werkelijk": None}) + "\n")
+        f.write(json.dumps(rg.merk({"id": batch.id, "paginas": [k["pagina"] for k in werk], "schatting": round(schatting, 4),
+                                    "versie": VERSIE, "dag": date.today().isoformat(), "werkelijk": None})) + "\n")
     print(f"batch {batch.id}: {len(werk)} pagina's in {len(groepen)} vragen, schatting ${schatting:.2f}")
 
 

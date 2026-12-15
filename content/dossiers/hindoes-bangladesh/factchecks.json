@@ -1,0 +1,124 @@
+{
+ "toelichting": "De factchecks die Claude en de PO bij dit dossier goedkeurden: Claude las elke kaart, de PO besliste over zijn twijfel (PLAN #33.6, SPECS E9.S7 AC3). Geschreven door `python -m doublecheck.dossiers goedkeuren`; de hele lezing staat in docs/steekproeven/33.6-dossier-hindoes-bangladesh.json. Strenge keuze (SPECS E9.S7 AC10): de 46 beweringen die het vaakst rondgingen, hoogstens 25 per jaar, van de 278; de rest in data/dossiers/hindoes-bangladesh/inkorten.json. Strenge tweede lezing door Claude op 2026-12-14 (PO: \"wees streng\"): 7 eruit, zie docs/steekproeven/33.6-dossiers-streng.json.",
+ "goedgekeurd_door": "Claude en PO",
+ "datum": "2026-12-14",
+ "factchecks": [
+  {
+   "nummer": "00a01ab621e55aae"
+  },
+  {
+   "nummer": "1bf1d12ce14996c5"
+  },
+  {
+   "nummer": "9548f8f95fb2ee78"
+  },
+  {
+   "nummer": "3b333bdb6a63a4eb"
+  },
+  {
+   "nummer": "0fe68da82197ec7d"
+  },
+  {
+   "nummer": "3f591ca00428ea6d"
+  },
+  {
+   "nummer": "2b477fbfc4d5221f"
+  },
+  {
+   "nummer": "44cc25b66a774f52"
+  },
+  {
+   "nummer": "04c4e250383061a3"
+  },
+  {
+   "nummer": "1af2200511f42e4d"
+  },
+  {
+   "nummer": "19754ec5c92c75c9"
+  },
+  {
+   "nummer": "8584208b5c5dd47f"
+  },
+  {
+   "nummer": "bf67a5abdde79406"
+  },
+  {
+   "nummer": "136e38b6e9d53ecc"
+  },
+  {
+   "nummer": "176ff663be0071a9"
+  },
+  {
+   "nummer": "17b4e8410fe77e6b"
+  },
+  {
+   "nummer": "6c1e9c2251b0654c"
+  },
+  {
+   "nummer": "99627def02032195"
+  },
+  {
+   "nummer": "d4d48752a53b364a"
+  },
+  {
+   "nummer": "514b6ced105894ad"
+  },
+  {
+   "nummer": "059b61fc1ba041d4"
+  },
+  {
+   "nummer": "6ac58da3edf6542a"
+  },
+  {
+   "nummer": "0ee9695c8338f5e6"
+  },
+  {
+   "nummer": "02b1bbb6fccf0d41"
+  },
+  {
+   "nummer": "5d1a875298ebac51"
+  },
+  {
+   "nummer": "711ed203b9f4461e"
+  },
+  {
+   "nummer": "74457d1a4d3b7975"
+  },
+  {
+   "nummer": "e6789f49732d9cc5"
+  },
+  {
+   "nummer": "2921e0c3c6609fc5"
+  },
+  {
+   "nummer": "15e8a73bc01cdfcd"
+  },
+  {
+   "nummer": "6845f565c6afb132"
+  },
+  {
+   "nummer": "1bf23b37b26a7da2"
+  },
+  {
+   "nummer": "1765b53969565c2e"
+  },
+  {
+   "nummer": "8d81e7fdbf636f06"
+  },
+  {
+   "nummer": "dce81f4d551baec1"
+  },
+  {
+   "nummer": "2e53ecf3445275e8"
+  },
+  {
+   "nummer": "6cdd743f854595cf"
+  },
+  {
+   "nummer": "1cada9e1cdc0d07c"
+  },
+  {
+   "nummer": "4b5f625df5519e0e"
+  }
+ ]
+}

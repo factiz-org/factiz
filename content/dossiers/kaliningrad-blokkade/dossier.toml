@@ -1,0 +1,108 @@
+# Een dossier van het platform (PLAN #33.6, SPECS E9.S7). Een mens schrijft dit bestand; de factchecks die erbij
+# horen staan in factchecks.json en komen daar alleen na goedkeuring. `python -m doublecheck.dossiers` leest en keurt.
+# Voorgesteld door de PO op 2026-12-14 bij de eigen check over het nepgesprek Macron-Burnham ("Waarom je er ook
+# waarschijnlijk een dossier van kan maken, is dus dat je ziet dat het Kremlin deze fake post ook gebruikt om hun troepen
+# op Kaliningrad uit te breiden"); gestart als concept ("Yes, dossier concept"). De tekst is een concept van Claude.
+
+soort = "verhaal"            # verhaal of netwerk
+status = "akkoord"           # concept of akkoord; alleen akkoord gaat in een uitgave
+akkoord = '2026-12-14, PO: "Dossier en check akkoord"'
+thema = "war"
+onderdeel = "ukraine"
+verwant = ["navo-uitbreiding", "oorlog-oekraine-2025-2026"]
+
+[naam]
+nl = "Het verhaal dat het Westen Kaliningrad wil afsluiten of innemen"
+en = "The story that the West wants to blockade or seize Kaliningrad"
+de = "Die Erzählung, der Westen wolle Kaliningrad abriegeln oder einnehmen"
+es = "El relato de que Occidente quiere bloquear o tomar Kaliningrado"
+fr = "Le récit selon lequel l’Occident veut bloquer ou s’emparer de Kaliningrad"
+
+[inleiding]
+nl = """
+Kaliningrad is een stuk Rusland aan de Oostzee, ingeklemd tussen Polen en Litouwen. Sinds Litouwen in 2022 de doorvoer van goederen onder Europese sancties beperkte, zeggen Russische media en officials keer op keer dat het Westen de exclave wil afsluiten, aanvallen of innemen: met oefeningen bij de Suwałki-corridor, met een Poolse campagne of met kernwapens. In december 2026 kreeg het verhaal een bewijsstuk dat niet bestond: een verzonnen verslag van een telefoongesprek tussen Emmanuel Macron en Andy Burnham, eerst opgedoken op een anoniem blog. Londen en Parijs ontkenden het gesprek, Moskou noemde het echt, en een week later kondigde Vladimir Poetin nieuwe militaire middelen voor Kaliningrad aan. Dit dossier zet de versies die redacties hebben nagetrokken op een tijdlijn. Elke factcheck zegt wat die redactie vond; Factiz voegt geen eigen oordeel toe. In de lijst staan alleen factchecks die we mogen overnemen; ze is dus niet volledig."""
+en = """
+Kaliningrad is a piece of Russia on the Baltic Sea, wedged between Poland and Lithuania. Since Lithuania restricted the transit of goods under European sanctions in 2022, Russian media and officials have said again and again that the West wants to cut off, attack or seize the exclave: with exercises near the Suwałki corridor, a Polish campaign or nuclear weapons. In December 2026 the story got a piece of evidence that did not exist: an invented transcript of a phone call between Emmanuel Macron and Andy Burnham, which first appeared on an anonymous blog. London and Paris denied the call, Moscow called it real, and a week later Vladimir Putin announced new military assets for Kaliningrad. This dossier puts the versions that newsrooms checked on a timeline. Each fact-check says what that newsroom found; Factiz adds no verdict of its own. The list holds only fact-checks we may republish, so it is not complete."""
+de = """
+Kaliningrad ist ein Stück Russland an der Ostsee, eingeklemmt zwischen Polen und Litauen. Seit Litauen 2022 den Transit von Waren unter europäischen Sanktionen beschränkte, behaupten russische Medien und Amtsträger immer wieder, der Westen wolle die Exklave abschneiden, angreifen oder einnehmen: mit Manövern an der Suwałki-Lücke, einer polnischen Kampagne oder Atomwaffen. Im Dezember 2026 bekam die Erzählung ein Beweisstück, das es nicht gab: das erfundene Protokoll eines Telefonats zwischen Emmanuel Macron und Andy Burnham, zuerst auf einem anonymen Blog aufgetaucht. London und Paris bestritten das Gespräch, Moskau nannte es echt, und eine Woche später kündigte Wladimir Putin neue militärische Mittel für Kaliningrad an. Dieses Dossier ordnet die Fassungen, die Redaktionen geprüft haben, auf einer Zeitleiste. Jeder Faktencheck sagt, was die jeweilige Redaktion herausfand; Factiz fügt kein eigenes Urteil hinzu. Die Liste enthält nur Faktenchecks, die wir übernehmen dürfen; sie ist also nicht vollständig."""
+es = """
+Kaliningrado es un pedazo de Rusia a orillas del Báltico, encajado entre Polonia y Lituania. Desde que Lituania restringió en 2022 el tránsito de mercancías sujetas a sanciones europeas, medios y cargos rusos repiten que Occidente quiere aislar, atacar o tomar el enclave: con maniobras junto al corredor de Suwałki, una campaña polaca o armas nucleares. En diciembre de 2026 el relato recibió una prueba que no existía: la transcripción inventada de una llamada entre Emmanuel Macron y Andy Burnham, aparecida primero en un blog anónimo. Londres y París negaron la llamada, Moscú la dio por auténtica y una semana después Vladímir Putin anunció nuevos medios militares para Kaliningrado. Este dosier ordena en una cronología las versiones que las redacciones han verificado. Cada verificación dice lo que encontró esa redacción; Factiz no añade un veredicto propio. La lista solo contiene verificaciones que podemos reproducir, así que no está completa."""
+fr = """
+Kaliningrad est un morceau de Russie sur la Baltique, coincé entre la Pologne et la Lituanie. Depuis que la Lituanie a restreint en 2022 le transit de marchandises visées par les sanctions européennes, médias et responsables russes répètent que l’Occident veut isoler, attaquer ou s’emparer de l’enclave : par des exercices près du corridor de Suwałki, une campagne polonaise ou l’arme nucléaire. En décembre 2026, le récit a reçu une preuve qui n’existait pas : la transcription inventée d’un appel entre Emmanuel Macron et Andy Burnham, apparue d’abord sur un blog anonyme. Londres et Paris ont démenti l’appel, Moscou l’a dit authentique, et une semaine plus tard Vladimir Poutine a annoncé de nouveaux moyens militaires pour Kaliningrad. Ce dossier place sur une chronologie les versions que des rédactions ont vérifiées. Chaque vérification dit ce que cette rédaction a trouvé ; Factiz n’ajoute aucun verdict. La liste ne contient que des vérifications que nous pouvons reprendre ; elle n’est donc pas complète."""
+
+# Las een moedertaallezer de tekst al? (B74) Geschreven door Claude; het Nederlands is de bron voor de PO.
+[nagelezen]
+nl = false
+en = false
+de = false
+es = false
+fr = false
+
+[[item]]
+soort = "besluit"
+datum = "2026-12-04"
+bron = "Downing Street and the Elysee Palace"
+url = "https://www.gov.uk/government/news/a-joint-statement-from-downing-street-and-the-elysee-palace-4-december-2026"
+[item.titel]
+nl = "Londen en Parijs ontkennen samen dat het gesprek tussen Burnham en Macron ooit plaatsvond en noemen het een grove poging tot desinformatie"
+en = "London and Paris jointly deny that the call between Burnham and Macron ever took place and call it a crude attempt at disinformation"
+de = "London und Paris bestreiten gemeinsam, dass das Telefonat zwischen Burnham und Macron je stattfand, und nennen es einen plumpen Desinformationsversuch"
+es = "Londres y París niegan juntos que la llamada entre Burnham y Macron tuviera lugar y la califican de burdo intento de desinformación"
+fr = "Londres et Paris démentent ensemble que l’appel entre Burnham et Macron ait jamais eu lieu et parlent d’une grossière tentative de désinformation"
+
+[[item]]
+soort = "pers"
+datum = "2026-12-04"
+bron = "franceinfo"
+url = "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/on-a-retrace-l-itineraire-de-la-fausse-conversation-entre-emmanuel-macron-et-le-premier-ministre-britannique_8314863.html"
+[item.titel]
+nl = "Franceinfo volgt het nepverslag van een anoniem blog via Zuid-Afrikaanse accounts naar Russische Telegramkanalen, staatsagentschappen en het ministerie van Buitenlandse Zaken, binnen een kwartier"
+en = "Franceinfo traces the fake transcript from an anonymous blog through South African accounts to Russian Telegram channels, state agencies and the foreign ministry, within a quarter of an hour"
+de = "Franceinfo verfolgt das gefälschte Protokoll von einem anonymen Blog über südafrikanische Konten zu russischen Telegram-Kanälen, Staatsagenturen und dem Außenministerium, binnen einer Viertelstunde"
+es = "Franceinfo sigue la transcripción falsa desde un blog anónimo, pasando por cuentas sudafricanas, hasta canales rusos de Telegram, agencias estatales y el Ministerio de Exteriores, en un cuarto de hora"
+fr = "Franceinfo retrace le faux document d’un blog anonyme à des comptes sud-africains, puis aux chaînes Telegram russes, aux agences d’État et au ministère des Affaires étrangères, en un quart d’heure"
+
+[[item]]
+soort = "onderzoek"
+datum = "2026-12-05"
+bron = "Alliance4Europe and CeMAS"
+url = "https://alliance4europe.eu/fabricated-macron-burnham-transcript"
+[item.titel]
+nl = "Alliance4Europe en CeMAS beschrijven het verzonnen verslag als een Russische operatie, met een gelijktijdige lancering door Russische kanalen, RT en het Pravda-netwerk"
+en = "Alliance4Europe and CeMAS describe the fabricated transcript as a Russian operation, launched at the same time by Russian channels, RT and the Pravda network"
+de = "Alliance4Europe und CeMAS beschreiben das erfundene Protokoll als russische Operation, gleichzeitig gestartet von russischen Kanälen, RT und dem Pravda-Netzwerk"
+es = "Alliance4Europe y CeMAS describen la transcripción inventada como una operación rusa, lanzada a la vez por canales rusos, RT y la red Pravda"
+fr = "Alliance4Europe et CeMAS décrivent la transcription inventée comme une opération russe, lancée en même temps par des chaînes russes, RT et le réseau Pravda"
+
+[[item]]
+soort = "pers"
+datum = "2026-12-10"
+bron = "Al Jazeera"
+url = "https://www.aljazeera.com/news/2026/12/10/russia-to-deploy-upgraded-military-assets-in-kaliningrad-putin"
+[item.titel]
+nl = "Poetin kondigt nieuwe militaire middelen voor Kaliningrad aan, zodat niemand nog overweegt de exclave te annexeren"
+en = "Putin announces new military assets for Kaliningrad so that no one considers annexing the exclave"
+de = "Putin kündigt neue militärische Mittel für Kaliningrad an, damit niemand erwägt, die Exklave zu annektieren"
+es = "Putin anuncia nuevos medios militares para Kaliningrado para que nadie se plantee anexionar el enclave"
+fr = "Poutine annonce de nouveaux moyens militaires pour Kaliningrad afin que personne n’envisage d’annexer l’enclave"
+
+[voorstel]
+woorden = [
+  "Kaliningrad",
+  "Калининград",
+  "Калінінград",
+  "Kaliningrado",
+  "Królewiec",
+  "Karaliaučius",
+  "Königsberg",
+  "Kenigsberg",
+  "Кёнигсберг",
+  "Suwałki",
+  "Suwalki",
+  "Сувалк",
+  "Burnham",
+  "Бернем",
+  "Бёрнем",
+]
+omschrijving = """
+Claims that the West, NATO, the EU, Poland, Lithuania, the Baltic states, Ukraine, the UK or France plan or prepare to blockade, isolate, cut off, attack, seize or annex the Russian exclave of Kaliningrad, or that a blockade has begun, including claims about the Suwałki corridor, the transit restrictions of 2022, military exercises aimed at Kaliningrad, and the fabricated transcript of a call between Macron and Burnham. It does not include claims about Kaliningrad that are not about such a threat from the West, such as Russian deployments described on their own, or other claims about the Baltic states."""

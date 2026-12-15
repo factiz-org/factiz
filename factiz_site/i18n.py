@@ -43,6 +43,12 @@ def teksten(taal: str) -> dict:
     return json.loads((_MAP / f"{taal}.json").read_text(encoding="utf-8"))["teksten"]
 
 
+@functools.cache
+def terugkerend() -> dict:
+    """Welke dossiers een terugkerend verhaal zijn, en in hoeveel verschillende jaren het dan gecheckt moet zijn (#34.2cl)."""
+    return json.loads((_MAP / "terugkerend.json").read_text(encoding="utf-8"))
+
+
 def tekst(taal: str, sleutel: str, **waarden) -> str:
     """Een vaste tekst, met de blanco's ingevuld. Een sleutel die niet bestaat is een fout, geen lege plek."""
     vorm = teksten(taal)[sleutel]

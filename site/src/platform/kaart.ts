@@ -1,5 +1,5 @@
 // De ingang voor de sitemaps onder `/api/<taal>/sitemap` (PLAN #34.2bt, SPECS E9.S8 AC4), gelijk aan `api_sitemap` in
-// `factiz_site/app.py`: per taal en stand (1, 2 of 3) hoeveel factchecks vindbaar zijn en in hoeveel delen, een deel zelf
+// `factiz_site/app.py`: per taal en stand (1, 2 of 3, en 4: alleen de vertalingen boven stand 2) hoeveel factchecks vindbaar zijn en in hoeveel delen, een deel zelf
 // (`deel`), of de namen (`soort=namen`). Welke stand geldt, weet alleen de site. Elke andere vraag: niet gevonden.
 import { NIET_GEVONDEN, type Ingang } from './gedeeld.ts';
 import { pad } from './i18n.ts';
@@ -15,7 +15,7 @@ export const ingangen: Record<string, Ingang> = {
       return { status: 200, body: { regels: (await pub.sitemapNamen()).map((q) => ({ href: pad(taal, 'names', q) })) } };
     }
     const s = vraag.get('stand');
-    if (!set.has('stand') || [...set].some((k) => k !== 'stand' && k !== 'deel') || !['1', '2', '3'].includes(s as string)) return NIET_GEVONDEN;
+    if (!set.has('stand') || [...set].some((k) => k !== 'stand' && k !== 'deel') || !['1', '2', '3', '4'].includes(s as string)) return NIET_GEVONDEN;
     const stand = Number(s);
     const totaal = await pub.sitemapTelling(taal, stand);
     const delen = Math.ceil(totaal / SITEMAP_DEEL);

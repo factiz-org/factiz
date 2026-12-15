@@ -240,3 +240,13 @@ def test_a_published_check_in_a_language_the_editors_do_not_read_says_in_which_l
     assert redactie.controleer(_check(**los, nagelezen_in="en")) == []
     assert any("nagelezen_in" in f for f in redactie.controleer(_check(**los, nagelezen_in="tr")))
     assert redactie.controleer(_check(**{**los, "taal": "en"})) == []
+
+
+def test_a_source_behind_a_paywall_is_marked_with_true_and_never_with_anything_else():
+    """PO 2026-12-14: "Zet er bij de bronnen bij als iets achter een Paywall zit, met een label." `betaalmuur` is waar of
+    onwaar, zodat een typfout nooit stil een label weglaat."""
+    bron = _check()["bron"]
+    goed = _check(bron=[{**bron[0], "betaalmuur": True}] + bron[1:])
+    assert redactie.controleer(goed) == []
+    fout = _check(bron=[{**bron[0], "betaalmuur": "ja"}] + bron[1:])
+    assert any("betaalmuur" in f for f in redactie.controleer(fout))

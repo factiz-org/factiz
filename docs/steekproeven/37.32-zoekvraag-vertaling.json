@@ -1,0 +1,499 @@
+{
+ "versie": "zoekvraagvertaling-v1",
+ "labels": {
+  "0bf485b4896e745a|ar": {
+   "vraag": "هل يُظهر هذا الفيديو حشوداً ضخمة في كاراكاس اليوم تؤيد الرئيس مادورو؟",
+   "onderwerp": "حشود كاراكاس المؤيدة لمادورو",
+   "label": "goed"
+  },
+  "19159ca60a1af7f4|ar": {
+   "vraag": "هل صحيح أن جو بايدن وصف تعليق السفر من الصين بأنه عنصري وهستيري؟",
+   "onderwerp": "جو بايدن وتعليق السفر من الصين",
+   "label": "goed"
+  },
+  "1aade84acd853d4d|ar": {
+   "vraag": "هل يُظهر هذا الفيديو ركاب طيران إير إنديا قبل تحطم أحمد آباد في 12 يونيو 2025؟",
+   "onderwerp": "ركاب إير إنديا قبل تحطم أحمد آباد",
+   "label": "goed"
+  },
+  "214b8bc0660d8f63|ar": {
+   "vraag": "هل تسببت الحكومة الأمريكية في جائحة كورونا بإرسال مرشحي لقاحات mRNA إلى الباحثين؟",
+   "onderwerp": "مرشحو لقاحات mRNA الأمريكية وكوفيد-19",
+   "label": "goed"
+  },
+  "2e5dfea3a3e8cd73|ar": {
+   "vraag": "هل مقطع الرجل الذي يقول «esto es un p*to misil» والمصوَّر في أوكرانيا في 24 فبراير أصلي؟",
+   "onderwerp": "مقطع رجل يقول «esto es un p*to misil»",
+   "label": "goed"
+  },
+  "3af8a3216dc8801b|ar": {
+   "vraag": "هل يمكن التمييز بين نزلات البرد ومتحورات كوفيد-19 أوميكرون ودلتا من خلال أعراض المرضى؟",
+   "onderwerp": "تشخيص نزلات البرد ومتحورات كوفيد",
+   "label": "goed"
+  },
+  "4d6856f08fbb6daf|ar": {
+   "vraag": "هل صحيح أن الإفراط في شرب هاينيكن يجعل الرجل عاجزاً جنسياً؟",
+   "onderwerp": "هاينيكن والعجز الجنسي",
+   "label": "goed"
+  },
+  "5d5102581e3bd23e|ar": {
+   "vraag": "هل لقاح كوفيد-19 يجعل جسمك مغناطيسياً؟",
+   "onderwerp": "لقاح كوفيد-19 والمغناطيسية",
+   "label": "goed"
+  },
+  "685610fe099cfdee|ar": {
+   "vraag": "هل يُظهر هذا الفيديو عمالاً يوميين يأتون للمشاركة في احتجاج المزارعين؟",
+   "onderwerp": "عمال يوميون في احتجاج المزارعين",
+   "label": "goed"
+  },
+  "687e6a10e8c0a713|ar": {
+   "vraag": "هل تلعب واشنطن ورقة الدين في جورجيا ضد المجتمعات التي لم تخضع لسيطرتها بعد؟",
+   "onderwerp": "سياسة واشنطن الدينية في جورجيا",
+   "label": "goed"
+  },
+  "6e88c62bd961abd0|ar": {
+   "vraag": "هل هذا فيديو لمارين لوبان وهي تبكي بعد خسارتها انتخابات 2024؟",
+   "onderwerp": "فيديو مارين لوبان",
+   "label": "goed"
+  },
+  "a71c14387d4dea06|ar": {
+   "vraag": "هل توجد صفحة على فيسبوك تنتحل شخصية Faulu Kenya؟",
+   "onderwerp": "صفحة فيسبوك لـ Faulu Kenya",
+   "label": "goed"
+  },
+  "bfa7fcac0c803108|ar": {
+   "vraag": "هل الفيديو الذي شاركته صفحة فيسبوك الخاصة بقناة IBC24 الإخبارية يعود إلى زلزال حدث مؤخراً في الصين؟",
+   "onderwerp": "فيديو زلزال على صفحة IBC24",
+   "label": "goed"
+  },
+  "c41b200f3cad5ade|ar": {
+   "vraag": "هل أعلنت شركة هيمالايا سياسة حلال وقالت إنها شركة إسلامية؟",
+   "onderwerp": "سياسة هيمالايا الحلال",
+   "label": "goed"
+  },
+  "c6fa9787d33fa63e|ar": {
+   "vraag": "هل يُلحق فحص مسحة عنق الرحم الضرر بعنق الرحم؟",
+   "onderwerp": "فحص مسحة عنق الرحم وعنق الرحم",
+   "label": "goed"
+  },
+  "ddd6d4e4b5d9c209|ar": {
+   "vraag": "هل كان الغرب الجماعي بقيادة الولايات المتحدة يخطط دائماً لإبادة روسيا؟",
+   "onderwerp": "مخطط غربي لإبادة روسيا",
+   "label": "goed"
+  },
+  "de6d683933d6c1f7|ar": {
+   "vraag": "هل قال سوامي فيفيكانanda: «تعال إلى يسوع إذا أردت الخلاص»؟",
+   "onderwerp": "اقتباس سوامي فيفيكاناندا عن يسوع",
+   "label": "fout",
+   "noot": "naam half in Latijnse letters (فيفيكانanda)"
+  },
+  "e5e96b667c62f602|ar": {
+   "vraag": "هل تتضمن خريطة رسمية أرجنتينية جديدة أراضي تشيلية؟",
+   "onderwerp": "الخريطة الرسمية الأرجنتينية",
+   "label": "goed"
+  },
+  "e5feb30b3f197fe5|ar": {
+   "vraag": "هل يُظهر الاتحاد الأوروبي معايير مزدوجة بإدانته لاقتحام مبنى الكابيتول الأمريكي مع اعترافه بخوان غوايدو؟",
+   "onderwerp": "رد الاتحاد الأوروبي على اقتحام الكابيتول",
+   "label": "goed"
+  },
+  "e80684c6bb7e5339|ar": {
+   "vraag": "هل ستحدث استفزازية «القنبلة القذرة» الأوكرانية في نوفمبر؟",
+   "onderwerp": "استفزازية «القنبلة القذرة» الأوكرانية",
+   "label": "klein",
+   "noot": "'استفزازية' is de verkeerde vorm van 'provocatie'"
+  },
+  "eacc48571a0ad1c4|ar": {
+   "vraag": "هل تسيطر على تيخانوفسكايا جهات أجنبية تحركها من خلف الستار، وبشكل رئيسي ليتوانيون؟",
+   "onderwerp": "تيخانوفسكايا والسيطرة الأجنبية",
+   "label": "goed"
+  },
+  "f8620bd028e76185|ar": {
+   "vraag": "هل تتلاعب نشرة الطقس في القناة الألمانية ARD بالألوان لتصوير تغير المناخ بشكل أكثر دراماتيكية؟",
+   "onderwerp": "ألوان نشرة الطقس في ARD",
+   "label": "goed"
+  },
+  "fe2a4d6a6448076b|ar": {
+   "vraag": "هل تُظهر هذه الصورة جنوداً بلجيكيين في واليكالي شرق جمهورية الكونغو الديمقراطية؟",
+   "onderwerp": "جنود بلجيكيون في واليكالي",
+   "label": "goed"
+  },
+  "10cf73fd8e6c062f|hi": {
+   "vraag": "क्या अमेरिकी विदेश विभाग एक 'गौलाइटर' ढांचा है जो यूक्रेनी राज्य को नियंत्रित करता है?",
+   "onderwerp": "यूक्रेनी राज्य पर अमेरिकी नियंत्रण",
+   "label": "goed"
+  },
+  "1375e5495aa76223|hi": {
+   "vraag": "क्या यह सच है कि रक्तदान का एक थैला किसी की जान ले लेता है, और एड्स के झूठे नकारात्मक परिणाम से रक्त लेने पर संक्रमण हो सकता है?",
+   "onderwerp": "रक्तदान और एड्स झूठा नकारात्मक जोखिम",
+   "label": "goed"
+  },
+  "1ce729b451ea0e1e|hi": {
+   "vraag": "क्या जो बाइडन ने किसी नस्लीय गाली का प्रयोग किया?",
+   "onderwerp": "जो बाइडन",
+   "label": "goed"
+  },
+  "1e04a670e347f648|hi": {
+   "vraag": "क्या एलेक्स जोन्स ने क्लाउस श्वाब के भाषण के दौरान WEF में डिजिटल रूप से सेंध लगाई?",
+   "onderwerp": "एलेक्स जोन्स और क्लाउस श्वाब का भाषण",
+   "label": "goed"
+  },
+  "212726d7630bcf8c|hi": {
+   "vraag": "क्या क्लोरोफिल सांप के काटने का इलाज कर सकता है?",
+   "onderwerp": "सांप के काटने के इलाज के रूप में क्लोरोफिल",
+   "label": "goed"
+  },
+  "21d6a8af2e64f600|hi": {
+   "vraag": "क्या यह वीडियो एक गुप्त थिएटर दिखाता है 'जहां अभिजात वर्ग बच्चों की बलि देता है'?",
+   "onderwerp": "गुप्त थिएटर का वीडियो, अभिजात वर्ग और बच्चे",
+   "label": "goed"
+  },
+  "2e90717626e8b8df|hi": {
+   "vraag": "क्या यह फारसी राजकुमारी क़ाजार की तस्वीर उस महिला की है जिसके लिए 13 युवकों ने आत्महत्या की?",
+   "onderwerp": "फारसी राजकुमारी क़ाजार की तस्वीर",
+   "label": "goed"
+  },
+  "2ea3918b63abc86e|hi": {
+   "vraag": "क्या बाइडन की जलवायु आवश्यकताएं आहार से लाल मांस में 90% कटौती करके प्रति वर्ष अधिकतम 4 पाउंड तक ला देंगी?",
+   "onderwerp": "बाइडन जलवायु और लाल मांस सीमा",
+   "label": "goed"
+  },
+  "33d8f17e8061aa42|hi": {
+   "vraag": "क्या लूक ब्रायन ने CMT से अपने वीडियो हटाए और कहा 'Time for the Bud Light treatment'?",
+   "onderwerp": "लूक ब्रायन और CMT वीडियो",
+   "label": "goed"
+  },
+  "3d6bef3be58297d7|hi": {
+   "vraag": "क्या हयात तहरीर अल-शाम के मिलिशिया कैमरे पहुंचने से पहले पहाड़ों में शव फेंकते हैं?",
+   "onderwerp": "हयात तहरीर अल-शाम और शव फेंकना",
+   "label": "goed"
+  },
+  "421555c893659582|hi": {
+   "vraag": "क्या रूसी राष्ट्रपति व्लादिमिर पुतिन पर सितंबर में उनके काफिले पर हमला हुआ था?",
+   "onderwerp": "पुतिन पर कथित हमला",
+   "label": "goed"
+  },
+  "630f476d162a3492|hi": {
+   "vraag": "क्या यह सच है कि बिना किसी रिचार्ज के मुफ्त 50GB डेटा मिल सकता है?",
+   "onderwerp": "मुफ्त 50GB मोबाइल डेटा ऑफर",
+   "label": "goed"
+  },
+  "7f129fdcbcdee979|hi": {
+   "vraag": "क्या लिथुआनिया मानवाधिकारों का उल्लंघन कर रहा है?",
+   "onderwerp": "लिथुआनिया में मानवाधिकार",
+   "label": "goed"
+  },
+  "861841091734de23|hi": {
+   "vraag": "क्या जीभ की कसरत सचमुच अल्जाइमर के दौरे को प्रभावी ढंग से कम करती है, और वजन व उच्च रक्तचाप सुधारने में मदद करती है?",
+   "onderwerp": "जीभ की कसरत के लाभ",
+   "label": "goed"
+  },
+  "a95b27600122e84e|hi": {
+   "vraag": "क्या यह तस्वीर फ्रांस में हाल ही में सिर कलम किए गए एक व्यक्ति को प्रवासियों का स्वागत करते दिखाती है?",
+   "onderwerp": "फ्रांस में सिर कलम व्यक्ति की तस्वीर",
+   "label": "goed"
+  },
+  "b5ad214ed77456b6|hi": {
+   "vraag": "क्या यह सच है कि हुन सेन के शासन के कारण 30 लाख से अधिक ख्मेर मारे गए?",
+   "onderwerp": "हुन सेन के शासन में मौतें",
+   "label": "goed"
+  },
+  "bc65300e4ff69927|hi": {
+   "vraag": "क्या यह छवि चुनाव परिणामों के बाद 5 जून को राहुल गांधी का बैंकॉक का उड़ान टिकट दिखाती है?",
+   "onderwerp": "राहुल गांधी का बैंकॉक उड़ान टिकट",
+   "label": "goed"
+  },
+  "c7d1bdb4dd936f64|hi": {
+   "vraag": "क्या लैटिनो लोग टीकों के लिए 'गिनी पिग' हैं?",
+   "onderwerp": "लैटिनो और टीके",
+   "label": "goed"
+  },
+  "ffe4add0b8f062da|hi": {
+   "vraag": "क्या रेमडेसिविर वह दवा है जो COVID-19 को 'खत्म' कर देगी?",
+   "onderwerp": "रेमडेसिविर और COVID-19",
+   "label": "goed"
+  },
+  "0df3c439cca23266|ja": {
+   "vraag": "この動画は、ハマスがパレスチナの犠牲者役を演じるために俳優を準備している様子を示していますか？",
+   "onderwerp": "ハマスと動画の俳優",
+   "label": "goed"
+  },
+  "1aa2c934352199a2|ja": {
+   "vraag": "生理中のマスキングは安全で効果的ですか？",
+   "onderwerp": "生理中のマスキング",
+   "label": "goed"
+  },
+  "2cd2cd396ccd7239|ja": {
+   "vraag": "ノルドストリームは、バイデン氏の就任直後に停止されたあと、ほぼすぐに再開されたのですか？",
+   "onderwerp": "ノルドストリームとバイデン氏",
+   "label": "goed"
+  },
+  "318f2996bfd38dcf|ja": {
+   "vraag": "エジプトは2025年の最初の9か月間に432億ドルを返済する義務がありますか？",
+   "onderwerp": "エジプトの432億ドル返済",
+   "label": "goed"
+  },
+  "42b3be587fe91fc3|ja": {
+   "vraag": "これはアフリカで行われた多数のワクチン試験の結果であり、起きたことに対して誰も責任を取ったことがないというのは本当ですか？",
+   "onderwerp": "アフリカでのワクチン試験",
+   "label": "goed"
+  },
+  "42fdcb352c4b17b3|ja": {
+   "vraag": "2023年に、王立カナダ騎馬警察（RCMP）が『カナダの数十件の山火事』の背後で放火を発見している様子を、この動画は示していますか？",
+   "onderwerp": "カナダの山火事に関するRCMPの動画",
+   "label": "goed"
+  },
+  "7d422706891f3664|ja": {
+   "vraag": "ワクチンを接種しても、公共の安全性に上乗せの効果はないというのは本当ですか？",
+   "onderwerp": "ワクチン接種と公共の安全",
+   "label": "goed"
+  },
+  "8450a3d9117f236d|ja": {
+   "vraag": "イランは、通信インフラ開発の成長率で世界第2位の国だというのは本当ですか？",
+   "onderwerp": "イランの通信インフラ成長率",
+   "label": "goed"
+  },
+  "9ab49167e39c4e5a|ja": {
+   "vraag": "警察官のデレク・ショーヴィンは、ジョージ・フロイド氏の死亡で起訴されたあと、自殺したのですか？",
+   "onderwerp": "デレク・ショーヴィン",
+   "label": "goed"
+  },
+  "9c22b3ad519e6e81|ja": {
+   "vraag": "この画像は、最近のヒンドゥー教徒への襲撃で死亡した、バングラデシュ出身のISKCONの僧侶を示していますか？",
+   "onderwerp": "バングラデシュ出身のISKCON僧侶",
+   "label": "goed"
+  },
+  "a283e927cfd36a52|ja": {
+   "vraag": "これはCOVID-1ではなく、COVID-19だというのは本当ですか？",
+   "onderwerp": "COVID-19とCOVID-1の呼称に関する引用",
+   "label": "goed"
+  },
+  "f3ed0953d67dc9f5|ja": {
+   "vraag": "外出禁止令などのコロナ対策は、温室効果ガスの排出が減るため、気候を改善するのですか？",
+   "onderwerp": "コロナ対策と気候保護",
+   "label": "goed"
+  },
+  "12213e7a91ea0db9|nl": {
+   "vraag": "Heeft de minister van Binnenlandse Zaken van Nieuw-Zeeland het Sanatan Dharma aangenomen?",
+   "onderwerp": "Nieuw-Zeelandse minister, Sanatan Dharma",
+   "label": "goed"
+  },
+  "1c3c624a34c5a7ca|nl": {
+   "vraag": "Richt Hezbollah zich op het grootste militaire technologiebedrijf in Tel Aviv?",
+   "onderwerp": "Aanval op militair techbedrijf Tel Aviv",
+   "label": "goed"
+  },
+  "3103cc4211af2308|nl": {
+   "vraag": "Toont deze video mensen die protesteren tegen EVM's in Maharashtra?",
+   "onderwerp": "Protest tegen EVM's in Maharashtra",
+   "label": "goed"
+  },
+  "3d4973501d3b2886|nl": {
+   "vraag": "Biedt de aan president Patrice Talon toegeschreven website 85.000 CFA-frank kerstsubsidie aan Beniners?",
+   "onderwerp": "Website toegeschreven aan Patrice Talon",
+   "label": "goed"
+  },
+  "4bee7eb189cb84d4|nl": {
+   "vraag": "Is de term 'Türkiye Cumhuriyeti' in 2023 van het Twitteraccount van Erdoğan verwijderd?",
+   "onderwerp": "Twitteraccount van Erdoğan",
+   "label": "goed"
+  },
+  "51bcc67d68f4d82a|nl": {
+   "vraag": "Haalt een antwoord met '1' of '2' op een sms over het COVID-19-vaccin automatisch geld van je bankrekening?",
+   "onderwerp": "COVID-19-vaccin sms-bankfraude",
+   "label": "goed"
+  },
+  "66e3bc92f8b48fa2|nl": {
+   "vraag": "Is er in Zwitserland wettelijk een zelfmoordapparaat verkrijgbaar?",
+   "onderwerp": "Zelfmoordapparaat in Zwitserland",
+   "label": "goed"
+  },
+  "6bb31741ca656e72|nl": {
+   "vraag": "Proberen Amerikaanse agenten Loekasjenko omver te werpen volgens het Oekraïense scenario?",
+   "onderwerp": "Amerikaanse agenten en Loekasjenko",
+   "label": "goed"
+  },
+  "6fc0a0a124cffb5a|nl": {
+   "vraag": "Gaat Egypte een wet invoeren die seks met een echtgenote binnen 6 uur na haar dood toestaat?",
+   "onderwerp": "Egyptische wet over overleden echtgenote",
+   "label": "goed"
+  },
+  "b4a231d30930e73f|nl": {
+   "vraag": "Behoort de Rede Globo toe aan Bahrein, Libië en Koeweit?",
+   "onderwerp": "Eigendom van Rede Globo",
+   "label": "goed"
+  },
+  "c552962960f99a64|nl": {
+   "vraag": "Heeft de financiënminister van West-Bengalen gezegd dat de staat de belasting van moslimhandelaren betaalt?",
+   "onderwerp": "West-Bengalen en belasting moslimhandelaren",
+   "label": "goed"
+  },
+  "c689b1c85ef2a889|nl": {
+   "vraag": "Gebruikt Bolsonaro de strijdkrachten om motorboten te laten maken die kinderen naar school brengen in het Amazonegebied?",
+   "onderwerp": "Bolsonaro en motorboten van strijdkrachten",
+   "label": "goed"
+  },
+  "c7104a16b4743275|nl": {
+   "vraag": "Ligt een vrouw in het ziekenhuis vast met corona in Kerala, terwijl haar man hun zuigeling verzorgt?",
+   "onderwerp": "Vrouw met covid in ziekenhuis, Kerala",
+   "label": "klein",
+   "noot": "stroeve zin ('ligt ... vast met corona')"
+  },
+  "ca5eabb5ed29e656|nl": {
+   "vraag": "Toont deze foto Adolf Hitler met een bijbel, net als Donald Trump?",
+   "onderwerp": "Foto van Hitler met bijbel",
+   "label": "goed"
+  },
+  "d2eb1f2bde72fea3|nl": {
+   "vraag": "Droeg Narendra Modi een keppeltje in Egypte, maar weigerde hij dat in India?",
+   "onderwerp": "Narendra Modi en keppeltje",
+   "label": "klein",
+   "noot": "'skull cap' als 'keppeltje', dat vooral joods klinkt"
+  },
+  "d99198abd46c390f|nl": {
+   "vraag": "Toont deze video de recente gevechten in Radaa na de verkrachting van een kind in een politiecel?",
+   "onderwerp": "Gevechten in Radaa",
+   "label": "goed"
+  },
+  "eb94224dfede8765|nl": {
+   "vraag": "Heeft Oby Ezekwesili gezegd dat ze de rechten van homo's zal steunen als ze tot president wordt gekozen?",
+   "onderwerp": "Oby Ezekwesili en homorechten",
+   "label": "goed"
+  },
+  "eea3ef8d285c1c58|nl": {
+   "vraag": "Bewijst deze foto met de schedel het bestaan van reusachtige mensen?",
+   "onderwerp": "Foto van skelet en schedel",
+   "label": "klein",
+   "noot": "onderwerp voegt 'skelet' toe"
+  },
+  "f5428ed61bf2af4d|nl": {
+   "vraag": "Is dit de laatste video van komiek Raju Srivastava voor zijn overlijden?",
+   "onderwerp": "Video van Raju Srivastava",
+   "label": "goed"
+  },
+  "137a18b0f7017d47|ru": {
+   "vraag": "Что будет, если я отвечу «да» на какой-либо из вопросов, которые задают перед вакцинацией?",
+   "onderwerp": "Вопросы перед вакцинацией",
+   "label": "goed"
+  },
+  "19280f82c7bc2ca6|ru": {
+   "vraag": "Получила ли семья Debbie Mucarsel-Powell 700 000 долларов от фирмы «жестокого полевого командира Игоря Коломойского»?",
+   "onderwerp": "Выплаты семье Debbie Mucarsel-Powell",
+   "label": "goed"
+  },
+  "26089c83dc0bf4b1|ru": {
+   "vraag": "Правда ли, что Запад — террористическая структура, которая терроризирует русских так же, как нацисты терроризировали евреев?",
+   "onderwerp": "Западные страны и русские",
+   "label": "goed"
+  },
+  "3ca993e2f77c37e4|ru": {
+   "vraag": "Нашли ли при раскопках в Ираке фото бога Ханумана?",
+   "onderwerp": "Фото Ханумана из раскопок в Ираке",
+   "label": "goed"
+  },
+  "5c4a9fcf46df10da|ru": {
+   "vraag": "Правда ли, что дети от 11 до 15 лет, которые много пьют сладкие энергетики, на 66% чаще страдают СДВГ?",
+   "onderwerp": "Сладкие энергетики и СДВГ у детей",
+   "label": "goed"
+  },
+  "7045f2834b88b2d6|ru": {
+   "vraag": "Правда ли, что канцлера Меркель контролирует ЦРУ и она обязана своей карьерой Вашингтону?",
+   "onderwerp": "Ангела Меркель и ЦРУ",
+   "label": "goed"
+  },
+  "807594725982d7dc|ru": {
+   "vraag": "Писал ли М. С. Голвалкар, что девушек из категорий O.B.C., S.T. и S.C. нужно заманивать в любовь и делать проститутками?",
+   "onderwerp": "Цитата М. С. Голвалкара",
+   "label": "goed"
+  },
+  "986d44016be52bc2|ru": {
+   "vraag": "Выпустила ли семинария Дар-уль-Улум в Деобанде фетву против голосования мусульман за Бхаратия Джаната Парти (BJP)?",
+   "onderwerp": "Фетва Дар-уль-Улум Деобанд о BJP",
+   "label": "goed"
+  },
+  "adeffb36c3e824ce|ru": {
+   "vraag": "Был ли Covid-19 в Америке до того, как его подтвердили в Китае?",
+   "onderwerp": "Происхождение Covid-19 в Америке",
+   "label": "goed"
+  },
+  "b411e38c66719659|ru": {
+   "vraag": "Может ли гуанабана заменить химиотерапию?",
+   "onderwerp": "Гуанабана и химиотерапия",
+   "label": "goed"
+  },
+  "c9a5db5faa098202|ru": {
+   "vraag": "Показано ли на этом видео мост в Крым после украинской атаки 22 июня 2023 года?",
+   "onderwerp": "Мост в Крым",
+   "label": "klein",
+   "noot": "grammatica: 'Показано ли ... мост' moet 'Показан ли'"
+  },
+  "f58dc6c6e36f9346|ru": {
+   "vraag": "Показывает ли эта публикация в TikTok «самую большую ракету в мире», созданную Сенегалом?",
+   "onderwerp": "Публикация TikTok о сенегальской ракете",
+   "label": "goed"
+  },
+  "047dda1ccb2dbdbe|tr": {
+   "vraag": "Ukrayna topraklarına girdiklerinde misafirler Ukraynaca yazmak zorunda kalacak mı?",
+   "onderwerp": "Ukrayna'ya gelen ziyaretçiler için dil kuralı",
+   "label": "goed"
+  },
+  "17045d060ba34685|tr": {
+   "vraag": "Mevcut teknolojiyle gıda bitkileri sadece siyahiler üzerinde kısırlık yapacak şekilde değiştirilebilir mi?",
+   "onderwerp": "Genetiği değiştirilmiş gıdaların kısırlığa yol açması",
+   "label": "goed"
+  },
+  "392a39118b78f0e5|tr": {
+   "vraag": "Dondurulmuş ekmek yemek insan hayatını tehlikeye atar mı?",
+   "onderwerp": "Dondurulmuş ekmek yemek",
+   "label": "goed"
+  },
+  "7652928c34898aa2|tr": {
+   "vraag": "Klaus Schwab İsviçre polisi tarafından tutuklandı mı?",
+   "onderwerp": "Klaus Schwab",
+   "label": "goed"
+  },
+  "7f7729a81b265491|tr": {
+   "vraag": "Polonya, Belarus'un başarısız Ukrayna ekonomik modelini takip etmesini istiyor mu?",
+   "onderwerp": "Polonya ve Belarus politikası",
+   "label": "goed"
+  },
+  "82d01e9479259ae1|tr": {
+   "vraag": "AB insanları hiç et içermeden et yemeye zorluyor mu?",
+   "onderwerp": "AB'nin et politikası",
+   "label": "goed"
+  },
+  "8bf4a717bcdfdc6d|tr": {
+   "vraag": "1 Nisan 2023'ten itibaren Google Pay, PhonePe ve Paytm ödemelerinde ücret uygulanacak mı?",
+   "onderwerp": "Google Pay, PhonePe ve Paytm ücretleri",
+   "label": "goed"
+  },
+  "a1afe8816d0cc0bb|tr": {
+   "vraag": "2025'ten itibaren dışarıdan ithal edilen telefonlardan vergi alınacak mı?",
+   "onderwerp": "İthal telefonlara uygulanan vergi",
+   "label": "goed"
+  },
+  "abe4b54175c7c05d|tr": {
+   "vraag": "Paris'teki bir çöplükte, aküleri ciddi sorun yaşadığı ve zemine zehirli maddeler saldığı için arabalar duruyor mu?",
+   "onderwerp": "Paris çöplüğündeki arabalar",
+   "label": "goed"
+  },
+  "b7dc625a92572e99|tr": {
+   "vraag": "Kırımlılar her zaman Rusya ile yeniden birleşmek için can attığı için 2014 Kırım referandumunu manipüle etmeye gerek yok muydu?",
+   "onderwerp": "2014 Kırım referandumu",
+   "label": "goed"
+  },
+  "e8e366bee27a08dd|tr": {
+   "vraag": "El egzersizleri koşudan daha çok organlara fayda sağlayabilir mi?",
+   "onderwerp": "Organlar için el egzersizi ve koşu",
+   "label": "goed"
+  },
+  "fbdaba3bcc656df1|tr": {
+   "vraag": "Varşova, II. Dünya Savaşı tarihinin yeniden gözden geçirilmesini resmi devlet politikası haline getirdi mi?",
+   "onderwerp": "Varşova'nın II. Dünya Savaşı tarihi politikası",
+   "label": "goed"
+  }
+ },
+ "gelezen_door": "Claude",
+ "datum": "2026-12-14",
+ "toelichting": "De proef van 100 (zaad 3732), 97 vertaald; de lat lag vooraf vast: minstens 95 gelezen, hoogstens 1 fout en 5 klein, geen twijfel (PLAN #37.32)."
+}

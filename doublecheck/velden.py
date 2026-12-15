@@ -36,8 +36,7 @@ from scipy import ndimage
 
 VERSIE = "velden-v1"
 WORTEL = Path(__file__).resolve().parent.parent
-# Eén map voor de site en het platform (PLAN #34.2f): de basisvelden hier, met hun herkomst in HERKOMST-basis.md, en de
-# velden per thema en dossier ernaast, met HERKOMST.md (`velden platform`).
+# De basisvelden, met hun herkomst in HERKOMST-basis.md; thema's en dossiers hebben sinds #34.2ck een collage (`knipsels`).
 UIT = WORTEL / "factiz_site" / "static" / "beeld"
 HERKOMST_BASIS = UIT / "HERKOMST-basis.md"
 DELEN = UIT / "delen.jpg"
@@ -365,160 +364,8 @@ def _teken(veld: Veld, familie: str) -> np.ndarray:
 
 def teken(naam: str) -> np.ndarray:
     """Het veld als getallen van 0 tot 1, vóór het opslaan. Twee aparte
-    stromen uit de seed: één voor de vorm, één voor de korrel. Een naam van het
-    platform (`thema-…-band`, `dossier-…-kaart`) tekent met de tekenaar van zijn
-    familie."""
-    if naam in VELDEN:
-        return _teken(VELDEN[naam], naam)
-    familie, veld = platform_velden()[naam]
-    return _teken(veld, familie)
-
-
-# --- de velden van het platform (PLAN #33.6d, DESIGN §4w) ------------------------------
-#
-# Het platform (`factiz_site/`) leent geen code uit het lab, dus het draagt zijn eigen kopie van de beelden. Drie zijn
-# dezelfde als op factiz.org (de start, de band, de voet); daarbij heeft elk thema en elk dossier een eigen veld, als
-# band en als kaart, met een tekenaar uit de vijf families en een eigen seed. De familie zegt niets over waar of onwaar:
-# zij maakt een plek herkenbaar, en de naam staat er altijd in tekst bij.
-
-PLATFORM_UIT = WORTEL / "factiz_site" / "static" / "beeld"
-PLATFORM_CSS = WORTEL / "factiz_site" / "static" / "velden.css"
-THEMAS = WORTEL / "content" / "themas.json"
-DOSSIERS = WORTEL / "content" / "dossiers"
-GEDEELD = ("corpus", "nacht", "groen")
-GEDEELD_GEBRUIK = {"corpus": "bovenaan de start, met het zoekveld", "nacht": "de voet",
-                   "groen": "de band van de pagina's zonder eigen veld"}
-BAND = (2000, 600)
-KAART = (900, 1125)
-
-# De band: de kop van de site bovenaan over de hele breedte, het kruimelpad, het label en de kop links. De pagina legt er
-# een egale sluier van 0,4 over (`.kaartveld` in `site/src/styles/site.css`, onderaan 0,55).
-_BAND = (Zone("balk", (0.0, 0.0, 1.0, 0.22), 4.5, 0.4), Zone("tekst", (0.0, 0.18, 0.72, 0.96), 4.5, 0.4))
-
-# Per thema een familie en een seed. Een seed blijft bij zijn thema, ook als de volgorde van de lijst verandert.
-# De familie is ook de kleur van de tegel van het thema op de site (PLAN #34.2ag, `site/src/components/site/ThemaTegel.jsx`):
-# macht (leisteen), conflict en veiligheid (nacht), gezondheid en wetenschap (groen), geld en aarde (olijf), mensen
-# (hemel). `tests/test_site_themakleur.py` eist dat ze gelijk blijven.
-THEMA_VELDEN: dict[str, tuple[str, int]] = {
-    "politics": ("leisteen", 101), "elections": ("leisteen", 102), "war": ("nacht", 103), "world": ("leisteen", 104),
-    "health": ("groen", 105), "crime": ("nacht", 106), "economy": ("olijf", 107), "disasters": ("nacht", 108),
-    "climate": ("olijf", 109), "migration": ("hemel", 110), "society": ("hemel", 111), "science": ("groen", 112),
-    "people": ("hemel", 113),
-}
-STANDAARD_FAMILIE = "groen"  # een dossier zonder bekend thema
-
-
-def _dossier_thema(map_: Path) -> str | None:
-    import tomllib
-
-    with (map_ / "dossier.toml").open("rb") as f:
-        return tomllib.load(f).get("thema")
-
-
-# een dossier waarvan het veld uit de sleutel ergens te licht is voor witte tekst, krijgt een vaste andere seed (§4h)
-DOSSIER_SEEDS = {"migranten-zondebok": 2000}
-
-
-def dossier_seed(sleutel: str) -> int:
-    """Vast per dossier, uit de sleutel: hetzelfde dossier krijgt altijd hetzelfde beeld."""
-    import zlib
-
-    return DOSSIER_SEEDS.get(sleutel, 1000 + zlib.crc32(sleutel.encode("utf-8")) % 9000)
-
-
-def _platformveld(familie: str, seed: int, maat: tuple[int, int], gebruik: str) -> Veld:
-    basis = VELDEN[familie]
-    zones = _BAND if maat == BAND else _KAART
-    return Veld(maat[0], maat[1], seed, basis.zwart, basis.rust, gebruik, zones)
-
-
-def platform_velden(themas: Path = THEMAS, dossiers: Path = DOSSIERS) -> dict[str, tuple[str, Veld]]:
-    """Elk thema van `content/themas.json` en elk dossier in `content/dossiers/`, als band en als kaart."""
-    uit: dict[str, tuple[str, Veld]] = {}
-    sleutels = [t["sleutel"] for t in json.loads(themas.read_text(encoding="utf-8"))["themas"]]
-    for sleutel in sleutels:
-        familie, seed = THEMA_VELDEN[sleutel]
-        uit[f"thema-{sleutel}-band"] = (familie, _platformveld(familie, seed, BAND, f"de band van het thema {sleutel}"))
-        uit[f"thema-{sleutel}-kaart"] = (familie, _platformveld(familie, seed, KAART, f"de kaart van het thema {sleutel}"))
-    for map_ in sorted(p for p in dossiers.iterdir() if (p / "dossier.toml").exists()):
-        familie = THEMA_VELDEN.get(_dossier_thema(map_) or "", (STANDAARD_FAMILIE, 0))[0]
-        seed = dossier_seed(map_.name)
-        uit[f"dossier-{map_.name}-band"] = (familie, _platformveld(familie, seed, BAND, f"de band van het dossier {map_.name}"))
-        uit[f"dossier-{map_.name}-kaart"] = (familie, _platformveld(familie, seed, KAART, f"de kaart van het dossier {map_.name}"))
-    return uit
-
-
-KLEIN_MAAT = (800, 240)
-
-
-def kleine_velden(namen) -> dict[str, str]:
-    """De kleine versie van elke themaband, voor de kaarten op de start en het overzicht (PLAN #34.2bq: de band is
-    2000×600 en ~120 KB, op een kaart van een paar honderd pixels): naam → de band waaruit ze verkleind is."""
-    return {f"{n[:-5]}-klein": n for n in namen if n.startswith("thema-") and n.endswith("-band")}
-
-
-def klein_webp(band: Path) -> bytes:
-    with Image.open(band) as beeld:
-        klein = beeld.convert("RGB").resize(KLEIN_MAAT, Image.LANCZOS)
-    buf = io.BytesIO()
-    klein.save(buf, "WEBP", quality=80, method=6)
-    return buf.getvalue()
-
-
-def platform_css(namen: list[str]) -> str:
-    """Eén regel per veld: de klasse zet het beeld, de opmaak van de site (`site.css`) doet de rest. Thema's eerst, dossiers
-    daarna, zodat een dossier met beide klassen zijn eigen beeld krijgt en anders dat van zijn thema. De kleine versies
-    van de themabanden staan erbij (`kleine_velden`)."""
-    namen = [*namen, *kleine_velden(namen)]
-    regels = ["/* Gemaakt door `python -m doublecheck.velden platform` (PLAN #33.6d, DESIGN §4w). Niet met de hand",
-              "   bewerken: de beelden en hun herkomst staan in static/beeld/. */"]
-    regels += [f".veld-{naam} {{ --beeld: url(/static/beeld/{naam}.webp); }}" for naam in GEDEELD]
-    for naam in sorted(namen, key=lambda n: (not n.startswith("thema-"), n)):
-        sleutel, vorm = naam.rsplit("-", 1)
-        regels.append(f".veld-{vorm}-{sleutel} {{ --beeld: url(/static/beeld/{naam}.webp); }}")
-    return "\n".join(regels) + "\n"
-
-
-def maak_platform(uit: Path = PLATFORM_UIT) -> list[Path]:
-    """Elk veld van het platform, velden.css en HERKOMST.md. De drie gedeelde beelden zijn de basisvelden zelf, in
-    dezelfde map (sinds PLAN #34.2f geen kopie meer)."""
-    uit.mkdir(parents=True, exist_ok=True)
-    regels, paden = [], []
-    for naam in GEDEELD:
-        pad = uit / f"{naam}.webp"
-        if uit != UIT:
-            pad.write_bytes((UIT / f"{naam}.webp").read_bytes())
-        regels.append(f"- `{pad.name}`: het basisveld (seed {VELDEN[naam].seed}, `HERKOMST-basis.md`); "
-                      f"{GEDEELD_GEBRUIK[naam]}.")
-        paden.append(pad)
-    velden = platform_velden()
-    for naam, (familie, veld) in velden.items():
-        pad = uit / f"{naam}.webp"
-        pad.write_bytes(webp(_teken(veld, familie)))
-        pixels = np.asarray(Image.open(pad).convert("RGB"))
-        zones = ", ".join(f"{z.naam} {contrast_wit(pixels, z):.1f}:1".replace(".", ",") for z in veld.zones)
-        regels.append(f"- `{pad.name}`: familie {familie}, seed {veld.seed}, {veld.breedte}×{veld.hoogte}, "
-                      f"{pad.stat().st_size // 1024} KB; {veld.gebruik}; wit in de tekstzones: {zones}.")
-        paden.append(pad)
-    for naam, band in kleine_velden(velden).items():
-        pad = uit / f"{naam}.webp"
-        pad.write_bytes(klein_webp(uit / f"{band}.webp"))
-        regels.append(f"- `{pad.name}`: verkleind uit `{band}.webp` tot {KLEIN_MAAT[0]}×{KLEIN_MAAT[1]}, "
-                      f"{pad.stat().st_size // 1024} KB; de kaart van het thema op de start en het overzicht.")
-        paden.append(pad)
-    PLATFORM_CSS.write_text(platform_css(list(velden)), encoding="utf-8")
-    (uit / "HERKOMST.md").write_text("\n".join([
-        "# Herkomst van de beelden van het platform (PLAN #33.6d, DESIGN §4w)",
-        "",
-        f"Gemaakt met `python -m doublecheck.velden platform`, script {VERSIE}, op {date.today().isoformat()}.",
-        "Geen foto, geen beeldmodel, geen download, geen licentie: dezelfde tekenaars als de velden van factiz.org",
-        "(`HERKOMST-basis.md`), met per thema en per dossier een eigen seed. Witte tekst haalt in elke",
-        "tekstzone zijn contrast na de sluier van de pagina (`tests/test_velden_platform.py`).",
-        "",
-        *regels,
-        "",
-    ]), encoding="utf-8")
-    return paden
+    stromen uit de seed: één voor de vorm, één voor de korrel."""
+    return _teken(VELDEN[naam], naam)
 
 
 def webp(beeld: np.ndarray) -> bytes:
@@ -658,15 +505,9 @@ def main() -> None:
     import sqlite3
 
     parser = argparse.ArgumentParser(description="De velden van de site (PLAN #23.14)")
-    parser.add_argument("stap", nargs="?", choices=("maken", "tellen", "platform"), default="maken",
-                        help="maken: alle basisvelden en HERKOMST-basis.md; tellen: de tellingen achter corpus uit de database; "
-                             "platform: de beelden van het platform, velden.css en hun HERKOMST.md")
+    parser.add_argument("stap", nargs="?", choices=("maken", "tellen"), default="maken",
+                        help="maken: alle basisvelden en HERKOMST-basis.md; tellen: de tellingen achter corpus uit de database")
     args = parser.parse_args()
-    if args.stap == "platform":
-        for pad in maak_platform():
-            print(f"{pad.relative_to(WORTEL)}: {pad.stat().st_size // 1024} KB")
-        print(f"{PLATFORM_CSS.relative_to(WORTEL)}")
-        return
     if args.stap == "tellen":
         pad = os.environ.get("DOUBLECHECK_DB", "doublecheck.db")
         conn = sqlite3.connect(f"file:{pad}?mode=ro", uri=True)

@@ -45,3 +45,34 @@ def test_live_and_previous_leave_room_only_after_the_oldest_is_gone():
 def test_updating_in_place_adds_no_copy():
     drie = DBS + [{"naam": "factiz-2027-01-13", "grootte": 1_480_000_000}]
     assert ruimte_voor_uitrol(drie, 1_480_000_000, vol=False) == []
+
+
+def test_worker_computing_time_is_projected_from_whole_days_and_warns_above_what_is_included():
+    """De factuur van 2026-12-14: $10,08 voor 503 miljoen ms rekentijd (PO: "voor de volgende maand moeten we daarop
+    letten"). Doorgetrokken op de hele dagen, vandaag telt mee in de som maar niet in de prognose."""
+    from datetime import date
+
+    from factiz_site import d1gebruik as d
+
+    per_dag = {"2026-12-14": {"rekentijd_ms": 11_000_000, "verzoeken": 150_000},
+               "2026-12-15": {"rekentijd_ms": 11_000_000, "verzoeken": 150_000},
+               "2026-12-16": {"rekentijd_ms": 1_000_000, "verzoeken": 10_000},
+               "2026-12-10": {"rekentijd_ms": 99_000_000, "verzoeken": 1}}      # vorige periode: telt niet
+    uit = d.beoordeel_workers(per_dag, date(2026, 12, 16))
+    assert uit["rekentijd_ms"] == 23_000_000 and uit["workers_dagen"] == 2
+    assert uit["rekentijd_ms_prognose"] == 11_000_000 * 31
+    assert uit["workers_kosten_boven"] == round((341_000_000 - 30_000_000) * 0.02 / 1e6, 2)
+    assert any("rekentijd" in p for p in uit["workers_problemen"])
+    assert not any("verzoeken" in p for p in uit["workers_problemen"])
+
+
+def test_without_a_whole_day_there_is_no_projection_yet():
+    from datetime import date
+
+    from factiz_site import d1gebruik as d
+
+    uit = d.beoordeel_workers({"2026-12-14": {"rekentijd_ms": 5_000_000, "verzoeken": 10}}, date(2026, 12, 14))
+    assert uit["rekentijd_ms_prognose"] is None and uit["workers_problemen"] == []
+    totaal = d.beoordeel([{"naam": "factiz-a", "grootte": 1}], [], date(2026, 12, 14),
+                         {"2026-12-14": {"rekentijd_ms": 5_000_000, "verzoeken": 10}})
+    assert totaal["goed"] and totaal["rekentijd_ms"] == 5_000_000

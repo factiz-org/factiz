@@ -84,10 +84,9 @@ verschillende lettermaten in `global.css`, 40 in de pagina's van factiz.org, 24 
 ### 3.3 Maten
 
 **De maat van een regel** *(2026-11-20, PO: "de ideale breedte van een stuk tekst ... zo rond de 60 characters")*. Lopende tekst
-staat op `--maat-tekst` (48ch), een kop in een lijst op `--maat-kop` (52ch), en een bewering in een rij op 44ch
-(`.rij-bewering`, PO 2026-11-15: "55-64 characters"). In de browser gemeten is dat ongeveer 70, 75 en 62 tekens per volle
-regel. Reken nooit in ch als in tekens: in Geist is een ch (de breedte van een 0) zo'n 1,45 gemiddelde letter, dus 62ch
-was 90 tekens. Een nieuwe alinea krijgt `max-w-[var(--maat-tekst)]` of valt in een `header` of `article` onder de regel in
+en een bewering in een rij staan op `--maat-tekst`, sinds 2026-12-15 53ch (was 48), een kop in een lijst op `--maat-kop`
+(52ch). Arabisch en Perzisch staan op 46ch: hun letters zijn smaller. Reken nooit in ch als in tekens: in Geist is een ch
+(de breedte van een 0) zo'n 1,45 gemiddelde letter, dus 62ch was 90 tekens. Een nieuwe alinea krijgt `max-w-[var(--maat-tekst)]` of valt in een `header` of `article` onder de regel in
 `site.css`; `tests/test_site_themakleur.py` weigert een alinea op 60ch of breder. Alinea's hebben `text-wrap: pretty`.
 
 **De schaal van tekst en de inkt** *(2026-11-24, PO: "Doe maar even gewoon een full sweep op alle teksten en regels en de
@@ -96,13 +95,20 @@ breedte van blokken tekst", na een proef met 15,5, 17 en 18 pixels: "17 pixels")
 Omdat de maat in ch staat, groeit de kolom mee met de letter: op 17 px nog steeds ongeveer 66 tekens, en 541 in plaats
 van 493 px breed.
 
+**Breder en groter** *(2026-12-15, PO: "de max width van de teksten komt op mij nog steeds erg smal over, overal ... Het
+leest net een tikkie onprettig"; PLAN #34.2cn)*. Gemeten in de browser, alleen volle regels: gemiddeld 63 tot 65 tekens, in
+een Radar-artikel met bronnummers 53. De bronnen: 66 als klassiek ideaal binnen 45 tot 75 (Bringhurst), 50 tot 75 (Baymard),
+hoogstens 75 (GOV.UK), 45 tot 90 met 66 als doel (USWDS), en hoogstens 80, of 40 in het Chinees en Japans (WCAG 1.4.8). We
+zaten dus onder het ideaal. Nu 18 px op 632 px breed: gemiddeld 68 tot 73 tekens, de langste 80, in het Russisch 63. Op een
+telefoon blijft het 17 px, want daar past maar 42 tekens op een regel.
+
 | wat | maat | regelafstand | breedte | waar |
 |---|---|---|---|---|
-| lopende tekst in een lang stuk | 17 px (`--lees`) | 1,6 | `--maat-tekst`, ~66 tekens | `.leestekst`, `.fz-eigen-tekst p`, `.fz-eigen-uitzoeken`, de inleiding van elke pagina |
-| inleiding van een eigen check | 19 px | 1,55 | `--maat-tekst` | `.fz-eigen-kort` |
-| kop in een lang stuk | 18 px, 600 | 1,3 | | `.leeskop`, ook de sectiekoppen van een eigen check |
-| bewering in een rij | 17 px, 500 | 1,45 | `--maat-tekst`, ~66 tekens (was 16 px op 44ch) | `.rij-bewering` |
-| zin bij een oordeel | 16 px | 1,5 | `--maat-tekst` | `.fz-eigen-zin` |
+| lopende tekst in een lang stuk | 18 px, telefoon 17 (`--lees`) | 1,6 | `--maat-tekst`, ~70 tekens | `.leestekst`, `.fz-eigen-tekst p`, `.fz-eigen-uitzoeken`, de inleiding van elke pagina |
+| inleiding van een eigen check | 20 px | 1,55 | `--maat-tekst` | `.fz-eigen-kort` |
+| kop in een lang stuk | 20 px, 600 | 1,3 | | `.leeskop`, ook de sectiekoppen van een eigen check |
+| bewering in een rij | 18 px, telefoon 17, 500 | 1,45 | `--maat-tekst`, ~73 tekens | `.rij-bewering` |
+| zin bij een oordeel, vraag op een dossier | 17 px | 1,5 | `--maat-tekst` | `.fz-eigen-zin` |
 | tijdlijn | 15 px | 1,55 | tekst op `--maat-tekst` (was 95 tekens) | `.fz-eigen-tijd` |
 | bronnen van een eigen check | 14 px | 1,5 | kolommen van 20 rem, op een breed scherm twee | `.fz-eigen-bronnen` |
 | zin in een kaart naast een factcheck | 14 px (was 13) | 1,45 | de kaart | `.ck-zin`, `.ck-naam`, `.ck-namen` |
@@ -176,24 +182,102 @@ dezelfde classes op kunnen lossen")*. Wie een pagina maakt, gebruikt deze en bou
 |---|---|---|
 | kruimelpad | `Kruimel.astro` (`stappen`, `telefoon={false}` op een factcheck) | elke pagina |
 | kop van een pagina | `.paginakop` met `.groot-kop` en een inleiding | elke overzichtspagina; de Radar met het zegel klein ervoor |
-| kop van een sectie | `.sectiekop` met een `h2` (15 px) | pagina's met gegevens |
-| kop in een lange tekst | `.leeskop` (18 px) | Over, Platform, de database |
+| wat naast een artikel blijft staan | `.zijblijft` in de zijkolom: het dossier (contextkaart met `.ck-collage`), dan de inhoud | alleen op een breed scherm; past het niet, dan schuift het blok zelf |
+| zoeken in één overzicht | een zichtbaar `.kopje` als label, `.dossierveld` met een loep en een voorbeeld, `.chips` met `.chip` (`aria-pressed`) | de dossiers; nooit met een knop *Search*, die hoort bij het hele archief |
+| kopje boven een deel van een pagina | `.sectiekop` met een `h2`, of los `.kopje` (15 px, 600, inkt) | overal: start, dossiers, thema's, verkennen, Radar, en het label van een zoekveld op de pagina |
+| kop in een lange tekst | `.leeskop` (20 px) | Over, Platform, de database |
 | titel van een kaart of vak | `.kaartkop` (16 px) | bronnen, het netwerk, bijdragen |
-| label in een vak | `.vakkop` (13 px, zacht) | het antwoord, waarom het niet klopt, het omveld |
-| kop van een groep in een lijst | `.lijstkop` | de jaren van een dossier, de groepen van de Radar |
+| kopje in een vak, een filter, een menu of een zijkolom | `.vakkop` (13 px, 600, inkt); `.filterkop` en `.fz-keuzes-kop` zien er zo uit | het antwoord, het omveld, de kaarten ernaast, de filters, de voet, de jaren van een dossier |
+
+**Eén kopje** *(2026-12-15, PO: "Wil je ze overal gelijk trekken? Consistentie is beter, en leesbaarheid en duidelijkheid
+gaan voor"; PLAN #34.2co)*. Twee maten, verder hetzelfde: Geist, vet, in de inkt. Nooit grijs, mono, groen of in
+hoofdletters. Mono blijft voor getallen, datums en tellingen. `tests/test_site_themakleur.py` weigert een `h2` of label in
+mono.
+
+| wat | onderdeel of klasse | waar |
+|---|---|---|
 | vak op een paneel | `.paneel .vak` (1 rem binnen, .75 rem tussen) | elk paneel met inhoud |
 | zijkolom | contextkaarten `.ck`, met `.ck-vraag`; een kaart die een link is `.ck-klik` | factcheck, eigen check, Radar, dossier |
 | factcheck in een lijst | `Rij.jsx` | archief, dossier, Radar, verbanden |
 | oordeel | `.fz-stempel`, groot `.fz-stempel-groot`; een eigen check met het zegel ervoor (D12) | overal |
+| vragen bij een dossier | `.fz-vragenblok` (één vlak in `--accent-zacht`), `.fz-vraag`: de vraag boven, het stempel eronder als antwoord; de kleur op het vlak, nooit op een kaart | dossier (*Wat mensen vragen*) |
 
 ### 3.5 De velden
 
 Eén script, `python -m doublecheck.velden`, met vijf families (nacht, groen, hemel, olijf, leisteen) en corpus, dat uit
-de checks zelf getekend is. Op factiz.org zes beelden in `web/public/beeld/`, met de sluier per plek in `global.css`. Op
-het platform 31 beelden in `factiz_site/static/beeld/` (drie kopieën, en per thema en dossier een band en een kaart), met
-`velden.css` uit het script. De regels: wit haalt zijn contrast in elke tekstzone na de sluier, ook als het veld schuift;
-geen rood; hooguit 200 KB per beeld; nooit een veld achter een bewering, label of bron (D11). De tests:
-`tests/test_velden.py` en `tests/test_velden_platform.py`.
+de checks zelf getekend is. Sinds #34.2ck
+staan ze niet meer op de site: elk thema en elk dossier heeft een collage (§3.7). Het script tekent nog de basisvelden voor
+de demo van de API en de beelden van het openbare repo. De regels: wit haalt zijn contrast in elke tekstzone na de sluier,
+ook als het veld schuift; geen rood; hooguit 200 KB per beeld; nooit achter een bewering, label of bron (D11). De test:
+`tests/test_velden.py`.
+
+### 3.7 De collages *(PO 2026-12-15: "Oh, wat een fantastische stijl! Light paper is prachtig, en draai hem dan om in dark mode."; PLAN #34.2ck, SPECS E9.S37)*
+
+Factiz ziet eruit als een knipselarchief: oude foto's, kaarten en prenten uit open archieven, uitgescheurd of uitgeknipt
+en op papier over elkaar gelegd. Het ontwerp staat op een canvas van de PO; de start, de
+dertien thema's en elk dossier hebben hun collage sinds 2026-12-15 (lokaal). Een nieuw dossier zonder eigen collage krijgt
+die van zijn thema, op de site (`collageVan`) en op het deelplaatje.
+
+**De grond.** Papier, nooit wit en nooit zwart, met fijne vezels. Per dossier een eigen tint.
+
+| | licht | donker |
+|---|---|---|
+| de site, de thema's en dossiers met een landkaart | `#e4ddcf` | `#211f1c` |
+| dossiers over lucht, water en gezondheid | `#dbe2e2` | `#182024` |
+| dossiers over een proces, een stemming of een persoon | `#e6dfd1` | `#211e1b` |
+
+**De stukken.** Een collage heeft drie tot zes stukken, waarvan er één duidelijk het grootst is.
+
+| stuk | hoe | waarvoor |
+|---|---|---|
+| gescheurd | een ruwe rand met een witte rafel van papiervezel | een foto, een kaart, een brief: de plek |
+| uitgeknipt | het voorwerp vrijstaand, met een smalle papierrand eromheen | een mens, een gebouw, een ding: het onderwerp |
+| kleurvlak | gescheurd papier in één kleur, zonder foto | een of twee, om het onderwerp naar voren te halen |
+
+**Het druk.** Zwart-wit met een drukraster (punten op 45 graden, 7 px) is de standaard. Kleur mag bij een kaart, een brief
+of een gebouw, iets vaal en met een licht raster. Niet elk stuk hetzelfde: een collage heeft minstens één zwart-wit stuk.
+
+**De kleur.** Op de start en bij een dossier is het kleurvlak het oranje van Factiz (`#f25c05`). Bij een thema is het de
+kleur van zijn familie: lichtblauw `#7a89c2`, nacht `#2b2b63`, groen `#3f9f7b`, olijf `#6b6a35`. Oranje is nooit een
+oordeel: het stempel houdt zijn eigen vorm en staat nooit in een collage.
+
+**Schikking.** Stukken liggen 2 tot 6 graden scheef, met een zachte schaduw, en lopen van de rand af. Waar tekst staat,
+is het papier leeg: links bij de start en een dossier, met een gescheurde rand als grens. Geen tekst op een foto.
+
+**Donker.** Het papier wordt donker. Oude kaarten en brieven draaien om (licht op nachtblauw); een foto van een mens,
+gebouw of ding nooit, die wordt alleen iets gedimd (`brightness(.88)`). Oranje en de witte rafels blijven.
+
+**Wat erop staat, en wat nooit** *(D11)*.
+- Het onderwerp, nooit de bewering die gecheckt is, en nooit iets dat haar geloofwaardiger maakt: bij chemtrails geen
+  tekening van wolken zaaien, bij Duterte geen wapen dat naar iemand wijst.
+- Geen vinkje, kruis, stempel of oordeel.
+- Nooit achter of in een bewering, label, bron of telling.
+- Een mens alleen als die publiek is of op een archieffoto van vroeger staat; geen minderjarigen en geen gruwelijk beeld.
+- Geen gemaakt beeld (AI): een knipsel is een echte foto of prent.
+
+**Waar wel, waar niet.**
+
+| plek | wat |
+|---|---|
+| bovenaan de start | een collage van het archief zelf: kaartenbakken, krantenverkoper, schrijfmachine, loep |
+| dossier (kop, kaart) | een eigen collage per dossier |
+| thema (tegel, kop) | één voorwerp op een gescheurd vel in de kleur van de familie |
+| deelplaatje van de site en een dossier | de collage, met de titel eronder op wit |
+| deelplaatje van een factcheck | het voorwerp van het thema, klein; de bewering en het stempel op wit |
+| voet, streep onder de kop, tijdelijke pagina | alleen papier met een gescheurde rand; de streep niet op een pagina met een kop over de volle breedte |
+| kop van de start, een dossier en een thema | papier over de volle breedte, de tekst in de baan, onderaan een gescheurde rand over papier en collage (#34.2cm) |
+| lijst, factcheck, Radar, Verkennen, Over, Bronnen | geen collage: daar leest de bezoeker |
+
+**Bronnen.** Alleen publiek domein, CC0, CC BY, CC BY-SA of de Free Art License, nooit NC of ND. Elke foto staat met maker,
+licentie en origineel in `content/fotos.json` en daarmee op de pagina *Photos and licences* (`/photos/`), in elke taal. Zet
+de foto er eerst in en gebruik haar dan pas: `tests/test_site_fotos.py` weigert een foto zonder bron of met een andere
+licentie. Omdat er CC BY-SA in zit, staan de collages zelf ook onder CC BY-SA 4.0.
+
+**Bestanden.** Een collage wordt vooraf gemaakt, één beeld per stand (licht en donker), van factiz.org zelf (B78). Hooguit
+240 KB voor een kop en 90 KB voor een kaart of tegel; de browser haalt er één op. Een kop is doorzichtig en ligt op een
+klein stukje papier dat zich herhaalt, dus hij past bij elke hoogte. Voor talen van rechts naar links liggen de stukken
+gespiegeld, de foto's zelf nooit (een krantenkop blijft leesbaar). Op een telefoon staat de collage onder de tekst van de
+start en boven de naam van een dossier. De tekst op papier haalt 4,5:1, gemeten in de tekstzone.
 
 ### 3.6 Wat afwijkt, en waarom
 
@@ -312,25 +396,15 @@ De beelden zijn voor een schermlezer verborgen; de zin zegt het. Naast het artik
 die blijft staan zodra de kaarten voorbij zijn; op een telefoon onder het artikel, naast elkaar zolang er plaats is. Het dossier staat in de kolom als kaart met zijn
 jaren; het veld van het dossier staat alleen onder *Verbanden*.
 
-**Een tekening per thema en per dossier** *(34.2ap, SPECS E9.S22, PO 2026-11-15: "Op het veld")*. De tekentaal van de
-routeplaatjes van Ideelab, abstracter, op de korrel van het veld: een halfdoorzichtig vel dat linksboven inspringt en rechts en onder
-uit het beeld loopt, met hoogstens drie soorten vormen zonder woorden in de kleur van de familie, en alleen de vorm die de
-betekenis draagt op volle kleur. De vormen vervagen naar onder. Het veld blijft eronder en brengt de enige korrel mee:
-een tweede korrel over de tekening gaf een dubbele korrel en een lichte rand waar de tekening begon (PO 2026-11-15). Elk thema en elk dossier een eigen tekening, een onderdeel die van zijn thema. Op de
-themakaart vult het vel het beeld en passen de vormen erin; de dossierkaart heeft een hogere uitsnede van hetzelfde
-raster; in de kop van een thema of dossier staat de tekening rechts naast de naam, en op een telefoon niet. Een tekening
-toont het onderwerp, nooit de bewering die gecheckt is, en nooit een oordeel: geen vinkje, geen kruis. In donker een
-donker vel met de lichte kleuren van de families.
-
 **Het deelplaatje per factcheck** *(34.2aq, SPECS E9.S23, PO 2026-11-15: "Maak nu het deelplaatje per factcheck")*.
-1200 bij 630: bovenaan de band met het veld en de tekening van het thema, rechts zoals in de kop; daaronder op wit de
+1200 bij 630: bovenaan een band papier met een gescheurde onderrand en rechts de collage van het thema (#34.2ck); daaronder op wit de
 bewering in Geist (de kop van de pagina, tot drie regels, kleiner als het moet en anders afgekapt na een heel woord), het
 label met zijn stip in de kleuren van de site, de zin wie het checkte en wanneer, en het woordmerk rechtsonder. Kan het
 lettertype het schrift niet tonen, dan de Engelse versie, en anders geen bewering: het label en de zin staan dan midden
 in het vlak, en een naam die het lettertype niet kent maakt plaats voor de telling van de pagina. Zuinig: getekend als
 iemand het vraagt, bewaard in het geheugen van het platform en, met de versie van de uitgave in het adres, een jaar in
 een cache; niets vooraf. Een thema, een onderdeel en een dossier hebben er ook een *(34.2ar, PO: "Ja, maak ze")*: dezelfde
-band (bij een dossier zijn eigen veld en tekening), daaronder de soort klein, de naam groot en het aantal factchecks
+band (bij een dossier zijn eigen collage), daaronder de soort klein, de naam groot en het aantal factchecks
 (bij een dossier met redacties, talen en jaren). De overzichten en de vaste pagina's houden het vaste beeld.
 
 **Het vlak onder de bewering** *(PO 2026-11-15: "zullen we de main factcheck wat meer vrijzetten door een subtiele
@@ -404,7 +478,7 @@ platform heeft geen inlog. Geen beeld van het nepnieuws (§4p). Spelfouten verbe
 | Verkennen: de pagina, de bogen en de ingang (34.2ah) | `site/src/components/site/paginas/Verkennen.astro`, `site/src/lib/verkennen.js`, `/api/<taal>/verkennen` in `factiz_site/app.py` (`db.verkennen`, `db.verhoudingen`) |
 | het netwerk van namen (34.2ai) | `site/src/components/site/paginas/Netwerk.astro`, `site/src/components/site/NetwerkKaart.jsx`, `factiz_site/netwerk.py` (de schikking), `/api/<taal>/netwerk` in `factiz_site/app.py` (`db.netwerk`) |
 | soort en vorm (34.2ak) | `doublecheck/soortvorm.py` (de regels), de tabel `kenmerk` in de uitgave, `site/src/components/site/LijnIcoon.jsx`, de filters `soort` en `vorm` in `factiz_site/db.py` |
-| de tekening per thema en per dossier (34.2ap) | de vormen als gegevens in `site/src/lib/platen.js` (uitgeschreven naar `factiz_site/static/platen.json`), getekend door `site/src/components/site/Plaat.jsx`, de stijl `.plaat` in `site/src/styles/site.css` |
+| de collages (34.2ck) | de stijl in §3.7; de foto's in `content/fotos.json`, de pagina `site/src/components/site/paginas/Fotos.astro`, de kleine beelden in `factiz_site/static/knipsels/foto/`; `python -m doublecheck.knipsels maken` knipt, scheurt en legt ze (de foto's en maskers buiten git in `data/knipsels/`) en schrijft `site/src/styles/knipsels.css` en `site/src/lib/knipsels.json`, de banden voor het deelplaatje (`factiz_site/static/knipsels/deel/`) en de gescheurde randen (`rand-voet`, `rand-kop`) |
 | het deelplaatje per factcheck (34.2aq) | `factiz_site/deelbeeld.py` (Pillow), `deelgegevens` en `deelbeeld_bytes` in `factiz_site/app.py`, het lettertype in `factiz_site/fonts/`, het adres `site/src/pages/deelbeeld/[taal]/[bestand].js`, `og:image` in `site/src/layouts/Site.astro` |
 | de contextkaarten naast een factcheck (34.2an) | `context` in `/api/<taal>/factcheck/…` (`app.context`, `db.dossier_jaren`), `site/src/components/site/ContextKaarten.astro`, het kaartje in `site/src/lib/kaartje.js` |
 | de wereldkaart (34.2am) | `doublecheck/wereldkaart.py` (projectie en vereenvoudiging), `site/src/kaart/wereld.json`, de kaart in `site/src/components/site/paginas/Verkennen.astro`, `waar.kaart` en `waar.legenda` in `/api/<taal>/verkennen` |

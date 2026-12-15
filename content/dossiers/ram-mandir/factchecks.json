@@ -1,0 +1,280 @@
+{
+ "toelichting": "De factchecks die Claude en de PO bij dit dossier goedkeurden: Claude las elke kaart, de PO besliste over zijn twijfel (PLAN #33.6, SPECS E9.S7 AC3). Geschreven door `python -m doublecheck.dossiers goedkeuren`; de hele lezing staat in docs/steekproeven/33.6-dossier-ram-mandir.json. Strenge keuze (SPECS E9.S7 AC10): de 93 beweringen die het vaakst rondgingen, hoogstens 25 per jaar, van de 238; de rest in data/dossiers/ram-mandir/inkorten.json. Strenge tweede lezing door Claude op 2026-12-14 (PO: \"wees streng\"): 2 eruit, zie docs/steekproeven/33.6-dossiers-streng.json.",
+ "goedgekeurd_door": "Claude en PO",
+ "datum": "2026-12-14",
+ "factchecks": [
+  {
+   "nummer": "031711e7afe3494f"
+  },
+  {
+   "nummer": "166cb752f66b0cf5"
+  },
+  {
+   "nummer": "160fba661f378221"
+  },
+  {
+   "nummer": "346bf17a03404a79"
+  },
+  {
+   "nummer": "1fc2c4721b8d74bb"
+  },
+  {
+   "nummer": "03b8af9c31752730"
+  },
+  {
+   "nummer": "3643f018e9d7df9e"
+  },
+  {
+   "nummer": "c6f032d73f703327"
+  },
+  {
+   "nummer": "1029f8fbb10a986e"
+  },
+  {
+   "nummer": "3d2b8b61ed0821f5"
+  },
+  {
+   "nummer": "793971fb8d9e770d"
+  },
+  {
+   "nummer": "6963e4302a450dd9"
+  },
+  {
+   "nummer": "19b30e226e04404f"
+  },
+  {
+   "nummer": "972f32da51e6ea71"
+  },
+  {
+   "nummer": "49bba41d15f3639e"
+  },
+  {
+   "nummer": "f2d246ba8b0cccfa"
+  },
+  {
+   "nummer": "72507afea60d101e"
+  },
+  {
+   "nummer": "00d43131c40da3dd"
+  },
+  {
+   "nummer": "5c4dc194a0a4a96c"
+  },
+  {
+   "nummer": "75d980366753f9ea"
+  },
+  {
+   "nummer": "ac1bbafdd7eb9fba"
+  },
+  {
+   "nummer": "e927f32e8644f1f6"
+  },
+  {
+   "nummer": "94c4c135d5293037"
+  },
+  {
+   "nummer": "9cc68c610651ae90"
+  },
+  {
+   "nummer": "e3bb24fade87c25f"
+  },
+  {
+   "nummer": "175639c2d390c81d"
+  },
+  {
+   "nummer": "3baad8cc4f164942"
+  },
+  {
+   "nummer": "697c2e8a239bcde9"
+  },
+  {
+   "nummer": "2088c195eeed82ef"
+  },
+  {
+   "nummer": "a5f609d001e75372"
+  },
+  {
+   "nummer": "c6882b90c2ae928a"
+  },
+  {
+   "nummer": "7c5e3ee6fdfc9280"
+  },
+  {
+   "nummer": "a593369df80aef70"
+  },
+  {
+   "nummer": "f1e63bbcdc7f7f38"
+  },
+  {
+   "nummer": "05624c8e278e3c64"
+  },
+  {
+   "nummer": "59a1d6f1a8bb1a43"
+  },
+  {
+   "nummer": "71ef9575d907227d"
+  },
+  {
+   "nummer": "e2e591c64b19a28e"
+  },
+  {
+   "nummer": "fe3813133faebec6"
+  },
+  {
+   "nummer": "204b8fc5bf6e84c0"
+  },
+  {
+   "nummer": "9a125aeea976ab6c"
+  },
+  {
+   "nummer": "9ea8c9243c9b31fe"
+  },
+  {
+   "nummer": "c5d2bbf6380ff2ca"
+  },
+  {
+   "nummer": "b8df6e63c6feedd7"
+  },
+  {
+   "nummer": "016378500c82b7d7"
+  },
+  {
+   "nummer": "85dc895ff609278c"
+  },
+  {
+   "nummer": "99c458121665d924"
+  },
+  {
+   "nummer": "6f7b2ae7320a848e"
+  },
+  {
+   "nummer": "5823ca22dd8bc21d"
+  },
+  {
+   "nummer": "90b3aba20c29d08d"
+  },
+  {
+   "nummer": "0dbe38372ccd768a"
+  },
+  {
+   "nummer": "5101c06c678d77f5"
+  },
+  {
+   "nummer": "7ada5b6995ccc880"
+  },
+  {
+   "nummer": "ed7050a59dfc1564"
+  },
+  {
+   "nummer": "41d79e1e6bc32c68"
+  },
+  {
+   "nummer": "446aece6746653cc"
+  },
+  {
+   "nummer": "5ef4cfe648c00215"
+  },
+  {
+   "nummer": "69d18ebca7017364"
+  },
+  {
+   "nummer": "69fa8314398120b2"
+  },
+  {
+   "nummer": "6ea853a18343265d"
+  },
+  {
+   "nummer": "0a98e49814b62edd"
+  },
+  {
+   "nummer": "11980e3db183ee77"
+  },
+  {
+   "nummer": "3a29ed1e0ad2e0bc"
+  },
+  {
+   "nummer": "43dee4849a9fcdcc"
+  },
+  {
+   "nummer": "7964ac33f8249669"
+  },
+  {
+   "nummer": "c4b62d4fa891adef"
+  },
+  {
+   "nummer": "c7cf1f2152dc50c4"
+  },
+  {
+   "nummer": "d53ac6210901e0f6"
+  },
+  {
+   "nummer": "2e67b67b2a64a83d"
+  },
+  {
+   "nummer": "30fa098451598593"
+  },
+  {
+   "nummer": "b443d87150feb7af"
+  },
+  {
+   "nummer": "10eee7e668b2fa99"
+  },
+  {
+   "nummer": "144e31b1f794a02d"
+  },
+  {
+   "nummer": "6589af2e5cd7baa1"
+  },
+  {
+   "nummer": "f4b92945528d1f3c"
+  },
+  {
+   "nummer": "20a1edfceb13acf4"
+  },
+  {
+   "nummer": "3c091251fc0242c6"
+  },
+  {
+   "nummer": "49d5265fb4effa8b"
+  },
+  {
+   "nummer": "57ee80a4d298ead0"
+  },
+  {
+   "nummer": "6c0cecc58d90db72"
+  },
+  {
+   "nummer": "751b470257144342"
+  },
+  {
+   "nummer": "7dab783369b2879f"
+  },
+  {
+   "nummer": "8023b853dbd87f16"
+  },
+  {
+   "nummer": "867a221998179257"
+  },
+  {
+   "nummer": "8ffe81bd9d48c1a1"
+  },
+  {
+   "nummer": "a76c685411c1bc3b"
+  },
+  {
+   "nummer": "acd3f52b6e5547d8"
+  },
+  {
+   "nummer": "b1df1848e1cff9fb"
+  },
+  {
+   "nummer": "bbf87c4aa7886e2b"
+  },
+  {
+   "nummer": "c99166322377ff3c"
+  },
+  {
+   "nummer": "d26519d65d612f31"
+  }
+ ]
+}

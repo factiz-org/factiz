@@ -1,0 +1,116 @@
+# Een dossier van het platform (PLAN #33.6, SPECS E9.S7). Een mens schrijft dit bestand; de factchecks die erbij
+# horen staan in factchecks.json en komen daar alleen na goedkeuring. `python -m doublecheck.dossiers` leest en keurt.
+# Gekozen door de PO op 2026-12-14 als derde van drie smalle dossiers ("start with chemtrails, then sindoor, then turbo
+# cancer"). De tekst is een concept van Claude.
+
+soort = "verhaal"            # verhaal of netwerk
+status = "akkoord"           # concept of akkoord; alleen akkoord gaat in een uitgave
+akkoord = '2026-12-14, PO: "Approve, start Bangladesh"'
+thema = "health"
+onderdeel = "vaccines"
+verwant = ["kennedy-vaccins", "gates-vaccins-chips"]
+
+[naam]
+nl = "De beweringen over ‘turbokanker’"
+en = "Claims about ‘turbo cancer’"
+de = "Die Behauptungen über ‚Turbokrebs‘"
+es = "Las afirmaciones sobre el ‘turbocáncer’"
+fr = "Les affirmations sur le « turbo-cancer »"
+pt = "Alegações sobre o ‘câncer turbo’"
+ru = "Утверждения о «турborак»"
+uk = "Твердження про «турборак»"
+id = "Klaim tentang ‘turbo cancer’"
+tr = "‘Turbo kanser’ hakkındaki iddialar"
+zh = "關於「渦輪癌」的查核訊息"
+ja = "「ターボがん」に関する言説"
+hi = "‘टर्बो कैंसर’ को लेकर किए गए दावे"
+ar = "ادعاءات عن «السرطان التوربيني»"
+fa = "ادعاهای مربوط به «سرطان توربو»"
+
+[inleiding]
+nl = """
+‘Turbokanker’ is geen medische term. Het woord kwam rond 2022 op voor de bewering dat de vaccins tegen covid-19 kanker veroorzaken, of een kanker die er al was ineens snel laten groeien. Kankerartsen en gezondheidsdiensten zeggen dat daar geen bewijs voor is. De bewering ging rond in veel vormen: bekende mensen die ziek werden of stierven, cijfers over meer kanker bij jonge mensen, onderzoeken die het zouden aantonen, en sporen van DNA in de vaccins. Dit dossier zet de versies die redacties hebben nagetrokken op een tijdlijn. Elke factcheck zegt wat die redactie vond; Factiz voegt geen eigen oordeel toe. In de lijst staan alleen factchecks die we mogen overnemen; ze is dus niet volledig."""
+en = """
+‘Turbo cancer’ is not a medical term. The word appeared around 2022 for the claim that covid-19 vaccines cause cancer, or make an existing cancer suddenly grow fast. Cancer doctors and health agencies say there is no evidence for this. The claim went round in many forms: famous people who fell ill or died, figures on more cancer in young people, studies said to prove it, and traces of DNA in the vaccines. This dossier puts the versions that newsrooms checked on a timeline. Each fact-check says what that newsroom found; Factiz adds no verdict of its own. The list holds only fact-checks we may republish, so it is not complete."""
+de = """
+‚Turbokrebs‘ ist kein medizinischer Begriff. Das Wort kam um 2022 auf für die Behauptung, die Impfstoffe gegen Covid-19 verursachten Krebs oder ließen einen bestehenden Krebs plötzlich schnell wachsen. Krebsärzte und Gesundheitsbehörden sagen, dass es dafür keine Belege gibt. Die Behauptung verbreitete sich in vielen Formen: bekannte Menschen, die erkrankten oder starben, Zahlen über mehr Krebs bei jungen Menschen, Studien, die es belegen sollen, und Spuren von DNA in den Impfstoffen. Dieses Dossier ordnet die Fassungen, die Redaktionen geprüft haben, auf einer Zeitleiste. Jeder Faktencheck sagt, was die jeweilige Redaktion herausfand; Factiz fügt kein eigenes Urteil hinzu. Die Liste enthält nur Faktenchecks, die wir übernehmen dürfen; sie ist also nicht vollständig."""
+es = """
+‘Turbocáncer’ no es un término médico. La palabra apareció hacia 2022 para la afirmación de que las vacunas contra la covid-19 causan cáncer o hacen que un cáncer ya existente crezca de repente muy rápido. Oncólogos y autoridades sanitarias dicen que no hay pruebas de ello. La afirmación circuló de muchas formas: personas famosas que enfermaron o murieron, cifras sobre más cáncer en jóvenes, estudios que lo demostrarían y restos de ADN en las vacunas. Este dosier ordena en una cronología las versiones que las redacciones han verificado. Cada verificación dice lo que encontró esa redacción; Factiz no añade un veredicto propio. La lista solo contiene verificaciones que podemos reproducir, así que no está completa."""
+fr = """
+Le « turbo-cancer » n’est pas un terme médical. Le mot est apparu vers 2022 pour l’affirmation selon laquelle les vaccins contre le covid-19 provoquent le cancer, ou font soudain grossir vite un cancer existant. Cancérologues et autorités sanitaires disent qu’il n’existe aucune preuve de cela. L’affirmation a circulé sous de nombreuses formes : personnalités tombées malades ou décédées, chiffres sur davantage de cancers chez les jeunes, études qui le prouveraient, traces d’ADN dans les vaccins. Ce dossier place sur une chronologie les versions que des rédactions ont vérifiées. Chaque vérification dit ce que cette rédaction a trouvé ; Factiz n’ajoute aucun verdict. La liste ne contient que des vérifications que nous pouvons reprendre ; elle n’est donc pas complète."""
+pt = '''
+‘Câncer turbo’ não é um termo médico. A expressão surgiu por volta de 2022 para a alegação de que as vacinas contra a covid-19 causam câncer ou fazem um câncer já existente crescer de repente e com rapidez. Médicos que tratam câncer e órgãos de saúde dizem que não há provas disso. A alegação circulou de várias formas: famosos que adoeceram ou morreram, números sobre mais câncer em jovens, estudos que supostamente provariam a ligação e traços de DNA nas vacinas. Este dossiê coloca em uma linha do tempo as versões que as agências checaram. Cada checagem diz o que aquela agência encontrou; o Factiz não acrescenta nenhuma classificação própria. A lista traz apenas checagens que podemos republicar, então não está completa.'''
+ru = '''
+placeholder'''
+uk = '''
+«Турборак» не є медичним терміном. Це слово з'явилося близько 2022 року для твердження, що вакцини проти covid-19 спричиняють рак або змушують наявний рак раптово швидко розвиватися. Онкологи та органи охорони здоров'я кажуть, що доказів цьому немає. Твердження поширювалося в багатьох формах: відомі люди, які захворіли або померли, дані про більшу кількість випадків раку серед молоді, дослідження, нібито ці дані підтверджують, і сліди ДНК у вакцинах. Це досьє розміщує на часовій шкалі ті версії, які перевіряли редакції. Кожен фактчек показує, що виявила саме ця редакція, а Factiz не додає власного вердикту. У списку лише ті фактчеки, які ми маємо право повторно публікувати, тому він не є повним.'''
+id = '''
+‘Turbo cancer’ bukan istilah medis. Istilah ini muncul sekitar tahun 2022 untuk klaim bahwa vaksin covid-19 menyebabkan kanker, atau membuat kanker yang sudah ada tiba-tiba tumbuh cepat. Dokter kanker dan lembaga kesehatan mengatakan tidak ada bukti untuk hal ini. Klaim tersebut beredar dalam banyak bentuk: tokoh terkenal yang jatuh sakit atau meninggal, angka tentang meningkatnya kanker pada anak muda, studi yang disebut membuktikannya, dan jejak DNA dalam vaksin. Dosir ini menempatkan versi-versi yang diperiksa oleh organisasi pemeriksa fakta dalam sebuah lini masa. Setiap cek fakta menyampaikan apa yang ditemukan oleh organisasi pemeriksa fakta tersebut; Factiz tidak menambahkan kesimpulan sendiri. Daftar ini hanya memuat cek fakta yang boleh kami terbitkan ulang, jadi daftar ini tidak lengkap.'''
+tr = '''
+‘Turbo kanser’ tıbbi bir terim değildir. Bu sözcük 2022 civarında ortaya çıktı ve covid-19 aşılarının kansere yol açtığı ya da mevcut bir kanserin birdenbire hızla büyümesine neden olduğu iddiası için kullanıldı. Kanser doktorları ve sağlık kuruluşları bunu destekleyen bir kanıt bulunmadığını söylüyor. İddia birçok biçimde dolaştı: hastalanan ya da ölen ünlüler, gençlerde kanserin arttığını gösterdiği söylenen rakamlar, bunu kanıtladığı öne sürülen çalışmalar ve aşılardaki DNA kalıntıları. Bu dosya, doğrulama kuruluşlarının incelediği sürümleri bir zaman çizelgesinde topluyor. Her doğrulama, o doğrulama kuruluşunun ne bulduğunu belirtir; Factiz kendi başına bir karar eklemez. Liste yalnızca yeniden yayımlama iznimiz olan doğrulamaları içerir, bu nedenle eksiksiz değildir.'''
+zh = '''
+「渦輪癌」並不是醫學用語。這個說法在 2022 年前後出現,指稱 COVID-19 疫苗會導致癌症,或讓原本的癌症突然快速惡化。腫瘤醫師和衛生機構表示,這種說法沒有證據。這類訊息有許多版本:名人生病或過世、年輕人癌症增加的數字、號稱能證明此事的研究,以及疫苗中的 DNA 殘留。這個追蹤專題把各查核機構查核過的版本按時間排列。每一則事實查核報告都說明該查核機構的發現,Factiz 不另外加上自己的查核結果。這份清單只收錄我們獲准轉載的事實查核報告,因此並不完整。'''
+ja = '''
+「ターボがん」は医学用語ではありません。この言葉は2022年ごろに現れ、新型コロナのワクチンががんを引き起こす、または今あるがんを急に大きくするという言説を指して使われました。がんの医師や保健機関は、これを裏付ける証拠はないと述べています。この言説はさまざまな形で広まりました。病気になったり亡くなったりした有名人、若い人のがんが増えているという数字、それを証明するとされる研究、ワクチンに含まれるDNAの痕跡などです。この特集では、ファクトチェック機関が検証したそれぞれの言説を時系列で並べています。各ファクトチェック記事には、そのファクトチェック機関が確認した内容が書かれています。Factizが独自の判定を加えることはありません。一覧には、再掲載の許可を得ているファクトチェック記事だけを載せているため、すべてを網羅しているわけではありません。'''
+hi = '''
+‘टर्बो कैंसर’ कोई चिकित्सा शब्द नहीं है। यह शब्द करीब 2022 में इस दावे के लिए सामने आया कि कोविड-19 के टीके कैंसर करते हैं, या पहले से मौजूद कैंसर को अचानक तेज़ी से बढ़ा देते हैं। कैंसर डॉक्टर और स्वास्थ्य संस्थाएं कहती हैं कि इसका कोई प्रमाण नहीं है। यह दावा कई रूपों में फैला: बीमार पड़ने वाले या मरने वाले मशहूर लोग, युवाओं में कैंसर बढ़ने के आंकड़े, इसे साबित करने वाले बताए गए अध्ययन, और टीकों में डीएनए के अंश। यह डोसियर उन रूपों को समयरेखा में रखता है जिनकी न्यूज़रूम ने जांच की। हर फैक्ट चेक बताता है कि उस न्यूज़रूम ने क्या पाया। Factiz अपनी ओर से कोई निष्कर्ष नहीं जोड़ता। इस सूची में केवल वही फैक्ट चेक हैं जिन्हें हम दोबारा प्रकाशित कर सकते हैं, इसलिए यह पूरी नहीं है।'''
+ar = '''
+«السرطان التوربيني» ليس مصطلحًا طبيًا. ظهر هذا التعبير نحو عام 2022 للإشارة إلى ادعاء بأن لقاحات كوفيد-19 تسبب السرطان، أو تجعل سرطانًا قائمًا ينمو فجأة وبسرعة. يقول أطباء السرطان والجهات الصحية إنه لا يوجد دليل على ذلك. وقد انتشر الادعاء بأشكال كثيرة: مشاهير مرضوا أو توفوا، وأرقام عن زيادة السرطان بين الشباب، ودراسات قيل إنها تثبته، وآثار من الحمض النووي في اللقاحات. يضع هذا الملف على خط زمني النسخ التي دققتها المنصات الصحفية. يبيّن كل تدقيق ما توصلت إليه المنصة التي أجرته، ولا يضيف Factiz أي حكم من عنده. تضم القائمة فقط التدقيقات التي يحق لنا إعادة نشرها، لذلك فهي غير كاملة.'''
+fa = '''
+«سرطان توربو» یک اصطلاح پزشکی نیست. این عبارت حدود سال ۲۰۲۲ برای این ادعا پیدا شد که واکسن‌های کووید-۱۹ باعث سرطان می‌شوند یا سرطانی را که از قبل وجود داشته ناگهان به‌سرعت رشد می‌دهند. پزشکان سرطان و نهادهای سلامت می‌گویند هیچ شواهدی برای این ادعا وجود ندارد. این ادعا به شکل‌های مختلفی دست‌به‌دست شد: بیمار شدن یا مرگ افراد مشهور، آمارهایی درباره افزایش سرطان در جوانان، پژوهش‌هایی که گفته می‌شد این ادعا را ثابت می‌کنند، و ردپای DNA در واکسن‌ها. این پرونده نسخه‌هایی از ادعا را که رسانه‌های راستی‌آزمایی بررسی کرده‌اند روی یک خط زمانی قرار می‌دهد. هر راستی‌آزمایی نشان می‌دهد آن رسانه راستی‌آزمایی چه یافته است؛ Factiz نتیجه‌گیری خودش را اضافه نمی‌کند. این فهرست فقط شامل راستی‌آزمایی‌هایی است که اجازه انتشار دوباره‌شان را داریم، پس کامل نیست.'''
+
+# Las een moedertaallezer de tekst al? (B74) Geschreven door Claude; het Nederlands is de bron voor de PO.
+[nagelezen]
+nl = false
+en = false
+de = false
+es = false
+fr = false
+pt = false
+ru = false
+uk = false
+id = false
+tr = false
+zh = false
+ja = false
+hi = false
+ar = false
+fa = false
+
+[voorstel]
+woorden = [
+  "turbo cancer",
+  "turbo-cancer",
+  "turbocancer",
+  "turbo cancers",
+  "Turbokrebs",
+  "Turbo-Krebs",
+  "turbokanker",
+  "turbo cáncer",
+  "turbocáncer",
+  "cáncer turbo",
+  "câncer turbo",
+  "turbocâncer",
+  "cancro turbo",
+  "turbo-кра",
+  "турборак",
+  "турбо-рак",
+  "SV40",
+  "cancer",
+  "cancers",
+  "Krebs",
+  "kanker",
+  "cáncer",
+  "câncer",
+  "rak",
+  "рак",
+  "кенсер",
+  "tumor",
+  "tumour",
+  "tumore",
+  "leukemia",
+  "leukaemia",
+  "lymphoma",
+]
+omschrijving = """
+Claims that covid-19 vaccines (or mRNA vaccines in general) cause cancer, ‘turbo cancer’ or a sudden fast growth or return of cancer, including claims that a named person got cancer or died of cancer because of the vaccine, figures or reports said to show a rise in cancer after vaccination, studies, doctors or insurers said to confirm it, and claims about DNA or SV40 traces in the vaccines causing cancer. It does not include other vaccine side effects, other claims that vaccines kill, claims about cancer that do not blame a covid-19 or mRNA vaccine (cures, causes such as food or 5G, illness of a famous person without a vaccine link), or claims about the HPV or other vaccines."""

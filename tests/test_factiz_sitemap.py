@@ -91,6 +91,18 @@ def test_step_two_offers_each_fact_check_once_in_its_own_language_or_else_where_
     assert sum(len(t) for t in per.values()) == len(per)          # elke factcheck één keer
 
 
+def test_stand_four_holds_exactly_what_step_three_adds_to_step_two_so_translations_come_after_the_originals(uitgave):
+    """PLAN #37.31: de vertalingen van een open taal staan in een eigen sitemap na de originelen; samen precies stand 3,
+    zonder dubbele adressen."""
+    client, nr = uitgave
+    for taal in i18n.TALEN:
+        drie = {r["href"] for r in _alles(client, taal, 3)}
+        twee = {r["href"] for r in _alles(client, taal, 2)}
+        vier = [r["href"] for r in _alles(client, taal, 4)]
+        assert set(vier) == drie - twee and len(vier) == len(set(vier)), taal
+    assert i18n.pad("nl", "fact-checks", nr["villa"]) in {r["href"] for r in _alles(client, "nl", 4)}
+
+
 def test_step_one_offers_only_the_core_once_and_the_page_says_the_same(uitgave):
     """B73 punt 5: eerst de pagina's met meer dan één redactie, Ook gecheckt door of in een dossier."""
     client, nr = uitgave
@@ -113,7 +125,7 @@ def test_the_parts_hold_at_most_the_part_size_and_list_everything_once_in_order(
     assert all(r["lastmod"] and len(r["lastmod"]) == 10 for r in heel)
 
 
-@pytest.mark.parametrize("vraag", ["", "?stand=0", "?stand=4", "?stand=x", "?stand=1&stand=2", "?stand=1&deel=99",
+@pytest.mark.parametrize("vraag", ["", "?stand=0", "?stand=5", "?stand=x", "?stand=1&stand=2", "?stand=1&deel=99",
                                    "?stand=1&deel=-1", "?stand=1&deel=x", "?deel=0", "?stand=1&x=1", "?soort=x",
                                    "?soort=namen&stand=1"])
 def test_a_question_the_sitemap_does_not_know_is_not_found(uitgave, vraag):
@@ -136,8 +148,8 @@ def test_typescript_answers_every_sitemap_question_the_same_as_python(uitgave):
     """B80: het platform in TypeScript (de site, de Worker) geeft per taal en stand dezelfde delen als Python."""
     from factiz_site import gelijk
     client, _ = uitgave
-    adressen = [f"/api/{taal}/sitemap?stand={s}{d}" for taal in i18n.TALEN for s in (1, 2, 3) for d in ("", "&deel=0")]
-    adressen += [f"/api/en/sitemap{v}" for v in ("", "?stand=4", "?soort=namen", "?stand=1&deel=1", "?stand=3&deel=٣")]
+    adressen = [f"/api/{taal}/sitemap?stand={s}{d}" for taal in i18n.TALEN for s in (1, 2, 3, 4) for d in ("", "&deel=0")]
+    adressen += [f"/api/en/sitemap{v}" for v in ("", "?stand=5", "?soort=namen", "?stand=1&deel=1", "?stand=3&deel=٣")]
     adressen += [f"/api/{taal}/factcheck/{n}" for taal in ("en", "nl") for n in uitgave[1].values()]
     assert gelijk.verschillen(client, client.bestand, adressen) == []
 
@@ -176,7 +188,7 @@ def test_a_shielded_fact_check_is_in_no_sitemap_and_says_so_itself_in_python_and
     for sleutel, nummer in nr.items():
         v = client.get(f"/api/en/factcheck/{nummer}").json()["vindbaar"]
         assert v["afgeschermd"] is (sleutel != "spaans"), sleutel
-    adressen = [f"/api/{taal}/sitemap?stand={s}{d}" for taal in ("en", "nl", "ar", "es") for s in (1, 2, 3) for d in ("", "&deel=0")]
+    adressen = [f"/api/{taal}/sitemap?stand={s}{d}" for taal in ("en", "nl", "ar", "es") for s in (1, 2, 3, 4) for d in ("", "&deel=0")]
     adressen += [f"/api/{taal}/factcheck/{n}" for taal in ("en", "nl") for n in nr.values()]
     assert gelijk.verschillen(client, client.bestand, adressen) == []
 
@@ -229,3 +241,19 @@ def test_in_step_two_an_open_language_offers_its_own_text_and_no_other_language_
     uit = subprocess.run(["node", "--input-type=module", "-e", script], cwd=wortel, capture_output=True, text=True, check=True,
                          env={**os.environ, "FACTIZ_TALEN_OPEN": "hi, ru"})
     assert json.loads(uit.stdout) == [["hi", "ru"], [], [], ["en", "hi"], ["hi"], ["en"], ["en"], [], 3, 2, 1, 0]
+
+
+def test_the_number_of_sitemaps_costs_the_database_nothing(uitgave, tmp_path):
+    """PLAN #37.35: `/sitemap.xml` vraagt per taal en stand hoeveel factchecks er zijn. Elke telling liep het hele archief
+    door, en dat legde de database voor iedereen stil. Met het geheugen van de uitgave gaat er geen vraag meer heen."""
+    import json
+    import subprocess
+    from pathlib import Path
+    site = Path(__file__).resolve().parent.parent / "site"
+    client, _ = uitgave
+    map_ = tmp_path / "geheugen"
+    for opdracht in (["scripts/geheugen.ts", str(client.bestand), str(map_)],
+                     ["scripts/rondes.ts", str(client.bestand), str(map_), json.dumps({"pad": "/api/nl/sitemap?stand=4"})]):
+        uit = subprocess.run(["node", *opdracht], capture_output=True, text=True, cwd=site, timeout=300)
+        assert uit.returncode == 0, uit.stderr[-2000:]
+    assert json.loads(uit.stdout)["koud"] == 0

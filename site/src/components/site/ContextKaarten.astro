@@ -7,7 +7,8 @@ import LijnIcoon from './LijnIcoon.jsx';
 import { kaartje } from '../../lib/kaartje.js';
 import { naarSite } from '../../lib/talen.js';
 import Pijl from './Pijl.astro';
-const { kaarten } = Astro.props;
+// `collage` is de knipselkaart van het dossier, boven zijn kaart in het blok dat blijft staan (PLAN #34.2cq)
+const { kaarten, collage = null } = Astro.props;
 const familie = (thema) => THEMA[thema]?.familie ?? '';
 const kort = (jaar) => `’${String(jaar).slice(2)}`;
 
@@ -29,7 +30,8 @@ const hoogte = (jaren) => { const m = Math.max(1, ...jaren.map((j) => j.aantal))
     const staaf = k.soort === 'dossier' ? hoogte(k.jaren) : null;
     return (
       <section class="ck" aria-labelledby={id} data-soort={k.soort} data-familie={familie(k.thema)}>
-        <h2 class="ck-vraag" id={id}>{k.vraag}</h2>
+        {collage && <span class={`knipselkaart knipselkaart-${collage} ck-collage`} aria-hidden="true"></span>}
+        <h2 class="vakkop ck-vraag" id={id}>{k.vraag}</h2>
 
         {k.soort === 'dossier' && (<>
           <p class="ck-naam">{k.naam}</p>

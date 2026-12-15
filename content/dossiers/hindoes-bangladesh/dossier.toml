@@ -1,0 +1,103 @@
+# Een dossier van het platform (PLAN #33.6, SPECS E9.S7). Een mens schrijft dit bestand; de factchecks die erbij
+# horen staan in factchecks.json en komen daar alleen na goedkeuring. `python -m doublecheck.dossiers` leest en keurt.
+# Gevonden in het eigen archief en gekozen door de PO op 2026-12-14 ("allemaal goed volgens mij", "start Bangladesh";
+# docs/voorstellen/2026-12-13-zoekverkeer-en-dossiers.md §5b). De tekst is een concept van Claude.
+
+soort = "verhaal"            # verhaal of netwerk
+status = "akkoord"           # concept of akkoord; alleen akkoord gaat in een uitgave
+akkoord = '2026-12-14, PO: "Approve, start Air India"'
+thema = "society"
+onderdeel = "religion"
+
+[naam]
+nl = "De beweringen over geweld tegen hindoes in Bangladesh"
+en = "Claims about violence against Hindus in Bangladesh"
+de = "Die Behauptungen über Gewalt gegen Hindus in Bangladesch"
+es = "Las afirmaciones sobre la violencia contra los hindúes en Bangladés"
+fr = "Les affirmations sur les violences contre les hindous au Bangladesh"
+pt = "Alegações sobre violência contra hindus em Bangladesh"
+ru = "Утверждения о насилии в отношении индуистов в Бангладеш"
+uk = "Твердження про насильство проти індуїстів у Бангладеш"
+id = "Klaim tentang kekerasan terhadap umat Hindu di Bangladesh"
+tr = "Bangladeş'teki Hindulara yönelik şiddet hakkındaki iddialar"
+zh = "關於孟加拉印度教徒遭暴力對待的查核訊息"
+ja = "バングラデシュのヒンドゥー教徒への暴力に関する言説"
+hi = "बांग्लादेश में हिंदुओं के खिलाफ हिंसा के दावे"
+ar = "ادعاءات حول العنف ضد الهندوس في بنغلاديش"
+fa = "ادعاهایی درباره خشونت علیه هندوها در بنگلادش"
+
+[inleiding]
+nl = """
+Op 5 augustus 2024 trad premier Sheikh Hasina af na weken van protest, en vluchtte ze naar India. In de dagen en maanden daarna werden in Bangladesh hindoes, hun huizen, winkels en tempels aangevallen. Tegelijk ging veel rond dat iets anders liet zien: geweld tegen aanhangers van de partij van Hasina, ongeacht hun geloof, oude beelden, of beelden uit een ander land. Ook de arrestatie van de hindoeïstische geestelijke Chinmoy Krishna Das in november 2024 leidde tot veel beweringen. Dit dossier zet de versies die redacties hebben nagetrokken op een tijdlijn. Elke factcheck zegt wat die redactie vond; Factiz voegt geen eigen oordeel toe. In de lijst staan alleen factchecks die we mogen overnemen; ze is dus niet volledig."""
+en = """
+On 5 August 2024 Prime Minister Sheikh Hasina resigned after weeks of protest and fled to India. In the days and months that followed, Hindus and their homes, shops and temples were attacked in Bangladesh. At the same time much went round that showed something else: violence against supporters of Hasina's party, whatever their religion, old footage, or footage from another country. The arrest of the Hindu monk Chinmoy Krishna Das in November 2024 also led to many claims. This dossier puts the versions that newsrooms checked on a timeline. Each fact-check says what that newsroom found; Factiz adds no verdict of its own. The list holds only fact-checks we may republish, so it is not complete."""
+de = """
+Am 5. August 2024 trat Premierministerin Sheikh Hasina nach wochenlangen Protesten zurück und floh nach Indien. In den Tagen und Monaten danach wurden in Bangladesch Hindus und ihre Häuser, Geschäfte und Tempel angegriffen. Zugleich verbreitete sich vieles, das etwas anderes zeigte: Gewalt gegen Anhänger von Hasinas Partei, unabhängig von ihrer Religion, alte Aufnahmen oder Aufnahmen aus einem anderen Land. Auch die Festnahme des hinduistischen Mönchs Chinmoy Krishna Das im November 2024 führte zu vielen Behauptungen. Dieses Dossier ordnet die Fassungen, die Redaktionen geprüft haben, auf einer Zeitleiste. Jeder Faktencheck sagt, was die jeweilige Redaktion herausfand; Factiz fügt kein eigenes Urteil hinzu. Die Liste enthält nur Faktenchecks, die wir übernehmen dürfen; sie ist also nicht vollständig."""
+es = """
+El 5 de agosto de 2024 la primera ministra Sheikh Hasina dimitió tras semanas de protestas y huyó a la India. En los días y meses siguientes, hindúes y sus casas, tiendas y templos fueron atacados en Bangladés. Al mismo tiempo circuló mucho contenido que mostraba otra cosa: violencia contra partidarios del partido de Hasina, fuera cual fuera su religión, imágenes antiguas o imágenes de otro país. La detención del monje hindú Chinmoy Krishna Das en noviembre de 2024 también dio lugar a muchas afirmaciones. Este dosier ordena en una cronología las versiones que las redacciones han verificado. Cada verificación dice lo que encontró esa redacción; Factiz no añade un veredicto propio. La lista solo contiene verificaciones que podemos reproducir, así que no está completa."""
+fr = """
+Le 5 août 2024, la Première ministre Sheikh Hasina a démissionné après des semaines de manifestations et s’est enfuie en Inde. Dans les jours et les mois qui ont suivi, des hindous, leurs maisons, leurs commerces et leurs temples ont été attaqués au Bangladesh. Dans le même temps, beaucoup de contenus montraient autre chose : des violences contre des partisans du parti de Hasina, quelle que soit leur religion, de vieilles images ou des images d’un autre pays. L’arrestation du moine hindou Chinmoy Krishna Das en novembre 2024 a aussi suscité de nombreuses affirmations. Ce dossier place sur une chronologie les versions que des rédactions ont vérifiées. Chaque vérification dit ce que cette rédaction a trouvé ; Factiz n’ajoute aucun verdict. La liste ne contient que des vérifications que nous pouvons reprendre ; elle n’est donc pas complète."""
+pt = '''
+Em 5 de agosto de 2024, a primeira-ministra Sheikh Hasina renunciou depois de semanas de protestos e fugiu para a Índia. Nos dias e meses seguintes, hindus e suas casas, lojas e templos foram atacados em Bangladesh. Ao mesmo tempo, circulou muito conteúdo que mostrava outra coisa: violência contra apoiadores do partido de Hasina, qualquer que fosse sua religião, imagens antigas ou imagens de outro país. A prisão do monge hindu Chinmoy Krishna Das, em novembro de 2024, também gerou muitas alegações. Este dossiê coloca em uma linha do tempo as versões que as agências verificaram. Cada checagem diz o que aquela agência constatou; o Factiz não acrescenta nenhuma classificação própria. A lista inclui apenas checagens que podemos republicar, por isso não está completa.'''
+ru = '''
+5 августа 2024 года премьер-министр Шейх Хасина ушла в отставку после нескольких недель протестов и бежала в Индию. В последующие дни и месяцы в Бангладеш нападали на индуистов, их дома, магазины и храмы. В то же время широко расходилось и то, что показывало другое: насилие против сторонников партии Хасины независимо от их религии, старые кадры или кадры из другой страны. Арест индуистского монаха Чинмой Кришна Даса в ноябре 2024 года тоже вызвал много утверждений. В этом досье версии, которые проверили редакции, выстроены на временной шкале. Каждый фактчек говорит о том, что нашла эта редакция; своего вердикта Factiz не добавляет. В списке только те фактчеки, которые мы вправе republish, поэтому он не полный.'''
+uk = '''
+5 серпня 2024 року прем'єр-міністерка Шейх Хасіна подала у відставку після кількох тижнів протестів і втекла до Індії. У наступні дні та місяці в Бангладеш нападали на індуїстів, їхні домівки, крамниці та храми. Водночас поширювалося багато матеріалів, які показували інше: насильство проти прихильників партії Хасіни, незалежно від їхньої релігії, старі відео або відео з іншої країни. Арешт індуїстського ченця Чінмоя Крішни Даса в листопаді 2024 року також породив багато тверджень. Це досьє розміщує на часовій шкалі версії, які перевіряли редакції. Кожен фактчек показує, що виявила ця редакція. Factiz не додає власного вердикту. У списку лише фактчеки, які ми можемо перепублікувати, тому він неповний.'''
+id = '''
+Pada 5 Agustus 2024, Perdana Menteri Sheikh Hasina mengundurkan diri setelah berminggu-minggu protes dan melarikan diri ke India. Pada hari-hari dan bulan-bulan berikutnya, umat Hindu beserta rumah, toko, dan kuil mereka diserang di Bangladesh. Pada saat yang sama, banyak beredar konten yang menunjukkan hal lain: kekerasan terhadap pendukung partai Hasina, apa pun agamanya, rekaman lama, atau rekaman dari negara lain. Penangkapan biksu Hindu Chinmoy Krishna Das pada November 2024 juga memunculkan banyak klaim. Dosir ini menempatkan versi-versi yang diperiksa oleh organisasi pemeriksa fakta dalam sebuah lini masa. Setiap cek fakta menyampaikan apa yang ditemukan oleh organisasi pemeriksa fakta tersebut; Factiz tidak menambahkan kesimpulan sendiri. Daftar ini hanya memuat cek fakta yang boleh kami terbitkan ulang, sehingga tidak lengkap.'''
+tr = '''
+5 Ağustos 2024'te Başbakan Şeyh Hasina, haftalarca süren protestoların ardından istifa etti ve Hindistan'a kaçtı. Sonraki günlerde ve aylarda Bangladeş'te Hindulara, onların evlerine, dükkânlarına ve tapınaklarına saldırıldı. Aynı dönemde başka bir şeyi gösteren pek çok içerik de dolaşıma girdi: Hasina'nın partisinin destekçilerine yönelik, dinlerine bakılmaksızın uygulanan şiddet, eski görüntüler ya da başka bir ülkeden görüntüler. Hindu rahip Chinmoy Krishna Das'ın Kasım 2024'te tutuklanması da birçok iddiaya yol açtı. Bu dosya, doğrulama kuruluşlarının incelediği anlatımları bir zaman çizelgesinde bir araya getiriyor. Her doğrulama, ilgili doğrulama kuruluşunun ne bulduğunu belirtir; Factiz kendi adına hiçbir karar eklemez. Liste yalnızca yeniden yayımlama iznimiz olan doğrulamaları içerir, bu nedenle eksiksiz değildir.'''
+zh = '''
+2024 年 8 月 5 日，總理哈西娜（Sheikh Hasina）在數週的抗議之後辭職，並逃往印度。在接下來的幾天和幾個月裡，孟加拉的印度教徒及其住家、商店和寺廟遭到攻擊。同時，也有許多流傳的內容顯示的是另一回事：對哈西娜所屬政黨支持者的暴力，不論他們信奉什麼宗教、舊影片，或是來自其他國家的影片。2024 年 11 月印度教僧侶欽莫伊·克里希納·達斯（Chinmoy Krishna Das）被捕，也引發許多查核訊息。這個追蹤專題把各查核機構查核過的說法依時間順序排列。每一則事實查核報告都說明該查核機構的發現，Factiz 不另外加上自己的查核結果。這份清單只收錄我們可以轉載的事實查核報告，因此並不完整。'''
+ja = '''
+2024年8月5日、シェイク・ハシナ首相は数週間に及ぶ抗議活動の末に辞任し、インドへ逃れました。その後の数日から数か月の間、バングラデシュではヒンドゥー教徒とその家、店、寺院が襲われました。同じ時期に、別の事実を示す情報も多く出回りました。たとえば、宗教に関係なくハシナ氏の政党の支持者に向けられた暴力、古い映像、他の国の映像などです。2024年11月にヒンドゥー教の僧侶チンモイ・クリシュナ・ダスが逮捕された件でも、多くの言説が広まりました。この特集では、ファクトチェック機関が検証した説を時系列に並べています。各ファクトチェック記事には、そのファクトチェック機関が確認した内容が書かれています。Factizが独自に判定を加えることはありません。一覧に載せているのは、転載が認められているファクトチェック記事だけです。そのため、すべてを網羅しているわけではありません。'''
+hi = '''
+5 अगस्त 2024 को हफ्तों के विरोध प्रदर्शन के बाद प्रधानमंत्री शेख हसीना ने इस्तीफा दे दिया और भारत चली गईं। इसके बाद के दिनों और महीनों में बांग्लादेश में हिंदुओं और उनके घरों, दुकानों और मंदिरों पर हमले हुए। उसी समय बहुत कुछ ऐसा भी फैला, जो कुछ और दिखाता था: हसीना की पार्टी के समर्थकों के खिलाफ हिंसा, चाहे उनका धर्म कोई भी हो, पुराना फुटेज, या किसी दूसरे देश का फुटेज। नवंबर 2024 में हिंदू भिक्षु चिन्मय कृष्ण दास की गिरफ्तारी से भी कई दावे सामने आए। यह डोसियर उन बातों को समय के क्रम में रखता है, जिनकी न्यूज़रूम ने जांच की। हर फैक्ट चेक बताता है कि उस न्यूज़रूम ने क्या पाया। Factiz अपनी ओर से कोई निष्कर्ष नहीं जोड़ता। इस सूची में केवल वही फैक्ट चेक हैं जिन्हें हम दोबारा प्रकाशित कर सकते हैं, इसलिए यह पूरी नहीं है।'''
+ar = '''
+في 5 أغسطس 2024 استقالت رئيسة الوزراء الشيخة حسينة بعد أسابيع من الاحتجاجات، وفرّت إلى الهند. وفي الأيام والأشهر التي تلت ذلك، تعرّض الهندوس ومنازلهم ومتاجرهم ومعابدهم للهجوم في بنغلاديش. وفي الوقت نفسه، انتشر الكثير من المواد التي تُظهر شيئًا آخر: عنفًا ضد أنصار حزب حسينة أيًا كان دينهم، أو مقاطع قديمة، أو مقاطع من بلد آخر. كما أدى اعتقال الراهب الهندوسي تشينموي كريشنا داس في نوفمبر 2024 إلى ادعاءات كثيرة. يعرض هذا الملف على خط زمني الروايات التي دققتها المنصات. يوضح كل تدقيق ما توصلت إليه المنصة التي أجرته، ولا تضيف Factiz أي حكم من عندها. تضم القائمة فقط التدقيقات التي يحق لنا إعادة نشرها، لذلك فهي غير كاملة.'''
+fa = '''
+در ۵ اوت ۲۰۲۴ شیخ حسینا، نخست‌وزیر بنگلادش، پس از هفته‌ها اعتراض استعفا داد و به هند گریخت. در روزها و ماه‌های بعد، به هندوها و خانه‌ها، مغازه‌ها و معبدهایشان در بنگلادش حمله شد. در همان زمان مطالب زیادی دست‌به‌دست شد که چیز دیگری را نشان می‌داد: خشونت علیه هواداران حزب حسینا، فارغ از دینشان، تصاویر قدیمی یا تصاویری از کشوری دیگر. بازداشت چینموی کریشنا داس، راهب هندو، در نوامبر ۲۰۲۴ نیز به ادعاهای فراوانی دامن زد. این پرونده روایت‌هایی را که رسانه‌های راستی‌آزمایی بررسی کرده‌اند روی یک خط زمانی قرار می‌دهد. هر راستی‌آزمایی می‌گوید آن رسانه راستی‌آزمایی به چه نتیجه‌ای رسیده است. Factiz نتیجه‌گیری خاص خود را اضافه نمی‌کند. این فهرست فقط شامل راستی‌آزمایی‌هایی است که اجازه داریم دوباره منتشر کنیم، پس کامل نیست.'''
+
+# Las een moedertaallezer de tekst al? (B74) Geschreven door Claude; het Nederlands is de bron voor de PO.
+[nagelezen]
+nl = false
+en = false
+de = false
+es = false
+fr = false
+pt = false
+ru = false
+uk = false
+id = false
+tr = false
+zh = false
+ja = false
+hi = false
+ar = false
+fa = false
+
+[voorstel]
+woorden = [
+  "Bangladesh",
+  "Bangladeshi",
+  "Bangladeshis",
+  "Bangladesch",
+  "Bangladés",
+  "Bangladesi",
+  "বাংলাদেশ",
+  "बांग्लादेश",
+  "बांग्लादेशी",
+  "வங்கதேச",
+  "బంగ్లాదేశ్",
+  "ബംഗ്ലാദേശ്",
+  "ಬಾಂಗ್ಲಾದೇಶ",
+  "ବାଂଲାଦେଶ",
+  "ISKCON",
+  "इस्कॉन",
+  "Chinmoy",
+  "चिन्मय",
+  "Dhaka",
+  "ढाका",
+]
+omschrijving = """
+Claims about attacks, killings, rapes, forced conversions, arson of temples, homes or shops, or other persecution of Hindus (and other religious minorities such as Buddhists and Christians) in Bangladesh from the fall of Sheikh Hasina on 5 August 2024 onwards. This includes footage said to show such violence, claims about ISKCON and the arrest of Chinmoy Krishna Das, and claims about the role of the interim government, the army, Islamist groups or India in it. It does not include claims about Bangladesh politics, protests, elections or Hasina herself that do not concern religious minorities, violence against Hindus or Muslims in India or elsewhere, Bangladeshi migrants in India, or events before 5 August 2024 unless the claim presents them as recent persecution after that date."""

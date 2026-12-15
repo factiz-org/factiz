@@ -41,7 +41,7 @@ export default function NetwerkKaart({ knopen, randen, breed, hoog, gekozen, tek
     <div className="nw">
       {klaar && (
         <div className="nw-zoek">
-          <label className="text-[12px] font-semibold" htmlFor="nw-vraag">{tekst.zoek}</label>
+          <label className="vakkop" htmlFor="nw-vraag">{tekst.zoek}</label>
           <input id="nw-vraag" className="invoer" type="search" dir="auto" autoComplete="off" value={vraag}
                  onChange={(e) => zetVraag(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && zetVraag('')} />
           {vraag.trim() && (gevonden.length

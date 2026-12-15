@@ -92,7 +92,7 @@ const teKlein = g.waar.kaart.filter((r) => !wereld.landen[r.code]).sort((a, b) =
           <div class="vk-legenda">
             {groepen.map((gr) => (
               <div class="vk-familie">
-                {gr.familie && <p class="mono">{t(`familie_${gr.familie}`)}</p>}
+                {gr.familie && <p class="vakkop">{t(`familie_${gr.familie}`)}</p>}
                 <ul>
                   {gr.themas.map((th) => (
                     <li><a class="vk-thema" href={th.href} aria-current={th.aan ? 'true' : undefined}>
@@ -106,7 +106,7 @@ const teKlein = g.waar.kaart.filter((r) => !wereld.landen[r.code]).sort((a, b) =
           {gekozen && (
             <div class="paneel vak mt-5">
               {gekozen.onderdelen.length > 0 && <>
-                <p class="text-[12px] font-semibold">{gekozen.onderdelen_kop}</p>
+                <p class="vakkop">{gekozen.onderdelen_kop}</p>
                 <ul class="grid gap-1 text-[13.5px]">
                   {gekozen.onderdelen.map((o) => <li class="flex items-baseline justify-between gap-3"><a class="link min-w-0" href={o.href}>{o.naam}</a><span class="mono flex-none">{o.getal}</span></li>)}
                 </ul>

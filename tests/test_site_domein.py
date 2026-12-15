@@ -117,7 +117,12 @@ def test_the_open_robots_file_keeps_out_the_costly_robots_that_bring_nothing_and
     assert "GEWEERD = [" in bron and all(w not in bron.split("GEWEERD = [")[1].split("]")[0]
                                          for w in ("Googlebot", "bingbot", "Applebot", "OAI-SearchBot", "ChatGPT-User",
                                                    "Claude-User", "PerplexityBot", "GPTBot", "ClaudeBot",
-                                                   "meta-externalagent"))
+                                                   "meta-externalagent", "Amazonbot", "DuckDuckBot",
+                                                   "Claude-SearchBot"))
+    # PO 2026-12-14: wie direct citeert mag; Reflectionbot en de SEO-robots niet; Amazonbot wel de pagina's, niet de deelplaatjes
+    for robot in ("Reflectionbot", "DotBot", "AhrefsBot", "SemrushBot"):
+        assert f"'{robot}'" in bron
+    assert "GEEN_DEELBEELD = ['Amazonbot']" in bron
 
 
 def test_our_own_checking_tools_are_counted_as_robots_never_as_visitors():
@@ -167,11 +172,32 @@ const gevallen = [
   ['/fact-checks/abc/', 'Mozilla/5.0 (compatible; Googlebot/2.1)', { asn: 15169, asOrganization: 'Google LLC' }],
   ['/fact-checks/abc/', 'Mozilla/5.0 (compatible; OAI-SearchBot/1.0)', null],
   ['/', B, null],
+  ['/fact-checks/abc/', 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Reflectionbot/1.0)', null],
+  ['/fact-checks/abc/', 'Mozilla/5.0 (compatible; DotBot/1.2)', null],
+  ['/fact-checks/abc/', 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1)', null],
+  ['/deelbeeld/en/abc.jpg', 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1)', null],
+  ['/deelbeeld/en/abc.jpg', 'facebookexternalhit/1.1', null],
+  ['/fact-checks/abc/', 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0)', null],
 ];
 console.log(JSON.stringify(gevallen.map(([p, ua, cf]) => weren(new URL('https://factiz.org' + p), ua, cf)?.status ?? null)));
 """
 
 
-def test_costly_robots_and_the_oracle_scraper_get_a_403_but_robots_txt_search_engines_and_people_do_not():
+def test_costly_robots_the_oracle_scraper_and_amazon_on_share_images_get_a_403_but_robots_txt_search_engines_and_people_do_not():
     uit = subprocess.run(["node", "--input-type=module", "-e", WEREN], capture_output=True, text=True, cwd=SITE, timeout=60)
-    assert json.loads(uit.stdout) == [403, None, None, 403, 403, None, None, None, None], uit.stderr
+    assert json.loads(uit.stdout) == [403, None, None, 403, 403, None, None, None, None, 403, 403, None, 403, None, None], uit.stderr
+
+
+def test_amazonbot_keeps_every_rule_of_the_site_but_not_the_share_images():
+    """Een robot volgt alleen zijn eigen groep (RFC 9309): de groep van Amazonbot herhaalt de andere regels."""
+    uit = subprocess.run(["node", "--input-type=module", "-e",
+                          "import { OPEN } from './src/pages/robots.txt.js'; console.log(JSON.stringify(OPEN));"],
+                         capture_output=True, text=True, cwd=SITE, timeout=60)
+    groepen = json.loads(uit.stdout).split("\n\n")
+    amazon = next(g for g in groepen if "User-agent: Amazonbot" in g)
+    assert "Disallow: /deelbeeld/" in amazon and "Allow: /deelbeeld/" not in amazon.replace("Disallow: /deelbeeld/", "")
+    assert "Disallow: /api/" in amazon and "Allow: /" in amazon.splitlines()
+    geweerd = next(g for g in groepen if "User-agent: Reflectionbot" in g)
+    assert geweerd.splitlines()[-1] == "Disallow: /" and "User-agent: DotBot" in geweerd
+    alle = next(g for g in groepen if g.startswith("User-agent: *"))
+    assert "Allow: /deelbeeld/" in alle

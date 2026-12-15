@@ -29,7 +29,8 @@ export type Pagina = Rij & {
   formuleringen: Rij[]; opgedoken: Opgedoken[]; bronnen: Record<string, string>[];
   redactie_ruw: string | null;     // de eerste redactie zoals ze in de tabel staat, voor haar telling
   ook_checks?: Check[];            // de checks van dezelfde bewering bij een andere redactie (#34.2bp), voor de kop
-  zoekvraag: { taal: string; vraag: string; onderwerp: string } | null;   // de vraag zoals een zoeker haar typt (#34.2cf)
+  zoekvraag: { taal: string; vraag: string; onderwerp: string } | null;
+  zoekvraag_vertaald?: Record<string, { vraag: string; onderwerp: string }>;   // dezelfde vraag in de open talen (#37.32)   // de vraag zoals een zoeker haar typt (#34.2cf)
   afgeschermd: boolean;   // maatregel 2 (#34.2bw): nooit naar een zoekmachine
 };
 
@@ -79,7 +80,7 @@ export async function pagina(pub: Publicatie, nummer: string): Promise<Pagina | 
   if (!NUMMER.test(nummer)) return null;
   const ruw = await eerste<Rij>(pub.db, `SELECT p.*${ERBIJ} FROM pagina p${ERBIJ_JOIN} WHERE p.nummer = ?`, nummer);
   if (!ruw) return null;
-  const [vertalingen, checks, formuleringen, opgedoken, bronnen, zoekvraag, afgeschermd] = await Promise.all([
+  const [vertalingen, checks, formuleringen, opgedoken, bronnen, zoekvraag, afgeschermd, vertaald] = await Promise.all([
     rijen<{ taal: string; tekst: string; voorlopig: number }>(pub.db, 'SELECT taal, tekst, voorlopig FROM vertaling WHERE pagina = ?', nummer),
     rijen<Rij>(pub.db, 'SELECT c.*, u.tekst AS uitleg FROM check_ c LEFT JOIN check_uitleg u ON u.pagina = c.pagina AND u.volg = c.volg WHERE c.pagina = ? ORDER BY c.volg', nummer),
     rijen<Rij>(pub.db, 'SELECT nummer, tekst, taal, richting FROM formulering WHERE pagina = ? ORDER BY nummer', nummer),
@@ -91,6 +92,9 @@ export async function pagina(pub: Publicatie, nummer: string): Promise<Pagina | 
       'SELECT taal, vraag, onderwerp FROM zoekvraag WHERE pagina = ?', nummer),
     // maatregel 2 (#34.2bw): een privépersoon in een gevoelige context, of nog niet gelezen
     eerste<{ a: number }>(pub.db, 'SELECT 1 AS a FROM afscherming WHERE pagina = ?', nummer),
+    // dezelfde vraag in de talen waarin de pagina een vertaling heeft die zoekmachines zien (#37.32, `db.pagina`)
+    rijen<{ taal: string; vraag: string; onderwerp: string }>(pub.db,
+      'SELECT taal, vraag, onderwerp FROM zoekvraag_vertaling WHERE pagina = ? ORDER BY taal', nummer),
   ]);
   const b = alsBewering(ruw);
   const p = b as unknown as Pagina;
@@ -106,6 +110,7 @@ export async function pagina(pub: Publicatie, nummer: string): Promise<Pagina | 
   const gebruikt = new Set(lijst.map((k) => k.bron));
   p.bronnen = (bronnen as unknown as Record<string, string>[]).filter((x) => gebruikt.has(x.bron));
   p.zoekvraag = zoekvraag ? { taal: zoekvraag.taal, vraag: zoekvraag.vraag, onderwerp: zoekvraag.onderwerp } : null;
+  p.zoekvraag_vertaald = Object.fromEntries(vertaald.map((r) => [r.taal, { vraag: r.vraag, onderwerp: r.onderwerp }]));
   p.afgeschermd = !!afgeschermd;
   return p;
 }
@@ -206,8 +211,10 @@ export async function namenVan(pub: Publicatie, nummer: string): Promise<NaamDin
 
 // De dossiers waar deze factcheck in staat: het verhaal eerst, daarna de netwerken (`dossiers_van`).
 export async function dossiersVan(pub: Publicatie, nummer: string): Promise<Dossier[]> {
-  const sleutels = await rijen<{ dossier: string }>(pub.db, 'SELECT i.dossier AS dossier FROM dossier_item i JOIN dossier d '
-    + "ON d.sleutel = i.dossier WHERE i.pagina = ? AND i.soort = 'factcheck' ORDER BY d.soort = 'netwerk', d.sleutel", nummer);
+  // goedgekeurd maar niet in het dossier zelf, want dat blijft kort (`dossier_ook`, E9.S7 AC14): staat nooit ook in een dossier
+  const sleutels = await rijen<{ dossier: string }>(pub.db, "SELECT i.dossier AS dossier, d.soort = 'netwerk' AS volg "
+    + "FROM dossier_item i JOIN dossier d ON d.sleutel = i.dossier WHERE i.pagina = ?1 AND i.soort = 'factcheck' "
+    + 'UNION ALL SELECT dossier, 2 AS volg FROM dossier_ook WHERE pagina = ?1 ORDER BY volg, dossier', nummer);
   if (!sleutels.length) return [];
   const per = new Map((await pub.dossiers()).map((d) => [d.sleutel, d]));
   return sleutels.map((r) => per.get(r.dossier)!).filter(Boolean);

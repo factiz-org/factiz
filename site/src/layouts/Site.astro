@@ -5,6 +5,7 @@
 // voor de talen waarin de pagina eigen tekst heeft, en niets voor een pagina die niet vindbaar is.
 import '../styles/global.css';
 import '../styles/site.css';
+import '../styles/knipsels.css';
 import woordmerk from '../../../factiz_site/static/merk/woordmerk-inline.svg?raw';
 import Menu from '../components/site/Menu.jsx';
 import Zoekpalet from '../components/site/Zoekpalet.jsx';
@@ -16,10 +17,10 @@ import { CONTACT, haal } from '../lib/platform.js';
 import { maakT } from '../lib/teksten.js';
 import { zoektekst } from '../lib/tekstset.js';
 import { TALEN, KIESVOLGORDE, EIGEN_NAAM, BCP47, OG_LOCALE, BASIS, pad, naamIn, richting } from '../lib/talen.js';
-import { VELDEN_VERSIE } from '../lib/versies.js';
 import { KOPSCRIPT } from '../lib/weergave.js';
 import { kort } from '../platform/tekst.ts';
 import { stand } from '../lib/vindbaar.js';
+import { FOTOS_OPEN } from '../lib/fotos.js';
 
 // delen: het pad na de taal; aangeboden: de talen waarin de pagina naar zoekmachines gaat (leeg: niet vindbaar);
 // zoekdeel: wat na het pad bij het adres hoort en meegaat naar een andere taal (de filters); soort: wat de pagina is voor
@@ -54,7 +55,7 @@ const xDefault = aangeboden.includes('en') ? 'en' : aangeboden[0];
 const OPEN = stand() > 0;
 const talen = KIESVOLGORDE.map((code) => ({ code, bcp47: BCP47[code], naam: EIGEN_NAAM[code], hier: naamIn(taal, code), href: padIn(code) }));
 const links = { start: pad(taal), lijst: pad(taal, 'fact-checks'), themas: pad(taal, 'themes'), dossier: pad(taal, 'dossiers'),
-  namen: pad(taal, 'names'), over: pad(taal, 'about'), database: pad(taal, 'global-fact-check-database'), bronnen: pad(taal, 'sources'),
+  namen: pad(taal, 'names'), over: pad(taal, 'about'), database: pad(taal, 'global-fact-check-database'), bronnen: pad(taal, 'sources'), fotos: pad(taal, 'photos'),
   platform: pad(taal, 'platform'), redacties: pad(taal, 'newsrooms'), verkennen: pad(taal, 'explore'),
   // Factiz Radar in het menu, alleen in een taal met gepubliceerde eigen checks (PO 2026-11-19: "Ja, bouw het")
   ...(basis?.radar?.href ? { radar: basis.radar.href } : {}) };
@@ -106,7 +107,6 @@ const weergave = { kop: t('weergave_kop'), systeem: t('weergave_systeem'), licht
 <meta name="twitter:card" content="summary_large_image">
 {/* gestructureerde gegevens van de pagina zelf (#34.2bq): een JSON-blok, geen script; elke < is al \u003c */}
 {ld && <script type="application/ld+json" is:inline set:html={ld}></script>}
-<link rel="stylesheet" href={`/static/velden.css?v=${VELDEN_VERSIE}`}>
 </head>
 <body class="fz">
 {/* de eerste link van elke pagina (#34.2bq): met het toetsenbord meteen naar de inhoud, zichtbaar zodra hij focus krijgt */}
@@ -141,24 +141,24 @@ const weergave = { kop: t('weergave_kop'), systeem: t('weergave_systeem'), licht
     history.replaceState(history.state, '', location.pathname + location.search);
   }
 </script>
-<footer class="voet-b mt-20 border-t border-[var(--lijn)]">
+<footer class="voet-b mt-24">
   <div class="baan grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]">
     <div><a href={links.start} aria-label="Factiz" class="merk"><Fragment set:html={woordmerk} /></a><p class="zacht mt-3 max-w-[30ch]" lang="en" dir="auto">{PAYOFF}</p><p class="mono mt-3">{t(ga ? 'voet_meten' : 'voet_geen_cookies')}</p>
       {ga && <Meten client:idle id={ga} tekst={meten} />}
       <div class="mt-4"><Weergave client:idle tekst={weergave} /></div>
       {/* PO 2026-12-04: "Mail de redactie linkje misschien nog hier in de footer?"; het adres erbij, want mailto werkt niet bij iedereen */}
       <p class="mt-4 text-[13px]"><a class="underline decoration-[var(--lijn)] underline-offset-4" href={`mailto:${CONTACT}`} title={CONTACT}>{t('voet_mail')}</a></p></div>
-    <div><p class="text-[12px] font-semibold">{t('nav_lijst')}</p><ul class="mt-2 grid gap-1.5 text-[13px] text-[var(--zacht)]">
+    <div><p class="vakkop">{t('nav_lijst')}</p><ul class="mt-2 grid gap-1.5 text-[13px] text-[var(--zacht)]">
       <li><a href={links.lijst}>{t('lijst_titel')}</a></li><li><a href={links.dossier}>{t('nav_dossiers')}</a></li>
       <li><a href={links.verkennen}>{t('nav_verkennen')}</a></li>
       {links.radar && <li><a href={links.radar}>{t('nav_radar')}</a></li>}
       {basis?.namen && <li><a href={links.namen}>{t('nav_namen')}</a></li>}<li><a href={links.redacties}>{t('nav_redacties')}</a></li></ul></div>
-    <div><p class="text-[12px] font-semibold">{t('nav_themas')}</p><ul class="mt-2 grid gap-1.5 text-[13px] text-[var(--zacht)]">
+    <div><p class="vakkop">{t('nav_themas')}</p><ul class="mt-2 grid gap-1.5 text-[13px] text-[var(--zacht)]">
       {themas.slice(0, 6).map((th) => <li><a href={pad(taal, 'themes', th.waarde)}>{th.naam}</a></li>)}</ul></div>
-    <div><p class="text-[12px] font-semibold">{t('nav_over')}</p><ul class="mt-2 grid gap-1.5 text-[13px] text-[var(--zacht)]">
-      <li><a href={links.over}>{t('nav_over')}</a></li><li><a href={links.database}>{t('db_naam')}</a></li><li><a href={links.bronnen}>{t('nav_bronnen')}</a></li>
+    <div><p class="vakkop">{t('nav_over')}</p><ul class="mt-2 grid gap-1.5 text-[13px] text-[var(--zacht)]">
+      <li><a href={links.over}>{t('nav_over')}</a></li><li><a href={links.database}>{t('db_naam')}</a></li><li><a href={links.bronnen}>{t('nav_bronnen')}</a></li>{FOTOS_OPEN && <li><a href={links.fotos}>{t('fotos_titel')}</a></li>}
       <li><a href={links.platform}>{t('nav_platform')}</a></li>{BRONCODE_OPENBAAR && <li><a href={REPO} rel="noopener">{t('voet_broncode')}</a></li>}</ul></div>
-    <div id="talen"><p class="text-[12px] font-semibold">{t('taalkeuze')}</p><ul class="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] text-[var(--zacht)]">
+    <div id="talen"><p class="vakkop">{t('taalkeuze')}</p><ul class="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] text-[var(--zacht)]">
       {talen.map((l) => <li>{l.code === taal
         ? <span class="taalnaam text-[var(--inkt)]" lang={BCP47[l.code]} aria-current="true">{l.naam}</span>
         : <a class="taalnaam" href={l.href} hreflang={BCP47[l.code]} lang={BCP47[l.code]}>{l.naam}</a>}</li>)}</ul></div>

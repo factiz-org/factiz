@@ -10,7 +10,7 @@ import { bewaar, lees } from '../src/platform/geheugen.ts';
 import { zoeker } from '../src/platform/zoeken-motor.ts';
 import { ZONDER_SPATIES } from '../src/platform/zoeken-tekst.ts';
 import { openDb } from './platform-node.ts';
-import { buren, netwerkNamen, redactieTelling, themaTelling } from '../src/platform/factcheck-gegevens.ts';
+import { buren, netwerkNamen, redactieTelling, landTelling, themaTelling } from '../src/platform/factcheck-gegevens.ts';
 import { rijen } from '../src/platform/db.ts';
 
 const [, , bestand, uit, vlag] = process.argv;
@@ -75,8 +75,8 @@ const net = await netwerkNamen(pub);
 for (const n of net) await buren(pub, n.nummer, net);
 // en wat de Worker nooit zelf mag rekenen, hoe deze uitgave ook is (een uitgave zonder afkortingen vraagt er geen op)
 const z = await zoeker(pub);
-await Promise.all([z.hoofdletters(), (z as unknown as { adressen(): Promise<unknown> }).adressen(),
-  pub.kolommen(), pub.themas()]);
+await Promise.all([landTelling(pub), z.hoofdletters(), (z as unknown as { adressen(): Promise<unknown> }).adressen(),
+  pub.kolommen(), pub.themas(), pub.sitemapTelling('en', 1)]);
 // de kandidaten voor een tikfout, per beginletter (#37.16): anders haalt de Worker bij een tikfout duizenden woorden uit D1;
 // niet voor de schriften zonder spaties, daar verbetert de site geen tikfouten
 for (const { b } of await rijen<{ b: string }>(db, 'SELECT DISTINCT substr(term, 1, 1) AS b FROM woord WHERE kandidaat = 1')) {

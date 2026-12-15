@@ -1,0 +1,114 @@
+# Een dossier van het platform (PLAN #33.6, SPECS E9.S7). Een mens schrijft dit bestand; de factchecks die erbij
+# horen staan in factchecks.json en komen daar alleen na goedkeuring. `python -m doublecheck.dossiers` leest en keurt.
+# Gekozen door de PO op 2026-12-14 als tweede van drie smalle dossiers ("start with chemtrails, then sindoor, then turbo
+# cancer"). De aanslag in Pahalgam is de aanleiding, maar de beweringen erover horen er niet bij (PO 2026-12-14). De tekst is een concept van Claude; de data en aantallen worden bij de bron nagelezen.
+
+soort = "verhaal"            # verhaal of netwerk
+status = "akkoord"           # concept of akkoord; alleen akkoord gaat in een uitgave
+akkoord = '2026-12-14, PO: "Approve, start Bangladesh"'
+thema = "war"
+onderdeel = "south-asia"
+
+[naam]
+nl = "De beweringen over Operation Sindoor"
+en = "Claims about Operation Sindoor"
+de = "Die Behauptungen über die Operation Sindoor"
+es = "Las afirmaciones sobre la Operación Sindoor"
+fr = "Les affirmations sur l’opération Sindoor"
+pt = "Alegações sobre a Operação Sindoor"
+ru = "Утверждения об операции «Синдур»"
+uk = "Твердження про операцію «Сіндур»"
+id = "Klaim seputar Operasi Sindoor"
+tr = "Operation Sindoor hakkında iddialar"
+zh = "關於「辛頓行動」的查核訊息"
+ja = "シンドゥール作戦をめぐる言説"
+hi = "ऑपरेशन सिंदूर से जुड़े दावे"
+ar = "ادعاءات حول عملية سيندور"
+fa = "ادعاها درباره عملیات سیندور"
+
+[inleiding]
+nl = """
+Op 22 april 2025 doodden schutters bij Pahalgam, in het door India bestuurde deel van Kasjmir, 26 mensen, bijna allemaal toeristen. India gaf Pakistan de schuld; Pakistan ontkende. Op 7 mei viel India doelen in Pakistan en in het door Pakistan bestuurde deel van Kasjmir aan, onder de naam Operation Sindoor. Daarna vielen beide landen elkaar vier dagen aan met raketten, drones en artillerie, tot een bestand op 10 mei. In die dagen ging veel rond dat redacties natrokken: oude beelden van andere oorlogen, beelden uit videospellen, neergeschoten vliegtuigen en verwoeste bases, en uitspraken van legerleiders en politici. Dit dossier zet die versies op een tijdlijn. Elke factcheck zegt wat die redactie vond; Factiz voegt geen eigen oordeel toe. In de lijst staan alleen factchecks die we mogen overnemen; ze is dus niet volledig."""
+en = """
+On 22 April 2025 gunmen near Pahalgam, in Indian-administered Kashmir, killed 26 people, almost all of them tourists. India blamed Pakistan; Pakistan denied it. On 7 May India struck targets in Pakistan and in Pakistani-administered Kashmir, under the name Operation Sindoor. For four days the two countries then attacked each other with missiles, drones and artillery, until a ceasefire on 10 May. In those days much went round that newsrooms checked: old footage from other wars, clips from video games, downed aircraft and destroyed bases, and statements by army chiefs and politicians. This dossier puts those versions on a timeline. Each fact-check says what that newsroom found; Factiz adds no verdict of its own. The list holds only fact-checks we may republish, so it is not complete."""
+de = """
+Am 22. April 2025 töteten Bewaffnete bei Pahalgam im indisch verwalteten Teil Kaschmirs 26 Menschen, fast alle Touristen. Indien machte Pakistan verantwortlich; Pakistan bestritt das. Am 7. Mai griff Indien unter dem Namen Operation Sindoor Ziele in Pakistan und im pakistanisch verwalteten Teil Kaschmirs an. Danach griffen sich beide Länder vier Tage lang mit Raketen, Drohnen und Artillerie an, bis zu einer Waffenruhe am 10. Mai. In diesen Tagen ging vieles herum, das Redaktionen prüften: alte Aufnahmen aus anderen Kriegen, Szenen aus Videospielen, abgeschossene Flugzeuge und zerstörte Stützpunkte, und Aussagen von Armeechefs und Politikern. Dieses Dossier ordnet diese Fassungen auf einer Zeitleiste. Jeder Faktencheck sagt, was die jeweilige Redaktion herausfand; Factiz fügt kein eigenes Urteil hinzu. Die Liste enthält nur Faktenchecks, die wir übernehmen dürfen; sie ist also nicht vollständig."""
+es = """
+El 22 de abril de 2025, unos hombres armados mataron cerca de Pahalgam, en la Cachemira administrada por la India, a 26 personas, casi todas turistas. La India culpó a Pakistán; Pakistán lo negó. El 7 de mayo la India atacó objetivos en Pakistán y en la Cachemira administrada por Pakistán, con el nombre de Operación Sindoor. Durante cuatro días los dos países se atacaron con misiles, drones y artillería, hasta un alto el fuego el 10 de mayo. En esos días circuló mucho contenido que las redacciones verificaron: imágenes antiguas de otras guerras, escenas de videojuegos, aviones derribados y bases destruidas, y declaraciones de jefes militares y políticos. Este dosier ordena esas versiones en una cronología. Cada verificación dice lo que encontró esa redacción; Factiz no añade un veredicto propio. La lista solo contiene verificaciones que podemos reproducir, así que no está completa."""
+fr = """
+Le 22 avril 2025, des hommes armés ont tué 26 personnes près de Pahalgam, dans le Cachemire administré par l’Inde, presque toutes des touristes. L’Inde a accusé le Pakistan, qui a démenti. Le 7 mai, l’Inde a frappé des cibles au Pakistan et dans le Cachemire administré par le Pakistan, sous le nom d’opération Sindoor. Pendant quatre jours, les deux pays se sont attaqués avec des missiles, des drones et de l’artillerie, jusqu’à un cessez-le-feu le 10 mai. Pendant ces jours, beaucoup de contenus ont circulé que des rédactions ont vérifiés : vieilles images d’autres guerres, scènes de jeux vidéo, avions abattus et bases détruites, déclarations de chefs militaires et de responsables politiques. Ce dossier place ces versions sur une chronologie. Chaque vérification dit ce que cette rédaction a trouvé ; Factiz n’ajoute aucun verdict. La liste ne contient que des vérifications que nous pouvons reprendre ; elle n’est donc pas complète."""
+pt = '''
+Em 22 de abril de 2025, homens armados perto de Pahalgam, na Caxemira administrada pela Índia, mataram 26 pessoas, quase todas turistas. A Índia culpou o Paquistão, e o Paquistão negou. Em 7 de maio, a Índia atacou alvos no Paquistão e na Caxemira administrada pelo Paquistão, com o nome de Operação Sindoor. Durante quatro dias, os dois países se atacaram com mísseis, drones e artilharia, até um cessar-fogo em 10 de maio. Nesses dias, circulou muita coisa que as agências checaram: imagens antigas de outras guerras, trechos de videogames, aviões derrubados e bases destruídas, além de declarações de chefes militares e de políticos. Este dossiê coloca essas versões em uma linha do tempo. Cada checagem mostra o que aquela agência encontrou, e o Factiz não acrescenta nenhuma classificação própria. A lista inclui apenas checagens que podemos republicar, por isso não está completa.'''
+ru = '''
+22 апреля 2025 года вооружённые люди близ Пахалгама, в управляемом Индией Кашмире, убили 26 человек, почти все из них были туристами. Индия обвинила Пакистан, Пакистан это отрицает. 7 мая Индия нанесла удары по целям в Пакистане и в управляемом Пакистаном Кашмире под названием «операция «Синдур»». Четыре дня обе страны обстреливали друг друга ракетами, дронами и артиллерией, пока 10 мая не было заключено перемирие. За эти дни разошлось много сообщений, которые проверяли редакции: старые кадры с других войн, фрагменты из видеоигр, сбитые самолёты и уничтоженные базы, заявления военачальников и политиков. В этом досье эти версии выстроены на временной шкале. Каждый фактчек показывает, что нашла та или иная редакция. Своего вердикта Factiz не добавляет. В списке только те фактчеки, которые мы вправе republish, поэтому он неполный.'''
+uk = '''
+22 квітня 2025 року озброєні нападники поблизу Пахалгама в індійській частині Кашміру вбили 26 людей, майже всі вони були туристами. Індія звинуватила Пакистан, Пакистан це заперечив. 7 травня Індія завдала ударів по цілях у Пакистані та в пакистанській частині Кашміру під назвою «операція Сіндур». Протягом чотирьох днів обидві країни обстрілювали одна одну ракетами, дронами та артилерією, доки 10 травня не почало діяти перемир'я. У ті дні поширювалося багато інформації, яку перевіряли редакції: старі кадри з інших воєн, уривки з відеоігор, збиті літаки та зруйновані бази, заяви військових командувачів і політиків. Це досьє розміщує ці версії на часовій шкалі. Кожен фактчек показує, що виявила відповідна редакція; Factiz не додає власного вердикту. У списку лише ті фактчеки, які ми маємо право перевидавати, тому він не повний.'''
+id = '''
+Pada 22 April 2025, orang-orang bersenjata di dekat Pahalgam, di wilayah Kashmir yang dikelola India, menewaskan 26 orang, hampir semuanya wisatawan. India menyalahkan Pakistan, sedangkan Pakistan membantahnya. Pada 7 Mei, India menyerang sasaran di Pakistan dan di wilayah Kashmir yang dikelola Pakistan dengan nama Operasi Sindoor. Selama empat hari, kedua negara kemudian saling menyerang dengan rudal, drone, dan artileri, hingga gencatan senjata berlaku pada 10 Mei. Pada hari-hari itu beredar banyak hal yang diperiksa oleh organisasi pemeriksa fakta: rekaman lama dari perang lain, cuplikan dari gim video, pesawat yang disebut jatuh dan pangkalan yang disebut hancur, serta pernyataan para kepala militer dan politisi. Dosir ini menempatkan berbagai versi tersebut dalam satu lini masa. Setiap cek fakta menyampaikan apa yang ditemukan oleh organisasi pemeriksa fakta tersebut; Factiz tidak menambahkan kesimpulan sendiri. Daftar ini hanya memuat cek fakta yang boleh kami terbitkan ulang, jadi tidak lengkap.'''
+tr = '''
+22 Nisan 2025'te Hindistan yönetimindeki Keşmir'de, Pahalgam yakınlarında silahlı kişiler, neredeyse tamamı turist olan 26 kişiyi öldürdü. Hindistan suçu Pakistan'a yöneltti; Pakistan bunu reddetti. Hindistan 7 Mayıs'ta, Operation Sindoor adıyla Pakistan'daki ve Pakistan yönetimindeki Keşmir'deki hedefleri vurdu. Ardından iki ülke dört gün boyunca birbirine füze, dron ve topçu ateşiyle saldırdı; 10 Mayıs'ta ateşkes sağlandı. Bu günlerde doğrulama kuruluşlarının incelediği çok sayıda paylaşım dolaştı: başka savaşlardan eski görüntüler, video oyunlarından kesitler, düşürüldüğü öne sürülen uçaklar ve yok edildiği öne sürülen üsler, ayrıca ordu komutanlarının ve siyasetçilerin açıklamaları. Bu dosya, söz konusu anlatımları bir zaman çizelgesinde bir araya getiriyor. Her doğrulama, ilgili doğrulama kuruluşunun ne bulduğunu aktarır; Factiz kendi başına bir karar eklemez. Listede yalnızca yeniden yayımlamamıza izin verilen doğrulamalar yer alır, bu nedenle liste eksiksiz değildir.'''
+zh = '''
+2025 年 4 月 22 日,在印度實際控制的喀什米爾帕哈爾加姆(Pahalgam)附近,槍手殺害了 26 人,其中幾乎都是遊客。印度指責巴基斯坦,巴基斯坦否認。5 月 7 日,印度以「辛頓行動」(Operation Sindoor)為名,攻擊巴基斯坦境內及巴基斯坦實際控制的喀什米爾境內的目標。接下來四天,兩國以飛彈、無人機和砲兵互相攻擊,直到 5 月 10 日停火。在那幾天裡,流傳著許多經查核機構查核的訊息:取自其他戰爭的舊影片、電玩遊戲的畫面、被擊落的戰機、被摧毀的基地,以及軍方首長和政治人物的說法。這個追蹤專題把這些說法依時間順序排列。每一則事實查核報告都會說明該查核機構的發現;Factiz 不會自行加上查核結果。這份清單只收錄我們獲准轉載的事實查核報告,所以並不完整。'''
+ja = '''
+2025年4月22日、インド実効支配下のカシミール、パハルガム近郊で武装した男たちが26人を殺害しました。犠牲者のほとんどは観光客でした。インドはパキスタンを非難し、パキスタンは関与を否定しました。5月7日、インドは「シンドゥール作戦」の名のもと、パキスタン国内とパキスタン実効支配下のカシミールにある標的を攻撃しました。その後4日間、両国はミサイル、ドローン、砲撃で互いに攻撃し合い、5月10日に停戦しました。この間、ファクトチェック機関が検証した情報が数多く出回りました。他の戦争の古い映像、ビデオゲームの映像、撃墜された航空機や破壊された基地の話、軍幹部や政治家の発言などです。この特集では、それらを時系列に並べています。各ファクトチェック記事には、そのファクトチェック機関が確認した内容が示されています。Factizが独自に判定を加えることはありません。一覧に載せているのは、転載が認められたファクトチェック記事だけです。そのため、すべてを網羅しているわけではありません。'''
+hi = '''
+22 अप्रैल 2025 को भारत-प्रशासित कश्मीर में पहलगाम के पास बंदूकधारियों ने 26 लोगों की हत्या कर दी, जिनमें लगभग सभी पर्यटक थे। भारत ने पाकिस्तान को ज़िम्मेदार ठहराया, पाकिस्तान ने इससे इनकार किया। 7 मई को भारत ने ऑपरेशन सिंदूर के नाम से पाकिस्तान और पाकिस्तान-प्रशासित कश्मीर में ठिकानों पर हमला किया। इसके बाद चार दिन तक दोनों देशों ने एक-दूसरे पर मिसाइलों, ड्रोन और तोपखाने से हमले किए, जब तक 10 मई को युद्धविराम नहीं हो गया। इन दिनों में बहुत कुछ फैला, जिसकी न्यूज़रूम ने जाँच की: दूसरे युद्धों की पुरानी फ़ुटेज, वीडियो गेम की क्लिप, गिराए गए विमान और तबाह किए गए ठिकाने, और सेना प्रमुखों और नेताओं के बयान। यह डोसियर उन दावों को एक टाइमलाइन पर रखता है। हर फैक्ट चेक बताता है कि उस न्यूज़रूम ने क्या पाया। Factiz अपनी ओर से कोई निष्कर्ष नहीं जोड़ता। इस सूची में सिर्फ़ वही फैक्ट चेक हैं जिन्हें हम दोबारा प्रकाशित कर सकते हैं, इसलिए यह पूरी नहीं है।'''
+ar = '''
+في 22 أبريل 2025 قتل مسلحون قرب باهالغام، في كشمير الخاضعة للإدارة الهندية، 26 شخصًا، وكان جميعهم تقريبًا من السياح. اتهمت الهند باكستان، ونفت باكستان ذلك. وفي 7 مايو شنت الهند ضربات على أهداف في باكستان وفي كشمير الخاضعة للإدارة الباكستانية، تحت اسم عملية سيندور. ثم تبادل البلدان الهجمات أربعة أيام بالصواريخ والطائرات المسيّرة والمدفعية، إلى أن بدأ وقف إطلاق النار في 10 مايو. وفي تلك الأيام تداول الناس الكثير مما دققته منصات، ومنه لقطات قديمة من حروب أخرى، ومقاطع من ألعاب الفيديو، وطائرات قيل إنها أسقطت، وقواعد قيل إنها دمرت، وتصريحات لقادة الجيش وسياسيين. يعرض هذا الملف هذه الروايات على خط زمني. يبين كل تدقيق ما توصلت إليه المنصة التي أجرته، ولا يضيف Factiz أي حكم من عنده. تضم القائمة فقط التدقيقات التي يحق لنا إعادة نشرها، لذلك فهي غير كاملة.'''
+fa = '''
+در ۲۲ آوریل ۲۰۲۵ مهاجمان مسلح در نزدیکی پاهالگام، در بخش تحت کنترل هند در کشمیر، ۲۶ نفر را کشتند که تقریباً همه آن‌ها گردشگر بودند. هند پاکستان را مقصر دانست و پاکستان این اتهام را رد کرد. در ۷ مه هند با نام عملیات سیندور به اهدافی در پاکستان و در بخش تحت کنترل پاکستان در کشمیر حمله کرد. سپس دو کشور چهار روز با موشک، پهپاد و توپخانه به یکدیگر حمله کردند تا اینکه در ۱۰ مه آتش‌بس برقرار شد. در آن روزها مطالب زیادی دست‌به‌دست شد که رسانه‌های راستی‌آزمایی آن‌ها را بررسی کردند: تصاویر قدیمی از جنگ‌های دیگر، ویدیوهایی از بازی‌های رایانه‌ای، هواپیماهای ساقط‌شده و پایگاه‌های ویران‌شده، و اظهارات فرماندهان ارتش و سیاستمداران. این پرونده آن روایت‌ها را روی یک خط زمانی قرار می‌دهد. هر راستی‌آزمایی می‌گوید آن رسانه راستی‌آزمایی به چه نتیجه‌ای رسیده است. Factiz نتیجه‌گیری جداگانه‌ای از خود اضافه نمی‌کند. این فهرست فقط شامل راستی‌آزمایی‌هایی است که اجازه انتشار دوباره‌شان را داریم، پس کامل نیست.'''
+
+# Las een moedertaallezer de tekst al? (B74) Geschreven door Claude; het Nederlands is de bron voor de PO.
+[nagelezen]
+nl = false
+en = false
+de = false
+es = false
+fr = false
+pt = false
+ru = false
+uk = false
+id = false
+tr = false
+zh = false
+ja = false
+hi = false
+ar = false
+fa = false
+
+[voorstel]
+woorden = [
+  "Sindoor",
+  "सिंदूर",
+  "Pahalgam",
+  "पहलगाम",
+  "Bunyan",
+  "Bunyanum",
+  "Marsoos",
+  "Rafale",
+  "राफेल",
+  "S-400",
+  "Adampur",
+  "Muridke",
+  "Bahawalpur",
+  "Nur Khan",
+  "Asim Munir",
+  "Indian Air Force",
+  "Pakistan Air Force",
+  "Indo-Pak",
+  "India-Pakistan",
+  "India and Pakistan",
+  "India Pakistan",
+  "Pakistani drone",
+  "Pakistani drones",
+  "Indian drone",
+  "JF-17",
+  "J-10",
+  "BrahMos",
+  "ब्रह्मोस",
+  "Vyomika Singh",
+  "Sofiya Qureshi",
+  "Pakistan ceasefire",
+]
+omschrijving = """
+Claims about the armed conflict between India and Pakistan that followed the attack near Pahalgam in Kashmir on 22 April 2025, from India's strikes under the name Operation Sindoor on 7 May 2025 through the ceasefire of 10 May 2025 and its direct aftermath in May and June 2025. This includes footage said to show strikes, downed aircraft, destroyed bases, cities, ships or soldiers in this conflict; claims about losses, prisoners, surrenders or the ceasefire; and quotes or videos of army officers, ministers or other public figures about it. It does not include claims about the Pahalgam attack itself or the two weeks before 7 May 2025 (decision of the PO, 2026-12-14), earlier India–Pakistan conflicts (Pulwama and Balakot in 2019, Kargil), other claims about Kashmir, terrorism or Indian and Pakistani politics that are not about this attack and conflict, or claims about Rafale, S-400 or other weapons outside this conflict."""

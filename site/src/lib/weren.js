@@ -11,7 +11,17 @@
 // De zoekmachines (Googlebot, Bingbot, Applebot) en de zoekhulpen van AI-assistenten (OAI-SearchBot, ChatGPT-User,
 // Claude-User, PerplexityBot) blijven welkom. robots.txt zelf blijft voor iedereen leesbaar.
 
-export const GEWEERD = ['GoogleOther', 'DataForSeoBot', 'ExaSearchBot', 'ElevenlabsCrawler'];
+// PO 2026-12-14 na de factuur ($10,08 rekentijd): "meer de partijen die direct citeren. Dus Google is natuurlijk heel
+// belangrijk [...] misschien Reflection Bot, of een SEO-tool: minder belangrijk". Gemeten op 13 december, ~175.000
+// verzoeken: Reflectionbot 51.600 (traint modellen, citeert niet), DotBot 10.600 (SEO-gegevens voor Moz), Bytespider en
+// RiverBot; de andere SEO-robots (Ahrefs, Semrush, Majestic) om dezelfde reden. Amazonbot mag de pagina's (Alexa en de
+// AI van Amazon), maar niet de deelplaatjes: 21.500 per dag, elk opnieuw getekend (`GEEN_DEELBEELD`).
+// Welkom, want ze citeren: Googlebot (Zoeken en Gemini), Bingbot (ook Copilot en ChatGPT), OAI-SearchBot, ChatGPT-User,
+// GPTBot, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Applebot, meta-externalagent, DuckDuckBot.
+export const GEWEERD = ['GoogleOther', 'DataForSeoBot', 'ExaSearchBot', 'ElevenlabsCrawler', 'Reflectionbot', 'DotBot',
+  'AhrefsBot', 'SemrushBot', 'MJ12bot', 'Bytespider', 'RiverBot'];
+export const GEEN_DEELBEELD = ['Amazonbot'];
+const DEELBEELD = new RegExp(GEEN_DEELBEELD.join('|'), 'i');
 const NAAM = new RegExp(GEWEERD.map((n) => n.replace(/[-]/g, '\\-')).join('|'), 'i');
 // Oracle Cloud: AS31898, en elk netwerk dat Cloudflare aan Oracle toeschrijft (in de meting ook "Oracle Corp UK Ltd")
 const NETWERKNUMMERS = new Set([31898]);
@@ -21,6 +31,7 @@ const NETWERK = /\boracle\b/i;
 export function weren(adres, userAgent, cf) {
   if (adres.pathname === '/robots.txt') return null;
   const reden = NAAM.test(userAgent ?? '') ? 'naam'
+    : adres.pathname.startsWith('/deelbeeld/') && DEELBEELD.test(userAgent ?? '') ? 'deelbeeld'
     : cf && (NETWERKNUMMERS.has(Number(cf.asn)) || NETWERK.test(cf.asOrganization ?? '')) ? 'netwerk' : null;
   if (!reden) return null;
   return new Response('Forbidden\n', {

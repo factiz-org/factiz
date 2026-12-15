@@ -1,0 +1,166 @@
+{
+ "toelichting": "De factchecks die Claude en de PO bij dit dossier goedkeurden: Claude las elke kaart, de PO besliste over zijn twijfel (PLAN #33.6, SPECS E9.S7 AC3). Geschreven door `python -m doublecheck.dossiers goedkeuren`; de hele lezing staat in docs/steekproeven/33.6-dossier-boerenprotest-india.json. Strenge keuze (SPECS E9.S7 AC10): de 53 beweringen die het vaakst rondgingen, hoogstens 25 per jaar, van de 173; de rest in data/dossiers/boerenprotest-india/inkorten.json.",
+ "goedgekeurd_door": "Claude en PO",
+ "datum": "2026-12-14",
+ "factchecks": [
+  {
+   "nummer": "0aafd8837a772ee4"
+  },
+  {
+   "nummer": "0822c486accb584c"
+  },
+  {
+   "nummer": "1292ca33a03d0873"
+  },
+  {
+   "nummer": "40a39c1a01cbe9b8"
+  },
+  {
+   "nummer": "3e8b8722e75752ab"
+  },
+  {
+   "nummer": "40d706e580839841"
+  },
+  {
+   "nummer": "1662130df2c3ea67"
+  },
+  {
+   "nummer": "a88def44d15d38d5"
+  },
+  {
+   "nummer": "9875acc54ad1a77d"
+  },
+  {
+   "nummer": "2fb7aa906506ff0f"
+  },
+  {
+   "nummer": "115313f0973c7766"
+  },
+  {
+   "nummer": "918b72b0962a240e"
+  },
+  {
+   "nummer": "4ccdbd1bea260f72"
+  },
+  {
+   "nummer": "a02bfcd1a416c35b"
+  },
+  {
+   "nummer": "bcd6a9a9d9a93b2a"
+  },
+  {
+   "nummer": "0e5984487b16a3e8"
+  },
+  {
+   "nummer": "c39fb5ff45c9d860"
+  },
+  {
+   "nummer": "5f00518bfef8215a"
+  },
+  {
+   "nummer": "02c23a662daa0871"
+  },
+  {
+   "nummer": "57ee34f814913866"
+  },
+  {
+   "nummer": "42b7bb5045faceb9"
+  },
+  {
+   "nummer": "37a6df642aba29e4"
+  },
+  {
+   "nummer": "0647479844826ffb"
+  },
+  {
+   "nummer": "0247f7fb1d46bafe"
+  },
+  {
+   "nummer": "f2b056de40e2089a"
+  },
+  {
+   "nummer": "298be94ff7ca9d1a"
+  },
+  {
+   "nummer": "962d56e217b8129e"
+  },
+  {
+   "nummer": "956709035aa8f07b"
+  },
+  {
+   "nummer": "95bc10ae11466e4a"
+  },
+  {
+   "nummer": "09b811e8c30cc81d"
+  },
+  {
+   "nummer": "9686ebe503907b2e"
+  },
+  {
+   "nummer": "e9d0837564f10f88"
+  },
+  {
+   "nummer": "0b26746b82b7fce6"
+  },
+  {
+   "nummer": "7b427e880bf28e92"
+  },
+  {
+   "nummer": "2235e71c37806295"
+  },
+  {
+   "nummer": "f084d774800a6e34"
+  },
+  {
+   "nummer": "05d90164a0607bd1"
+  },
+  {
+   "nummer": "36d103cb681fca79"
+  },
+  {
+   "nummer": "44b68afa2cfc3062"
+  },
+  {
+   "nummer": "188dae6d5ea38a50"
+  },
+  {
+   "nummer": "1dcff97ea332b54f"
+  },
+  {
+   "nummer": "aaefe74dd64c0a6b"
+  },
+  {
+   "nummer": "ace860a862587634"
+  },
+  {
+   "nummer": "01aa3a6a24aeec50"
+  },
+  {
+   "nummer": "150852776a53db43"
+  },
+  {
+   "nummer": "74a31bab9d0728a6"
+  },
+  {
+   "nummer": "496e0743d71f915b"
+  },
+  {
+   "nummer": "52b3cdffe5b66e9c"
+  },
+  {
+   "nummer": "baadb7c118097d07"
+  },
+  {
+   "nummer": "62a8b27809149623"
+  },
+  {
+   "nummer": "8320215a82033370"
+  },
+  {
+   "nummer": "66b4388d61528360"
+  },
+  {
+   "nummer": "a74260aec5d6c079"
+  }
+ ]
+}

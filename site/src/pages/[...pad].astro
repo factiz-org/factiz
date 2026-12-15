@@ -11,6 +11,7 @@ import Namen from '../components/site/paginas/Namen.astro';
 import Naam from '../components/site/paginas/Naam.astro';
 import Redacties from '../components/site/paginas/Redacties.astro';
 import Bronnen from '../components/site/paginas/Bronnen.astro';
+import Fotos from '../components/site/paginas/Fotos.astro';
 import Over from '../components/site/paginas/Over.astro';
 import Database from '../components/site/paginas/Database.astro';
 import Platform from '../components/site/paginas/Platform.astro';
@@ -78,6 +79,11 @@ else if (soort === 'dossiers' && /^[a-z0-9-]{1,80}$/.test(sleutel ?? '')) pagina
 // redacties, bronnen en Over (PLAN #34.2t): de eerste twee met gegevens van het platform, Over uit de woordenlijsten
 else if (soort === 'newsrooms' && !sleutel) pagina = { soort: 'redacties', g: await haal(`/api/${taal}/redacties`) };
 else if (soort === 'sources' && !sleutel) pagina = { soort: 'bronnen', g: await haal(`/api/${taal}/bronnen`) };
+// de foto's in de collages (PLAN #34.2ck): de lijst uit `content/fotos.json`, de namen van thema's en dossiers van het platform
+else if (soort === 'photos' && !sleutel) {
+  const [th, d] = await Promise.all([haal(`/api/${taal}/themas`), haal(`/api/${taal}/dossiers`)]);
+  pagina = { soort: 'fotos', g: { themas: th?.themas ?? [], dossiers: d?.dossiers ?? [] } };
+}
 else if (soort === 'about' && !sleutel) pagina = { soort: 'over', g: true };
 // is er een wereldwijde database van factchecks? (docs/voorstellen/2026-11-20-seo-geo.md): de getallen uit het archief
 else if (soort === 'global-fact-check-database' && !sleutel) pagina = { soort: 'database', g: await haal(`/api/${taal}/archief`) };
@@ -111,6 +117,7 @@ Astro.locals.telling = [pagina.soort, taal];
 {pagina.soort === 'naam' && <Naam taal={taal} n={pagina.n} />}
 {pagina.soort === 'redacties' && <Redacties taal={taal} g={pagina.g} />}
 {pagina.soort === 'bronnen' && <Bronnen taal={taal} g={pagina.g} />}
+{pagina.soort === 'fotos' && <Fotos taal={taal} g={pagina.g} />}
 {pagina.soort === 'over' && <Over taal={taal} />}
 {pagina.soort === 'database' && <Database taal={taal} g={pagina.g} />}
 {pagina.soort === 'platform' && <Platform taal={taal} />}

@@ -5,6 +5,7 @@
 // kolommen met de contextkaarten en de inhoud, de bewering en het antwoord op hun vlak, de koppen en de verbanden van een
 // factcheck. Eigen blijven het zegel met de kop die zegt wat we vonden, het stempel van Factiz, het beeld met het stempel en
 // de bronnen met hun nummer. Alleen in de taal van de check; een concept is nooit vindbaar en zegt dat het een concept is.
+import { collageVan } from '../../../lib/fotos.js';
 import Site from '../../../layouts/Site.astro';
 import Kruimel from '../Kruimel.astro';
 import Zegel from '../eigen/Zegel.astro';
@@ -47,6 +48,9 @@ const verbanden = (p?.dossiers?.length ?? 0) + naamRijen.length + themaRijen.len
 // een concept houdt de plek voor het beeld dat rondgaat, met *screenshot volgt*, als geheugensteun voor de redactie. Wat er
 // was, staat ook bij de bronnen.
 const beelden = e.beelden.filter((b) => b.pad || (e.concept && b.rol === 'rondgaat'));
+// het dossier staat op een breed scherm in de zijkolom, in het blok dat blijft staan; op een telefoon onder het artikel
+const overige = (p?.context ?? []).filter((k) => k.soort !== 'dossier');
+const hetDossier = (p?.context ?? []).filter((k) => k.soort === 'dossier');
 const inhoud = [['bewering', t('bewering_kop')], ['wat-we-weten', t('eigen_weten')],
   e.niet_weten.length > 0 && ['niet-weten', t('eigen_niet_weten')],
   e.nog_uitzoeken.length > 0 && ['nog-uitzoeken', t('eigen_nog_uitzoeken')], e.tijdlijn.length > 0 && ['tijdlijn', t('eigen_tijdlijn')],
@@ -92,7 +96,7 @@ const ld = e.concept ? '' : JSON.stringify({
               </div>
             )}
             <div class="grid gap-1.5">
-              <p class="text-[12.5px] font-medium text-[var(--zacht)]">{t('eigen_wat_rondgaat', { platform: e.platform })}</p>
+              <p class="vakkop">{t('eigen_wat_rondgaat', { platform: e.platform })}</p>
               <blockquote data-nosnippet class="max-w-[var(--maat-kop)] font-[family-name:var(--serif)] text-[clamp(1.25rem,2.6vw,1.75rem)] leading-[1.3]">“{e.bewering}”</blockquote>
             </div>
             {/* het antwoord: hetzelfde stempel als bij een factcheck van een andere redactie, met Factiz en de zin die het
@@ -198,6 +202,7 @@ const ld = e.concept ? '' : JSON.stringify({
                     <span><b>{b.uitgever}</b>, {b.titel}{b.datum && `, ${b.datum}`}. <span class="fz-eigen-zacht">{b.weg ? t('eigen_bron_weg') : b.geen_kopie || t('eigen_archief_volgt')}</span></span>
                   )}
                   {b.url && b.archief && <> · <a href={b.archief}>{t('eigen_archief')}</a></>} <span class="fz-eigen-zacht">({b.soort_tekst})</span>
+                  {b.betaalmuur && <> <span class="fz-eigen-betaalmuur">{t('eigen_betaalmuur')}</span></>}
                 </span>
               </li>
             ))}
@@ -209,8 +214,8 @@ const ld = e.concept ? '' : JSON.stringify({
             <div class="sectiekop"><h2 class="leeskop">{t('verbanden_kop')}</h2></div>
             <div class="grid gap-4">
               {(p?.dossiers ?? []).map((d) => (
-                <a class="kaart flex items-center gap-4 p-3" href={pad(taal, 'dossiers', d.sleutel)}>
-                  <span class={`kaartveld veld-groen veld-kaart-dossier-${d.sleutel} block size-16 flex-none rounded-[8px]`} aria-hidden="true"></span>
+                <a class="kaart flex items-center gap-4 p-3 lg:hidden" href={pad(taal, 'dossiers', d.sleutel)}>
+                  <span class={`knipselkaart knipselkaart-${collageVan(d)} block size-16 flex-none rounded-[8px]`} aria-hidden="true"></span>
                   <span><span class="mono">{t('dossier_deel_van')}</span><span class="block font-semibold">{d.naam}</span></span>
                 </a>
               ))}
@@ -253,11 +258,15 @@ const ld = e.concept ? '' : JSON.stringify({
       {/* naast het artikel, zoals bij een factcheck: de contextkaarten van haar pagina in het archief, dan de inhoud, die
           blijft staan; op een telefoon alleen de kaarten, onder het artikel */}
       <aside class="grid content-start gap-6">
-        {p?.context?.length > 0 && <ContextKaarten kaarten={p.context} />}
-        <nav class="inhoud max-lg:hidden lg:sticky lg:top-20" aria-label={t('op_deze_pagina')}>
-          <p class="mb-2 text-[12px] font-semibold text-[var(--zacht)]">{t('op_deze_pagina')}</p>
-          {inhoud.map(([id, naam]) => <a href={`#${id}`}>{naam}</a>)}
-        </nav>
+        {overige.length > 0 && <ContextKaarten kaarten={overige} />}
+        {/* dit blok blijft in beeld: het dossier, dan de inhoud (PLAN #34.2cq) */}
+        <div class="zijblijft max-lg:hidden">
+          {hetDossier.length > 0 && <ContextKaarten kaarten={hetDossier} collage={collageVan(p.dossiers[0])} />}
+          <nav class="inhoud" aria-label={t('op_deze_pagina')}>
+            <p class="mb-2 vakkop">{t('op_deze_pagina')}</p>
+            {inhoud.map(([id, naam]) => <a href={`#${id}`}>{naam}</a>)}
+          </nav>
+        </div>
       </aside>
     </div>
   </div>

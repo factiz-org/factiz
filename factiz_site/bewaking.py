@@ -5,7 +5,9 @@
 Vraagt de vaste pagina's en robots.txt op, en een stel willekeurige factchecks met hun deelplaatje (elke keer andere, en het
 deelplaatje zonder versie in het adres, dus nooit uit de cache): zo ziet ze ook een verzoek dat Workers afbreekt, dat de
 Worker zelf niet meer kan tellen. Daarnaast leest ze de storingen (antwoorden van 500 of hoger) die de Worker telde, uit de D1
-`factiz-tellingen`, alleen lezen. robots.txt moet passen bij de stand van `FACTIZ_VINDBAAR` in site/wrangler.jsonc.
+`factiz-tellingen`, alleen lezen. Sinds 2026-12-15 (PO: "Yes, build them") ook of er iets veranderde dat wij niet deden:
+een uitrol die niet van deze Mac komt, een vaste pagina die anders is terwijl de uitrol dezelfde bleef, een script, frame of
+formulier van een ander, en een factcheck zonder de bewering uit de uitgave. robots.txt moet passen bij de stand van `FACTIZ_VINDBAAR` in site/wrangler.jsonc.
 
 Elke keer één regel in `data/bewaking/log.jsonl`: goed, of wat er mis is. Met `--melding` op een Mac een melding bij een
 probleem; geen mail en geen dienst van een ander. Als robot (de User-Agent zegt Bot), dus het telt niet als bezoek. Elke
@@ -14,6 +16,8 @@ dag: `deploy/org.factiz.bewaking.plist`.
 
 from __future__ import annotations
 
+import hashlib
+import html as htmllib
 import json
 import random
 import re
@@ -37,6 +41,11 @@ SITE = "https://factiz.org"
 AFZENDER = "FactizBewakingBot/1.0 (nakijken van factiz.org)"    # Cloudflare weigert die van urllib (1010); Bot telt als robot
 TELLINGEN = "factiz-tellingen"
 VAST = ("/", "/nl/", "/fact-checks/", "/themes/", "/dossiers/", "/about/")
+WORKER = "factiz-site"
+BOUW = WORTEL / "site" / "dist-worker" / "server"
+EIGEN = {"factiz.org", "www.factiz.org"}
+# waar een vaste pagina naartoe mag linken, buiten de site zelf (de voet en Over Factiz)
+LINKS = EIGEN | {"github.com", "ideelab.nl", "www.gnu.org", "creativecommons.org"}
 TRAAG = 20.0                        # seconden: langer is een probleem, ook als het antwoord goed is
 
 
@@ -115,13 +124,114 @@ def storingen(rijen: list[tuple]) -> dict[str, int]:
     return dict(sorted(uit.items()))
 
 
+def vreemd(pad: str, html: str) -> list[str]:
+    """Wat er op een pagina staat dat er niet hoort: een script, frame, formulier of doorverwijzing van een ander, en op een
+    vaste pagina een link naar een site die er niet hoort. Een factcheck linkt naar haar bronnen, dus daar tellen links niet."""
+    uit = set()
+    for tag in re.findall(r"<(?:script|iframe|object|embed|form|base|link|meta)\b[^>]*>", html, re.I):
+        naam = re.match(r"<(\w+)", tag).group(1).lower()
+        if naam in ("iframe", "object", "embed", "base"):
+            uit.add(f"<{naam}>")
+        if naam == "meta":
+            if re.search(r"http-equiv\s*=\s*[\"']?refresh", tag, re.I):
+                uit.add("<meta refresh>")
+            continue
+        if naam == "link" and not re.search(r"rel\s*=\s*[\"']?[^\"'>]*(stylesheet|preload|modulepreload|icon)", tag, re.I):
+            continue
+        host = _host(tag, "src|href|action")
+        if host and host not in EIGEN:
+            uit.add(f"<{naam}> van {host}")
+    if pad in VAST:
+        for tag in re.findall(r"<a\b[^>]*>", html, re.I):
+            host = _host(tag, "href")
+            if host and host not in LINKS:
+                uit.add(f"link naar {host}")
+    return sorted(uit)
+
+
+def _host(tag: str, sleutels: str) -> str | None:
+    m = re.search(rf"\b(?:{sleutels})\s*=\s*[\"']?\s*(?:https?:)?//([^/\"'\s>?#]+)", tag, re.I)
+    return m.group(1).lower() if m else None
+
+
+def _tekst(html: str) -> str:
+    return " ".join(htmllib.unescape(re.sub(r"<[^>]+>", "", html)).split()).casefold()
+
+
+def afdruk(html: str) -> str:
+    return hashlib.sha256(html.encode("utf-8")).hexdigest()[:16]
+
+
+def verandering(antwoorden: dict, versie: dict | None, vorige: dict | None, beweringen: dict[str, str] | None = None,
+                gebouwd: str | None = None) -> tuple[list[str], dict[str, str]]:
+    """Wat er anders is zonder dat wij het deden, en de afdrukken van de vaste pagina's voor de volgende ronde.
+
+    `versie`: {"id", "tijd"} van de uitrol die live staat; `gebouwd`: wanneer de Worker op deze Mac het laatst gebouwd is.
+    Bij dezelfde uitrol is een vaste pagina elke keer byte voor byte gelijk, uit de cache of opnieuw gemaakt."""
+    problemen, afdrukken, vorige = [], {}, vorige or {}
+    for pad, (status, _, lijf) in antwoorden.items():
+        if status != 200 or not lijf or pad == "/robots.txt":
+            continue
+        problemen += [f"{pad}: {v}, dat hoort er niet" for v in vreemd(pad, lijf)]
+        if pad in VAST:
+            afdrukken[pad] = afdruk(lijf)
+        bewering = (beweringen or {}).get(pad)
+        if bewering and " ".join(bewering.split()).casefold() not in _tekst(lijf):
+            problemen.append(f"{pad} toont niet de bewering uit de uitgave")
+    eerder, nu = (vorige.get("versie") or {}).get("id"), (versie or {}).get("id")
+    if eerder and nu and eerder != nu and (gebouwd is None or gebouwd < str(vorige.get("tijd"))):
+        problemen.append(f"een nieuwe uitrol ({nu[:8]}, {versie['tijd'][:16]}) die niet op deze Mac gebouwd is")
+    if eerder and eerder == nu:
+        for pad, a in afdrukken.items():
+            if (vorige.get("afdrukken") or {}).get(pad, a) != a:
+                problemen.append(f"{pad} is veranderd zonder uitrol")
+    return problemen, afdrukken
+
+
+def lees_versie(uit: str) -> dict | None:
+    """De uitrol die live staat, uit `wrangler deployments list --json`: de laatste."""
+    rijen = json.loads(uit[uit.index("["):])
+    if not rijen:
+        return None
+    laatste = max(rijen, key=lambda r: r["created_on"])
+    return {"id": laatste["versions"][0]["version_id"], "tijd": laatste["created_on"]}
+
+
+def _versie() -> dict | None:  # pragma: no cover - het account, alleen lezen
+    uit = subprocess.run([str(tellen.WRANGLER), "deployments", "list", "--name", WORKER, "--json"], cwd=WORTEL / "site",
+                         capture_output=True, text=True, timeout=120)
+    if uit.returncode:
+        raise SystemExit("de uitrol die live staat niet gelezen")
+    return lees_versie(uit.stdout)
+
+
+def _gebouwd() -> str | None:  # pragma: no cover - bestanden
+    tijden = [p.stat().st_mtime for p in BOUW.rglob("*") if p.is_file()] if BOUW.exists() else []
+    return datetime.fromtimestamp(max(tijden), timezone.utc).isoformat(timespec="seconds") if tijden else None
+
+
+def beweringen_uit(bestand: Path, paden: list[str]) -> dict[str, str]:
+    """Per factcheckpagina de bewering uit de uitgave. Niet bij een afgeschermde pagina (daar kan een naam weg zijn) en niet
+    bij een eigen factcheck (die stuurt door naar de Radar)."""
+    uit = {}
+    with sqlite3.connect(f"file:{bestand}?mode=ro", uri=True) as c:
+        over = {r[0] for r in c.execute("SELECT pagina FROM afscherming UNION "
+                                        "SELECT pagina FROM check_ WHERE bron = 'factiz-redactie'")}
+        for pad in paden:
+            m = re.search(r"/fact-checks/([0-9a-f]{16})/$", pad)
+            rij = c.execute("SELECT bewering FROM pagina WHERE nummer = ?", (m.group(1),)).fetchone() if m else None
+            if rij and m.group(1) not in over:
+                uit[pad] = rij[0]
+    return uit
+
+
 def _haal(pad: str) -> tuple[int, float, str]:  # pragma: no cover - het net
     begin = time.monotonic()
     verzoek = urllib.request.Request(SITE + pad, headers={"User-Agent": AFZENDER})
     try:
         with urllib.request.urlopen(verzoek, timeout=45) as r:
             lijf = r.read()
-            return r.status, time.monotonic() - begin, lijf.decode("utf-8", "replace") if pad == "/robots.txt" else ""
+            return r.status, time.monotonic() - begin, "" if pad.endswith(".jpg") else lijf.decode("utf-8", "replace")
     except urllib.error.HTTPError as fout:
         return fout.code, time.monotonic() - begin, ""
     except Exception as fout:                      # een afgebroken verbinding, een time-out
@@ -129,7 +239,8 @@ def _haal(pad: str) -> tuple[int, float, str]:  # pragma: no cover - het net
 
 
 def nakijken(paden: list[str], stand: int, rijen: list[tuple] | None, vorige: dict | None, haal=_haal,
-             dag: str | None = None) -> dict:
+             dag: str | None = None, versie: dict | None = None, beweringen: dict[str, str] | None = None,
+             gebouwd: str | None = None) -> dict:
     """Eén ronde: elk adres goed en op tijd, robots.txt bij de stand, en geen nieuwe storing sinds de vorige ronde."""
     with ThreadPoolExecutor(4) as pool:
         antwoorden = dict(zip(paden, pool.map(haal, paden)))
@@ -154,10 +265,15 @@ def nakijken(paden: list[str], stand: int, rijen: list[tuple] | None, vorige: di
             if d >= sinds and per_dag[d] > eerder.get(d, 0):
                 wanneer = "vandaag" if d == dag else f"op {d}"
                 problemen.append(f"{per_dag[d] - eerder.get(d, 0)} nieuwe storing(en) {wanneer}, {per_dag[d]} samen")
+    anders, afdrukken = verandering(antwoorden, versie, vorige, beweringen, gebouwd)
+    problemen += anders
+    if versie is None:                             # niet te lezen: de volgende ronde vergelijkt met wat er het laatst bekend was
+        versie, afdrukken = (vorige or {}).get("versie"), (vorige or {}).get("afdrukken") or {}
     tijden = sorted(d for _, d, _ in antwoorden.values())
     return {"tijd": datetime.now(timezone.utc).isoformat(timespec="seconds"), "goed": not problemen,
             "problemen": problemen, "gevraagd": len(paden), "stand": stand,
-            "mediaan_s": round(tijden[len(tijden) // 2], 2) if tijden else None, "storingen": per_dag}
+            "mediaan_s": round(tijden[len(tijden) // 2], 2) if tijden else None, "storingen": per_dag,
+            "versie": versie, "afdrukken": afdrukken}
 
 
 def _vorige() -> dict | None:
@@ -180,17 +296,20 @@ def main() -> None:  # pragma: no cover - CLI
     release = uitgave_uit(config)
     bestand = PUBLICATIE / release / "publicatie.db" if release else None
     nummers = kies(bestand, n, rng) if bestand and bestand.exists() else []
-    rijen, d1_fout = None, None
+    rijen, versie, d1_fout = None, None, None
     if "--zonder-d1" not in sys.argv:
         try:
             rijen = tellen.rijen_d1(TELLINGEN, dagen=2)
+            versie = _versie()
         except SystemExit as fout:          # wrangler niet aangemeld of geen net: de pagina's toch nakijken
             d1_fout = str(fout)[:200]
-    uit = nakijken(adressen(nummers, rng), stand_uit(config), rijen, _vorige())
+    paden = adressen(nummers, rng)
+    uit = nakijken(paden, stand_uit(config), rijen, _vorige(), versie=versie, gebouwd=_gebouwd(),
+                   beweringen=beweringen_uit(bestand, paden) if nummers else None)
     if not nummers:
         uit["opmerking"] = f"geen uitgave {release} op deze Mac: alleen de vaste pagina's nagekeken"
     if d1_fout:
-        uit["problemen"].append(f"de storingen in D1 niet gelezen: {d1_fout}")
+        uit["problemen"].append(f"het account niet gelezen: {d1_fout}")
         uit["goed"] = False
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a", encoding="utf-8") as f:

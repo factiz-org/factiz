@@ -1,0 +1,248 @@
+# Een eigen factcheck van Factiz (PLAN #37.4, B82, B84), in het Engels. Geschreven door Claude, akkoord van de PO op
+# 2026-12-14 ("Dossier en check akkoord"); oorspronkelijk een concept van Claude op het dossier in
+# data/redactie/macron-burnham-nepgesprek/dossier.md; de redactie leest na. Aangedragen door de PO op 2026-12-14, met de
+# wens om vooral betrouwbare media als bron te nemen en een betaalmuur te labelen. Community Notes alleen als spoor.
+
+sleutel = "macron-burnham-nepgesprek"
+status = "gepubliceerd"
+taal = "en"
+adres = "fake-macron-burnham-call"
+kop = "Macron and Burnham never had this call: the transcript about Kaliningrad is a forgery"
+oordeel = "onwaar"
+oordeel_zin = "London and Paris deny that the call took place, Macron was at a European summit in Brussels that day, and the text first appeared on an anonymous blog with no source or recording [2] [3] [5] [9]."
+soort = "verzonnen"
+reikwijdte = "internationaal"
+
+bewering = "Telephone conversation between the President of France and the Prime Minister of the United Kingdom on October 16, 2026. [...] They must completely lose Kaliningrad, as well as Crimea, and then lose their access to the Mediterranean Sea."
+platform = "Medium"
+eerst_gezien = "2026-11-30"
+bereik = "Led Russian state media for days, and Moscow summoned the British and French ambassadors"
+
+kort = """
+French President Emmanuel Macron and British Prime Minister Andy Burnham never had the phone call in this transcript: \
+both governments deny it, and Downing Street says the two leaders did not speak on October 16 [2] [3] [4]. The text \
+first appeared on an anonymous blog with no source or recording, written in Japanese with an English version [5] [8]. \
+Russian officials still presented it as real and used it to question Europe's place in the Ukraine peace talks; a week \
+later, Putin announced new military assets for Kaliningrad, which Russia says the West wants to blockade or annex [4] [5] [10]."""
+
+tekst = """
+On November 30, an account called Well-wisher81 posted on Medium what it called the transcript of a phone call between \
+Macron and Burnham on October 16, 2026 [1] [8]. The same text, two screenshots in Japanese with an English translation, \
+also appeared that day on Telegraph, a site where anyone can publish [8]. In the English text, the two leaders agree \
+that Ukraine must keep fighting until at least 2029, Macron says the Russians "never had a culture of their own", and \
+Burnham says Russia must lose Kaliningrad, Crimea and its access to the Mediterranean [1]. The post names no source, \
+gives no recording and does not say how the call was intercepted or why it was written down in Japanese [8].
+
+It was the only post on that account, and Medium later suspended it [5] [6]. On December 2, accounts and news sites in \
+South Africa were the first to spread the text widely, among them the news agency CAJ News Africa, which franceinfo says \
+has carried Russian propaganda before [8]. That evening, at 19:14 French time, the Telegram channel WarGonzo shared it; \
+less than two minutes later the war correspondent Alexander Kots of Komsomolskaya Pravda did the same, and within a \
+quarter of an hour the state news agencies TASS and RIA Novosti followed [8]. Foreign ministry spokeswoman Maria \
+Zakharova reacted at 19:27 [8]. The Russian outlet Agentstvo counted more than 1,900 posts on Telegram within about \
+three hours [8].
+
+Russian officials treated the text as real without showing any evidence [7] [8]. Kremlin spokesman Dmitry Peskov said: \
+"We do not question the authenticity of this conversation." [4] Foreign Minister Sergei Lavrov said no meaningful dialogue \
+was possible with the two leaders [6] [11]. The defence ministry accused London and Paris of forming a new coalition to \
+confront Russia in the Baltic [4], and Moscow summoned the British and French ambassadors [5]. The British ambassador, \
+Nigel Casey, said: "Yes, of course it's a fake." [5] On December 10, President Vladimir Putin said Russia would deploy \
+upgraded military assets in Kaliningrad, so that "no one even considers entertaining plans to annex Kaliningrad" [10].
+
+London and Paris deny the call. "We vehemently deny the existence of this call," Downing Street and the Elysee Palace \
+said on December 4, calling it a "crude attempt at disinformation" meant to distract from the efforts to reach peace in \
+Ukraine [2] [3]. Downing Street told BBC Russian that all readouts of the prime minister's calls with other leaders are \
+published on GOV.UK, and that the two leaders did not talk to each other on October 16 [4]. On that day, Macron was in \
+Brussels for the second day of a European Council summit, according to his own office [9].
+
+The text itself does not read like a real call. Agentstvo found grammatical errors in the Japanese, and franceinfo \
+reports linguistic errors in both the Japanese and the English [4] [8]. The BBC calls the language "unlikely" [4]. CNN \
+writes that the content follows Russia's usual propaganda lines towards Europe, such as the claim that Europe wants to \
+prolong the war [6]. Two sources told Meduza that the idea came from the Social Design Agency, a group of political \
+consultants led by Ilya Gambashidze, and one said it was meant to sideline Europe in the peace talks [12]; the research group Alliance4Europe says this could not \
+be confirmed, and found that Russian channels, RT and the Pravda network launched the story together [13].
+
+The BBC points to the timing: European leaders had been pressing for a place in the peace talks, and Moscow has long \
+resisted that [4]. Le Monde wrote that the transcript shows all the hallmarks of a Russian operation [15]. In the \
+Netherlands, NOS called it an obscure post that led to a diplomatic row, and de Volkskrant wrote that Russians were \
+furious about a fake report in which the French president calls them peasants without a culture of their own [14] [16]."""
+
+niet_weten = """
+We do not know who wrote the text, or in which language it was first written [8] [13]. That the Social Design Agency was \
+behind it comes from two anonymous sources and has not been confirmed [12] [13]. Some versions that went around carry \
+the date October 16, 2008; the archived Medium post says 2026, and we have not established where the other date came \
+from [1]."""
+
+auteur = "Claude (AI)"
+nalezer = "De redactie van Factiz"
+gepubliceerd = "2026-12-14"
+
+
+nog_uitzoeken = [
+  "Who wrote the transcript, and in which language it was first written.",
+  "Whether the Social Design Agency was behind it, as two sources told Meduza.",
+  "Where the versions with the date October 16, 2008 came from.",
+]
+
+[[beeld]]
+rol = "rondgaat"
+bestand = "beeld-1.jpg"
+stempel = true
+bijschrift = "Post by the Russian Ministry of Foreign Affairs on X, December 3, 2026."
+alt = "A post by the Russian Ministry of Foreign Affairs on X quoting Foreign Minister Lavrov: there is every reason to believe a recording of the October 16 call between Burnham and Macron is authentic. Stamp: FALSE."
+
+[[tijdlijn]]
+datum = "2026-10-16"
+wat = "The supposed date of the call. Macron is at the European Council in Brussels [9]."
+
+[[tijdlijn]]
+datum = "2026-11-30"
+wat = "The transcript appears on Medium and Telegraph, in Japanese with an English translation [1] [8]."
+
+[[tijdlijn]]
+datum = "2026-12-02"
+wat = "Accounts and news sites in South Africa spread it; in the evening WarGonzo, Kots, TASS, RIA Novosti and Zakharova follow [8]."
+
+[[tijdlijn]]
+datum = "2026-12-03"
+wat = "Peskov and Lavrov call it authentic; the defence ministry speaks of a coalition against Russia in the Baltic [4] [11]."
+
+[[tijdlijn]]
+datum = "2026-12-04"
+wat = "Moscow summons the British and French ambassadors; London and Paris deny the call in a joint statement [2] [3] [5]."
+
+[[tijdlijn]]
+datum = "2026-12-10"
+wat = "Putin says Russia will deploy upgraded military assets in Kaliningrad [10]."
+
+[[bron]]
+nr = 1
+soort = "bron"
+uitgever = "Medium"
+titel = "Transcript of Telephone Conversation Between President of France Emmanuel Macron and British PM Andy Burnham"
+datum = "2026-11-30"
+prive = true
+weg = true
+archief = "https://web.archive.org/web/20261202200351/https://medium.com/@wellwisher81/transcript-of-telephone-conversation-between-president-of-france-emmanuel-macron-and-british-pm-7388ac36f3f9"
+
+[[bron]]
+nr = 2
+soort = "bron"
+uitgever = "Prime Minister's Office (GOV.UK)"
+titel = "A joint statement from Downing Street and the Elysee Palace: 4 December 2026"
+datum = "2026-12-04"
+url = "https://www.gov.uk/government/news/a-joint-statement-from-downing-street-and-the-elysee-palace-4-december-2026"
+
+[[bron]]
+nr = 3
+soort = "bron"
+uitgever = "Elysee"
+titel = "Declaration conjointe de Downing Street et du Palais de l'Elysee"
+datum = "2026-12-04"
+url = "https://www.elysee.fr/emmanuel-macron/2026/12/04/declaration-conjointe-de-downing-street-et-du-palais-de-lelysee"
+
+[[bron]]
+nr = 4
+soort = "nieuws"
+uitgever = "BBC News"
+titel = "Why is Russia making a big deal over a fake Burnham-Macron call?"
+datum = "2026-12-03"
+url = "https://www.bbc.co.uk/news/articles/c6kgvyl8405jo"
+
+[[bron]]
+nr = 5
+soort = "nieuws"
+uitgever = "BBC News"
+titel = "Russia's claims of Burnham-Macron call 'a new low', say UK and France"
+datum = "2026-12-04"
+url = "https://www.bbc.co.uk/news/articles/ck987p066nllo"
+
+[[bron]]
+nr = 6
+soort = "nieuws"
+uitgever = "CNN"
+titel = "Russia is amplifying a phone call Britain and France say never happened. Here's why"
+datum = "2026-12-04"
+url = "https://edition.cnn.com/2026/12/04/europe/russia-likely-fake-phone-call-analysis-intl"
+betaalmuur = true
+
+[[bron]]
+nr = 7
+soort = "nieuws"
+uitgever = "Politico Europe"
+titel = "Fake call between Macron and Burnham feeds Putin's propaganda pantomime"
+datum = "2026-12-03"
+url = "https://www.politico.eu/article/fake-call-between-emmanuel-macron-andy-burnham-feeds-putin-propaganda-machine/"
+
+[[bron]]
+nr = 8
+soort = "nieuws"
+uitgever = "franceinfo"
+titel = "On a retrace l'itineraire de la fausse conversation entre Emmanuel Macron et le Premier ministre britannique"
+datum = "2026-12-04"
+url = "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/on-a-retrace-l-itineraire-de-la-fausse-conversation-entre-emmanuel-macron-et-le-premier-ministre-britannique_8314863.html"
+
+[[bron]]
+nr = 9
+soort = "bron"
+uitgever = "Elysee"
+titel = "Conseil europeen a Bruxelles"
+datum = "2026-10-16"
+url = "https://www.elysee.fr/emmanuel-macron/2026/10/16/conseil-europeen-a-bruxelles"
+
+[[bron]]
+nr = 10
+soort = "nieuws"
+uitgever = "Al Jazeera"
+titel = "Russia to deploy upgraded military 'assets' in Kaliningrad: Putin"
+datum = "2026-12-10"
+url = "https://www.aljazeera.com/news/2026/12/10/russia-to-deploy-upgraded-military-assets-in-kaliningrad-putin"
+
+[[bron]]
+nr = 11
+soort = "bron"
+uitgever = "Ministry of Foreign Affairs of Russia on X"
+titel = "FM Lavrov: We have every reason to believe a recording of Oct 16 phone talks is authentic"
+datum = "2026-12-03"
+url = "https://x.com/mfa_russia/status/2128599074622345267"
+
+[[bron]]
+nr = 12
+soort = "nieuws"
+uitgever = "Meduza"
+titel = "Meduza traces a fake Macron-Burnham transcript about blockading Kaliningrad to Kremlin-linked consultants. A source says it was meant to sideline Europe in Ukraine peace talks."
+datum = "2026-12-03"
+url = "https://meduza.io/en/feature/2026/12/03/meduza-traces-a-fake-macron-burnham-transcript-about-blockading-kaliningrad-to-kremlin-linked-consultants-a-source-says-it-was-meant-to-sideline-europe-in-ukraine-peace-talks"
+
+[[bron]]
+nr = 13
+soort = "factcheck"
+uitgever = "Alliance4Europe and CeMAS"
+titel = "The Fabricated Macron-Burnham Transcript: a Russian Operation Against the UK, France and Europe"
+datum = "2026-12-05"
+url = "https://alliance4europe.eu/fabricated-macron-burnham-transcript"
+
+[[bron]]
+nr = 14
+soort = "nieuws"
+uitgever = "NOS"
+titel = "Obscure socialemediapost leidt tot ophef en diplomatieke rel in Moskou"
+datum = "2026-12-04"
+url = "https://nos.nl/artikel/2642297-obscure-socialemediapost-leidt-tot-ophef-en-diplomatieke-rel-in-moskou"
+
+[[bron]]
+nr = 15
+soort = "nieuws"
+uitgever = "Le Monde"
+titel = "Disinformation: transcript of discussion between Macron and Burnham shows all the hallmarks of a Russian operation"
+datum = "2026-12-04"
+url = "https://www.lemonde.fr/en/pixels/article/2026/12/04/disinformation-transcript-of-discussion-between-macron-and-burnham-shows-all-the-hallmarks-of-a-russian-operation_6795175_13.html"
+betaalmuur = true
+
+[[bron]]
+nr = 16
+soort = "nieuws"
+uitgever = "de Volkskrant"
+titel = "Russen razend om namaakverslag waarin Franse president ze uitmaakt voor 'boeren zonder eigen cultuur'"
+datum = "2026-12-04"
+url = "https://www.volkskrant.nl/buitenland/russen-razend-om-namaakverslag-waarin-franse-president-ze-uitmaakt-voor-boeren-zonder-eigen-cultuur~b6451a07/"
+betaalmuur = true

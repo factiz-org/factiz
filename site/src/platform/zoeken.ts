@@ -163,7 +163,7 @@ export const ingangen: Record<string, Ingang> = {
     // zodat hun vragen aan de database samen gaan (#37.16)
     type Uit = Pick<Zoekuitslag, 'rijen' | 'totaal' | 'deels' | 'facetten' | 'markeer'> & { verbeterd?: string | null; dossier?: Wat | null };
     const [afgemaakt, uit] = await Promise.all([z.aanvulling(lstrip(ruw)),
-      lengte(vraag) >= 2 ? z.zoekRuim(vraag, 1, taal)
+      lengte(vraag) >= 2 ? z.zoekRuim(vraag, 1, taal, null, false, false, {}, true)
         : Promise.resolve<Uit>({ rijen: [], totaal: 0, deels: false, facetten: {}, markeer: [] })]) as [
       Awaited<ReturnType<typeof z.aanvulling>>, Uit];
     ingangen_ = metDossier(ingangen_, uit.dossier, taal);

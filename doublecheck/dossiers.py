@@ -47,7 +47,11 @@ SCHATTING = 0.00006      # per bewering, direct gevraagd met tien per vraag
 PER_VRAAG = 10
 DRADEN = 8
 MAX_NAAM, MAX_ALINEA, MAX_TITEL = 90, 1200, 200
+WAAR = ("waar", "deels-waar")   # oordelen die bij het inkorten altijd blijven (#37.30)
 MAX_PER_JAAR = 25       # een dossier, na de strenge keuze: per jaar hoogstens zoveel beweringen (SPECS E9.S7 AC10)
+# hoogstens zoveel beweringen per jaar die alleen EUvsDisinfo checkte (PO 2026-12-14: "We moeten oppassen met alles uit één
+# bron geven", en "doe beide"): de NAVO, de biolabs en de nazi's in Oekraïne waren voor ruim 90% één bron
+MAX_EEN_BRON_PER_JAAR = 5
 ZELFDE = 0.80            # dezelfde bewering, met de vectoren van *Lijkt op* (#34.2p)
 VERHAAL = 0.70           # hetzelfde verhaal: wat het archief erover checkte, ook in andere woorden
 VARIANT = 0.75           # binnen een dossier: dezelfde bewering in andere woorden, één keer gekozen
@@ -256,7 +260,24 @@ def lees_dossier(map_: Path) -> dict:
             goed = json.loads((map_ / "factchecks.json").read_text(encoding="utf-8"))
         except (json.JSONDecodeError, UnicodeDecodeError) as fout:
             raise Weigering(f"{sleutel}: factchecks.json is niet te lezen ({fout})") from None
-    return keur(sleutel, ruw, goed)
+    dossier = keur(sleutel, ruw, goed)
+    dossier["ook"] = lees_ook(map_, {f["nummer"] for f in dossier["factchecks"]})
+    return dossier
+
+
+def lees_ook(map_: Path, gekozen: set[str]) -> list[str]:
+    """De factchecks die de lezing goedkeurde maar die niet in het dossier zelf staan (`ook.json`, SPECS E9.S7 AC14): hun
+    pagina verwijst naar het dossier. Wat intussen in het dossier staat, telt niet dubbel."""
+    pad = Path(map_) / "ook.json"
+    if not pad.exists():
+        return []
+    try:
+        lijst = json.loads(pad.read_text(encoding="utf-8"))["factchecks"]
+    except (json.JSONDecodeError, UnicodeDecodeError, KeyError, TypeError) as fout:
+        raise Weigering(f"{Path(map_).name}: ook.json is niet te lezen ({fout})") from None
+    if not isinstance(lijst, list) or not all(isinstance(n, str) and re.fullmatch("[0-9a-f]{16}", n) for n in lijst):
+        raise Weigering(f"{Path(map_).name}: ook.json: factchecks is geen lijst met nummers")
+    return [n for n in dict.fromkeys(lijst) if n not in gekozen]
 
 
 def lees_alle(map_: Path = MAP, themas: list[dict] | None = None) -> list[dict]:
@@ -536,30 +557,41 @@ def binnen_grens(geschat: float, uitgegeven: float, grens: float = GRENS) -> Non
 
 # --- goedkeuren ------------------------------------------------------------------------------------------------------
 
-def inkorten(kandidaten: list[dict], per_jaar: int = MAX_PER_JAAR) -> list[str]:
+def inkorten(kandidaten: list[dict], per_jaar: int = MAX_PER_JAAR, een_bron: int = MAX_EEN_BRON_PER_JAAR) -> list[str]:
     """De factchecks van een dossier na een strenge keuze (SPECS E9.S7 AC10, PO 2026-11-19: "alleen de grootste
     misinformatie die het vaakst voorbij komt", "een max aantal per jaar is beter"): de eigen checks van Factiz altijd,
     dan per bewering (`groep`: factchecks van het dossier die op elkaar lijken) één factcheck, de beweringen die het
     archief door de meeste redacties gecheckt heeft voorop, dan op het aantal checks; daarna op hoe vaak het archief
     hetzelfde verhaal checkte (`ruim_redacties`, `ruim_checks`: wat er vanaf `VERHAAL` op lijkt) en op de talen. Binnen
     een bewering die met de meeste eigen redacties. Hoogstens `per_jaar` per jaar van de eerste check (`jaar`; zonder
-    datum telt als een eigen jaar)."""
+    datum telt als een eigen jaar). Een bewering die alleen EUvsDisinfo checkte (`alleen_eu`) telt daarbinnen ook voor
+    hoogstens `een_bron` per jaar, en binnen een bewering gaat een factcheck van een andere redactie voor."""
     eigen = [k["nummer"] for k in kandidaten if k.get("eigen")]
     groepen: dict[str, list[dict]] = {}
     for k in kandidaten:
         if not k.get("eigen"):
             groepen.setdefault(k["groep"], []).append(k)
+    # wat waar of deels waar bleek, blijft altijd, buiten de grens per jaar (PO 2026-12-14, #37.30: "dat toont een bepaalde
+    # onafhankelijkheid"): per bewering één, de ware factcheck, in de volgorde van de kandidaten
+    ware = []
+    for g, leden in list(groepen.items()):
+        waar = [k for k in leden if k.get("label") in WAAR]
+        if waar:
+            ware.append(min(waar, key=lambda k: (WAAR.index(k["label"]), -k.get("eigen_redacties", 0), k["nummer"]))["nummer"])
+            del groepen[g]
     sterkte = lambda leden: tuple(max(k.get(veld, 0) for k in leden)
                                   for veld in ("redacties", "checks", "ruim_redacties", "ruim_checks", "talen"))
     orde = sorted(groepen.values(), key=lambda leden: (*(-x for x in sterkte(leden)), min(k["nummer"] for k in leden)))
-    gekozen, per = [], Counter()
+    gekozen, per, per_eu = [], Counter(), Counter()
     for leden in orde:
-        beste = min(leden, key=lambda k: (-k.get("eigen_redacties", 0), k["nummer"]))
+        beste = min(leden, key=lambda k: (bool(k.get("alleen_eu")), -k.get("eigen_redacties", 0), k["nummer"]))
         jaar = beste.get("jaar", "")
-        if per[jaar] < per_jaar:
-            per[jaar] += 1
-            gekozen.append(beste["nummer"])
-    return eigen + gekozen
+        if per[jaar] >= per_jaar or (beste.get("alleen_eu") and per_eu[jaar] >= een_bron):
+            continue
+        per[jaar] += 1
+        per_eu[jaar] += bool(beste.get("alleen_eu"))
+        gekozen.append(beste["nummer"])
+    return eigen + ware + gekozen
 
 
 def kaarten(voorstellen: dict[str, dict], paginas: dict[str, dict], gelezen: set[str] | frozenset[str]) -> list[dict]:
@@ -686,6 +718,11 @@ def goedkeuring_met_claude(dossier: dict, kaarten_: list[dict], claude: dict, gr
     keuzes = keuzes_uit_groepen(groepen, groepkeuzes, kaartkeuzes)
     goed, lezing = goedkeuring(dossier, kaarten_, keuzes, datum, door="Claude en PO",
                                eerder={**(eerder or {}), **claude.get("labels", {})})
+    # Claude las elke kandidaat, ook wat het model *nee* noemde en dus geen kaart werd: zijn ja telt daar ook, tenzij de
+    # PO er nee op zei (de Vogue-cover van Imane Khelif, PO 2026-12-14: "Ja, start Khelif als concept")
+    binnen = {f["nummer"] for f in goed["factchecks"]}
+    goed["factchecks"] += [{"nummer": nr} for nr, oordeel in claude.get("labels", {}).items()
+                           if oordeel == "ja" and nr not in binnen and lezing["labels"].get(nr) == "ja"]
 
     def keuze(g: dict) -> str | None:
         oordeel = ((groepkeuzes or {}).get(g["sleutel"]) or {}).get("oordeel")
@@ -798,6 +835,12 @@ def _vraag(dossier: dict, nummers: list[str], pub: sqlite3.Connection) -> None: 
           f"van ${GRENS:.2f}")
 
 
+def ook_json(nummers: list[str]) -> str:
+    return json.dumps({"toelichting": "Goedgekeurd in de lezing, maar niet in het dossier zelf (SPECS E9.S7 AC10): de pagina "
+                                      "van deze factchecks verwijst naar het dossier (AC14).",
+                       "factchecks": sorted(nummers)}, ensure_ascii=False, indent=1) + "\n"
+
+
 def _inkortstap(dossier: dict, pub: sqlite3.Connection, werk: Path, per_jaar: int) -> None:  # pragma: no cover - op de uitgave
     """Kort `factchecks.json` in tot de beweringen die het vaakst rondgingen (`inkorten`): per factcheck van het dossier
     de pagina's in het hele archief die er met de vectoren van *Lijkt op* op lijken (vanaf `ZELFDE`), met hun redacties
@@ -812,6 +855,10 @@ def _inkortstap(dossier: dict, pub: sqlite3.Connection, werk: Path, per_jaar: in
     vorige = werk / "inkorten.json"
     if vorige.exists():          # opnieuw kiezen begint bij alles wat de lezing goedkeurde, niet bij de vorige keuze
         nummers = json.loads(vorige.read_text(encoding="utf-8"))["voor"]
+        # behalve wat een latere lezing eruit haalde, zoals de strenge tweede lezing (docs/steekproeven/33.6-dossiers-streng.json)
+        streng = WORTEL / "docs" / "steekproeven" / "33.6-dossiers-streng.json"
+        weg = json.loads(streng.read_text(encoding="utf-8"))["weg"].get(sleutel, {}) if streng.exists() else {}
+        nummers = [nr for nr in nummers if nr not in weg]
         goed["factchecks"] = [{"nummer": nr} for nr in nummers]
     eigen = {r[0] for r in pub.execute(
         f"SELECT DISTINCT pagina FROM check_ WHERE bron = 'factiz-redactie' AND pagina IN ({','.join('?' * len(nummers))})",
@@ -819,8 +866,12 @@ def _inkortstap(dossier: dict, pub: sqlite3.Connection, werk: Path, per_jaar: in
     redacties: dict[str, set] = {}
     for nr, red in pub.execute("SELECT pagina, redactie FROM check_"):
         redacties.setdefault(nr, set()).add(red)
+    bronnen: dict[str, set] = {}
+    for nr, bron in pub.execute("SELECT pagina, bron FROM check_"):
+        bronnen.setdefault(nr, set()).add(bron)
     taal = dict(pub.execute("SELECT nummer, taal FROM pagina"))
     jaar = {nr: (d or "")[:4] for nr, d in pub.execute("SELECT nummer, eerste_datum FROM pagina")}
+    label = dict(pub.execute("SELECT nummer, label FROM pagina"))
     lt = WORTEL / "data" / "lijktop"
     namen = json.loads((lt / "vectoren.json").read_text(encoding="utf-8"))["namen"]
     plek = {nr: i for i, nr in enumerate(namen)}
@@ -852,12 +903,13 @@ def _inkortstap(dossier: dict, pub: sqlite3.Connection, werk: Path, per_jaar: in
                            "redacties": len(set().union(*(redacties.get(p, set()) for p in b))),
                            "checks": len(b), "talen": len({taal.get(p) for p in b} - {None}),
                            "ruim_redacties": len(set().union(*(redacties.get(p, set()) for p in r))), "ruim_checks": len(r),
-                           "eigen_redacties": len(redacties.get(nr, set())), "jaar": jaar.get(nr, "")})
+                           "eigen_redacties": len(redacties.get(nr, set())), "jaar": jaar.get(nr, ""),
+                           "label": label.get(nr), "alleen_eu": bronnen.get(nr) == {"euvsdisinfo"}})
     gekozen = inkorten(kandidaten, per_jaar)
     werk.mkdir(parents=True, exist_ok=True)
     (werk / "inkorten.json").write_text(json.dumps({
         "toelichting": f"De strenge keuze (SPECS E9.S7 AC10): {len(gekozen)} van de {len(nummers)} goedgekeurde factchecks, "
-                       f"per bewering één, hoogstens {per_jaar} per jaar, op het aantal redacties dat haar in het archief checkte "
+                       f"per bewering één, hoogstens {per_jaar} per jaar en {MAX_EEN_BRON_PER_JAAR} die alleen EUvsDisinfo checkte, op het aantal redacties dat haar in het archief checkte "
                        f"(vectoren {ZELFDE}).",
         "voor": nummers, "gekozen": gekozen, "kandidaten": kandidaten}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     bewaard = {f["nummer"]: f for f in goed["factchecks"]}
@@ -866,6 +918,7 @@ def _inkortstap(dossier: dict, pub: sqlite3.Connection, werk: Path, per_jaar: in
                            f"beweringen die het vaakst rondgingen, hoogstens {per_jaar} per jaar, van de {len(nummers)}; de rest in "
                            f"data/dossiers/{sleutel}/inkorten.json.")
     pad.write_text(json.dumps(goed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (MAP / sleutel / "ook.json").write_text(ook_json([nr for nr in nummers if nr not in set(gekozen)]), encoding="utf-8")
     print(f"{sleutel}: {len(gekozen)} van de {len(nummers)} ({len(eigen)} eigen, {len(set(groep.values()))} beweringen)")
 
 

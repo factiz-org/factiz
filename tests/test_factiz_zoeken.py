@@ -10,6 +10,7 @@ from starlette.testclient import TestClient
 
 from doublecheck import publiceren as pb
 from factiz_site import app as fa
+from factiz_site import db
 from factiz_site import zoekproef
 from tests.test_publiceren import REGISTER, _check, _claim, _lab
 
@@ -242,3 +243,79 @@ def test_the_trial_counts_per_group_and_fails_below_its_requirement(site):
     assert zoekproef.gehaald({"vragen": 50, "goed": 45, "per_groep": {"a": {"vragen": 10, "goed": 8}}}) is True
     assert zoekproef.gehaald({"vragen": 50, "goed": 44, "per_groep": {"a": {"vragen": 10, "goed": 10}}}) is False
     assert zoekproef.gehaald({"vragen": 50, "goed": 46, "per_groep": {"a": {"vragen": 10, "goed": 7}}}) is False
+
+
+# --- gewone woorden (PLAN #37.29) ------------------------------------------------------------------------------------
+
+def _gelezen(client, vraag):
+    """De uitslag van een vraag, met elke opdracht die daarvoor naar de database ging."""
+    from factiz_site import db
+    pub = db.Publicatie(client.bestand)
+    opdrachten = []
+    pub._conn().set_trace_callback(opdrachten.append)
+    try:
+        return pub.zoek_ruim(vraag), opdrachten
+    finally:
+        pub._conn().set_trace_callback(None)
+
+
+def test_a_question_that_finds_nothing_is_not_searched_on_its_common_words(site):
+    """Een bezoeker vroeg op 2026-12-15 "Is Jane Doe a real person?" en kreeg "We are too busy right now": geen
+    factcheck heeft al die woorden, en zoeken op één ervan las met "is" en "a" 94.123 factchecks. Gewone woorden tellen
+    daar niet mee; hier staat "number" in dertig van de beweringen en "villa" in één."""
+    client, n, bestand = site
+    client.bestand = bestand
+    uitslag, _ = _gelezen(client, "number villa xqzt")
+    assert uitslag["deels"] and [r["nummer"] for r in uitslag["rijen"]] == [n["villa"]]
+    # alleen gewone woorden over: dan het zeldzaamste, en niet niets
+    uitslag, _ = _gelezen(client, "number xqzt")
+    assert uitslag["deels"] and uitslag["totaal"] == 30
+
+
+def test_a_short_word_beside_a_longer_one_never_reads_every_text(site):
+    """Stukjes van één of twee tekens opzoeken leest elke tekst; met een langer stuk erbij dat niets gaf, kan dat niets vinden."""
+    client, n, bestand = site
+    client.bestand = bestand
+    _, opdrachten = _gelezen(client, "is doe a xqztperson")
+    assert not any("LIKE" in o for o in opdrachten)
+    uitslag, opdrachten = _gelezen(client, "别墅")
+    assert [r["nummer"] for r in uitslag["rijen"]] == [n["chinees"]] and any("LIKE" in o for o in opdrachten)
+
+
+def test_suggestions_never_search_on_a_part_of_the_words_or_read_every_text(site):
+    """Suggesties komen bij elke toets (PLAN #37.30): geen deel van de woorden, geen losse tekens in elke tekst. Dat deed
+    "Is Jane Doe a real person?" op 2026-12-15 bij elke letter, tot de database stilviel."""
+    client, _, bestand = site
+    pub = db.Publicatie(bestand)
+    assert pub.zoek_ruim("number villa xqzt")["deels"]
+    licht = pub.zoek_ruim("number villa xqzt", licht=True)
+    assert licht["totaal"] == 0 and not licht["deels"]
+    assert pub.zoek_ruim("别墅")["totaal"] == 1 and pub.zoek_ruim("别墅", licht=True)["totaal"] == 0
+    assert pub.zoek_ruim("zx")["totaal"] == 0
+
+
+def test_the_search_on_the_site_only_gets_row_numbers_from_the_registers():
+    """De tekst van elke treffer ophalen om haar nummer te lezen kostte dertig keer zoveel (PLAN #37.30)."""
+    motor = (Path(__file__).resolve().parent.parent / "site/src/platform/zoeken-motor.ts").read_text(encoding="utf-8")
+    assert "SELECT nummer FROM zoek" not in motor and "JOIN pagina" not in motor
+    assert "json_group_array(rowid)" in motor
+
+
+def test_synonyms_only_hold_single_words_as_entry_and_never_mix_up_two_meanings():
+    """PLAN #37.34: prik vindt ook vaccin, niet andersom; een woord dat ook iets anders betekent, is geen ingang."""
+    s = db.SYNONIEMEN
+    assert "vaccin" in s["prik"] and "prik" not in s["vaccin"]
+    assert "migranten" in s["immigranten"] and "dokter" not in s.get("arts", ())
+    for woord in ("cop", "arts", "vluchteling", "asielzoeker", "injection"):
+        assert woord not in s, woord
+    assert all(" " not in w and w == db._ascii(w) for w in s)
+
+
+def test_a_synonym_finds_what_the_word_itself_does_not(tmp_path):
+    lab = _lab(tmp_path)
+    c = _claim(lab, 1, "Het vaccin maakt mensen magnetisch", taal="nl")
+    _check(lab, c, "https://snopes.com/magneet", datum="2024-01-01")
+    uit = tmp_path / "uit"
+    pub = db.Publicatie(pb.bouw(lab, uit, register=REGISTER, vaag=frozenset(), datum="2026-11-10")["bestand"])
+    assert pub.zoek_ruim("prik")["totaal"] == 1
+    assert pub.zoek_ruim('"prik"')["totaal"] == 0          # tussen aanhalingstekens niets anders dan wat er staat

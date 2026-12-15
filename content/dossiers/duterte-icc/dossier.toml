@@ -1,0 +1,91 @@
+# Een dossier van het platform (PLAN #33.6, SPECS E9.S7). Een mens schrijft dit bestand; de factchecks die erbij
+# horen staan in factchecks.json en komen daar alleen na goedkeuring. `python -m doublecheck.dossiers` leest en keurt.
+# Gevonden in het eigen archief en gekozen door de PO op 2026-12-14 ("Approve, start Duterte"; docs/voorstellen/
+# 2026-12-13-zoekverkeer-en-dossiers.md §5b). De tekst is een concept van Claude; data worden bij de bron nagelezen.
+
+soort = "verhaal"            # verhaal of netwerk
+status = "akkoord"           # concept of akkoord; alleen akkoord gaat in een uitgave
+akkoord = '2026-12-14, PO: "Approve, start Ram Mandir"'
+thema = "crime"
+onderdeel = "police-courts"
+
+[naam]
+nl = "De beweringen over Duterte en het Internationaal Strafhof"
+en = "Claims about Duterte and the International Criminal Court"
+de = "Die Behauptungen über Duterte und den Internationalen Strafgerichtshof"
+es = "Las afirmaciones sobre Duterte y la Corte Penal Internacional"
+fr = "Les affirmations sur Duterte et la Cour pénale internationale"
+pt = "Alegações sobre Duterte e o Tribunal Penal Internacional"
+ru = "Утверждения о Дутерте и Международном уголовном суде"
+uk = "Твердження про Дутерте та Міжнародний кримінальний суд"
+id = "Klaim tentang Duterte dan Mahkamah Pidana Internasional"
+tr = "İddialar: Duterte ve Uluslararası Ceza Mahkemesi"
+zh = "關於杜特蒂與國際刑事法院的查核內容"
+ja = "ドゥテルテ氏と国際刑事裁判所をめぐる検証対象の言説"
+hi = "डुतेर्ते और अंतरराष्ट्रीय आपराधिक न्यायालय के बारे में दावे"
+ar = "ادعاءات حول دوتيرتي والمحكمة الجنائية الدولية"
+fa = "ادعاها درباره دوترته و دیوان کیفری بین‌المللی"
+
+[inleiding]
+nl = """
+Op 11 maart 2025 werd Rodrigo Duterte, president van de Filipijnen van 2016 tot 2022, in Manila gearresteerd op een bevel van het Internationaal Strafhof en dezelfde avond per vliegtuig naar Den Haag gebracht. Het Strafhof verdenkt hem van misdaden tegen de menselijkheid bij de moorden in zijn oorlog tegen drugs. Het onderzoek begon in 2018 als vooronderzoek; de Filipijnen stapten in 2019 uit het Strafhof, maar het hof bleef bevoegd voor de jaren daarvoor. Al in die jaren, en rond de arrestatie, zijn verblijf in de cel en de zaak ging veel rond dat redacties natrokken: verzonnen uitspraken van wereldleiders en van het Strafhof, berichten over zijn gezondheid of vrijlating, oude beelden van betogingen, en beweringen over wat de regering in Manila wel en niet mocht. Dit dossier zet die versies op een tijdlijn. Elke factcheck zegt wat die redactie vond; Factiz voegt geen eigen oordeel toe. In de lijst staan alleen factchecks die we mogen overnemen; ze is dus niet volledig."""
+en = """
+On 11 March 2025 Rodrigo Duterte, president of the Philippines from 2016 to 2022, was arrested in Manila on a warrant of the International Criminal Court and put on a plane to The Hague that same night. The court suspects him of crimes against humanity in the killings of his war on drugs. The inquiry began in 2018 as a preliminary examination; the Philippines left the court in 2019, but the court kept jurisdiction over the years before. Already in those years, and around the arrest, his time in detention and the case, much went round that newsrooms checked: invented quotes from world leaders and from the court, reports about his health or release, old footage of rallies, and claims about what the government in Manila could and could not do. This dossier puts those versions on a timeline. Each fact-check says what that newsroom found; Factiz adds no verdict of its own. The list holds only fact-checks we may republish, so it is not complete."""
+de = """
+Am 11. März 2025 wurde Rodrigo Duterte, Präsident der Philippinen von 2016 bis 2022, in Manila auf Haftbefehl des Internationalen Strafgerichtshofs festgenommen und noch am selben Abend per Flugzeug nach Den Haag gebracht. Das Gericht verdächtigt ihn der Verbrechen gegen die Menschlichkeit bei den Tötungen in seinem Krieg gegen Drogen. Die Ermittlungen begannen 2018 als Vorprüfung; die Philippinen traten 2019 aus dem Gericht aus, doch es blieb für die Jahre davor zuständig. Schon in diesen Jahren und rund um die Festnahme, seine Haft und das Verfahren verbreitete sich vieles, das Redaktionen prüften: erfundene Zitate von Staatschefs und vom Gericht, Meldungen über seine Gesundheit oder Freilassung, alte Aufnahmen von Kundgebungen sowie Behauptungen darüber, was die Regierung in Manila durfte und was nicht. Dieses Dossier ordnet diese Fassungen auf einer Zeitleiste. Jeder Faktencheck sagt, was die jeweilige Redaktion herausfand; Factiz fügt kein eigenes Urteil hinzu. Die Liste enthält nur Faktenchecks, die wir übernehmen dürfen; sie ist also nicht vollständig."""
+es = """
+El 11 de marzo de 2025, Rodrigo Duterte, presidente de Filipinas entre 2016 y 2022, fue detenido en Manila por una orden de la Corte Penal Internacional y esa misma noche enviado en avión a La Haya. La Corte lo investiga por crímenes de lesa humanidad en los asesinatos de su guerra contra las drogas. La investigación empezó en 2018 como examen preliminar; Filipinas abandonó la Corte en 2019, pero esta siguió siendo competente para los años anteriores. Ya en esos años, y en torno a la detención, su estancia en prisión y el caso circuló mucho contenido que las redacciones verificaron: citas inventadas de líderes mundiales y de la Corte, noticias sobre su salud o su liberación, imágenes antiguas de manifestaciones y afirmaciones sobre lo que el Gobierno de Manila podía o no podía hacer. Este dosier ordena esas versiones en una cronología. Cada verificación dice lo que encontró esa redacción; Factiz no añade un veredicto propio. La lista solo contiene verificaciones que podemos reproducir, así que no está completa."""
+fr = """
+Le 11 mars 2025, Rodrigo Duterte, président des Philippines de 2016 à 2022, a été arrêté à Manille sur mandat de la Cour pénale internationale et mis le soir même dans un avion pour La Haye. La Cour le soupçonne de crimes contre l’humanité pour les meurtres de sa guerre contre la drogue. L’enquête a commencé en 2018 par un examen préliminaire ; les Philippines ont quitté la Cour en 2019, mais celle-ci est restée compétente pour les années antérieures. Dès ces années-là, et autour de l’arrestation, de sa détention et de l’affaire, beaucoup de contenus ont circulé que des rédactions ont vérifiés : citations inventées de dirigeants et de la Cour, nouvelles sur sa santé ou sa libération, vieilles images de rassemblements, affirmations sur ce que le gouvernement de Manille pouvait ou non faire. Ce dossier place ces versions sur une chronologie. Chaque vérification dit ce que cette rédaction a trouvé ; Factiz n’ajoute aucun verdict. La liste ne contient que des vérifications que nous pouvons reprendre ; elle n’est donc pas complète."""
+pt = '''
+Em 11 de março de 2025, Rodrigo Duterte, presidente das Filipinas de 2016 a 2022, foi preso em Manila com base em um mandado do Tribunal Penal Internacional e colocado naquela mesma noite em um avião para Haia. O tribunal suspeita que ele tenha cometido crimes contra a humanidade nas mortes ocorridas durante sua guerra às drogas. A investigação começou em 2018 como um exame preliminar. As Filipinas saíram do tribunal em 2019, mas o tribunal manteve a jurisdição sobre os anos anteriores. Já naquela época, e depois em torno da prisão, da detenção e do processo, circulou muita coisa que agências de checagem verificaram: citações inventadas de líderes mundiais e do tribunal, notícias sobre a saúde ou a soltura dele, imagens antigas de comícios e alegações sobre o que o governo em Manila podia ou não fazer. Este dossiê coloca essas versões em uma linha do tempo. Cada checagem diz o que aquela agência encontrou. O Factiz não acrescenta nenhuma classificação própria. A lista inclui apenas checagens que podemos republicar, portanto não está completa.'''
+ru = '''
+11 марта 2025 года Родриго Дутерте, президент Филиппин с 2016 по 2022 год, был арестован в Маниле по ордеру Международного уголовного суда и в ту же ночь отправлен самолётом в Гаагу. Суд подозревает его в преступлениях против человечности в связи с убийствами во время его «войны с наркотиками». Расследование началось в 2018 году как предварительное изучение; в 2019 году Филиппины вышли из состава суда, но суд сохранил юрисдикцию в отношении предыдущих лет. Уже в те годы, а также вокруг ареста, содержания под стражей и самого дела распространялось многое из того, что проверяли редакции: выдуманные цитаты мировых лидеров и самого суда, сообщения о его здоровье или освобождении, старые кадры с митингов и утверждения о том, что власти в Маниле могут и чего не могут сделать. Это досье выстраивает эти версии на временной шкале. В каждом фактчеке сказано, что нашла соответствующая редакция; своего вердикта Factiz не выносит. В списке только те фактчеки, которые мы вправе republish, поэтому он не полный.'''
+uk = '''
+11 березня 2025 року Родріго Дутерте, президента Філіппін з 2016 до 2022 року, заарештували в Манілі на підставі ордера Міжнародного кримінального суду і того ж вечора відправили літаком до Гааги. Суд підозрює його у злочинах проти людяності під час вбивств у ході його війни з наркотиками. Розслідування почалося у 2018 році як попередня перевірка. У 2019 році Філіппіни вийшли з суду, але суд зберіг юрисдикцію щодо попередніх років. Ще тоді, а також навколо арешту, перебування під вартою та справи, поширювалося багато такого, що перевіряли редакції: вигадані цитати світових лідерів і суду, повідомлення про його здоров'я чи звільнення, старі відео з мітингів і твердження про те, що уряд у Манілі може і чого не може робити. Це досьє розміщує ці версії на часовій шкалі. Кожен фактчек показує, що виявила відповідна редакція, а Factiz не додає власного вердикту. У списку лише ті фактчеки, які ми маємо право повторно публікувати, тому він неповний.'''
+id = '''
+Pada 11 Maret 2025, Rodrigo Duterte, presiden Filipina dari 2016 sampai 2022, ditangkap di Manila berdasarkan surat perintah Mahkamah Pidana Internasional dan malam itu juga dibawa dengan pesawat ke Den Haag. Mahkamah mencurigainya melakukan kejahatan terhadap kemanusiaan dalam pembunuhan pada masa perang melawan narkoba yang ia jalankan. Penyelidikan dimulai pada 2018 sebagai pemeriksaan pendahuluan. Filipina keluar dari mahkamah pada 2019, tetapi mahkamah tetap berwenang atas tahun-tahun sebelumnya. Sejak masa itu, dan di sekitar penangkapan, masa penahanan, serta perkaranya, banyak kabar beredar yang diperiksa oleh organisasi pemeriksa fakta: kutipan palsu dari pemimpin dunia dan dari mahkamah, kabar tentang kesehatan atau pembebasannya, rekaman lama unjuk rasa, dan klaim tentang apa yang bisa dan tidak bisa dilakukan pemerintah di Manila. Dosir ini menyusun versi-versi tersebut dalam satu lini masa. Setiap cek fakta menyampaikan apa yang ditemukan oleh organisasi pemeriksa fakta itu; Factiz tidak menambahkan kesimpulan sendiri. Daftar ini hanya memuat cek fakta yang boleh kami terbitkan ulang, jadi daftar ini tidak lengkap.'''
+tr = '''
+11 Mart 2025'te, 2016'dan 2022'ye kadar Filipinler devlet başkanı olan Rodrigo Duterte, Uluslararası Ceza Mahkemesi'nin tutuklama emri üzerine Manila'da gözaltına alındı ve aynı gece Lahey'e giden bir uçağa bindirildi. Mahkeme, uyuşturucuyla savaş kapsamındaki öldürmeler nedeniyle onu insanlığa karşı suç işlemekle şüphelendiriyor. Soruşturma 2018'de ön inceleme olarak başladı; Filipinler 2019'da mahkemeden ayrıldı, ancak mahkeme öncesindeki yıllar üzerindeki yargı yetkisini korudu. O yıllarda da, tutuklama sırasında da, gözaltı sürecinde ve davada da kuruluşların doğruladığı pek çok şey dolaştı: dünya liderlerine ve mahkemeye atfedilen uydurma sözler, sağlığı veya serbest bırakılmasıyla ilgili haberler, mitinglere ait eski görüntüler ve Manila'daki hükümetin neler yapıp neler yapamayacağına dair iddialar. Bu dosya, söz konusu anlatımları bir zaman çizelgesinde bir araya getiriyor. Her doğrulama, ilgili kuruluşun ne bulduğunu aktarır; Factiz kendi başına bir karar eklemez. Liste yalnızca yeniden yayımlama iznimiz olan doğrulamaları içerir, bu yüzden eksiksiz değildir.'''
+zh = '''
+2025 年 3 月 11 日，2016 年至 2022 年擔任菲律賓總統的杜特蒂（Rodrigo Duterte）在馬尼拉依國際刑事法院的逮捕令遭到逮捕，並於當晚被送上飛往海牙的班機。法院懷疑他在掃毒戰爭的殺戮中犯下危害人類罪。調查於 2018 年以初步審查展開；菲律賓在 2019 年退出該法院，但法院對退出前那幾年仍保有管轄權。在那些年裡，以及在逮捕、羈押和案件審理期間，流傳著許多經查核機構查核過的說法：捏造的各國領袖與法院言論、有關他健康或獲釋的報導、舊的集會影片，以及關於馬尼拉政府能做什麼、不能做什麼的說法。這個專題把這些版本依時間順序排列。每則查核報告都會說明該查核機構的發現；Factiz 不另外加上自己的查核結果。這份清單只收錄我們可以轉載的查核報告，因此並不完整。'''
+ja = '''
+2025年3月11日、2016年から2022年までフィリピン大統領を務めたロドリゴ・ドゥテルテ氏が、国際刑事裁判所の逮捕状に基づいてマニラで逮捕され、その夜のうちにハーグ行きの飛行機に乗せられました。同裁判所は、麻薬戦争での殺害について、人道に対する罪の疑いがあるとしています。調査は2018年に予備調査として始まりました。フィリピンは2019年に同裁判所を脱退しましたが、それ以前の期間については、同裁判所が管轄権を維持しました。その頃から、そして逮捕、拘束中の様子、裁判をめぐっても、ファクトチェック機関が検証した情報が数多く出回りました。各国首脳や同裁判所の発言とされる作り話の引用、健康状態や釈放についての報道、集会の古い映像、マニラの政府にできること、できないことについての言説などです。この特集では、それらを時系列で並べています。各ファクトチェック記事は、そのファクトチェック機関が確認した内容を伝えるものです。Factiz独自の判定は加えていません。一覧に載せているのは、再掲載が認められているファクトチェック記事だけなので、すべてを網羅しているわけではありません。'''
+hi = '''
+11 मार्च 2025 को फिलीपींस के 2016 से 2022 तक राष्ट्रपति रहे रोड्रिगो डुतेर्ते को अंतरराष्ट्रीय आपराधिक न्यायालय के वारंट पर मनीला में गिरफ्तार किया गया और उसी रात विमान से हेग भेज दिया गया। न्यायालय को संदेह है कि नशे के खिलाफ उनके अभियान में हुई हत्याओं में उन्होंने मानवता के विरुद्ध अपराध किए। जांच 2018 में प्रारंभिक जांच के रूप में शुरू हुई। फिलीपींस 2019 में न्यायालय से बाहर हो गया, लेकिन उससे पहले के वर्षों पर न्यायालय का अधिकार बना रहा। उन्हीं वर्षों में, और गिरफ्तारी, हिरासत और मुकदमे के दौरान भी, बहुत कुछ फैलता रहा जिसकी न्यूज़रूम ने जांच की: विश्व नेताओं और न्यायालय के नाम पर गढ़े गए बयान, उनकी सेहत या रिहाई की खबरें, रैलियों के पुराने वीडियो, और इस बारे में दावे कि मनीला की सरकार क्या कर सकती है और क्या नहीं। यह डोज़ियर इन सभी बातों को एक समयरेखा में रखता है। हर फैक्ट चेक बताता है कि उस न्यूज़रूम ने क्या पाया। Factiz अपना कोई निष्कर्ष नहीं जोड़ता। इस सूची में केवल वही फैक्ट चेक हैं जिन्हें हम दोबारा प्रकाशित कर सकते हैं, इसलिए यह सूची पूरी नहीं है।'''
+ar = '''
+في 11 مارس 2025 اعتُقل رودريغو دوتيرتي، رئيس الفلبين من 2016 إلى 2022، في مانيلا بموجب مذكرة صادرة عن المحكمة الجنائية الدولية، ونُقل في الليلة نفسها على متن طائرة إلى لاهاي. وتشتبه المحكمة في ارتكابه جرائم ضد الإنسانية في عمليات القتل التي رافقت حربه على المخدرات. بدأ التحقيق عام 2018 كفحص أولي. وانسحبت الفلبين من المحكمة عام 2019، لكن المحكمة احتفظت باختصاصها على السنوات السابقة. وفي تلك السنوات، وحول الاعتقال وفترة الاحتجاز والقضية، انتشر الكثير مما دققته منصات التدقيق: تصريحات مختلقة نُسبت إلى قادة دول وإلى المحكمة، وأخبار عن صحته أو الإفراج عنه، ولقطات قديمة لتجمعات، وادعاءات عما تستطيع الحكومة في مانيلا فعله وما لا تستطيعه. يعرض هذا الملف تلك الروايات على خط زمني. يوضح كل تقرير تدقيق ما توصلت إليه منصة التدقيق التي أعدته، ولا يضيف Factiz أي حكم من عنده. تضم القائمة فقط تقارير التدقيق التي يحق لنا إعادة نشرها، لذلك فهي ليست كاملة.'''
+fa = '''
+در ۱۱ مارس ۲۰۲۵، رودریگو دوترته، رئیس‌جمهور فیلیپین از ۲۰۱۶ تا ۲۰۲۲، بر پایه حکم دیوان کیفری بین‌المللی در مانیل بازداشت شد و همان شب با هواپیما به لاهه برده شد. دیوان او را به ارتکاب جنایت علیه بشریت در جریان کشتارهای «جنگ با مواد مخدر» مظنون می‌داند. این تحقیقات از سال ۲۰۱۸ به‌صورت بررسی اولیه آغاز شد. فیلیپین در سال ۲۰۱۹ از دیوان خارج شد، اما دیوان صلاحیت خود را نسبت به سال‌های پیش از آن حفظ کرد. در همان سال‌ها و نیز پیرامون بازداشت، دوران بازداشت و پرونده او، مطالب زیادی دست‌به‌دست شد که رسانه‌های راستی‌آزما آن‌ها را بررسی کردند: نقل‌قول‌های ساختگی از رهبران جهان و از دیوان، گزارش‌هایی درباره سلامت یا آزادی او، تصاویر قدیمی از تجمع‌ها، و ادعاهایی درباره کارهایی که دولت مانیل می‌تواند یا نمی‌تواند انجام دهد. این پرونده آن روایت‌ها را روی یک خط زمانی می‌آورد. هر راستی‌آزمایی نشان می‌دهد آن رسانه راستی‌آزما به چه نتیجه‌ای رسیده است. Factiz نتیجه‌گیری خاص خودش را اضافه نمی‌کند. این فهرست فقط شامل راستی‌آزمایی‌هایی است که اجازه انتشار دوباره آن‌ها را داریم، پس کامل نیست.'''
+
+# Las een moedertaallezer de tekst al? (B74) Geschreven door Claude; het Nederlands is de bron voor de PO.
+[nagelezen]
+nl = false
+en = false
+de = false
+es = false
+fr = false
+pt = false
+ru = false
+uk = false
+id = false
+tr = false
+zh = false
+ja = false
+hi = false
+ar = false
+fa = false
+
+[voorstel]
+woorden = [
+  "Duterte",
+  "ICC",
+  "International Criminal Court",
+  "Hague",
+  "Scheveningen",
+  "drug war",
+  "Bato dela Rosa",
+  "Kaufman",
+]
+omschrijving = """
+Claims about the ICC case against former Philippine president Rodrigo Duterte, from the preliminary examination of 2018 through his arrest on 11 March 2025 and what followed: the court's jurisdiction after the Philippine withdrawal, his transfer to The Hague, his detention, health, hearings, the charges about the killings of the drug war, requests for release, statements by the ICC, foreign leaders, the Marcos government, his family and lawyers about the case, and rallies for or against him. Also claims about the ICC's jurisdiction over the Philippines and about other people named in the case, when tied to it. It does not include other Philippine politics (elections, Sara Duterte's impeachment, the South China Sea) unless the claim is about the ICC case, or claims about the drug war that do not mention the ICC (decision of the PO, 2026-12-14: the ICC investigation before the arrest belongs in)."""

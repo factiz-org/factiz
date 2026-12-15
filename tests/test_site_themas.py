@@ -71,7 +71,7 @@ def test_the_site_has_the_theme_pages_and_navigation_points_to_them_while_the_li
     thema = (SITE / "components" / "site" / "paginas" / "Thema.astro").read_text(encoding="utf-8")
     assert "<DossierKaart" in thema and "<Bibliotheek client:load" in thema and "vast={vast}" in thema
     assert "g.onderdelen.map(" in thema and "start_nieuwste" not in thema and "g.alle_tekst" not in thema   # E9.S27 AC6
-    assert "veld-band-thema-${g.sleutel}" in thema                               # bovenaan de band van het thema, met de kop erop
+    assert "knipsel-thema-${g.sleutel}" in thema                                 # bovenaan de collage van het thema (#34.2ck)
     themas = (SITE / "components" / "site" / "paginas" / "Themas.astro").read_text(encoding="utf-8")
     assert "g.themas.map(" in themas and "th.onderdelen.map(" in themas
 
@@ -92,13 +92,13 @@ def test_the_list_on_a_theme_keeps_the_theme_in_every_question_and_never_in_the_
     assert "vast=" not in lijst
 
 
-def test_the_theme_cards_on_the_start_and_the_overview_use_the_small_band():
-    """PLAN #34.2bq: een kaart van een paar honderd pixels krijgt de band van 800×240 (~12 KB), niet die van 2000×600."""
+def test_the_theme_cards_on_the_start_and_the_overview_use_the_small_collage():
+    """PLAN #34.2bq, #34.2ck: een kaart van een paar honderd pixels krijgt de tegel, nooit het grote beeld van de kop."""
     from pathlib import Path
     paginas = Path(__file__).resolve().parent.parent / "site" / "src" / "components" / "site" / "paginas"
     for naam in ("Start.astro", "Themas.astro"):
         tekst = (paginas / naam).read_text(encoding="utf-8")
-        assert "veld-klein-thema-" in tekst and "veld-band-thema-" not in tekst, naam
+        assert "knipselkaart-thema-" in tekst and "knipsel-thema-" not in tekst and "veld-" not in tekst, naam
 
 
 def test_the_quick_themes_above_the_list_only_show_where_the_filter_column_is_hidden():

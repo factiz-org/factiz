@@ -136,6 +136,7 @@ visitor says yes to Google Analytics, their browser loads nothing from any other
 | our own writing in `content/`: Factiz Radar, dossiers, the world list | CC BY 4.0, see `content/LICENSE.md` |
 | the conformance test, `conformance/` | MIT, see `conformance/LICENSE` |
 | the claim "conformant to the resolver protocol" | free, on one condition: the test passes. See `TRADEMARK.md` |
+| the collages in `factiz_site/static/knipsels/` | CC BY-SA 4.0, because some of the photos in them are; maker, licence and original of every photo in `content/fotos.json` |
 | fact-checks by other newsrooms | their own licence, as listed above |
 | screenshots of posts in `factiz_site/static/redactie/` | the rights of whoever posted them; we show them as quotations |
 | the Noto fonts in `factiz_site/fonts/` | SIL Open Font License |

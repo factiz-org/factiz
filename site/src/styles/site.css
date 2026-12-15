@@ -12,11 +12,12 @@
 
 .fz {
   /* neutrale grijzen met een zweem van groen; zwart is alleen de primaire knop (#730) */
-  /* de maat van een regel (PO 2026-11-20: "de ideale breedte van een stuk tekst ... zo rond de 60 characters"): ch is de
-     breedte van een 0, in Geist 1,45 keer een gemiddelde letter; 48ch is ongeveer 68 tekens, 52ch voor een kop ongeveer 75 */
-  --maat-tekst: 48ch; --maat-kop: 52ch;
-  /* de letter van lopende tekst in een lang stuk (PO 2026-11-24, na een proef met 15,5, 17 en 18: "17 pixels"); de maat
-     hierboven staat in ch en groeit mee: op 17 px ongeveer 66 tekens per regel en 541 px breed */
+  /* de maat van een regel: ch is de breedte van een 0, in Geist 1,45 keer een gemiddelde letter. Op 48ch haalde een volle
+     regel in de browser gemiddeld 63 tot 65 tekens, onder het ideaal van 66; op 53ch rond de 70, met 80 (WCAG 1.4.8) als
+     grens (PO 2026-12-15: "de max width van de teksten komt op mij nog steeds erg smal over, overal"; PLAN #34.2cn) */
+  --maat-tekst: 53ch; --maat-kop: 52ch;
+  /* de letter van lopende tekst: 18 px, en 17 op een telefoon, waar een grotere letter de regel te kort maakt; de maat
+     hierboven staat in ch en groeit mee: 632 px breed op een groot scherm (was 541) */
   --lees: 17px;
   /* lopende tekst krijgt een eigen inkt, iets zachter dan koppen (PO 2026-11-24): 14,5:1 in plaats van 17:1 */
   --grond: #fafafa; --paneel: #ffffff; --inkt: #171717; --tekst: #262626; --zacht: #5f6461; --zwak: #8b908d; --lijn: #ebebeb;
@@ -37,7 +38,7 @@
      kleurenblindheid (Machado e.a. 2009, ΔE 20 of meer), op contrast met het icoon en het paneel (3:1) en op afstand tot
      de kleuren van het oordeel (ΔE 18); tests/test_site_themakleur.py meet ze opnieuw. */
   --f-leisteen: #7787B8; --f-nacht: #252552; --f-groen: #49A385; --f-olijf: #525235; --f-hemel: #245866; --f-icoon: #ffffff;
-  --plaat-papier: #fcfcfb; --plaat-dek: .72;
+ 
   /* de schriften van de sitetalen in Noto Sans (PLAN #34.2as, #34.2bs), elk ander uit het toestel: na de eigen lettertypen
      zoekt de browser daar. Een browser kiest een lettertype op de volgorde van de lijst, niet op de taal: Chinese tekens
      dus in drie volgordes, en de taal van de pagina of de bewering kiest er een (hieronder). Vereenvoudigd is de standaard. */
@@ -96,7 +97,7 @@
         --satire-inkt: #eeb0d7; --satire-vlak: #291221; --satire-rand: #5a2848; --satire-stip: #ce6fab;
         --onbewezen-inkt: #c1c5cf; --onbewezen-vlak: #1a1c21; --onbewezen-rand: #3a3e48; --onbewezen-stip: #8a90a0;
         --f-leisteen: #93BFE6; --f-nacht: #886EE6; --f-groen: #5CE6AE; --f-olijf: #A6A85E; --f-hemel: #337180; --f-icoon: #111111;
-        --plaat-papier: #121316; --plaat-dek: .62; }
+        }
 }
 :root[data-weergave="donker"] .fz { --grond: #111111; --paneel: #171717; --inkt: #ededed; --tekst: #d9d9d9; --zacht: #a1a1a1; --zwak: #7a7a7a;
         --lijn: #262626; --lijn-sterk: #363636; --vlak: #1e1e1e; --accent: #5fd3a0; --accent-zacht: #12251c; --markeer: #4d3f0f;
@@ -110,7 +111,9 @@
         --satire-inkt: #eeb0d7; --satire-vlak: #291221; --satire-rand: #5a2848; --satire-stip: #ce6fab;
         --onbewezen-inkt: #c1c5cf; --onbewezen-vlak: #1a1c21; --onbewezen-rand: #3a3e48; --onbewezen-stip: #8a90a0;
         --f-leisteen: #93BFE6; --f-nacht: #886EE6; --f-groen: #5CE6AE; --f-olijf: #A6A85E; --f-hemel: #337180; --f-icoon: #111111;
-        --plaat-papier: #121316; --plaat-dek: .62; }
+        }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .knipselkop { --zacht: #a8a49c; --ring: #ff5900; } }
+:root[data-weergave="donker"] .fz .knipselkop { --zacht: #a8a49c; --ring: #ff5900; }
 :root[data-weergave="licht"] { color-scheme: light; }
 :root[data-weergave="donker"] { color-scheme: dark; }
 
@@ -127,13 +130,15 @@
    de navigatie en dezelfde breedte hebben"); tekst houdt binnen die baan haar eigen leesbreedte (max-w-[62ch]) */
 .fz .baan { max-width: 80rem; margin-inline: auto; padding-inline: max(1rem, env(safe-area-inset-left)); }
 
-/* De kop: merk, menu, zoeken; daaronder een strook veld van twee punten. */
+/* De kop: merk, menu, zoeken; daaronder een smalle strook gescheurd papier (PLAN #34.2ck). */
 /* zijn hoogte, voor wat eronder blijft staan (de rij met zoeken en het filterpaneel, PLAN #34.2bj) */
 .fz { --kop-hoogte: calc(3.5rem + 3px + env(safe-area-inset-top, 0px)); }
 .fz .kop { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: color-mix(in srgb, var(--grond) 85%, transparent);
-  -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--lijn); }
+  -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); }
 .fz .kop-in { display: flex; align-items: center; gap: .75rem; height: 3.5rem; }
-.fz .strook { height: 2px; background: #0d1712 url(/static/beeld/groen.webp) center 60% / cover no-repeat; opacity: .9; }
+.fz .strook { height: 8px; margin-bottom: -5px; background: var(--rand) left top / 800px 8px repeat-x; pointer-events: none; }
+/* niet boven een kop van papier over de volle breedte: die begint er meteen onder (PO 2026-12-15, PLAN #34.2cm) */
+.fz:has(.knipselkop) .strook { display: none; }
 .fz .navlink { display: inline-flex; align-items: center; gap: .3rem; height: 2rem; padding-inline: .6rem; border-radius: var(--r);
   color: var(--zacht); font-size: 13.5px; cursor: pointer; background: none; border: 0; font-family: inherit; }
 .fz .navlink:hover, .fz .navlink[data-state="open"], .fz .navlink[aria-current="page"] { color: var(--inkt); background: var(--vlak); }
@@ -204,8 +209,9 @@
 .fz .uitspraak-label { display: flex; align-items: center; gap: .65rem; margin-bottom: .15rem; font-size: clamp(1.4rem, 2.6vw, 1.75rem);
   font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
 .fz .uitspraak-label::before { content: ""; width: .5em; height: .5em; border-radius: 50%; flex: none; background: var(--l-stip, var(--zwak)); }
+.fz .foto-titel { overflow-wrap: anywhere; }
 .fz .uitspraak-woorden { font-weight: 500; overflow-wrap: anywhere; }
-.fz .uitspraak-uitleg { overflow-wrap: anywhere; max-width: 65ch; }
+.fz .uitspraak-uitleg { overflow-wrap: anywhere; max-width: var(--maat-tekst); }
 .fz .label-groot::before { width: 8px; height: 8px; }
 .fz .thema { display: inline-flex; align-items: center; gap: .35rem; color: var(--zacht); font-size: 12.5px; }
 /* De tegel van een onderwerp (PLAN #34.2ag): vierkant met een icoon, zodat ze nooit lijkt op het rondje van een oordeel. */
@@ -229,6 +235,15 @@
 /* De lijst: elke factcheck een kaart in drie lagen, met dezelfde gegevens in dezelfde volgorde (#443, PLAN #34.2l):
    boven het oordeel en de datum, in het midden de bewering, onder de context. Ruimte tussen de kaarten, zodat veel
    talen en schriften naast elkaar niet in één blok lopen. */
+/* Wat mensen vragen op een dossier (PLAN #37.33): één vlak in --accent-zacht, de vragen als witte regels erin, vraag boven en
+   het oordeel eronder; geen schaduw, zodat het een blok is en geen stapel factchecks */
+.fz .fz-vragenblok { background: var(--accent-zacht); border-radius: var(--r-groot); padding: 1rem 1rem 1.05rem; }
+.fz .fz-vragenblok-kop { margin: 0 0 .75rem .125rem; }
+.fz .fz-vragen { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; border-radius: var(--r); overflow: hidden; }
+.fz .fz-vraag { display: grid; gap: .45rem; padding: .85rem 1rem .9rem; background: var(--paneel); color: inherit; text-decoration: none; }
+.fz .fz-vraag-tekst { font-size: 17px; font-weight: 500; line-height: 1.45; color: var(--inkt); max-width: var(--maat-tekst); overflow-wrap: anywhere; }
+.fz .fz-vraag:hover .fz-vraag-tekst { text-decoration: underline; text-decoration-color: var(--lijn-sterk); text-underline-offset: .2em; }
+.fz .fz-vraag:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .fz .rijen { list-style: none; margin: 0; padding: 0; display: grid; gap: .625rem; }
 .fz .rij { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; padding: 1rem 1.125rem 1.05rem; background: var(--paneel); border: 1px solid var(--lijn);
   border-radius: var(--r-groot); box-shadow: 0 1px 2px rgb(0 0 0 / .03); transition: border-color .15s, box-shadow .15s; }
@@ -237,7 +252,7 @@
    104 px breder, in het Russisch) */
 .fz .rij-kop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .75rem; min-width: 0; }
 .fz .rij-kop .mono { white-space: nowrap; color: var(--zwak); }
-.fz .rij-bewering { font-size: 17px; font-weight: 500; line-height: 1.45; color: var(--inkt); overflow-wrap: anywhere;
+.fz .rij-bewering { font-size: var(--lees); font-weight: 500; line-height: 1.45; color: var(--inkt); overflow-wrap: anywhere;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .fz .rij:hover .rij-bewering { text-decoration: underline; text-decoration-color: var(--lijn-sterk); text-underline-offset: .2em; }
 .fz .rij-origineel { margin-top: -.3rem; font-size: 12.5px; color: var(--zacht); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -294,11 +309,9 @@
 .fz .filtergroep { margin: 0; min-width: 0; border: 0; padding: .85rem 0 .7rem; border-top: 1px solid var(--lijn-sterk); }
 .fz .filtergroep:first-child { border-top: 0; padding-top: .35rem; }
 /* De kop van een groep is een legend: zonder float zet de browser hem in de bovenrand, wist hij de lijn en komt de lucht
-   van de groep onder de kop. Klein, in hoofdletters en in de zachte kleur, zodat hij van de waarden verschilt; een
-   schrift zonder hoofdletters blijft zoals het is (PLAN #34.2bh). */
+   van de groep onder de kop. Vet in de inkt, zoals elk kopje in een vak (PLAN #34.2co; tot dan in kleine hoofdletters). */
 .fz .filterkop { float: inline-start; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0;
-  margin: 0 0 .3rem; font-size: 11px; font-weight: 600; line-height: 1.4; text-transform: uppercase; letter-spacing: .06em;
-  color: var(--zacht); }
+  margin: 0 0 .3rem; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--inkt); }
 .fz .filterkop + * { clear: both; }
 .fz .vink { display: flex; align-items: center; gap: .55rem; min-height: 2rem; padding-inline: .25rem; border-radius: var(--r); cursor: pointer; font-size: 13.5px; }
 .fz .vink:hover { background: var(--vlak); }
@@ -310,6 +323,17 @@
 @media (pointer: coarse) { .fz .vink { min-height: 2.75rem; } }
 .fz .invoer { height: 2rem; width: 100%; border: 1px solid var(--lijn-sterk); border-radius: var(--r); background: var(--paneel); color: var(--inkt);
   padding-inline: .6rem; font: inherit; font-size: 13.5px; outline: none; }
+/* het zoekveld van de dossiers, hoger dan een gewoon veld en met ruimte voor de loep, en de chips per thema eronder: één
+   gekozen, op een telefoon in één rij om te vegen (PLAN #34.2cp) */
+.fz .dossierveld { height: 2.75rem; padding-inline-start: 2.6rem; font-size: 15px; border-radius: 8px; }
+.fz .chips { display: flex; gap: .4rem; overflow-x: auto; padding-block: 2px; scrollbar-width: none; }
+.fz .chip { flex: none; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.125rem; padding-inline: .85rem; border: 1px solid var(--lijn-sterk);
+  border-radius: 999px; background: var(--paneel); color: var(--inkt); font-size: 13.5px; font-weight: 500; cursor: pointer; }
+.fz .chip:hover { border-color: var(--inkt); }
+.fz .chip[aria-pressed="true"] { background: var(--inkt); border-color: var(--inkt); color: var(--grond); }
+.fz .chip .getal { font-size: 12px; opacity: .75; }
+@media (min-width: 48rem) { .fz .chips { flex-wrap: wrap; overflow: visible; } }
+@media (pointer: coarse) { .fz .chip { min-height: 2.75rem; } .fz .dossierveld { font-size: 16px; } }
 .fz .invoer:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-zacht); }
 @media (pointer: coarse) { .fz .invoer { height: 2.75rem; font-size: 16px; } }
 
@@ -344,8 +368,7 @@
   font-size: 14px; line-height: 1.35; color: var(--inkt); cursor: pointer; outline: none; transition: background-color .08s ease-out; }
 .fz-keuze:hover { background: var(--vlak); }
 /* een kopje in een keuzelijst (de taalkiezer: Voorgesteld, Alle talen; PLAN #34.2bi), zoals de koppen van de filters */
-.fz-keuzes-kop { margin: .5rem .625rem .25rem; font-size: 11px; font-weight: 600; line-height: 1.4; text-transform: uppercase;
-  letter-spacing: .06em; color: var(--zacht); }
+.fz-keuzes-kop { margin: .5rem .625rem .25rem; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--inkt); }
 .fz-keuzes-kop:first-child, .fz-keuzes .invoer + .fz-keuzes-kop { margin-top: .375rem; }
 .fz-keuzes ul + .fz-keuzes-kop { margin-top: .375rem; padding-top: .5rem; border-top: 1px solid var(--lijn); }
 /* geen rand om een regel (de algemene focusregel `.fz :focus-visible` hierboven gaat anders voor): de achtergrond zegt waar je staat */
@@ -378,10 +401,46 @@ a.fz-keuze:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 .fz-spook-rest { color: var(--zwak); }
 
 /* De vriendelijke pagina's: meer lucht, de velden als beeld. */
-.fz .held { position: relative; overflow: hidden; border-radius: 14px; border: 1px solid var(--lijn); color: #fff; isolation: isolate;
-  background: #0d0e10 url(/static/beeld/corpus.webp) center 85% / cover no-repeat; }
-/* De sluier van de start is nergens lichter dan de 0,2 waarmee de tekstzones van corpus gemeten zijn (PLAN #34.2v). */
-.fz .held::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(10 10 10 / .35), rgb(10 10 10 / .2) 60%, rgb(10 10 10 / .45)); }
+/* De collages (PLAN #34.2ck, DESIGNSYSTEEM §3.7): papier met de tekst, de knipsels ernaast in hun eigen vak, dus nooit tekst
+   op een foto (D11). Op een breed scherm loopt het vak van de rand af en ligt zijn gescheurde rand naar de tekst toe; op een
+   telefoon staat het onder de tekst, bij een dossier erboven. De beelden zet `knipsels.css`. --zacht en --ring zijn op papier
+   iets donkerder dan op de grond: 5:1 voor tekst, 3:1 voor de ringen. */
+.fz .knipselkop { --zacht: #55584f; --ring: #d94a00; position: relative; overflow: hidden; isolation: isolate; display: grid;
+  color: var(--inkt); background: var(--papier); }
+.fz .knipseltekst { position: relative; z-index: 1; min-width: 0; }
+/* Op een telefoon en tablet staat de foto bovenaan (PO 2026-12-15: "Mobiel graag de columns wisselen, dus de foto bovenaan",
+   PLAN #34.2cs); in de code blijft de tekst eerst, en de foto is versiering. */
+.fz .knipselbeeld { order: -1; height: clamp(11rem, 50vw, 15rem); margin-bottom: 1.5rem; background: var(--collage) left center / cover no-repeat; }
+.fz .knipselbeeld:dir(rtl) { background-position-x: right; }
+@media (max-width: 63.99rem) { .fz .knipsel-start .knipselbeeld { background-position-y: 18%; } }   /* het gezicht van de verkoper in beeld */
+/* De voet: hetzelfde papier, met een gescheurde rand boven (`knipsels.scheurrand`). */
+.fz .voet-b { --zacht: #55584f; --zwak: #55584f; --lijn: #cfc7b6; --lijn-sterk: #b3aa97; position: relative; background: var(--papier); }
+.fz .voet-b::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 14px; background: var(--rand) left bottom / 800px 14px repeat-x; pointer-events: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-weergave="licht"]) .fz .voet-b { --zacht: #a8a49c; --zwak: #a8a49c; --lijn: #3a3732; --lijn-sterk: #55504a; } }
+:root[data-weergave="donker"] .fz .voet-b { --zacht: #a8a49c; --zwak: #a8a49c; --lijn: #3a3732; --lijn-sterk: #55504a; }
+/* Over de volle breedte (PO 2026-12-15, PLAN #34.2cm): het papier van rand tot rand, de tekst in de baan van de pagina, en
+   onderaan ligt de pagina er met een gescheurde rand overheen, ook over de collage. Op een breder scherm wordt de kop hoger,
+   zodat de collage heel blijft. */
+.fz .knipselkop::after { content: ""; position: absolute; z-index: 2; inset: auto 0 -1px; height: 36px; background: var(--rand) center bottom / 1400px 36px repeat-x; pointer-events: none; }
+.fz .knipselkop > .baan { width: 100%; min-width: 0; }
+.fz .knipselbaan { display: flex; flex-direction: column; gap: 1.25rem; justify-content: space-between; }
+.fz .knipselbaan .kruimel { position: relative; z-index: 1; }
+.fz .knipselkaart { background: var(--beeld) center / cover no-repeat; }
+@media (min-width: 40rem) { .fz .knipselbeeld { height: 21rem; } }
+@media (max-width: 63.99rem) {
+  .fz .knipselkop { padding-bottom: 3.25rem; }
+  /* het papier met de tekst ligt met een gescheurde rand over de onderkant van de foto, zoals bij de voet */
+  .fz .knipselbeeld { position: relative; }
+  .fz .knipselbeeld::after { content: ""; position: absolute; inset: auto 0 -1px; height: 14px; background: var(--rand) left bottom / 800px 14px repeat-x; }
+}
+@media (min-width: 64rem) {
+  .fz .knipselbaan { gap: 2rem; }
+  .fz .knipselkop { align-items: center; min-height: clamp(34rem, 38vw, 46rem); padding-block: 3.5rem 5rem; }
+  .fz .knipselkop-dossier { align-items: stretch; min-height: clamp(26rem, 29vw, 36rem); padding-block: 1.25rem 4.5rem; }
+  .fz .knipselkop .knipseltekst { width: 47%; }
+  .fz .knipselkop .knipselbeeld { position: absolute; inset-block: 0; inset-inline-end: 0; order: 0; width: min(50%, 62rem); height: auto; margin: 0; }
+  .fz .knipsel-start .knipselbeeld { background-position-y: 30%; }
+}
 /* De link naar de inhoud (#34.2bq): buiten beeld tot hij focus krijgt, dan linksboven (rechtsboven van rechts naar links). */
 .fz .naar-inhoud { position: absolute; inset-inline-start: 0.75rem; top: -4rem; z-index: 60; padding: 0.6rem 1rem;
   border-radius: var(--r); background: var(--inkt); color: var(--grond); font-weight: 600; }
@@ -391,9 +450,6 @@ a.fz-keuze:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 .fz .voet-licenties a, .fz .voet-maker a { display: inline-block; min-height: 24px; line-height: 24px; }
 @media (pointer: coarse) { .fz .voet-licenties a, .fz .voet-maker a { min-height: 2.75rem; line-height: 2.75rem; } }
 
-.fz .kaartveld { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--r-groot); color: #fff;
-  background: #1c1e21 var(--beeld) center / cover no-repeat; }
-.fz .kaartveld::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(12 13 16 / .1), rgb(12 13 16 / .55)); }
 .fz .kaart { display: block; border: 1px solid var(--lijn); border-radius: var(--r-groot); background: var(--paneel); transition: border-color .15s, box-shadow .15s; }
 .fz .kaart:hover { border-color: var(--lijn-sterk); box-shadow: var(--schaduw); }
 /* waarom het niet klopt (PLAN #34.2j): korte punten onder elkaar, leesbaar, zonder kleur die iets zegt */
@@ -410,7 +466,11 @@ a.fz-keuze:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 .fz .jaren .balk { display: block; width: 100%; border-radius: 2px 2px 0 0; background: var(--inkt); opacity: .7; }
 .fz .jaren .balk.leeg { background: var(--lijn-sterk); opacity: 1; }
 .fz .sectiekop { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
-.fz .sectiekop h2 { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+/* één kopje op de hele site (PO 2026-12-15: "Wil je ze overal gelijk trekken? Consistentie is beter, en leesbaarheid en
+   duidelijkheid gaan voor"; PLAN #34.2co): dezelfde letter, vet en in de inkt, in twee maten. `.kopje` (15 px) boven een
+   deel van een pagina, `.vakkop` (13 px) in een vak, een filter of een zijkolom. Nooit grijs, mono of in hoofdletters. */
+.fz .sectiekop h2, .fz .kopje { font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: -.01em; color: var(--inkt); }
+.fz .kopje a { color: inherit; }
 /* de banner boven een voorlopige vertaling (B93): rustig, met de kleur van een markering, geen waarschuwing */
 .fz .fz-voorlopig { background: var(--markeer); color: var(--inkt); border-radius: var(--r); padding: .55rem .8rem;
   font-size: 13.5px; margin-bottom: .75rem; max-width: var(--maat-tekst); }
@@ -420,20 +480,25 @@ a.fz-keuze:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
    lijst (de jaren van een dossier, de groepen van de Radar) */
 @layer components {
   .fz .vak { display: grid; gap: .75rem; padding: 1rem; align-content: start; }
-  .fz .lijstkop { font-size: 12.5px; font-weight: 600; color: var(--zacht); padding-block: .5rem; }
+  .fz .lijstkop { padding-block: .5rem; }
 }
 /* de kop van een pagina: kruimelpad erboven, dan de titel en de inleiding, overal dezelfde maat (PO 2026-11-21) */
 @layer components {
-  .fz .paginakop { display: grid; gap: .75rem; margin-top: 1.5rem; max-width: 62ch; }
+  .fz .paginakop { display: grid; gap: .75rem; margin-top: 1.5rem; }
+  /* de leesbreedte is voor de tekst; een titel krijgt alle ruimte en breekt pas af als het moet (PO 2026-12-15, PLAN #34.2cs) */
+  .fz .paginakop > :not(h1) { max-width: 36rem; }
 }
 /* vaste koppen (PO 2026-11-21: "zullen we alles een beetje gelijk trekken"): de sectiekop hierboven op een pagina met
    gegevens, de leeskop in een lange tekst (Over, Platform, de database), de kaartkop als titel van een kaart of vak, en de
    vakkop als klein label in een vak (het antwoord, waarom het niet klopt) */
-.fz .leeskop, .fz .sectiekop h2.leeskop { font-size: 18px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.fz .leeskop, .fz .sectiekop h2.leeskop { font-size: 20px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+@media (min-width: 40rem) { .fz { --lees: 18px; } }
+/* Arabische letters zijn smaller: op 53ch haalde een regel 80 tot 91 tekens; zo rond de 70, hoogstens 80 */
+.fz:lang(ar), .fz:lang(fa) { --maat-tekst: 46ch; }
 .fz .leestekst { font-size: var(--lees); line-height: 1.6; max-width: var(--maat-tekst); }
 .fz main article .leestekst { color: var(--tekst); }
 .fz .kaartkop { font-size: 16px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
-.fz .vakkop { font-size: 13px; font-weight: 600; color: var(--zacht); }
+.fz .vakkop { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--inkt); }
 .fz .groot-kop { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.05; letter-spacing: -.04em; font-weight: 600; text-wrap: balance; }
 .fz .inhoud a[aria-current="true"] { color: var(--inkt); border-inline-start-color: var(--inkt); }
 .fz .inhoud a { display: block; padding: .3rem 0; padding-inline-start: .75rem; border-inline-start: 1px solid var(--lijn); color: var(--zacht); font-size: 13px; }
@@ -464,7 +529,7 @@ a.fz-keuze:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 .fz .vk-alles[aria-current="true"] { color: var(--inkt); font-weight: 500; }
 @media (pointer: coarse) { .fz .vk-alles { display: inline-flex; align-items: center; min-height: 2.75rem; } }
 .fz .vk-legenda { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
-.fz .vk-familie .mono { margin-bottom: .35rem; }
+.fz .vk-familie .vakkop { margin-bottom: .35rem; }
 .fz .vk-familie ul { display: grid; gap: 1px; }
 .fz .vk-thema { display: flex; align-items: center; gap: .6rem; min-height: 2.25rem; padding: .3rem .5rem; border-radius: var(--r);
   font-size: 13.5px; }
@@ -588,10 +653,14 @@ a.fz-keuze:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 .fz .ck[data-familie="groen"] { --tegel: var(--f-groen); }
 .fz .ck[data-familie="olijf"] { --tegel: var(--f-olijf); }
 .fz .ck[data-familie="hemel"] { --tegel: var(--f-hemel); }
-.fz .ck-vraag { font-size: 12px; font-weight: 600; color: var(--zacht); }
 /* een contextkaart die zelf een link is (de zijkolom van een dossier): net als een kaart een rand bij aanwijzen */
 .fz a.ck-klik { color: var(--inkt); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
 .fz a.ck-klik:hover { border-color: var(--lijn-sterk); box-shadow: var(--schaduw); }
+.fz .ck-collage { display: block; height: 6rem; margin: -.85rem -.9rem .15rem; border-radius: 10px 10px 0 0; }
+/* het dossier en de inhoud blijven samen staan; past het niet onder de kop, dan schuift het blok zelf (PLAN #34.2cq) */
+.fz .zijblijft { display: grid; gap: 1.25rem; }
+@media (min-width: 64rem) { .fz .zijblijft { position: sticky; top: calc(var(--kop-hoogte) + 1rem); max-height: calc(100dvh - var(--kop-hoogte) - 2rem);
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } }
 .fz .ck-naam { font-size: 14px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
 .fz .ck-zin { font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
 .fz .ck-noot { font-size: 13px; line-height: 1.4; color: var(--zacht); }
@@ -637,31 +706,19 @@ a.fz-keuze:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
    kleur van de familie die naar onder vervagen; de korrel is die van het veld (PLAN #34.2bf). Op de kaart vult ze het
    beeld; in de kop staat ze rechts naast de naam, en op een telefoon niet. Achter de tekst van de kop (z-index -1, boven
    de sluier). */
-.fz .plaat { position: absolute; inset: 0; z-index: -1; color: var(--zacht); pointer-events: none; }
-.fz .plaat[data-familie="leisteen"] { color: var(--f-leisteen); }
-.fz .plaat[data-familie="nacht"] { color: var(--f-nacht); }
-.fz .plaat[data-familie="groen"] { color: var(--f-groen); }
-.fz .plaat[data-familie="olijf"] { color: var(--f-olijf); }
-.fz .plaat[data-familie="hemel"] { color: var(--f-hemel); }
-.fz .plaat > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.fz .plaat-vel rect { fill: var(--plaat-papier); fill-opacity: var(--plaat-dek); }
-.fz .plaat-open { fill: var(--plaat-papier); fill-opacity: .8; }
-.fz .plaat-vormen { -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
-.fz .plaat-band { inset-inline-start: auto; width: min(50%, 30rem); }
-@media (max-width: 39.99rem) { .fz .plaat-band { display: none; } }
 /* Factiz Radar op de start (PO 2026-11-19, DESIGN §4x): drie ringen in het oranje van het logo, als link naar de eigen
    checks. Een golf loopt alleen naar buiten als er deze week een nieuwe check is (rust boven urgentie, principe 3), en
-   nooit voor wie minder beweging wil (§5). Op de held, die altijd donker is, haalt het oranje genoeg contrast. */
-.fz .fz-radar { display: inline-flex; align-items: center; gap: .75rem; margin-top: 1.25rem; min-height: 44px; color: #fff; text-decoration: none; }
-.fz .fz-radar svg { --lijn: 3.6px; width: 3.25rem; height: 3.25rem; flex: none; overflow: visible; fill: none; stroke: #ff5900; }
+   nooit voor wie minder beweging wil (§5). */
+.fz .fz-radar { display: inline-flex; align-items: center; gap: .75rem; margin-top: 1.25rem; min-height: 44px; color: var(--inkt); text-decoration: none; }
+.fz .fz-radar svg { --lijn: 3.6px; width: 3.25rem; height: 3.25rem; flex: none; overflow: visible; fill: none; stroke: var(--ring, #ff5900); }
 /* de ringen naar buiten toe dunner, zoals op een radarscherm; de stip in het midden gevuld */
 .fz .fz-radar-ring-1 { stroke-width: calc(var(--lijn) * 1.05); }
 .fz .fz-radar-ring-2 { stroke-width: calc(var(--lijn) * .75); }
 .fz .fz-radar-ring-3 { stroke-width: calc(var(--lijn) * .5); }
-.fz .fz-radar-midden { fill: #ff5900; stroke: none; transform-box: view-box; transform-origin: 50px 50px; }
+.fz .fz-radar-midden { fill: var(--ring, #ff5900); stroke: none; transform-box: view-box; transform-origin: 50px 50px; }
 .fz .fz-radar-tekst { display: grid; line-height: 1.35; font-size: 13.5px; }
 .fz .fz-radar-tekst b { font-size: 15px; font-weight: 600; }
-.fz .fz-radar-tekst span { color: rgb(255 255 255 / .8); }
+.fz .fz-radar-tekst span { color: var(--zacht); }
 .fz .fz-radar:hover b, .fz .fz-radar:focus-visible b { text-decoration: underline; text-underline-offset: 3px; }
 /* de golf loopt van de stip tot de buitenste ring en wordt onderweg wat dikker, als een rimpeling; de stip ademt mee.
    Geen vector-effect: Chrome tekent een geschaalde golf met non-scaling-stroke niet groter. */
@@ -672,11 +729,6 @@ a.fz-keuze:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 @keyframes fz-radar-golf { 0% { opacity: .95; transform: scale(1); } 65% { opacity: .55; } 100% { opacity: 0; transform: scale(5.75); } }
 @keyframes fz-radar-adem { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 45% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .fz .fz-radar[data-nieuw] .fz-radar-golf, .fz .fz-radar[data-nieuw] .fz-radar-midden { animation: none; } }
-@media (min-width: 64rem) {
-  .fz .held .fz-radar { position: absolute; inset-inline-end: 3rem; top: 50%; transform: translateY(-50%); margin-top: 0;
-                        flex-direction: column; gap: .9rem; text-align: center; }
-  .fz .held .fz-radar svg { --lijn: 2.8px; width: 7.5rem; height: 7.5rem; }
-}
 /* de zijkolom van Factiz Radar: genummerde stappen en tellingen die elk naar hun lijst in het archief gaan */
 .fz .fz-radar-tellingen { display: grid; margin-top: .25rem; }
 .fz .fz-radar-tellingen a { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; min-height: 2rem;
@@ -712,8 +764,8 @@ a.fz-keuze:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 .fz .fz-eigen-kop { font-size: clamp(1.7rem, 5vw, 2.4rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.08; margin: 0 0 1.2rem;
   hyphens: auto; overflow-wrap: break-word;
   text-wrap: balance; color: var(--inkt); }
-.fz .fz-eigen-zin { margin: .7rem 0 0; font-size: 16px; line-height: 1.5; max-width: var(--maat-tekst); }
-.fz .fz-eigen-kort { font-size: 19px; line-height: 1.55; margin: 1.4rem 0; font-weight: 450; max-width: var(--maat-tekst); }
+.fz .fz-eigen-zin { margin: .7rem 0 0; font-size: 17px; line-height: 1.5; max-width: var(--maat-tekst); }
+.fz .fz-eigen-kort { font-size: 20px; line-height: 1.55; margin: 1.4rem 0; font-weight: 450; max-width: var(--maat-tekst); }
 .fz .fz-eigen-tekst p { margin: 0 0 1rem; max-width: var(--maat-tekst); font-size: var(--lees); line-height: 1.6; color: var(--tekst); }
 .fz .fz-eigen-noot a { font-family: var(--mono); font-size: .72em; text-decoration: none; color: var(--accent); padding-inline: .12em; }
 .fz .fz-eigen-nodig { background: var(--markeer); color: inherit; padding: .05em .3em; border-radius: 3px; font-size: .88em; }
@@ -771,6 +823,9 @@ a.fz-keuze:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 .fz .fz-eigen-bronlink:hover .fz-eigen-brontitel, .fz .fz-eigen-bronlink:focus-visible .fz-eigen-brontitel { text-decoration: underline; }
 .fz .fz-eigen-bronlink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .fz .fz-eigen-zacht { color: var(--zacht); }
+/* een bron achter een betaalmuur (PO 2026-12-14): een klein label, geen kleur van een oordeel */
+.fz .fz-eigen-betaalmuur { display: inline-block; padding: 0 .4em; border: 1px solid var(--lijn); border-radius: 3px;
+  font-size: .75em; line-height: 1.5; color: var(--zacht); text-transform: lowercase; white-space: nowrap; }
 .fz .fz-eigen-voet { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: 13.5px; color: var(--zacht);
   border-top: 1px solid var(--lijn); padding-top: 1rem; }
 /* wat nog uit te zoeken is (B84): een gewone lijst, open punten, geen vinkjes; de oproep eronder op een paneel */
@@ -880,4 +935,18 @@ html.fz-meten-open body.fz { padding-bottom: var(--fz-meten-ruimte, 0px); }
 @layer components {
   .fz main header p, .fz main article p { max-width: var(--maat-tekst); }
   .fz main p { text-wrap: pretty; }
+}
+
+/* Een lange bewering (PLAN #37.28, DESIGN §4x2): ingeklapt tot een paar regels, open met `details` zonder script; de tekst staat
+   er één keer, open haalt alleen de inklapping weg. Het origineel van een vertaling alleen open. */
+@layer components {
+  .fz .fz-lang h1 { --regels: 4; }
+  .fz .fz-voorproef { --regels: 3; }
+  .fz .fz-lang:not(:has(details[open])) :is(h1, .fz-voorproef) {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--regels); line-clamp: var(--regels); overflow: hidden; }
+  .fz .fz-lang:not(:has(details[open])) .fz-origineel { display: none; }
+  .fz .fz-citaat { border-inline-start: 2px solid var(--lijn-sterk); padding-inline-start: .9rem; }
+  .fz .fz-heel > summary { list-style: none; cursor: pointer; width: max-content; font-size: 13.5px; color: var(--accent); min-height: 2.75rem; display: flex; align-items: center; }
+  .fz .fz-heel > summary::-webkit-details-marker { display: none; }
+  .fz .fz-heel[open] .fz-heel-dicht, .fz .fz-heel:not([open]) .fz-heel-open { display: none; }
 }

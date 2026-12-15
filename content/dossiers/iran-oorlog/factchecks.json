@@ -1,28 +1,58 @@
 {
- "toelichting": "Een voorstel van Claude (PLAN #37.5): elke factcheck uit het archief over de rechtstreekse oorlog tussen Iran en Israël en de VS sinds april 2024, uit 875 kaarten die het model voorstelde; er is nog geen eigen check van Factiz over dit verhaal. De lezing staat in data/dossiers/iran-oorlog/claude-lezing.json. De PO las het dossier en gaf akkoord op 2026-11-19. Strenge keuze (SPECS E9.S7 AC10): de 78 beweringen die het vaakst rondgingen, hoogstens 25 per jaar, van de 537; de rest in data/dossiers/iran-oorlog/inkorten.json.",
+ "toelichting": "Een voorstel van Claude (PLAN #37.5): elke factcheck uit het archief over de rechtstreekse oorlog tussen Iran en Israël en de VS sinds april 2024, uit 875 kaarten die het model voorstelde; er is nog geen eigen check van Factiz over dit verhaal. De lezing staat in data/dossiers/iran-oorlog/claude-lezing.json. De PO las het dossier en gaf akkoord op 2026-11-19. Strenge keuze (SPECS E9.S7 AC10): de 92 beweringen die het vaakst rondgingen, hoogstens 25 per jaar, van de 537; de rest in data/dossiers/iran-oorlog/inkorten.json.",
  "goedgekeurd_door": "Claude en PO",
  "datum": "2026-11-19",
  "factchecks": [
   {
-   "nummer": "0308200b503497b1"
+   "nummer": "0ab4a2f93db3ecfd"
   },
   {
-   "nummer": "05d28d677feaa800"
+   "nummer": "182b186551407dd7"
+  },
+  {
+   "nummer": "541bb67c5d6ebccf"
   },
   {
    "nummer": "34bcc0e4271af235"
   },
   {
-   "nummer": "4ffd36c7a9ba8dd3"
+   "nummer": "5a7a913a014d022c"
+  },
+  {
+   "nummer": "5cc8c994c19f30a4"
+  },
+  {
+   "nummer": "194c0e9947f6d4b8"
   },
   {
    "nummer": "3f89698b73709060"
   },
   {
-   "nummer": "09a6e4cd10c6a0f9"
+   "nummer": "1eb7226b7c9c8330"
   },
   {
-   "nummer": "541bb67c5d6ebccf"
+   "nummer": "5758a1daed9c0fab"
+  },
+  {
+   "nummer": "ec19429ba4e81dbe"
+  },
+  {
+   "nummer": "76d25830889756c5"
+  },
+  {
+   "nummer": "74d7c0f7fdbda1d3"
+  },
+  {
+   "nummer": "9328412b092af01e"
+  },
+  {
+   "nummer": "05d28d677feaa800"
+  },
+  {
+   "nummer": "4ffd36c7a9ba8dd3"
+  },
+  {
+   "nummer": "09a6e4cd10c6a0f9"
   },
   {
    "nummer": "1713db905a4ae994"
@@ -115,12 +145,6 @@
    "nummer": "8e66266d8d20ed6f"
   },
   {
-   "nummer": "74d7c0f7fdbda1d3"
-  },
-  {
-   "nummer": "1eb7226b7c9c8330"
-  },
-  {
    "nummer": "a2b10707a5136f21"
   },
   {
@@ -191,6 +215,24 @@
   },
   {
    "nummer": "70a077b4f5c2c363"
+  },
+  {
+   "nummer": "722eddfb42fdd6fe"
+  },
+  {
+   "nummer": "cd926d852f0f8f41"
+  },
+  {
+   "nummer": "78ad6aa08e68f227"
+  },
+  {
+   "nummer": "c73c456e00e8b5db"
+  },
+  {
+   "nummer": "12f7bc34a2384734"
+  },
+  {
+   "nummer": "43012ac1fac141de"
   },
   {
    "nummer": "8db1f1c2e4a7d3d5"

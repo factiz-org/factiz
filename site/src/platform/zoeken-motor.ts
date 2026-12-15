@@ -4,10 +4,11 @@
 // openen; een Worker begint vaak opnieuw, dus hier wordt elk stuk pas gerekend als een vraag het nodig heeft, één keer per
 // uitgave (`pub.eens`), en de schrijfwijzen van een naam alleen voor het woord dat gevraagd wordt.
 import { isDruk } from '../lib/bundel.js';
+import synoniemenlijst from '../../../factiz_site/teksten/synoniemen.json' with { type: 'json' };
 import { type Db, type Waarde, eerste, rijen } from './db.ts';
 import { TALEN } from './i18n.ts';
-import { MET_VERTALING, PER_BLAD, RIJ, type Bewering, type Filters, type Publicatie, type Telling } from './publicatie.ts';
-import { schoon, schoneRij, woorden } from './tekst.ts';
+import { PER_BLAD, type Bewering, type Filters, type Publicatie, type Telling } from './publicatie.ts';
+import { schoon, woorden } from './tekst.ts';
 import { Voorraad } from './verzoek.ts';
 import { NAAMLETTERS, NAAMRAND, klank, klankverschil } from './zoeken-tekst.ts';
 import { AANHALINGSTEKENS, AANVUL_MIN, AFKORTING_ZEKER, BERICHT_DEEL, BERICHT_DEKKING, BERICHT_GEWOON, BERICHT_MAX, BERICHT_TERMEN,
@@ -17,15 +18,8 @@ import { AANHALINGSTEKENS, AANVUL_MIN, AFKORTING_ZEKER, BERICHT_DEEL, BERICHT_DE
 import { casefold, heeftWit, isalnum, isalpha, isascii, knip, lengte, rstrip, strip, stripTekens, vergelijk } from './zoeken-unicode.ts';
 
 export const ZOEK_VOLGORDES = ['nieuw', 'oud', 'redacties'];
-const VOLGORDES: Record<string, string> = {
-  nieuw: 'p.laatste_datum DESC, p.nummer',
-  oud: "p.laatste_datum = '', p.laatste_datum, p.nummer",
-  redacties: 'p.redacties DESC, p.laatste_datum DESC, p.nummer',
-};
 const VERTAALTAAL = 'en';
 const FACTIZ_LINK = /^factiz\.org\/(?:(?:nl|en|de|es|fr)\/)?fact-checks\/([0-9a-f]{16})$/;
-const ZOEK_VAN = 'zoek JOIN pagina p ON p.nummer = zoek.nummer';
-const ZOEK3_VAN = 'zoek3 JOIN pagina p ON p.nummer = zoek3.nummer';
 
 // Een ingang: een thema, onderdeel, dossier, redactie of naam die een vraag kan zijn.
 export type Wat = {
@@ -39,8 +33,30 @@ type Afkorting = { nummer: string; tekst: string[]; hoofdletters: string[] };
 // Eén stuk van de vraag voor het register: de voorwaarde met de andere vormen, die voor precies dit stuk, wat de tekst
 // markeert, en bij een afkorting of kenmerk wat het is (in Python het vierde veld van het tupel).
 type Groep = { match: string; exact: string; markeer: string[]; afkorting?: Afkorting; kenmerk?: { wat: Kenmerk; woord: string } };
-// Waar de treffers vandaan komen: register, voorwaarden, waarden, volgorde van de beste treffer, waarden daarvan.
-type Bron = [string, string[], Waarde[], string | null, Waarde[]];
+// Waar de treffers van een vraag vandaan komen: de plekken in de kolommen (`pub.kolommen`), de beste voorop, of zonder eigen
+// volgorde (dan de nieuwste eerst). De database geeft per vraag één lijst rijnummers; tellen, filteren en ordenen gebeurt
+// in het geheugen (PLAN #37.30): de tekst van elke treffer ophalen om haar nummer te lezen kostte dertig keer zoveel.
+type Bron = { plekken: Int32Array; rang: boolean };
+// Per woord de synoniemen die een vraag erbij krijgt (`_lees_synoniemen`, PLAN #37.34), één keer gelezen.
+let synoniemen_: Map<string, string[]> | null = null;
+function synoniemen(): Map<string, string[]> {
+  if (synoniemen_) return synoniemen_;
+  const uit = new Map<string, string[]>();
+  for (const [taal, groepen] of Object.entries(synoniemenlijst)) {
+    if (taal === '_meta') continue;
+    for (const groep of groepen as { woorden: string[]; ook?: string[] }[]) {
+      for (const w of [...groep.woorden, ...(groep.ook ?? [])]) {
+        if (w.includes(' ')) continue;
+        const sleutel_ = ascii(w);
+        const rij = uit.get(sleutel_) ?? [];
+        for (const x of groep.woorden) if (x !== w && !rij.includes(x)) rij.push(x);
+        uit.set(sleutel_, rij);
+      }
+    }
+  }
+  return (synoniemen_ = uit);
+}
+
 type Keuze = { bron: Bron | null; deels: boolean; verbeterd: string | null; delen: Deel[]; markeer: string[];
   gelezen: (Kenmerk & { woord: string })[]; bericht: boolean };
 export type Zoekuitslag = { rijen: Bewering[]; totaal: number; deels: boolean; facetten: Telling; zonder_filters: number;
@@ -114,62 +130,6 @@ export function logPython(x: number): number {
   return beste;
 }
 
-// --- de filters als SQL (`Publicatie._waar`) ---------------------------------------------------------------------------
-function waar(filters: Filters): [string[], Waarde[]] | null {
-  const f = Object.fromEntries(Object.entries(filters).filter(([, v]) =>
-    !(v === null || v === undefined || v === '' || (Array.isArray(v) && !v.length))));
-  const rij = (w: unknown): string[] => (Array.isArray(w) ? w : [w as string]);
-  const plekken = (n: number) => new Array(n).fill('?').join(', ');
-  const delen: string[] = [];
-  const waarden: Waarde[] = [];
-  if ('taal' in f) {
-    const talen = rij(f.taal);
-    delen.push(`p.taal IN (${plekken(talen.length)})`);
-    waarden.push(...talen);
-  }
-  if ('jaar' in f) {
-    const jaren = rij(f.jaar);
-    delen.push(`substr(p.laatste_datum, 1, 4) IN (${plekken(jaren.length)})`);
-    waarden.push(...jaren);
-  }
-  if ('oordeel' in f) {
-    const oordelen = rij(f.oordeel);
-    const echte = oordelen.filter((o) => o !== 'geen');
-    const stukken = [...(echte.length ? [`p.label IN (${plekken(echte.length)})`] : []),
-      ...(oordelen.includes('geen') ? ['p.label IS NULL'] : [])];
-    delen.push(`(${stukken.join(' OR ')})`);
-    waarden.push(...echte);
-  }
-  if ('redactie' in f) {
-    delen.push('p.nummer IN (SELECT pagina FROM check_ WHERE redactie = ?)');
-    waarden.push(f.redactie as string);
-  }
-  for (const wat of ['soort', 'vorm']) {
-    if (wat in f) {
-      const keuze = rij(f[wat]);
-      delen.push(`p.nummer IN (SELECT pagina FROM kenmerk WHERE ${wat} IN (${plekken(keuze.length)}))`);
-      waarden.push(...keuze);
-    }
-  }
-  if ('onderdeel' in f) {
-    if (!('thema' in f)) return null;
-    delen.push('p.thema = ? AND p.onderdeel = ?');
-    waarden.push(f.thema as string, f.onderdeel as string);
-  } else if ('thema' in f) {
-    delen.push('(p.thema = ? OR p.tweede = ?)');
-    waarden.push(f.thema as string, f.thema as string);
-  }
-  if ('land' in f) {
-    delen.push('p.land = ?');
-    waarden.push(f.land as string);
-  }
-  if ('naam' in f) {
-    delen.push('p.nummer IN (SELECT pagina FROM pagina_naam WHERE naam = ?)');
-    waarden.push(f.naam as string);
-  }
-  return [delen, waarden];
-}
-
 // Een vraag aan een register die mag mislukken (Python vangt daar `OperationalError`): dan niets.
 async function probeer<T>(f: () => Promise<T>): Promise<T | null> {
   try {
@@ -219,7 +179,7 @@ function paginaVan(a: Adressen, adres: string): number {
   }
   return lo < a.hoog.length && a.hoog[lo] === h && a.laag[lo] === l ? a.pagina[lo] : -1;
 }
-type Ingangen = { ingang: Map<string, Wat[]>; naamIngang: Map<string, Wat>; dossierIngang: Map<string, Wat>; deel: Map<string, Wat[]>;
+type Ingangen = { ingang: Map<string, Wat[]>; naamIngang: Map<string, Wat>; dossierIngang: Map<string, Wat>; deel: Map<string, Wat[]>; begrip: Map<string, Wat[]>;
   suggestie: [string[], Wat][] };
 type Schrijfgroepen = { groepen: string[][]; perVorm: Map<string, number[]> };
 
@@ -230,7 +190,9 @@ export class Zoeker {
   // gedeeld tussen verzoeken via `Voorraad` (PLAN #34.2bq)
   private schrijf = new Voorraad<string[]>({ max: 4096 });
   private afkortingskeuze = new Voorraad<Afkorting | null>();
-  private kenmerksets = new Map<string, string>();
+  private kenmerksets = new Map<string, Uint8Array>();
+  // de laatste lijsten treffers: een vraag na haar suggesties, een volgend blad en een filter gaan niet opnieuw naar D1
+  private lijsten = new Voorraad<Int32Array>({ max: 24 });
   // wat de tabel `woord` zei (#37.16), per stuk van een vraag, per begin dat iemand typt en per tikfout: af is af, gedeeld
   // tussen verzoeken, zodat een Worker die een woord al eens opzocht niet opnieuw naar de database gaat
   private vormkennis = new Voorraad<{ bestaat: Set<string>; bijzonder: Map<string, string[]> }>({ max: 4096 });
@@ -283,6 +245,16 @@ export class Zoeker {
       for (const [redactie, n] of await this.pub.redacties()) {
         zet(redactie, { soort: 'redactie', redactie, naam: redactie, aantal: n });
       }
+      // een begrip van een dossier (#37.27, `begrip_ingang`): een ingang na de andere, nooit een doorverwijzing
+      const begrip = new Map<string, Wat[]>();
+      for (const d of [...await this.pub.dossiers()].sort((x, y) => y.stand.factchecks - x.stand.factchecks)) {
+        for (const b of new Set(Object.values(d.begrippen).flat())) {
+          const s = sleutel(b);
+          if (!begrip.has(s)) begrip.set(s, []);
+          const wat = dossierIngang.get(d.sleutel)!;
+          if (!begrip.get(s)!.includes(wat)) begrip.get(s)!.push(wat);
+        }
+      }
       const delen = new Map<string, Wat[]>();
       for (const n of (await this.pub.namen()).values()) {
         const wat: Wat = { soort: 'naam', nummer: n.nummer, naamsoort: n.soort, naam: n.naam, aantal: n.paginas };
@@ -319,7 +291,7 @@ export class Zoeker {
           suggestie.push([[...set], wat]);
         }
       }
-      return { ingang, naamIngang, dossierIngang, deel, suggestie };
+      return { ingang, naamIngang, dossierIngang, deel, begrip, suggestie };
     });
   }
 
@@ -404,6 +376,24 @@ export class Zoeker {
       }
       return { groepen, perVorm };
     });
+  }
+
+  // De treffers van een register als plekken in de kolommen, in één rij uit de database: alleen rijnummers, nooit de tekst
+  // (PLAN #37.30). Met `rang` de beste eerst, en wat op `exact` past daarvoor. Een vraag die het register niet kan lezen is
+  // niets.
+  private lijst(van: 'zoek' | 'zoek3', match: string, rang: boolean, exact: string | null = null): Promise<Int32Array | null> {
+    return probeer(() => this.lijsten.haal(JSON.stringify([van, rang, match, exact]), async () => {
+      const voor = exact === null ? '' : `rowid NOT IN (SELECT rowid FROM ${van} WHERE ${van} MATCH ?), `;
+      const sql = rang
+        ? `SELECT json_group_array(r) AS lijst FROM (SELECT rowid AS r FROM ${van} WHERE ${van} MATCH ? ORDER BY ${voor}rank, rowid)`
+        : `SELECT json_group_array(rowid) AS lijst FROM ${van} WHERE ${van} MATCH ?`;
+      return this.plekken(await eerste<{ lijst: string }>(this.db, sql, match, ...(exact === null ? [] : [exact])));
+    }));
+  }
+
+  private async plekken(r: { lijst: string } | null): Promise<Int32Array> {
+    const { vanRij } = await this.pub.kolommen();
+    return Int32Array.from(JSON.parse(r!.lijst) as number[], (x) => vanRij[x]);
   }
 
   private async telVorm(w: string): Promise<number> {
@@ -561,9 +551,10 @@ export class Zoeker {
         continue;
       }
       if (tekst.includes(v) || (zoektermen(v).length < 2 && !bijnaamTelt(v, enkel))) continue;
-      const paginas = await probeer(async () => new Set((await rijen<{ nummer: string }>(this.db,
-        'SELECT nummer FROM zoek WHERE zoek MATCH ?', zin(v))).map((r) => r.nummer)));
-      if (paginas === null) continue;
+      const gevonden = await this.lijst('zoek', zin(v), false);
+      if (gevonden === null) continue;
+      const { nummer: nummers } = await this.pub.kolommen();
+      const paginas = new Set(Array.from(gevonden, (p) => nummers[p]));
       if (paginas.size && zeker(paginas)) tekst.push(v);
     }
     return { nummer, tekst, hoofdletters: [...hoofdletters].sort(vergelijk) };
@@ -607,7 +598,7 @@ export class Zoeker {
         }
       }
     }
-    zinnen.push(...namen, ...toetsenbordvormen(stuk));
+    zinnen.push(...namen, ...(synoniemen().get(a) ?? []), ...toetsenbordvormen(stuk));
     const eigen = indexvorm(stuk);
     let andere: string[] = [];
     for (const x of [...woorden_, ...zinnen]) if (indexvorm(x) !== eigen && !andere.includes(x)) andere.push(x);
@@ -656,25 +647,18 @@ export class Zoeker {
   }
 
   // Het stuk verruimd: wat het woord vindt, of het kenmerk (`_kenmerk_voorwaarde`).
-  private async kenmerkVoorwaarde(wat: Kenmerk, match: string): Promise<[string, Waarde[]]> {
+  private async kenmerkMasker(wat: Kenmerk, match: string): Promise<Uint8Array> {
     const sleutel_ = JSON.stringify([wat.soort, wat.waarde, wat.thema ?? '', match]);
-    let lijst = this.kenmerksets.get(sleutel_);
-    if (lijst === undefined) {
+    let m = this.kenmerksets.get(sleutel_);
+    if (m === undefined) {
       const filters: Filters = { land: { land: wat.waarde }, redactie: { redactie: wat.waarde }, thema: { thema: wat.waarde },
         onderdeel: { thema: wat.thema ?? null, onderdeel: wat.waarde } }[wat.soort]!;
-      const m = await this.pub.masker(filters);
-      const k = await this.pub.kolommen();
-      for (const { nummer } of await rijen<{ nummer: string }>(this.db, 'SELECT nummer FROM zoek WHERE zoek MATCH ?', match)) {
-        const p = k.plek.get(nummer);
-        if (p !== undefined) m[p] = 1;
-      }
-      const nummers: string[] = [];
-      for (let i = 0; i < k.n; i++) if (m[i]) nummers.push(k.nummer[i]);
-      lijst = JSON.stringify(nummers);
+      m = await this.pub.masker(filters);
+      for (const p of await this.lijst('zoek', match, false) ?? []) m[p] = 1;
       if (this.kenmerksets.size >= 64) this.kenmerksets.delete(this.kenmerksets.keys().next().value!);
-      this.kenmerksets.set(sleutel_, lijst);
+      this.kenmerksets.set(sleutel_, m);
     }
-    return ['p.nummer IN (SELECT value FROM json_each(?))', [lijst]];
+    return m;
   }
 
   // De stukken en hun groepen; een kenmerk als één verruimd stuk, behalve `letterlijk` (`_groepen`).
@@ -691,8 +675,9 @@ export class Zoeker {
     return [delen, groepen];
   }
 
-  // Waar de treffers van een vraag vandaan komen (`_zoekbron`).
-  async zoekbron(delen: Deel[], groepen0: Groep[] | null = null, ruim = false): Promise<Bron | null> {
+  // Waar de treffers van een vraag vandaan komen (`_zoekbron`). Met `licht` (de suggesties, bij elke toets) leest een vraag
+  // van één of twee tekens niet elke tekst door.
+  async zoekbron(delen: Deel[], groepen0: Groep[] | null = null, ruim = false, licht = false): Promise<Bron | null> {
     const termen = delen.map(([t]) => t);
     let groepen = groepen0;
     if (groepen === null) {
@@ -700,52 +685,60 @@ export class Zoeker {
       for (const [t, p] of delen) groepen.push(await this.groep(t, p));
     }
     const woordbron = async (match: string, exact: string): Promise<Bron | null> => {
-      const er = await probeer(() => eerste(this.db, 'SELECT 1 AS n FROM zoek WHERE zoek MATCH ? LIMIT 1', match));
-      if (!er) return null;
-      if (match === exact) return [ZOEK_VAN, ['zoek MATCH ?'], [match], 'zoek.rank, p.nummer', []];
-      return [ZOEK_VAN, ['zoek MATCH ?'], [match], 'p.nummer NOT IN (SELECT nummer FROM zoek WHERE zoek MATCH ?), zoek.rank, p.nummer',
-        [exact]];
+      const plekken = await this.lijst('zoek', match, true, match === exact ? null : exact);
+      return plekken?.length ? { plekken, rang: true } : null;
     };
     if (ruim) {
       if (termen.length < 2) return null;
-      return woordbron(groepen.map((g) => g.match).join(' OR '), groepen.map((g) => g.exact).join(' OR '));
+      // zonder de gewone woorden (PLAN #37.29): "is" en "a" staan in bijna elke Engelse bewering, en een zoekvraag op één
+      // van de woorden las daardoor honderdduizenden rijen en legde D1 een minuut plat. Vindt de rest niets, dan het
+      // zeldzaamste van de gewone woorden
+      const [zeldzaam, gewoon] = await this.gewoneWoorden(termen);
+      for (const plekken of [zeldzaam, gewoon.slice(0, 1)]) {
+        if (!plekken.length) continue;
+        const b = await woordbron(plekken.map((i) => groepen![i].match).join(' OR '), plekken.map((i) => groepen![i].exact).join(' OR '));
+        if (b) return b;
+      }
+      return null;
     }
     const namen = groepen.filter((g) => g.afkorting || g.kenmerk);
     if (namen.length) {
-      const voorwaarden: string[] = [];
-      const waarden: Waarde[] = [];
+      const k = await this.pub.kolommen();
+      const m = new Uint8Array(k.n).fill(1);
       for (const g of namen) {
-        if (g.kenmerk) {
-          const [voorwaarde, w] = await this.kenmerkVoorwaarde(g.kenmerk.wat, g.match);
-          voorwaarden.push(voorwaarde);
-          waarden.push(...w);
-          continue;
+        let eigen: Uint8Array;
+        if (g.kenmerk) eigen = await this.kenmerkMasker(g.kenmerk.wat, g.match);
+        else {
+          eigen = await this.pub.masker({ naam: g.afkorting!.nummer });
+          for (const p of await this.lijst('zoek', g.match, false) ?? []) eigen[p] = 1;
+          for (const nr of g.afkorting!.hoofdletters) {
+            const p = k.plek.get(nr);
+            if (p !== undefined) eigen[p] = 1;
+          }
         }
-        voorwaarden.push('(p.nummer IN (SELECT pagina FROM pagina_naam WHERE naam = ?) OR p.nummer IN '
-          + '(SELECT nummer FROM zoek WHERE zoek MATCH ?) OR p.nummer IN (SELECT value FROM json_each(?)))');
-        waarden.push(g.afkorting!.nummer, g.match, JSON.stringify(g.afkorting!.hoofdletters));
+        for (let i = 0; i < k.n; i++) m[i] &= eigen[i];
       }
       const rest = groepen.filter((g) => !(g.afkorting || g.kenmerk));
       let bron: Bron;
-      if (!rest.length) {
-        bron = ['pagina p', voorwaarden, waarden, null, []];
-        if (namen.some((g) => g.kenmerk)) {
-          // alleen kenmerken: wat het woord vond eerst, daarna de rest van het land, thema of de redactie
-          bron = ['pagina p', voorwaarden, waarden,
-            `p.nummer NOT IN (SELECT nummer FROM zoek WHERE zoek MATCH ?), ${VOLGORDES.nieuw}`,
-            [namen.map((g) => g.match).join(' AND ')]];
-        }
-      } else {
+      if (rest.length) {
         const b = await woordbron(rest.map((g) => g.match).join(' AND '), rest.map((g) => g.exact).join(' AND '));
         if (!b) return null;
-        bron = [b[0], [...b[1], ...voorwaarden], [...b[2], ...waarden], b[3], b[4]];
+        bron = { plekken: b.plekken.filter((p) => m[p] === 1), rang: true };
+      } else {
+        bron = { plekken: (await this.pub.orde('nieuw')).filter((p) => m[p] === 1), rang: false };
+        if (namen.some((g) => g.kenmerk)) {
+          // alleen kenmerken: wat het woord vond eerst, daarna de rest van het land, thema of de redactie
+          const woord = new Uint8Array(k.n);
+          for (const p of await this.lijst('zoek', namen.map((g) => g.match).join(' AND '), false) ?? []) woord[p] = 1;
+          bron = { plekken: Int32Array.from([...bron.plekken.filter((p) => woord[p] === 1), ...bron.plekken.filter((p) => !woord[p])]),
+                   rang: true };
+        }
       }
       // samen niets: dan geen bron, zodat een spelfout of een deel van de woorden nog kan
-      if (!(await eerste(this.db, `SELECT 1 AS n FROM ${bron[0]} WHERE ${bron[1].join(' AND ')} LIMIT 1`, ...bron[2]))) return null;
-      return bron;
+      return bron.plekken.length ? bron : null;
     }
-    // het register op woorden en dat op drietallen tegelijk: twee kleine vragen in één keer heen en terug (#37.16); de
-    // eerste die iets vindt telt, zoals na elkaar
+    // het register op woorden en dat op drietallen tegelijk, in één keer heen en terug (#37.16); de eerste die iets vindt
+    // telt, zoals na elkaar. Van de drietallen eerst alleen óf er iets is: meestal vonden de woorden het al
     const drie = termen.filter((t) => lengte(t) >= 3);
     const match3 = drie.map(zin).join(' ');
     const [b, er3] = await Promise.all([
@@ -754,44 +747,54 @@ export class Zoeker {
       drie.length ? probeer(() => eerste(this.db, 'SELECT 1 AS n FROM zoek3 WHERE zoek3 MATCH ? LIMIT 1', match3))
         : Promise.resolve(null)]);
     if (b) return b;
-    if (er3) return [ZOEK3_VAN, ['zoek3 MATCH ?'], [match3], 'zoek3.rank, p.nummer', []];
+    if (er3) {
+      const plekken = await this.lijst('zoek3', match3, true);
+      if (plekken?.length) return { plekken, rang: true };
+    }
+    // met een langer stuk erbij kan elke tekst doorlezen niets meer vinden: daarvoor moeten de langere stukken er ook in
+    // staan, en die gaven samen niets (PLAN #37.29)
+    if (drie.length || licht) return null;
     const kort = termen.filter((t) => lengte(t) >= 2 || ZONDER_GRENS.test(t));
-    if (kort.length && kort.some((t) => lengte(t) <= 2)) {
-      const lijkt_ = kort.map(() => "zoek3.tekst LIKE ? ESCAPE '\\'");
+    // en één of twee gewone letters of cijfers die geen woord zijn ("zx") staan alleen ergens midden in een woord (#37.30)
+    if (kort.length && kort.some((t) => lengte(t) <= 2) && !kort.every(isascii)) {
       const patronen = kort.map((t) => `%${t.replaceAll('\\', '\\\\').replaceAll('%', '\\%').replaceAll('_', '\\_')}%`);
-      if (await eerste(this.db, `SELECT 1 AS n FROM zoek3 WHERE ${lijkt_.join(' AND ')} LIMIT 1`, ...patronen)) {
-        return [ZOEK3_VAN, lijkt_, patronen, null, []];
-      }
+      const plekken = await this.lijsten.haal(JSON.stringify(['lijkt', ...patronen]), async () => this.plekken(await eerste<{ lijst: string }>(
+        this.db, `SELECT json_group_array(rowid) AS lijst FROM zoek3 WHERE ${kort.map(() => "tekst LIKE ? ESCAPE '\\'").join(' AND ')}`, ...patronen)));
+      if (plekken.length) return { plekken, rang: false };
     }
     return null;
   }
 
-  // De rijen van één blad en het totaal, met de filters erbij (`_uit_bron`).
+  // De plekken van de zeldzame en van de gewone woorden van een vraag; gewoon is een woord in meer dan 2% van de beweringen,
+  // en die staan met het zeldzaamste voorop (`_gewone_woorden`, PLAN #37.29).
+  private async gewoneWoorden(termen: string[]): Promise<[number[], number[]]> {
+    const grens = Math.max(BERICHT_GEWOON * (await this.pub.kolommen()).n, 3);
+    const kernen = termen.map((t) => Array.from(indexvorm(t)).filter((x) => isalnum(x)).join(''));
+    const doc = new Map((await rijen<{ term: string; doc: number }>(this.db,
+      'SELECT term, doc FROM woord WHERE term IN (SELECT value FROM json_each(?)) AND doc > ?',
+      JSON.stringify(kernen), grens)).map((r) => [r.term, r.doc]));
+    const plekken = kernen.map((_, i) => i);
+    return [plekken.filter((i) => !doc.has(kernen[i])),
+      plekken.filter((i) => doc.has(kernen[i])).sort((a, b) => doc.get(kernen[a])! - doc.get(kernen[b])! || a - b)];
+  }
+
+  // De rijen van één blad en het totaal, met de filters erbij (`_uit_bron`): geteld en geordend in het geheugen, en alleen
+  // de rijen van dit blad uit de database.
   private async uitBron(bron: Bron, blad: number, vertaal: string, sorteer: string | null, filters: Filters):
     Promise<{ rijen: Bewering[]; totaal: number }> {
-    const [van, basis, basiswaarden, rang, rangwaarden0] = bron;
-    const stukken = waar(filters);
-    if (!stukken) return { rijen: [], totaal: 0 };
-    const voorwaarde = [...basis, ...stukken[0]].join(' AND ');
-    const waarden = [...basiswaarden, ...stukken[1]];
+    const k = await this.pub.kolommen();
+    const m = await this.pub.masker(filters);
+    let door = bron.plekken.filter((p) => m[p] === 1);
     const gekozen = sorteer !== null && ZOEK_VOLGORDES.includes(sorteer);
-    const volgorde = gekozen || !rang ? VOLGORDES[gekozen ? sorteer! : 'nieuw'] : rang;
-    const rangwaarden = gekozen || !rang ? [] : rangwaarden0;
-    // het totaal en de rijen tegelijk: in één keer heen en terug (#37.16)
-    const [telling, normaal, kenmerk, ruw] = await Promise.all([
-      eerste<{ n: number }>(this.db, `SELECT COUNT(*) AS n FROM ${van} WHERE ${voorwaarde}`, ...waarden),
-      this.pub.normaalVan(), this.pub.kenmerkVan(),
-      rijen<Record<string, string | number | null>>(this.db,
-        `SELECT ${RIJ} FROM ${van}${MET_VERTALING} WHERE ${voorwaarde} ORDER BY ${volgorde} LIMIT ? OFFSET ?`,
-        vertaal, ...waarden, ...rangwaarden, PER_BLAD, (Math.max(1, blad) - 1) * PER_BLAD)]);
-    const totaal = telling!.n;
-    const uit = ruw.map((r) => {
-      const rij = schoneRij(r) as Bewering;
-      rij.normaal = normaal.get(rij.nummer as string) ?? null;
-      rij.kenmerk = kenmerk.get(rij.nummer as string) ?? null;
-      return rij;
-    });
-    return { rijen: uit, totaal };
+    if (gekozen || !bron.rang) {
+      const in_ = new Uint8Array(k.n);
+      for (const p of door) in_[p] = 1;
+      door = (await this.pub.orde(gekozen ? sorteer! : 'nieuw')).filter((p) => in_[p] === 1);
+    }
+    const van = (Math.max(1, blad) - 1) * PER_BLAD;
+    const nummers = Array.from(door.subarray(van, van + PER_BLAD), (p) => k.nummer[p]);
+    const gevonden = await this.pub.beweringen(nummers, vertaal);
+    return { rijen: nummers.map((nr) => gevonden.get(nr)!), totaal: door.length };
   }
 
   // Een spelfout verbeterd: het dichtstbijzijnde woord met dezelfde beginletter in minstens twee beweringen (`verbeter`).
@@ -921,10 +924,11 @@ export class Zoeker {
     const gewicht = new Map<string, number>();
     const aantal = new Map<string, number>();
     const gevonden = await Promise.all(gekozen.map(([, , , groep]) =>
-      rijen<{ nummer: string }>(this.db, 'SELECT nummer FROM zoek WHERE zoek MATCH ?', groep.match)));
+      this.lijst('zoek', groep.match, false)));
     for (const [i, [df]] of gekozen.entries()) {
       const w = logPython(n / df);
-      for (const { nummer } of gevonden[i]) {
+      for (const p of gevonden[i] ?? []) {
+        const nummer = k.nummer[p];
         gewicht.set(nummer, (gewicht.get(nummer) ?? 0) + w);
         aantal.set(nummer, (aantal.get(nummer) ?? 0) + 1);
       }
@@ -946,26 +950,20 @@ export class Zoeker {
       // geen factcheck lijkt duidelijk op het bericht: de tien met de meeste van dezelfde woorden, geen treffers
       const ruim = await this.zoekbron(delen, null, true);
       if (!ruim) return niets;
-      const [van, basis, waarden, rang, rangwaarden] = ruim;
-      treffers = (await rijen<{ nummer: string }>(this.db,
-        `SELECT p.nummer AS nummer FROM ${van} WHERE ${basis.join(' AND ')} ORDER BY ${rang} LIMIT ?`,
-        ...waarden, ...rangwaarden, BERICHT_ZWAK)).map((r) => r.nummer);
-      if (!treffers.length) return niets;
+      treffers = Array.from(ruim.plekken.subarray(0, BERICHT_ZWAK), (p) => k.nummer[p]);
     }
-    const lijst = JSON.stringify(treffers);
-    return { bron: ['pagina p', ['p.nummer IN (SELECT value FROM json_each(?))'], [lijst],
-      '(SELECT key FROM json_each(?) WHERE value = p.nummer)', [lijst]], deels: zwak, verbeterd: null, delen: delenUit, markeer };
+    return { bron: { plekken: Int32Array.from(treffers, (nr) => k.plek.get(nr)!), rang: true }, deels: zwak, verbeterd: null, delen: delenUit, markeer };
   }
 
   // Welke bron een vraag krijgt: elk stuk; anders een verbeterde spelfout; dan een deel van de vraag (`_keuze`).
-  async keuze(vraag: string | null, letterlijk = false, bericht = false): Promise<Keuze> {
+  async keuze(vraag: string | null, letterlijk = false, bericht = false, licht = false): Promise<Keuze> {
     const ruw = zoekdelen(vraag);
     if (!ruw.length) return { bron: null, deels: false, verbeterd: null, delen: ruw, markeer: [], gelezen: [], bericht: false };
     const lang = bericht ? zoekdelen(vraag, true) : ruw;
     const berichtwoorden = lang.filter(([, p]) => !p);
     if (bericht && berichtwoorden.length > MAX_TERMEN) return { ...(await this.berichtbron(lang)), gelezen: [], bericht: true };
     let [delen, groepen] = await this.groepen(ruw, letterlijk);
-    let bron = await this.zoekbron(delen, groepen);
+    let bron = await this.zoekbron(delen, groepen, false, licht);
     let deels = false;
     let verbeterd: string | null = null;
     if (!bron) {
@@ -996,7 +994,8 @@ export class Zoeker {
     if (!bron && bericht && berichtwoorden.length >= BERICHT_WOORDEN) {
       return { ...(await this.berichtbron(lang)), gelezen: [], bericht: true };
     }
-    if (!bron) {
+    // een deel van de woorden is geen suggestie: dan ook niet zoeken
+    if (!bron && !licht) {
       bron = await this.zoekbron(delen, groepen, true);
       deels = true;
     }
@@ -1004,27 +1003,19 @@ export class Zoeker {
     return { bron, deels, verbeterd, delen, markeer: groepen.flatMap((g) => g.markeer), gelezen, bericht: false };
   }
 
-  private async nummers(bron: Bron): Promise<string[]> {
-    return (await rijen<{ nummer: string }>(this.db, `SELECT p.nummer AS nummer FROM ${bron[0]} WHERE ${bron[1].join(' AND ')}`,
-      ...bron[2])).map((r) => r.nummer);
-  }
-
   // Wat de zoekpagina nodig heeft (`zoek_ruim`).
   async zoekRuim(vraag: string | null, blad = 1, vertaal = VERTAALTAAL, sorteer: string | null = null, letterlijk = false,
-                 bericht = false, filters: Filters = {}): Promise<Zoekuitslag> {
-    const k = await this.keuze(vraag, letterlijk, bericht);
+                 bericht = false, filters: Filters = {}, licht = false): Promise<Zoekuitslag> {
+    const k = await this.keuze(vraag, letterlijk, bericht, licht);
     const termen = k.delen.map(([t]) => t);
     if (!k.bron) {
       return { rijen: [], totaal: 0, deels: false, facetten: {}, zonder_filters: 0, termen, markeer: [], verbeterd: null,
                gelezen: [], bericht: k.bericht, dossier: null };
     }
-    // het blad, de kolommen en de nummers voor de filters tegelijk: ze wachten niet op elkaar (#37.16)
-    const [{ rijen: r, totaal }, kol, nummers] = await Promise.all([this.uitBron(k.bron, blad, vertaal, sorteer, filters),
-      this.pub.kolommen(), this.nummers(k.bron)]);
+    const [{ rijen: r, totaal }, kol] = await Promise.all([this.uitBron(k.bron, blad, vertaal, sorteer, filters), this.pub.kolommen()]);
     const treffers = new Uint8Array(kol.n);
-    for (const nr of nummers) treffers[kol.plek.get(nr)!] = 1;
-    let zonder = 0;
-    for (let i = 0; i < kol.n; i++) zonder += treffers[i];
+    for (const p of k.bron.plekken) treffers[p] = 1;
+    const zonder = k.bron.plekken.length;
     return { rijen: r, totaal, deels: k.deels, termen, markeer: k.markeer, zonder_filters: zonder,
              facetten: await this.pub.telFacetten(treffers, filters), verbeterd: k.verbeterd, gelezen: k.gelezen, bericht: k.bericht,
              dossier: k.deels ? null : await this.dossierVan(treffers, zonder) };
@@ -1063,13 +1054,15 @@ export class Zoeker {
   async tel(vraag: string): Promise<number> {
     const { bron, deels } = await this.keuze(vraag);
     if (!bron || deels) return 0;
-    return (await eerste<{ n: number }>(this.db, `SELECT COUNT(*) AS n FROM ${bron[0]} WHERE ${bron[1].join(' AND ')}`, ...bron[2]))!.n;
+    return bron.plekken.length;
   }
 
   // De nummers achter het aantal zonder filters (`treffers`).
   async treffers(vraag: string, letterlijk = false): Promise<string[]> {
     const { bron } = await this.keuze(vraag, letterlijk);
-    return bron ? this.nummers(bron) : [];
+    if (!bron) return [];
+    const { nummer } = await this.pub.kolommen();
+    return Array.from(bron.plekken, (p) => nummer[p]);
   }
 
   // Ingangen tijdens het typen, en de woorden die het laatste stuk afmaken (`suggesties`). Python haalt die woorden uit
@@ -1102,14 +1095,14 @@ export class Zoeker {
   async ingangenVan(vraag: string, taal: string): Promise<Wat[]> {
     const s = sleutel(vraag);
     if (!s) return [];
-    const { ingang, naamIngang, deel } = await this.ingangen();
+    const { ingang, naamIngang, deel, begrip } = await this.ingangen();
     const uit: Wat[] = [];
     const stukken = zoektermen(vraag);
     if (stukken.length === 1) {
       const afk = await this.afkorting(stukken[0]);
       if (afk) uit.push(naamIngang.get(afk.nummer)!);
     }
-    for (const i of [...(ingang.get(s) ?? []), ...(deel.get(s) ?? [])]) if (!uit.includes(i)) uit.push(i);
+    for (const i of [...(ingang.get(s) ?? []), ...(deel.get(s) ?? []), ...(begrip.get(s) ?? [])]) if (!uit.includes(i)) uit.push(i);
     return uit.slice(0, 3).map((i) => ({ ...i, naam: typeof i.naam === 'object' ? i.naam[taal] : i.naam }));
   }
 
@@ -1170,13 +1163,11 @@ export class Zoeker {
     // de drie tegelijk, en de eerste die iets vindt (zoals na elkaar, maar in één keer heen en terug per stap)
     const bronnen = await Promise.all(hele.map(async (heel) => {
       const [delen, groepen] = await this.groepen(zoekdelen(heel), false);
-      return this.zoekbron(delen, groepen);
+      return this.zoekbron(delen, groepen, false, true);
     }));
     const i = bronnen.findIndex((b) => b !== null);
     if (i < 0) return null;
-    const b = bronnen[i]!;
-    const aantal = (await eerste<{ n: number }>(this.db, `SELECT COUNT(*) AS n FROM ${b[0]} WHERE ${b[1].join(' AND ')}`, ...b[2]))!.n;
-    return { tekst: hele[i], aantal };
+    return { tekst: hele[i], aantal: bronnen[i]!.plekken.length };
   }
 }
 

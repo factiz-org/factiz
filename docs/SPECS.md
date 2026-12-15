@@ -1026,7 +1026,42 @@ checkte en wat eruit kwam.
   goedkeurde, blijft in de lezing staan. *(PO 2026-11-19: "een strenge selectie denk ik ook, alleen de
   grootste misinformatie die het vaakst voorbij komt", en daarna: "50 in totaal in misschien wat
   arbitrair, hoeft niet zo streng, een max aantal per jaar is beter, zodat we geen dossiers met
-  duizenden krijgen".)*
+  duizenden krijgen".)* Wat de lezing goedkeurde en *waar* of *deels waar* is, blijft altijd staan, buiten de grens per
+  jaar, één per bewering *(PO 2026-12-14: "Ik zie eigenlijk altijd false of misleading, maar bijna nooit dingen die waar
+  blijken te zijn, wat op zich jammer is, want dat toont een bepaalde onafhankelijkheid", en "Yes, do that"; PLAN #37.30)*.
+  Van de beweringen binnen de grens zijn er per jaar hoogstens 5 die alleen EUvsDisinfo checkte (`MAX_EEN_BRON_PER_JAAR`),
+  en binnen een bewering gaat een factcheck van een andere redactie voor; een lijst op datum (de start, alle factchecks,
+  een thema, een land) zet nooit twee factchecks van alleen EUvsDisinfo na elkaar (`spreid`), en een sortering die de
+  bezoeker kiest blijft zoals ze is *(PO 2026-12-14: "We moeten oppassen met alles uit één bron geven", en "doe beide voor
+  EUvsDisinfo"; de NAVO ging van 485 naar 55, de biolabs van 148 naar 38, de nazi's in Oekraïne van 397 naar 64)*.
+- AC11 *(PO 2026-12-14: "Omdat de dossiers ook talrijk worden, denk alvast na over zoeken en filteren op de
+  dossierpagina", en op het voorstel "Yes, step 1"; PLAN #37.27)*: het overzicht van de dossiers staat zonder zoekvraag per
+  thema, het grootste thema eerst, met de naam van het thema als link naar zijn pagina, en daarboven *Laatst aangevuld* met
+  de vier dossiers met de nieuwste factcheck. Een zoekveld boven de lijst zoekt in de naam, de hele inleiding en de
+  begrippen van Verkennen, in de taal van de site en in het Engels; elk woord van de vraag moet het begin van een woord
+  daarin zijn. Met een vraag is het één lijst, zonder groepen; vindt het niets, dan zegt de pagina dat en wijst naar het
+  zoeken in het hele archief. Het zoeken gebeurt in de browser van de bezoeker, de vraag gaat nergens heen. Is de hele
+  zoekvraag op de site precies een begrip van een dossier ("Ayodhya", "Rakesh Tikait"), dan staat dat dossier bij de
+  ingangen boven de treffers (E9.S12), na de ingangen die er al waren; het stuurt nooit door. *(Filters op thema, regio
+  en jaar volgen rond 40 dossiers; `docs/voorstellen/2026-12-14-zoeken-en-filteren-dossiers.md`.)*
+- AC12 *(PO 2026-12-14: "Je mag alles doorvoeren"; PLAN #37.33, 3b)*: onder de stand staat *Wat mensen vragen*: drie tot
+  vijf zoekvragen van de factchecks in het dossier die de meeste redacties checkten, in de taal van de site (eigen of
+  vertaald, #37.32), elk een link naar de factcheck met het oordeel van de redacties eronder. Elke vraag één keer, en elke
+  redactie hoogstens één keer *(PO 2026-12-14: "We moeten oppassen met alles uit één bron geven")*; met
+  minder dan drie in die taal staat het blok er niet. Factiz geeft er geen eigen oordeel bij (DR2).
+- AC14 *(PO 2026-12-15: "NIet alles rondom NAVO uitbreiding lijkt nog gekoppelde aan het dossier", en "akkoord"; PLAN #37.34)*:
+  een factcheck die de lezing goedkeurde maar die door AC10 niet in het dossier staat (`ook.json`), verwijst op haar pagina
+  naar het dossier, net als een factcheck die er wel in staat. Het dossier zelf, zijn aantallen en zijn jaren veranderen niet.
+  Staat ze al in een dossier, dan telt dat; horen er twee bij, dan het kleinste.
+- AC13 *(PO 2026-12-15: "een aantal dossiers die we, denk ik, altijd permanent willen uitlichten", "Ja, bouw dit"; PLAN #34.2cl)*:
+  bovenaan het overzicht, boven *Laatst aangevuld*, staat *Verhalen die blijven terugkomen*, met
+  dezelfde kleine kop als de andere groepen en zonder uitleg *(PO 2026-12-15: "Een klein headertje werkt waarschijnlijk
+  beter")*. Een mens wijst een dossier aan
+  (`factiz_site/teksten/terugkerend.json`), en het staat er alleen als redacties het in minstens zeven verschillende jaren
+  checkten; nooit op leescijfers of zoekvragen. Op de kaart het aantal jaren met het eerste en laatste jaar, het verhaal met
+  de meeste jaren eerst; de telling volgt elke uitgave. Alle kaarten op het overzicht zijn even groot, twee naast elkaar op een
+  breed scherm *(PO 2026-12-15: "twee naast elkaar lijkt wel prettiger te lezen")*. Een dossier blijft ook bij zijn thema
+  staan, een concept komt er niet in, en zonder dossier is er geen groep.
 
 **E9.S10 — De schil: navigatie, filters en sorteren.** *(PO 2026-11-11)*
 - AC1: het hoofdmenu, de taalkeuze en de voet staan op elke pagina, uit één bron; elke link erin bestaat, in elke
@@ -1302,6 +1337,8 @@ blik zien in welk verband ze staat, en van daaruit verder kunnen kijken.
   verhouding), *namen* (de namen uit het netwerk met hun sterkste buren), *wanneer* (het thema per jaar, dit jaar als
   punt), *soort en vorm* (hoe vaak die in het thema voorkomt) en *redactie* (hoeveel ze in het archief heeft). Het
   patroon komt erbij met 33.11.
+  Op een breed scherm staat het dossier sinds #34.2cq niet bovenaan maar in het blok dat in beeld blijft, boven de inhoud;
+  op een telefoon onder *Verbanden* *(PO 2026-12-15)*.
 - AC2: elke kaart stelt één vraag, zegt in één zin wat ze telt en heeft één link naar de plek waar je verder kijkt
   (het dossier, Verkennen, het netwerk of de lijst met die filters). Geen percentages; de verhouding met ×.
 - AC3: bij de namen staat dat samen genoemd worden geen band betekent (E9.S11). Bij het land geen zin dat een telling geen
@@ -1311,7 +1348,7 @@ blik zien in welk verband ze staat, en van daaruit verder kunnen kijken.
   `/api/<taal>/factcheck`), zonder model en zonder script. Op een breed scherm staan ze in de zijbalk boven *op deze
   pagina*, dat blijft staan zodra de kaarten voorbij zijn; op een smal scherm onder het artikel.
 
-**E9.S22 — Een tekening per thema en per dossier.** *(PO 2026-11-15: "ik wil een SVG stijl toevoegen per check, topic en
+**E9.S22 — Een tekening per thema en per dossier.** *(vervallen op 2026-12-15: elk thema en dossier heeft nu een collage, E9.S37; PO 2026-11-15: "ik wil een SVG stijl toevoegen per check, topic en
 dossier en thema die iets toegepaster is en minder abstract", daarna "Kijk even in de ideelab website repo hoe we daar de
 visual bouwen, daar hebben we al een SVG stijl, die moet alleen wat abstracter met wat grain erover" en "Op het veld";
 PLAN #34.2ap)* Als bezoeker wil ik aan het beeld van een thema of dossier zien waar het over gaat, niet alleen dat het
@@ -1334,9 +1371,9 @@ van Factiz is.
 **E9.S23 — Het deelplaatje per factcheck.** *(PO 2026-11-15: "Maak nu het deelplaatje per factcheck (nadenken over
 economisch gebruik denk ik, zodat je niet duizenden versie hoeft te maken?)"; PLAN #34.2aq)* Als iemand die een factcheck
 deelt in een app wil ik dat de ontvanger de bewering en het oordeel al ziet voordat hij klikt.
-- AC1: 1200 bij 630. Bovenaan een band met het veld en de tekening van het thema (E9.S22); daaronder op een effen vlak de
+- AC1: 1200 bij 630. Bovenaan een band met de collage van het thema (E9.S37); daaronder op een effen vlak de
   bewering, het oordeel als label in woorden met zijn stip (zoals op de pagina, E9.S16) en de zin wie het checkte en
-  wanneer, en het woordmerk. Nooit een veld of tekening achter de bewering of het label (D11); geen eigen oordeel, geen
+  wanneer, en het woordmerk. Nooit een collage achter de bewering of het label (D11); geen eigen oordeel, geen
   percentage.
 - AC2: de bewering is dezelfde tekst als de kop van de pagina in die taal (de vertaling, anders het origineel); kan het
   lettertype dat schrift niet tonen, dan de Engelse versie, en anders geen bewering maar alleen het oordeel en de zin.
@@ -1345,12 +1382,11 @@ deelt in een app wil ik dat de ontvanger de bewering en het oordeel al ziet voor
   draagt de versie van de uitgave, zodat een cache het tot de volgende uitgave mag houden; het platform houdt de laatste
   in zijn geheugen.
 - AC4: het lettertype is Geist (OFL), het lettertype van de site, als bestand bij het platform; geen pakket erbij. De
-  tekeningen komen uit één bron voor de site en het plaatje (`site/src/lib/platen.js`, uitgeschreven naar
-  `factiz_site/static/platen.json`).
+  banden met de collages maakt `doublecheck/knipsels.py` vooraf, één per thema en dossier, voor Python en TypeScript.
 - AC5: elke factcheckpagina wijst in `og:image` naar haar eigen plaatje, met een beschrijving in woorden
   (`og:image:alt`).
 - AC6 *(PO 2026-11-15: "Ja, maak ze")*: een thema, een onderdeel en een dossier krijgen ook een eigen plaatje: dezelfde
-  band (bij een dossier zijn eigen veld en tekening), daaronder de soort (de kicker van de pagina, de naam van het thema
+  band (bij een dossier zijn eigen collage), daaronder de soort (de kicker van de pagina, de naam van het thema
   bij een onderdeel, de soort van een dossier), de naam groot, en het aantal factchecks (bij een dossier met redacties,
   talen en jaren). Op dezelfde zuinige manier (AC3). De overzichten en de vaste pagina's houden het algemene beeld.
 
@@ -1563,6 +1599,14 @@ andere taal, met de check die het dichtst bij mij staat eerst.
   leesproef van 200 nieuwe pagina's met hoogstens 1 fout op de 100 (B87), alleen bij de tekst waaruit ze kwamen. In een
   andere taal, en op een pagina zonder vraag, blijft *Klopt dit?*.
 - AC12 *(idem)*: daarna stand 2: elke factcheck één keer vindbaar (B73).
+- AC14 *(PO 2026-12-14: "Sommige van de statements van EU versus Disinfo zijn zo groot en wollig opgeschreven dat het
+  onduidelijk is wat nou de quote is, wat nou de disinformatie is", en op het voorstel "Ja, bouw dat voorstel voor de lange
+  teksten"; PLAN #37.28)*: is de getoonde bewering langer dan 280 tekens, dan is de kop van de pagina de zoekvraag van AC11 als
+  die er in de taal van de site is, en staat de bewering eronder klein, als citaat, onder *Zoals het rondging*, ingeklapt
+  tot drie regels met *Lees het hele bericht* (zonder script, met `details`); het origineel van een vertaling zit in het
+  uitgeklapte deel. Zonder zoekvraag blijft de bewering de kop, ingeklapt tot vier regels op dezelfde manier. Het vak van het
+  antwoord heet dan weer *Klopt dit?*. De wekelijkse routine schrijft de zoekvraag ook voor nieuwe pagina's. *(B87 rekende
+  met de hele bewering boven de vraag; die staat er nog, één klik weg, met Meld een fout.)*
 - AC13 *(PO 2026-11-22: "Ja, zo", daarna "Ja, bouw het"; maatregel 2 van de juridische verkenning, PLAN #34.2bw)*: een
   factcheck waarvan de bewering een privépersoon bij naam noemt bij een misdaad, ziekte, dood of seksualiteit, of een
   minderjarige, gaat in geen stand naar een zoekmachine: `noindex` en niet in de sitemap; lezen kan iedereen. Zo ook een
@@ -1573,6 +1617,18 @@ andere taal, met de check die het dichtst bij mij staat eerst.
   zoekvraag en elke lijst; in een titel, de omschrijving, de gestructureerde gegevens en het deelplaatje *[naam
   weggelaten]*. De naam staat nergens in de uitgave of de pagina, ook niet verstopt onder de sticker, en het zoekregister
   kent haar niet; een vertaling waarin de naam niet letterlijk staat, blijft weg. De naampagina's blijven dicht (AC9).
+
+**E9.S37 — De collages en hun bronnen.** *(PO 2026-12-15; PLAN #34.2ck, DESIGNSYSTEEM §3.7)* Als bezoeker herken ik Factiz
+aan zijn knipsels, en kan ik van elke foto zien wie haar maakte en of ik haar mag gebruiken.
+- AC1: elke foto in een collage staat op *Photos and licences* (`/photos/`, in elke taal van de site) met titel, maker,
+  licentie en een link naar het origineel, per plek waar ze te zien is. Een onbekende maker heet *onbekend*.
+- AC2: alleen publiek domein, CC0, CC BY, CC BY-SA of de Free Art License; een test weigert iets anders.
+- AC3: de pagina staat in de voet, de sitemap en zoekmachines zodra de eerste collage op de site staat, en eerder niet.
+- AC4: elke collage heeft een lichte en een donkere vorm; de bezoeker laadt er één, van factiz.org zelf.
+- AC5: de tekst op een collage haalt 4,5:1; een collage toont nooit een bewering of oordeel (D11).
+- AC6 *(PO 2026-12-15; PLAN #34.2cm)*: de kop van de start, een dossier en een thema loopt over de volle breedte van het
+  scherm; de tekst staat op dezelfde lijn als de rest van de pagina, en onderaan ligt een gescheurde rand. De strook onder
+  het menu staat alleen op pagina's zonder zo'n kop.
 
 **E9.S9 — Uitgeven.**
 - AC1: elke publicatie is een release met een manifest en een kaart: wat erin

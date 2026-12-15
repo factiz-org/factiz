@@ -20,6 +20,7 @@ from html.parser import HTMLParser
 import pytest
 import uvicorn
 
+from doublecheck import knipsels
 from doublecheck import namen as nm
 from doublecheck import publiceren as pb
 from factiz_site import app as fa
@@ -58,8 +59,11 @@ def _uitgave(map_, met_namen=True):
          "arabisch": _claim(lab, 2, ARABISCH, taal="ar"),
          "spaans": _claim(lab, 3, "Zelenski compró un yate de lujo", taal="es"),
          "vijandig": _claim(lab, 4, VIJANDIG),
-         "biolab": _claim(lab, 5, "Ukraine hosts secret biolabs")}
+         "biolab": _claim(lab, 5, "Ukraine hosts secret biolabs"),
+         # een bewering in een taal die geen sitetaal is, met een Engelse en een Nederlandse vertaling (PLAN #37.31)
+         "telugu": _claim(lab, 6, "రాజీవ్ గాంధీ పేరు పెట్టారు", taal="te")}
     _check(lab, n["villa"], "https://snopes.com/villa", datum="2024-03-05")
+    _check(lab, n["telugu"], "https://snopes.com/rajiv", datum="2023-05-05", taal="te")
     _check(lab, n["villa"], "https://factcheck.afp.com/villa", datum="2022-04-01", taal="fr", eigen="Faux")
     _check(lab, n["arabisch"], "https://euvsdisinfo.eu/report/villa", bron=EU, datum="2022-11-22", eigen="Disinformation",
            taal="ar")
@@ -85,7 +89,9 @@ def _uitgave(map_, met_namen=True):
         mp.setattr(nm, "MIN_PAGINAS", 2)
         manifest = pb.bouw(lab, map_ / "uit", register=REGISTER, vaag=frozenset(), datum="2026-11-13", indeling=indeling,
                            themas=THEMAS, landen=LANDEN, vertaalmaker="proef",
-                           vertalingen={"nl": {nr["villa"]: "Zelensky kocht een villa in Florida"}},
+                           vertalingen={"nl": {nr["villa"]: "Zelensky kocht een villa in Florida",
+                                               nr["telugu"]: "Er werd een operatie naar Rajiv Gandhi genoemd"},
+                                        "en": {nr["telugu"]: "An operation was named after Rajiv Gandhi"}},
                            dossiers=[dossier], namen=namen if met_namen else None)
     return manifest["bestand"], nr
 
@@ -369,10 +375,10 @@ def test_a_missing_file_is_a_plain_not_found_and_never_a_lasting_redirect(site):
         assert status == 404 and "location" not in koppen, (pad, status)
     status, koppen, _ = s.haal("/about")
     assert status == 301 and koppen["location"].endswith("/about/")
-    # het stijlblad van de velden draagt de versie van zijn inhoud in het adres, en dat adres bestaat
-    p = _lees(s, "/")
-    [velden] = [a["href"] for a in p.links("stylesheet") if "velden.css" in a["href"]]
-    assert re.fullmatch(r"/static/velden\.css\?v=[0-9a-f]{8}", velden) and s.haal(velden)[0] == 200
+    # de collages dragen de versie van hun inhoud in het adres, en dat adres bestaat
+    beeld = re.search(r"/static/knipsels/start-kop-licht\.webp\?v=[0-9a-f]{8}", knipsels.CSS.read_text(encoding="utf-8")).group(0)
+    with urllib.request.urlopen(f"http://127.0.0.1:{s.poort}{beeld}", timeout=30) as r:
+        assert r.status == 200 and r.headers["content-type"] == "image/webp"
 
 
 @pytest.mark.parametrize("taal", TALEN)
@@ -440,7 +446,17 @@ def test_a_claim_keeps_its_own_language_and_direction_inside_a_page_in_another_l
     villa = _lees(s, f"/nl/fact-checks/{nr['villa']}/")
     [kop] = villa.alle("h1")
     assert kop["attrs"]["lang"] == "nl" and villa.tekst(kop) == "Zelensky kocht een villa in Florida"
-    assert "Zelensky bought a villa in Florida" in [villa.tekst(e) for e in villa.alle("span", lang="en", dir="ltr")]
+    # het origineel is een link naar de pagina in de taal van de bewering (PLAN #37.31)
+    [naar] = villa.alle("a", hreflang="en", lang="en", dir="ltr")
+    assert naar["attrs"]["href"] == f"/fact-checks/{nr['villa']}/" and "Zelensky bought a villa in Florida" in villa.tekst(naar)
+    # een bewering in een taal die geen sitetaal is: het origineel blijft tekst, en *Lees in het Engels* wijst naar de Engelse
+    # pagina, de hoofdpagina; op de Engelse pagina zelf en bij een bewering in een sitetaal staat die link niet
+    telugu = _lees(s, f"/nl/fact-checks/{nr['telugu']}/")
+    [engels] = [a for a in telugu.alle("a", hreflang="en") if telugu.tekst(a) == "Lees in het Engels"]
+    assert engels["attrs"]["href"] == f"/fact-checks/{nr['telugu']}/"
+    assert not [a for a in telugu.alle("a") if "రాజీవ్" in telugu.tekst(a)]
+    assert "Read in English" not in str(_lees(s, f"/fact-checks/{nr['telugu']}/").alle("a"))
+    assert not [a for a in villa.alle("a") if villa.tekst(a) == "Lees in het Engels"]
     [kop] = _lees(s, f"/fr/fact-checks/{nr['spaans']}/").alle("h1")
     assert (kop["attrs"]["lang"], kop["attrs"]["dir"]) == ("es", "ltr")
     # het oordeel van een redactie staat in haar eigen taal
@@ -547,7 +563,7 @@ def test_the_brand_files_come_from_the_site_itself(site):
     s, _ = site
     for pad, soort in [("/favicon.ico", "image/"), ("/static/merk/favicon.ico", "image/"),
                        ("/static/merk/logo.svg", "image/svg+xml"), ("/static/merk/apple-touch-icon.png", "image/png"),
-                       ("/static/merk/og.jpg", "image/jpeg"), ("/static/velden.css", "text/css")]:
+                       ("/static/merk/og.jpg", "image/jpeg"), ("/static/knipsels/start-kop-licht.webp", "image/webp")]:
         with urllib.request.urlopen(f"http://127.0.0.1:{s.poort}{pad}", timeout=30) as r:
             assert r.status == 200 and r.headers["content-type"].startswith(soort), pad
             assert r.read() and "set-cookie" not in {k.lower() for k in r.headers}, pad
@@ -695,22 +711,16 @@ def test_a_fact_check_shares_its_own_image_and_the_site_serves_it(site, taal):
 
 
 @pytest.mark.parametrize("taal", TALEN)
-def test_themes_and_dossiers_carry_their_drawing_hidden_from_screen_readers(site, taal):
-    """Een tekening per thema en per dossier (PLAN #34.2ap, SPECS E9.S22): op de themakaarten, de dossierkaart en in de
-    kop; verborgen voor een schermlezer, zonder woorden; geen eigen korrel, want die komt van het veld (PLAN #34.2bf);
-    nooit bij de bewering."""
+def test_themes_and_dossiers_carry_their_collage_hidden_from_screen_readers(site, taal):
+    """Een collage per thema en per dossier (PLAN #34.2ck, SPECS E9.S37): op de kaarten en in de kop, leeg en verborgen voor
+    een schermlezer; de oude tekening en het veld zijn weg."""
     s, nr = site
-    for pad, minstens in (("/", 2), ("/themes/", 2), ("/themes/war/", 1), ("/dossiers/", 1), ("/dossiers/zelensky-luxury/", 1)):
+    for pad in ("/", "/themes/", "/themes/war/", "/dossiers/", "/dossiers/zelensky-luxury/"):
         status, _, html = s.haal(_pad(taal, pad))
         assert status == 200, pad
-        platen = re.findall(r'<span class="plaat[ "][^>]*>(.*?)</span>', html, re.S)
-        assert len(platen) >= minstens, (taal, pad, len(platen))
-        assert all('aria-hidden="true"' in m.group(0) for m in re.finditer(r'<span class="plaat[ "][^>]*>', html))
-        assert all("<text" not in p for p in platen), pad
-        assert "fz-korrel" not in html and "plaat-korrel" not in html and "feTurbulence" not in html, pad
-    status, _, html = s.haal(_pad(taal, f"/fact-checks/{nr['villa']}/"))
-    podium = html[html.index('class="podium'):html.index('id="antwoord"')]
-    assert 'class="plaat' not in podium and "fz-korrel" not in html
+        collages = re.findall(r'<(?:span|div) class="knipsel(?:kaart|beeld)[^>]*>\s*</', html)
+        assert collages and all('aria-hidden="true"' in c for c in collages), (taal, pad)
+        assert 'class="plaat' not in html and "kaartveld" not in html, (taal, pad)
 
 
 def test_search_and_sort_stand_on_one_row_above_the_list_beside_the_filters(site):
@@ -727,13 +737,13 @@ def test_search_and_sort_stand_on_one_row_above_the_list_beside_the_filters(site
         assert html.rindex('data-rij="zoeken"', 0, veld) > paneel, pad
 
 
-def test_a_filter_heading_stands_free_of_the_line_between_groups_in_small_capitals():
+def test_a_filter_heading_stands_free_of_the_line_between_groups():
     """De volgorde van de filters (PLAN #34.2bh): de kop van een groep (een legend) staat los van de rand, anders zet de
-    browser hem in de lijn en wist hij die weg, met de lucht van de groep pas onder de kop; klein en in hoofdletters."""
+    browser hem in de lijn en wist hij die weg, met de lucht van de groep pas onder de kop. Sinds #34.2co zonder hoofdletters, zoals elk kopje."""
     css = (websitebouw.SITE / "src" / "styles" / "site.css").read_text(encoding="utf-8")
     kop = re.search(r"\.fz \.filterkop \{([^}]*)\}", css).group(1)
     groep = re.search(r"\.fz \.filtergroep \{([^}]*)\}", css).group(1)
-    assert "float: inline-start" in kop and "width: 100%" in kop and "text-transform: uppercase" in kop
+    assert "float: inline-start" in kop and "width: 100%" in kop and "uppercase" not in kop
     assert "border-top: 1px solid var(--lijn-sterk)" in groep
     assert re.search(r"\.fz \.filterkop \+ \* \{[^}]*clear: both", css)
 
@@ -785,7 +795,8 @@ def test_the_filters_beside_the_list_stand_in_one_panel_with_the_border_of_the_c
 
 @pytest.mark.parametrize("taal", TALEN)
 def test_the_context_cards_beside_a_fact_check_show_what_the_platform_counted(site, taal):
-    """Contextkaarten (PLAN #34.2an, SPECS E9.S21): hoogstens vier, in de volgorde van het platform; elke kaart een kop met
+    """Contextkaarten (PLAN #34.2an, SPECS E9.S21): hoogstens vier, in de volgorde van het platform, met het dossier als
+    laatste omdat het in het blok staat dat in beeld blijft (PLAN #34.2cq); elke kaart een kop met
     de vraag, de zin en de noot van het platform, alleen de links die het platform gaf, en een beeld dat een schermlezer
     overslaat. De bewering en het oordeel staan op een eigen vlak, nooit op een veld (D11)."""
     s, nr = site
@@ -795,7 +806,7 @@ def test_the_context_cards_beside_a_fact_check_show_what_the_platform_counted(si
         assert status == 200
         kaarten = re.findall(r'<section class="ck"([^>]*)>(.*?)</section>', html, re.S)
         assert len(kaarten) == len(g["context"]) <= 4, (taal, sleutel)
-        for (attrs, binnen), k in zip(kaarten, g["context"]):
+        for (attrs, binnen), k in zip(kaarten, sorted(g["context"], key=lambda k: k["soort"] == "dossier")):
             assert f'data-soort="{k["soort"]}"' in attrs, (taal, sleutel, k["soort"])
             p = Pagina(binnen)
             [kop] = p.alle("h2")
@@ -1358,12 +1369,14 @@ def test_robots_opens_for_every_crawler_and_closes_only_internal_paths_and_filte
     from factiz_site.bewaking import groep_ster
     assert tekst.splitlines()[0] == "User-agent: *"
     anderen = [r.split(":", 1)[1].strip() for r in tekst.splitlines() if r.startswith("User-agent:")][1:]
-    assert anderen == ["GoogleOther", "DataForSeoBot", "ExaSearchBot", "ElevenlabsCrawler"]
+    # Amazonbot alles behalve de deelplaatjes (PO 2026-12-14: "meer de partijen die direct citeren"), de rest geweerd
+    assert anderen == ["Amazonbot", "GoogleOther", "DataForSeoBot", "ExaSearchBot", "ElevenlabsCrawler", "Reflectionbot",
+                       "DotBot", "AhrefsBot", "SemrushBot", "MJ12bot", "Bytespider", "RiverBot"]
     assert f"Sitemap: {BASIS}/sitemap.xml" in tekst.splitlines()
     tekst = "\n".join(groep_ster(tekst))
     open_ = ["/", "/nl/", f"/fact-checks/{nr['villa']}/", "/fact-checks/?p=2", "/nl/themes/war/?p=2",
              "/names/?letter=0&soort=organisatie", "/nl/names/?letter=a&soort=persoon", f"/deelbeeld/en/{nr['villa']}.jpg?v=x",
-             "/static/velden.css?v=abc", "/_astro/site.css", "/sitemap.xml", "/sitemaps/en-vast.xml", "/llms.txt",
+             "/static/knipsels/start-kop-licht.webp?v=abc", "/_astro/site.css", "/sitemap.xml", "/sitemaps/en-vast.xml", "/llms.txt",
              f"/{INDEXNOW}.txt"]
     dicht = ["/api/en/archief", "/_geheugen/x", "/_deelbeeld/x", "/fact-checks/?taal=en", "/fact-checks/?taal=en&p=2",
              "/nl/fact-checks/?sorteer=oud", "/explore/?thema=war", "/names/?soort=persoon"]
@@ -1412,6 +1425,8 @@ def test_every_page_lines_up_with_the_navigation_in_one_container(site, taal):
         status, _, tekst = s.haal(_pad(taal, pad))
         p = Pagina(tekst)
         in_main = [e for e in p.elementen if "main" in e["binnen"] and "class" in e["attrs"]]
+        if "knipselkop" in in_main[0]["attrs"]["class"].split():            # het papier loopt door, de tekst niet (#34.2cm)
+            in_main = in_main[1:]
         assert in_main and "baan" in in_main[0]["attrs"]["class"].split(), (taal, pad)
         assert not any("leesbaan" in e["attrs"].get("class", "") for e in p.elementen), (taal, pad)
 
@@ -1450,15 +1465,18 @@ def test_the_footer_says_the_day_of_the_edition_and_of_the_latest_fact_check_out
 
 def test_the_fixed_pages_carry_the_day_of_the_edition_only_where_an_edition_changes_them(stap_een):
     """`lastmod` alleen waar het klopt (PLAN #34.2bz): de start, de lijst, de thema's, de redacties, de bronnen en Verkennen
-    tellen mee met elke uitgave; Over, Platform, de dossiers en het register van namen niet, die krijgen er geen."""
+    tellen mee met elke uitgave; Over, Platform en het register van namen niet, die krijgen er geen. Een dossier krijgt de
+    dag van zijn nieuwste check (PLAN #37.33, 3c)."""
     s, _ = stap_een
     vast = {r["loc"][len(BASIS):]: r["lastmod"] for r in _sitemaps(s)[f"{BASIS}/sitemaps/en-vast.xml"]}
     for pad in ("/", "/fact-checks/", "/themes/", "/newsrooms/", "/sources/", "/explore/", "/explore/network/"):
         assert vast[pad] == "2026-11-13", pad
     assert any(p.startswith("/themes/") and p != "/themes/" and d == "2026-11-13" for p, d in vast.items())
     for pad, dag in vast.items():
-        if pad in ("/about/", "/platform/") or pad.startswith(("/dossiers/", "/names/")):
+        if pad in ("/about/", "/platform/", "/dossiers/") or pad.startswith("/names/"):
             assert dag is None, pad
+        elif pad.startswith("/dossiers/"):
+            assert dag and re.fullmatch(r"\d{4}-\d\d-\d\d", dag), pad
 
 
 def test_a_fact_check_page_says_in_its_structured_data_when_it_last_changed(site):

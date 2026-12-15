@@ -188,6 +188,9 @@ def controleer(check: dict) -> list[str]:
                 fouten.append(f"bron {b.get('nr')}: de archiefkopie ontbreekt")
         elif not str(b.get("url", "")).startswith(("https://", "http://")):
             fouten.append(f"bron {b.get('nr')}: de link is geen webadres")
+        # achter een betaalmuur (PO 2026-12-14): waar of onwaar, zodat een typfout nooit stil het label weglaat
+        if "betaalmuur" in b and not isinstance(b["betaalmuur"], bool):
+            fouten.append(f"bron {b.get('nr')}: betaalmuur is true of false")
         if b.get("archief") and not str(b["archief"]).startswith(("https://", "http://")):
             fouten.append(f"bron {b.get('nr')}: de archiefkopie is geen webadres")
     if len(set(nummers)) != len(nummers):

@@ -1,5 +1,5 @@
 {
- "toelichting": "Een voorstel van Claude (PLAN #37.5): de twee eigen checks van Factiz over beelden uit Amsterdam die rondgingen als protest over Gaza, en elke factcheck uit het archief vanaf 7 oktober 2023 over de oorlog in Gaza, de aanval van Hamas, de gijzelaars, de doden, hulp en honger, de bestanden, de vloten, de zaken in Den Haag en de protesten erover; de lezing staat in docs/steekproeven/33.6-dossier-gaza-oorlog.json. De PO las het dossier en gaf akkoord op 2026-11-19. Strenge keuze (SPECS E9.S7 AC10): de 111 beweringen die het vaakst rondgingen, hoogstens 25 per jaar, van de 1364; de rest in data/dossiers/gaza-oorlog/inkorten.json.",
+ "toelichting": "Een voorstel van Claude (PLAN #37.5): de twee eigen checks van Factiz over beelden uit Amsterdam die rondgingen als protest over Gaza, en elke factcheck uit het archief vanaf 7 oktober 2023 over de oorlog in Gaza, de aanval van Hamas, de gijzelaars, de doden, hulp en honger, de bestanden, de vloten, de zaken in Den Haag en de protesten erover; de lezing staat in docs/steekproeven/33.6-dossier-gaza-oorlog.json. De PO las het dossier en gaf akkoord op 2026-11-19. Strenge keuze (SPECS E9.S7 AC10): de 141 beweringen die het vaakst rondgingen, hoogstens 25 per jaar, van de 1364; de rest in data/dossiers/gaza-oorlog/inkorten.json.",
  "goedgekeurd_door": "Claude en PO",
  "datum": "2026-11-19",
  "factchecks": [
@@ -10,10 +10,94 @@
    "nummer": "d6f567757781ed63"
   },
   {
-   "nummer": "350575a63df4da05"
+   "nummer": "188a8663f43dcb21"
   },
   {
-   "nummer": "095ed9e809bc9243"
+   "nummer": "25a45e993998aea7"
+  },
+  {
+   "nummer": "ece3305c90ed092c"
+  },
+  {
+   "nummer": "02ef97e02a566fb4"
+  },
+  {
+   "nummer": "6bce86a98b9174d6"
+  },
+  {
+   "nummer": "fadbb3efbc2cfc84"
+  },
+  {
+   "nummer": "d6b5d184a9fc6a10"
+  },
+  {
+   "nummer": "b8e4d9918966656b"
+  },
+  {
+   "nummer": "8a712fff8d2b9263"
+  },
+  {
+   "nummer": "77639d541899e2ab"
+  },
+  {
+   "nummer": "0c745ccbea18d0cd"
+  },
+  {
+   "nummer": "a0fd60ce4b33ec9f"
+  },
+  {
+   "nummer": "4810046517a00b11"
+  },
+  {
+   "nummer": "4efd997e3d28ed92"
+  },
+  {
+   "nummer": "97d7be67542146c6"
+  },
+  {
+   "nummer": "ba23e287d25866c9"
+  },
+  {
+   "nummer": "8de5deb10539e4b1"
+  },
+  {
+   "nummer": "e56b8a22e32525df"
+  },
+  {
+   "nummer": "87eca537273c2b42"
+  },
+  {
+   "nummer": "13c2c8731fba5f97"
+  },
+  {
+   "nummer": "30490df1b6cc5d9b"
+  },
+  {
+   "nummer": "f0073e1eeae9f630"
+  },
+  {
+   "nummer": "153ad94e032c1eb7"
+  },
+  {
+   "nummer": "0554df880280283a"
+  },
+  {
+   "nummer": "790873fef396fdff"
+  },
+  {
+   "nummer": "a867bb00757852b6"
+  },
+  {
+   "nummer": "ccfe3b4b1ea6f0eb"
+  },
+  {
+   "nummer": "d07d4e77d231f79b"
+  },
+  {
+   "nummer": "1c34b9ea3d4ce148"
+  },
+  {
+   "nummer": "a4d801c6bc67eb24"
   },
   {
    "nummer": "096debb43bfae3ef"
@@ -41,9 +125,6 @@
   },
   {
    "nummer": "1255c236f9f5a85c"
-  },
-  {
-   "nummer": "02ef97e02a566fb4"
   },
   {
    "nummer": "29662f7384359587"
@@ -118,16 +199,16 @@
    "nummer": "11deb193621d32fc"
   },
   {
+   "nummer": "72214e7ffd0425c1"
+  },
+  {
    "nummer": "20603befd7a50987"
   },
   {
-   "nummer": "1463f47e7772974c"
+   "nummer": "b7b5d8900892fba5"
   },
   {
    "nummer": "20cc6669ee27692b"
-  },
-  {
-   "nummer": "9ce2732ec588814c"
   },
   {
    "nummer": "027e83afbbc015ad"
@@ -155,9 +236,6 @@
   },
   {
    "nummer": "5a6e3eb04b0fa741"
-  },
-  {
-   "nummer": "0bb4d1dbb357daef"
   },
   {
    "nummer": "8340529109dbe0d9"
@@ -202,13 +280,25 @@
    "nummer": "5da4f6e30a457f12"
   },
   {
+   "nummer": "701384371b366eb8"
+  },
+  {
    "nummer": "c0ec88195d41b7e0"
   },
   {
    "nummer": "6973a45bb283338a"
   },
   {
+   "nummer": "1d3acfef52746f8b"
+  },
+  {
+   "nummer": "96b0b69c794febe0"
+  },
+  {
    "nummer": "a243c24a7b3ac14c"
+  },
+  {
+   "nummer": "01c9bbafcfefe22f"
   },
   {
    "nummer": "0019992dcc600ac9"
@@ -226,19 +316,10 @@
    "nummer": "3b7fe569c53052d3"
   },
   {
-   "nummer": "30490df1b6cc5d9b"
-  },
-  {
    "nummer": "05bf9bfc99f1fe2b"
   },
   {
    "nummer": "b0668be72c50402d"
-  },
-  {
-   "nummer": "87eca537273c2b42"
-  },
-  {
-   "nummer": "13c2c8731fba5f97"
   },
   {
    "nummer": "3bfc9ecb9a7ea27a"
@@ -259,9 +340,6 @@
    "nummer": "9372da32ddc3d1a6"
   },
   {
-   "nummer": "8f7b418e27043480"
-  },
-  {
    "nummer": "d2badfeadc04f3dd"
   },
   {
@@ -278,9 +356,6 @@
   },
   {
    "nummer": "c4bc0a150bd41ffc"
-  },
-  {
-   "nummer": "d07d4e77d231f79b"
   },
   {
    "nummer": "bbddf6e15f639566"
@@ -310,10 +385,25 @@
    "nummer": "3d9b121e03002ccc"
   },
   {
-   "nummer": "153ad94e032c1eb7"
+   "nummer": "197f76bdfaad5100"
   },
   {
    "nummer": "3e5afc93b2f0e413"
+  },
+  {
+   "nummer": "d36762b7111db50a"
+  },
+  {
+   "nummer": "1b4cdb596368b3de"
+  },
+  {
+   "nummer": "39efcea0777ccb39"
+  },
+  {
+   "nummer": "4614499f9548f7a0"
+  },
+  {
+   "nummer": "7c02d0fb23bdd1f6"
   },
   {
    "nummer": "669e57c1a95b80a7"

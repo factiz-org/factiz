@@ -1,7 +1,7 @@
 // Kleur en icoon per onderwerp (PLAN #34.2ag, SPECS E9.S16, DESIGNSYSTEEM §4): een vierkante tegel met de kleur van de
 // familie en het icoon van het thema. Het oordeel blijft een rondje met een woord; een land krijgt nooit een kleur. De
-// familie is die van het veld van het thema (`doublecheck/velden.py`, THEMA_VELDEN); `tests/test_site_themakleur.py` eist
-// dat ze gelijk zijn en meet de kleuren in `site.css`. De tegel is voor schermlezers verborgen: de naam staat er altijd naast.
+// familie is ook de kleur van het vel in de collage van het thema (`doublecheck/knipsels.py`); `tests/test_site_themakleur.py`
+// meet de kleuren in `site.css`. De tegel is voor schermlezers verborgen: de naam staat er altijd naast.
 //
 // De iconen zijn van Lucide (https://lucide.dev), versie 0.460.0, overgenomen als gegevens, zonder het pakket.
 // ISC License. Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other

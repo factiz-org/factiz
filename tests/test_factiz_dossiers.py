@@ -1,5 +1,6 @@
 """Dossiers op het platform (PLAN #33.6, SPECS E9.S7, DESIGN §4r): een verhaal of een netwerk, met een tijdlijn."""
 
+from pathlib import Path
 import pytest
 from starlette.testclient import TestClient
 
@@ -83,6 +84,8 @@ def _site(tmp_path_factory, met_dossiers=True, concepten=False):
                        vertalingen={"nl": {nr["hindi"]: "Zelensky kocht een casino"},
                                     "en": {nr["hindi"]: "Zelensky bought a casino"}}, vertaalmaker="proef",
                        dossiers=dossiers if met_dossiers else None, concepten=concepten,
+                       # #37.27: een begrip dat een mens koos, om op te zoeken (in drie factchecks)
+                       gekozen_begrippen={"zelensky-luxury": {"en": ["bought"]}},
                        # #34.2o en #34.2p: de vertaalde woorden van een redactie, en lijkt op (de jacht is al een versie
                        # van de villa in het dossier en hoort dus niet bij Lijkt op)
                        glossen={"False": {"en": "False", "nl": "Onwaar", "de": "Falsch", "es": "Falso", "fr": "Faux"}},
@@ -99,8 +102,13 @@ def _site(tmp_path_factory, met_dossiers=True, concepten=False):
                                        "vraag": "Is it true that garlic water cures covid, as a long message that keeps going round "
                                                 "in family chats claims, with recipes and a list of doctors?",
                                        "onderwerp": "Garlic water and covid"},
+                           nr["jacht"]: {"taal": "en", "bron": "Zelensky bought two yachts for 75 million dollars",
+                                         "vraag": "Did Zelensky buy two yachts?", "onderwerp": "Zelensky's yachts"},
                            nr["zonder_datum"]: {"taal": "en", "bron": "Zelenska bought a Bugatti",
-                                                "vraag": "Did Zelenska buy a Bugatti?", "onderwerp": "Zelenska and a Bugatti"}})
+                                                "vraag": "Did Zelenska buy a Bugatti?", "onderwerp": "Zelenska and a Bugatti"}},
+                       # #37.32: de vraag over het casino ook in het Engels, waar de pagina een vertaling heeft
+                       zoekvraag_vertalingen={(nr["hindi"], "en"): {"van_vraag": "क्या ज़ेलेंस्की ने एक कैसीनो खरीदा?",
+                                                                    "vraag": "Did Zelensky buy a casino?", "onderwerp": "Zelensky and a casino"}})
     client = TestClient(fa.maak_app(manifest["bestand"]), follow_redirects=False)
     client.bestand = manifest["bestand"]        # voor de vergelijking met de TypeScript-kant (#34.2bo)
     return client, nr
@@ -136,6 +144,30 @@ def test_the_overview_names_every_dossier_with_its_kind_in_the_language_of_the_s
     assert (kaarten["zelensky-luxury"]["soort_tekst"], kaarten["doppelganger"]["soort_tekst"]) == soort
 
 
+def test_a_story_that_keeps_coming_back_is_chosen_by_a_person_and_needs_checks_in_enough_years(site, voorbeeld, monkeypatch):
+    """PLAN #34.2cl, SPECS E9.S7 AC13: aangewezen én genoeg jaren met checks; een concept nooit."""
+    client, _ = site
+    assert client.get("/api/nl/dossiers").json()["terug"] is None                  # niets aangewezen: geen groep
+    aan = {"jaren": 2, "dossiers": ["zelensky-luxury", "in-de-maak"]}
+    monkeypatch.setattr(fa.i18n, "terugkerend", lambda: aan)
+    terug = client.get("/api/nl/dossiers").json()["terug"]
+    assert terug["kop"] == "Verhalen die blijven terugkomen"
+    assert terug["dossiers"] == [{"sleutel": "zelensky-luxury", "jaren": "Gecheckt in 2 verschillende jaren, 2023 tot 2024"}]
+    assert "zelensky-luxury" in str(client.get("/api/nl/dossiers").json()["groepen"])          # blijft ook bij zijn thema
+    aan["jaren"] = 1
+    assert "in-de-maak" not in str(voorbeeld[0].get("/api/nl/dossiers").json()["terug"])
+    aan["jaren"] = 3
+    assert client.get("/api/nl/dossiers").json()["terug"] is None
+
+
+def test_the_six_stories_that_keep_coming_back_exist_and_are_approved():
+    lijst = fa.i18n.terugkerend()
+    assert lijst["jaren"] == 7 and lijst["dossiers"][0] == "navo-uitbreiding" and len(set(lijst["dossiers"])) == 6
+    for sleutel in lijst["dossiers"]:
+        ruw = (Path(ds.__file__).parents[1] / "content" / "dossiers" / sleutel / "dossier.toml").read_text(encoding="utf-8")
+        assert 'status = "akkoord"' in ruw, sleutel
+
+
 @pytest.mark.parametrize("taal", TALEN)
 def test_a_dossier_opens_with_its_kind_its_name_and_one_paragraph_in_the_language_of_the_site(site, taal):
     client, _ = site
@@ -146,6 +178,22 @@ def test_a_dossier_opens_with_its_kind_its_name_and_one_paragraph_in_the_languag
     # hetzelfde dossier bestaat in de andere talen
     for ander in TALEN:
         assert client.get(f"/api/{ander}/dossier/zelensky-luxury").json()["sleutel"] == "zelensky-luxury"
+
+
+def test_what_people_ask_names_each_newsroom_once_and_shows_nothing_with_too_few(site, monkeypatch):
+    """PLAN #37.33, 3b: de vragen van de factchecks die de meeste redacties checkten eerst, eigen of vertaald, elk met het
+    oordeel van de redacties en een link; elke redactie hoogstens één keer (PO 2026-12-14: "We moeten oppassen met alles
+    uit één bron geven"); met minder dan het minimum geen blok."""
+    client, nr = site
+    d = client.get("/api/en/dossier/zelensky-luxury").json()
+    assert d["vragen_kop"] == "What people ask"
+    # de villa (Snopes en AFP) eerst, dan de jachten (Maldita); het casino en de Bugatti zijn ook van Snopes en vallen weg,
+    # dus twee vragen: onder het minimum van drie
+    assert d["vragen"] == []
+    monkeypatch.setattr(fa, "DOSSIERVRAGEN", (2, 5))
+    d = client.get("/api/en/dossier/zelensky-luxury").json()
+    assert [v["vraag"] for v in d["vragen"]] == ["Did Zelensky buy a villa in Florida?", "Did Zelensky buy two yachts?"]
+    assert all(v["href"].startswith("/fact-checks/") and v["stempel"] for v in d["vragen"])
 
 
 def test_where_we_stand_is_counted_from_the_database(site):

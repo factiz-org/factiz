@@ -78,4 +78,6 @@ def test_it_wears_the_logo_and_the_field_of_the_site(pagina):
     woordmerk = (Path(__file__).resolve().parent.parent / "factiz_site" / "static" / "merk" / "woordmerk-inline.svg").read_text(
         encoding="utf-8")
     assert woordmerk.strip()[:60] in pagina
-    assert re.search(r'<img class="veld" src="/_astro/corpus\.[^"]+\.webp"[^>]*alt=""', pagina)
+    # het papier met de gescheurde rand, licht en donker, uit de eigen bouw (PLAN #34.2ck)
+    for naam in ("papier-e4ddcf", "papier-211f1c", "rand-voet-licht", "rand-voet-donker"):
+        assert re.search(rf"url\(/_astro/{naam}\.[^)]+\.webp\)", pagina), naam

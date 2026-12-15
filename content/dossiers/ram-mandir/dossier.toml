@@ -1,0 +1,98 @@
+# Een dossier van het platform (PLAN #33.6, SPECS E9.S7). Een mens schrijft dit bestand; de factchecks die erbij
+# horen staan in factchecks.json en komen daar alleen na goedkeuring. `python -m doublecheck.dossiers` leest en keurt.
+# Gevonden in het eigen archief en gekozen door de PO op 2026-12-14 ("Approve, start Ram Mandir"; docs/voorstellen/
+# 2026-12-13-zoekverkeer-en-dossiers.md §5b). De tekst is een concept van Claude; data worden bij de bron nagelezen.
+
+soort = "verhaal"            # verhaal of netwerk
+status = "akkoord"           # concept of akkoord; alleen akkoord gaat in een uitgave
+akkoord = '2026-12-14, PO: "Approve, 2020–21"'
+thema = "society"
+onderdeel = "religion"
+
+[naam]
+nl = "De beweringen over de Ram-tempel in Ayodhya"
+en = "Claims about the Ram temple in Ayodhya"
+de = "Die Behauptungen über den Ram-Tempel in Ayodhya"
+es = "Las afirmaciones sobre el templo de Ram en Ayodhya"
+fr = "Les affirmations sur le temple de Ram à Ayodhya"
+pt = "Alegações sobre o templo de Ram em Ayodhya"
+ru = "Утверждения о храме Рамы в Айодхье"
+uk = "Твердження про храм Рами в Айодх'ї"
+id = "Klaim tentang kuil Ram di Ayodhya"
+tr = "Ayodhya'daki Ram tapınağı hakkındaki iddialar"
+zh = "關於阿逾陀羅摩神廟的查核訊息"
+ja = "アヨーディヤーのラーム寺院をめぐる言説"
+hi = "अयोध्या के राम मंदिर को लेकर किए गए दावे"
+ar = "ادعاءات عن معبد رام في أيودهيا"
+fa = "ادعاها درباره معبد رام در آیودهیا"
+
+[inleiding]
+nl = """
+Op 22 januari 2024 wijdde premier Narendra Modi in Ayodhya de nieuwe tempel voor de god Ram in, op de plek waar tot 1992 de Babri-moskee stond. De bouw begon na de uitspraak van het Indiase Hooggerechtshof in 2019 en de eerste steen in augustus 2020. Rond de bouw, de inwijding en de eerste maanden van de tempel ging veel rond dat redacties natrokken: foto's en video's van andere tempels of uit computerprogramma's, verzonnen uitnodigingen, giften en uitspraken van bekende Indiërs, beweringen over lekkages en geld, en berichten over hoe het buitenland reageerde. Dit dossier zet die versies op een tijdlijn. Elke factcheck zegt wat die redactie vond; Factiz voegt geen eigen oordeel toe. In de lijst staan alleen factchecks die we mogen overnemen; ze is dus niet volledig."""
+en = """
+On 22 January 2024 Prime Minister Narendra Modi consecrated the new temple to the god Ram in Ayodhya, on the site where the Babri mosque stood until 1992. Construction began after the ruling of India's Supreme Court in 2019 and the laying of the foundation stone in August 2020. Around the construction, the consecration and the temple's first months, much went round that newsrooms checked: photos and videos of other temples or made with software, invented invitations, donations and quotes from well-known Indians, claims about leaks and money, and reports of how other countries reacted. This dossier puts those versions on a timeline. Each fact-check says what that newsroom found; Factiz adds no verdict of its own. The list holds only fact-checks we may republish, so it is not complete."""
+de = """
+Am 22. Januar 2024 weihte Premierminister Narendra Modi in Ayodhya den neuen Tempel für den Gott Ram ein, an der Stelle, an der bis 1992 die Babri-Moschee stand. Der Bau begann nach dem Urteil des indischen Obersten Gerichts 2019 und der Grundsteinlegung im August 2020. Rund um den Bau, die Einweihung und die ersten Monate des Tempels verbreitete sich vieles, das Redaktionen prüften: Fotos und Videos anderer Tempel oder aus Computerprogrammen, erfundene Einladungen, Spenden und Zitate bekannter Inder, Behauptungen über undichte Stellen und Geld sowie Meldungen darüber, wie das Ausland reagierte. Dieses Dossier ordnet diese Fassungen auf einer Zeitleiste. Jeder Faktencheck sagt, was die jeweilige Redaktion herausfand; Factiz fügt kein eigenes Urteil hinzu. Die Liste enthält nur Faktenchecks, die wir übernehmen dürfen; sie ist also nicht vollständig."""
+es = """
+El 22 de enero de 2024, el primer ministro Narendra Modi consagró en Ayodhya el nuevo templo dedicado al dios Ram, en el lugar donde hasta 1992 se alzaba la mezquita de Babri. La construcción empezó tras el fallo del Tribunal Supremo de la India en 2019 y la colocación de la primera piedra en agosto de 2020. En torno a la construcción, la consagración y los primeros meses del templo circuló mucho contenido que las redacciones verificaron: fotos y vídeos de otros templos o hechos con programas informáticos, invitaciones, donaciones y citas inventadas de indios conocidos, afirmaciones sobre goteras y dinero, y noticias sobre cómo reaccionaron otros países. Este dosier ordena esas versiones en una cronología. Cada verificación dice lo que encontró esa redacción; Factiz no añade un veredicto propio. La lista solo contiene verificaciones que podemos reproducir, así que no está completa."""
+fr = """
+Le 22 janvier 2024, le Premier ministre Narendra Modi a consacré à Ayodhya le nouveau temple dédié au dieu Ram, sur le site où se trouvait jusqu’en 1992 la mosquée de Babri. La construction a commencé après l’arrêt de la Cour suprême indienne en 2019 et la pose de la première pierre en août 2020. Autour de la construction, de la consécration et des premiers mois du temple, beaucoup de contenus ont circulé que des rédactions ont vérifiés : photos et vidéos d’autres temples ou réalisées avec des logiciels, invitations, dons et citations inventés de personnalités indiennes, affirmations sur des fuites d’eau et de l’argent, et nouvelles sur les réactions à l’étranger. Ce dossier place ces versions sur une chronologie. Chaque vérification dit ce que cette rédaction a trouvé ; Factiz n’ajoute aucun verdict. La liste ne contient que des vérifications que nous pouvons reprendre ; elle n’est donc pas complète."""
+pt = '''
+Em 22 de janeiro de 2024, o primeiro-ministro Narendra Modi consagrou o novo templo do deus Ram em Ayodhya, no local onde ficou a mesquita Babri até 1992. A construção começou após a decisão da Suprema Corte da Índia em 2019 e o lançamento da pedra fundamental em agosto de 2020. Em torno da obra, da consagração e dos primeiros meses do templo, circulou muita coisa que as agências checaram: fotos e vídeos de outros templos ou feitos com software, convites inventados, doações e frases atribuídas a indianos conhecidos, alegações sobre vazamentos e dinheiro, e relatos sobre como outros países reagiram. Este dossiê organiza essas versões em uma linha do tempo. Cada checagem diz o que aquela agência constatou; a Factiz não acrescenta nenhuma classificação própria. A lista inclui apenas checagens que podemos republicar, por isso não está completa.'''
+ru = '''
+22 января 2024 года премьер-министр Нарендра Моди освятил новый храм бога Рамы в Айодхье, на месте, где до 1992 года стояла мечеть Бабри. Строительство началось после решения Верховного суда Индии в 2019 году и закладки первого камня в августе 2020 года. Вокруг строительства, освящения и первых месяцев работы храма ходило много версий, которые проверяли редакции: фото и видео других храмов или созданные с помощью программ, выдуманные приглашения, пожертвования и цитаты известных индийцев, утверждения об утечках и деньгах, сообщения о том, как отреагировали другие страны. В этом досье эти версии собраны на временной шкале. Каждый фактчек говорит о том, что выяснила эта редакция; своего вердикта Factiz не добавляет. В список входят только те фактчеки, которые мы вправе republish, поэтому он не полный.'''
+uk = '''
+22 січня 2024 року прем'єр-міністр Нарендра Моді освятив новий храм бога Рами в Айодх'ї, на місці, де до 1992 року стояла мечеть Бабри. Будівництво почалося після рішення Верховного суду Індії 2019 року та закладення наріжного каменя в серпні 2020 року. Навколо будівництва, освячення та перших місяців роботи храму поширювалося багато такого, що перевіряли редакції: фото й відео інших храмів або створені за допомогою програм, вигадані запрошення, пожертви та цитати відомих індійців, твердження про протікання даху й про гроші, а також повідомлення про те, як відреагували інші країни. Це досьє розміщує ці версії на часовій шкалі. Кожен фактчек показує, що знайшла саме ця редакція, а Factiz не додає власного вердикту. У списку лише ті фактчеки, які ми маємо право републікувати, тому він неповний.'''
+id = '''
+Pada 22 Januari 2024, Perdana Menteri Narendra Modi meresmikan kuil baru untuk dewa Ram di Ayodhya, di lokasi tempat Masjid Babri berdiri hingga 1992. Pembangunan dimulai setelah putusan Mahkamah Agung India pada 2019 dan peletakan batu pertama pada Agustus 2020. Seputar pembangunan, peresmian, dan bulan-bulan pertama kuil itu, banyak kabar beredar yang diperiksa oleh organisasi pemeriksa fakta: foto dan video kuil lain atau yang dibuat dengan perangkat lunak, undangan, sumbangan, dan kutipan tokoh India terkenal yang dikarang, klaim tentang kebocoran dan uang, serta laporan tentang reaksi negara lain. Dosir ini menempatkan berbagai versi kabar itu dalam satu lini masa. Setiap cek fakta menyampaikan apa yang ditemukan organisasi pemeriksa fakta tersebut; Factiz tidak menambahkan kesimpulan sendiri. Daftar ini hanya memuat cek fakta yang boleh kami terbitkan ulang, jadi tidak lengkap.'''
+tr = '''
+22 Ocak 2024'te Başbakan Narendra Modi, Ayodhya'da Babri Camii'nin 1992'ye kadar bulunduğu yerde yapılan yeni Ram tapınağının açılış törenini gerçekleştirdi. İnşaat, Hindistan Yüksek Mahkemesi'nin 2019'daki kararının ve Ağustos 2020'deki temel atma töreninin ardından başladı. İnşaat, açılış töreni ve tapınağın ilk ayları boyunca doğrulama kuruluşlarının incelediği pek çok şey dolaştı: başka tapınaklara ait ya da yazılımla üretilmiş fotoğraflar ve videolar, uydurma davetiyeler, bağışlar ve tanınmış Hintlilere ait sözler, sızıntılar ve para hakkındaki iddialar, ayrıca başka ülkelerin nasıl tepki verdiğine dair haberler. Bu dosya, söz konusu anlatımları bir zaman çizelgesinde bir araya getiriyor. Her doğrulama, ilgili doğrulama kuruluşunun ne bulduğunu aktarır; Factiz kendi başına bir karar eklemez. Liste yalnızca yeniden yayımlama iznimiz olan doğrulamaları içerir, bu yüzden eksiksiz değildir.'''
+zh = '''
+2024 年 1 月 22 日，總理莫迪為阿逾陀新建的羅摩神廟主持開光儀式。這座神廟所在之處，在 1992 年以前是巴布里清真寺。印度最高法院於 2019 年作出裁決，2020 年 8 月奠基後開始動工。在興建、開光儀式以及神廟啟用後的最初幾個月，流傳了許多經查核機構查核過的訊息，包括其他寺廟的照片與影片、以軟體製作的照片與影片、虛構的邀請函、捐款和印度知名人士的言論、有關外洩與金錢的說法，以及其他國家反應的報導。這個追蹤專題把這些版本放在一條時間軸上。每份事實查核報告都說明該查核機構的發現，Factiz 不會另外加上自己的查核結果。清單中只收錄我們可以轉載的事實查核報告，因此並不完整。'''
+ja = '''
+2024年1月22日、ナレンドラ・モディ首相は、1992年までバーブリー・モスクがあった場所に建てられたアヨーディヤーの新しいラーマ神の寺院で、開眼供養を行いました。建設は、2019年のインド最高裁判所の判決と、2020年8月の礎石の設置を経て始まりました。建設、開眼供養、寺院の最初の数か月をめぐっては、ファクトチェック機関が検証した多くの情報が出回りました。他の寺院やソフトウェアで作られた写真や動画、でっち上げられた招待状、寄付、著名なインド人の発言とされるもの、雨漏りや資金に関する言説、他国の反応についての報道などです。この特集では、それらを時系列に並べています。各ファクトチェック記事には、そのファクトチェック機関が確認した内容が書かれています。Factizが独自の判定を加えることはありません。この一覧には、転載を許可されたファクトチェック記事だけを載せているため、すべてを網羅しているわけではありません。'''
+hi = '''
+22 जनवरी 2024 को प्रधानमंत्री नरेंद्र मोदी ने अयोध्या में भगवान राम के नए मंदिर की प्राण प्रतिष्ठा की। यह मंदिर उसी जगह बना है, जहां 1992 तक बाबरी मस्जिद थी। निर्माण 2019 में भारत के सुप्रीम कोर्ट के फैसले और अगस्त 2020 में शिलान्यास के बाद शुरू हुआ। निर्माण, प्राण प्रतिष्ठा और मंदिर के पहले महीनों के दौरान बहुत कुछ फैला, जिसकी न्यूज़रूम ने जांच की। इनमें दूसरे मंदिरों की या सॉफ्टवेयर से बनी तस्वीरें और वीडियो, गढ़े गए निमंत्रण, दान और जाने-माने भारतीयों के नाम से फैले उद्धरण, लीक और पैसों से जुड़े दावे, और दूसरे देशों की प्रतिक्रिया की खबरें शामिल हैं। यह डोसियर इन सभी बातों को एक टाइमलाइन में रखता है। हर फैक्ट चेक बताता है कि उस न्यूज़रूम ने क्या पाया। Factiz अपना कोई निष्कर्ष नहीं जोड़ता। इस सूची में केवल वही फैक्ट चेक हैं जिन्हें हम दोबारा प्रकाशित कर सकते हैं, इसलिए यह सूची पूरी नहीं है।'''
+ar = '''
+في 22 يناير 2024 افتتح رئيس الوزراء ناريندرا مودي المعبد الجديد المخصص للإله رام في أيودهيا، في الموقع الذي كان يقوم عليه مسجد بابري حتى عام 1992. بدأ البناء بعد حكم المحكمة العليا في الهند عام 2019 ووضع حجر الأساس في أغسطس 2020. وحول البناء والافتتاح وأشهر المعبد الأولى، انتشر الكثير مما دققته منصات: صور ومقاطع فيديو لمعابد أخرى أو مصنوعة ببرامج، ودعوات وتبرعات وأقوال منسوبة إلى هنود مشهورين ومختلقة، وادعاءات عن تسريبات وأموال، وأخبار عن ردود فعل دول أخرى. يضع هذا الملف تلك الروايات على خط زمني. يوضح كل تدقيق ما توصلت إليه المنصة التي أجرته، ولا يضيف Factiz أي حكم من عنده. تضم القائمة فقط التدقيقات التي يحق لنا إعادة نشرها، لذلك فهي غير كاملة.'''
+fa = '''
+در ۲۲ ژانویه ۲۰۲۴ نارندرا مودی، نخست‌وزیر هند، معبد جدید خدا رام را در آیودهیا افتتاح و تقدیس کرد. این معبد در جایی ساخته شده که مسجد بابری تا سال ۱۹۹۲ در آن قرار داشت. ساخت معبد پس از حکم دیوان عالی هند در سال ۲۰۱۹ و گذاشتن سنگ بنا در اوت ۲۰۲۰ آغاز شد. در مورد ساخت معبد، مراسم تقدیس و ماه‌های نخست آن، مطالب زیادی دست‌به‌دست شد که رسانه‌های راستی‌آزمایی آن‌ها را بررسی کردند: عکس‌ها و ویدیوهایی از معبدهای دیگر یا ساخته‌شده با نرم‌افزار، دعوت‌نامه‌ها، کمک‌های مالی و نقل‌قول‌های ساختگی از هندی‌های سرشناس، ادعاهایی درباره نشت آب و پول، و گزارش‌هایی درباره واکنش کشورهای دیگر. این پرونده آن روایت‌ها را روی یک خط زمانی قرار می‌دهد. هر راستی‌آزمایی نشان می‌دهد آن رسانه راستی‌آزمایی به چه نتیجه‌ای رسیده است. Factiz نتیجه‌گیری خاص خود را اضافه نمی‌کند. این فهرست فقط شامل راستی‌آزمایی‌هایی است که اجازه انتشار دوباره‌شان را داریم، پس کامل نیست.'''
+
+# Las een moedertaallezer de tekst al? (B74) Geschreven door Claude; het Nederlands is de bron voor de PO.
+[nagelezen]
+nl = false
+en = false
+de = false
+es = false
+fr = false
+pt = false
+ru = false
+uk = false
+id = false
+tr = false
+zh = false
+ja = false
+hi = false
+ar = false
+fa = false
+
+[voorstel]
+woorden = [
+  "Ram Mandir",
+  "Ram temple",
+  "राम मंदिर",
+  "Ram Lalla",
+  "रामलला",
+  "pran pratishtha",
+  "प्राण प्रतिष्ठा",
+  "Ayodhya",
+  "अयोध्या",
+  "Ram Janmabhoomi",
+  "राम जन्मभूमि",
+  "ராமர் கோயில்",
+  "రామ మందిరం",
+  "ರಾಮ ಮಂದಿರ",
+  "রাম মন্দির",
+]
+omschrijving = """
+Claims about the Ram temple in Ayodhya from the foundation-stone ceremony of 5 August 2020 onwards: its construction, design and cost, donations and the temple trust, the consecration (pran pratishtha) of 22 January 2024 with its invitations, guests, rituals, celebrations and the idol of Ram Lalla, and the temple after opening (visitors, offerings, leaks, security, statements of people about it). Also images said to show the temple or the consecration, and claims about reactions at home or abroad to it. It does not include the Babri mosque demolition of 1992 or the court case before 2020 as history, the 2024 election result in Ayodhya or Faizabad unless the claim is about the temple, Ram Navami processions elsewhere, or other temples."""

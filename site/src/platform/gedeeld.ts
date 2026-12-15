@@ -70,7 +70,8 @@ export function dossierkaart(taal: string, d: Dossier) {
   return {
     sleutel: d.sleutel, naam: d.naam[taal], soort: d.soort, soort_tekst: tekst(taal, `dossier_soort_${d.soort}`),
     thema: d.thema, href: pad(taal, 'dossiers', d.sleutel), inleiding: kort(d.inleiding[taal], 200),
-    aantal: aantal(taal, d.stand.factchecks), laatste: datum(taal, d.stand.laatste), concept: d.concept,
+    aantal: aantal(taal, d.stand.factchecks), laatste: datum(taal, d.stand.laatste),
+    laatste_iso: (d.stand.laatste || '').slice(0, 10) || null, concept: d.concept,
     concept_tekst: d.concept ? tekst(taal, 'dossier_concept') : '',
   };
 }
@@ -270,7 +271,7 @@ export async function filterdelen(pub: Publicatie, taal: string, gekozen: Filter
 
 // Anoniem tellen (PLAN #34.2ba, SPECS E9.S26, B78): per dag, wat en taal één getal, en niets anders. Waar het heen gaat
 // zet de omgeving: in de Worker een eigen D1-database met dezelfde tabel als `factiz_site/tellen.py`, in Node niets.
-export const SOORTEN = new Set(['start', 'lijst', 'factcheck', 'dossiers', 'dossier', 'namen', 'naam', 'redacties', 'bronnen',
+export const SOORTEN = new Set(['start', 'lijst', 'factcheck', 'dossiers', 'dossier', 'namen', 'naam', 'redacties', 'bronnen', 'fotos',
   'over', 'platform', 'themas', 'thema', 'verkennen', 'netwerk', 'fout', 'eigens', 'eigen']);
 // `storing`: een antwoord van 500 of hoger (PLAN #34.2bv), geteld door de middleware van de site
 const WAT = new Set([...SOORTEN, 'robot', 'zoek', 'zoek-zonder', 'zoek-bericht', 'storing']);

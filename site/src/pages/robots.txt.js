@@ -7,11 +7,15 @@
 // `lib/weren.js`). Een robot volgt alleen de groep met zijn eigen naam (RFC 9309).
 import { HOOFDADRES } from '../lib/koppen.js';
 import { stand } from '../lib/vindbaar.js';
-import { GEWEERD } from '../lib/weren.js';
+import { GEEN_DEELBEELD, GEWEERD } from '../lib/weren.js';
 
 export const DICHT = 'User-agent: *\nDisallow: /\n';
-export const OPEN = ['User-agent: *', 'Allow: /', 'Disallow: /api/', 'Disallow: /_geheugen/', 'Disallow: /_deelbeeld/',
-  'Disallow: /*?', 'Allow: /*?p=', 'Allow: /*names/?letter=', 'Allow: /deelbeeld/', 'Allow: /static/', 'Allow: /_astro/', '',
+const REGELS = ['Allow: /', 'Disallow: /api/', 'Disallow: /_geheugen/', 'Disallow: /_deelbeeld/', 'Disallow: /*?',
+  'Allow: /*?p=', 'Allow: /*names/?letter=', 'Allow: /deelbeeld/', 'Allow: /static/', 'Allow: /_astro/'];
+// een robot volgt alleen zijn eigen groep, dus wie geen deelplaatjes krijgt, krijgt de andere regels er opnieuw bij
+export const OPEN = ['User-agent: *', ...REGELS, '',
+  ...GEEN_DEELBEELD.map((robot) => `User-agent: ${robot}`), ...REGELS.filter((r) => r !== 'Allow: /deelbeeld/'),
+  'Disallow: /deelbeeld/', '',
   ...GEWEERD.map((robot) => `User-agent: ${robot}`), 'Disallow: /', '',
   `Sitemap: https://${HOOFDADRES}/sitemap.xml`, ''].join('\n');
 

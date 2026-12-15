@@ -1,0 +1,107 @@
+# Een dossier van het platform (PLAN #33.6, SPECS E9.S7). Een mens schrijft dit bestand; de factchecks die erbij
+# horen staan in factchecks.json en komen daar alleen na goedkeuring. `python -m doublecheck.dossiers` leest en keurt.
+# Gevonden in het eigen archief en gekozen door de PO op 2026-12-14 ("Approve, 2020–21": het protest tegen de drie
+# landbouwwetten, niet de mars van 2024; docs/voorstellen/2026-12-13-zoekverkeer-en-dossiers.md §5b). De tekst is een
+# concept van Claude; data worden bij de bron nagelezen.
+
+soort = "verhaal"            # verhaal of netwerk
+status = "akkoord"           # concept of akkoord; alleen akkoord gaat in een uitgave
+akkoord = '2026-12-14, PO: "Approve"'
+thema = "politics"
+onderdeel = "protests"
+
+[naam]
+nl = "De beweringen over het boerenprotest in India van 2020 en 2021"
+en = "Claims about the farmers' protest in India of 2020 and 2021"
+de = "Die Behauptungen über die Bauernproteste in Indien 2020 und 2021"
+es = "Las afirmaciones sobre la protesta de los agricultores en la India de 2020 y 2021"
+fr = "Les affirmations sur la contestation des agriculteurs en Inde en 2020 et 2021"
+pt = "Alegações sobre o protesto dos agricultores na Índia em 2020 e 2021"
+ru = "Утверждения о протесте фермеров в Индии в 2020 и 2021 годах"
+uk = "Твердження про протест фермерів в Індії 2020 і 2021 років"
+id = "Klaim tentang protes petani di India tahun 2020 dan 2021"
+tr = "İddialar: Hindistan'daki 2020 ve 2021 çiftçi protestosu"
+zh = "2020 至 2021 年印度農民抗議的相關查核內容"
+ja = "2020年から2021年のインド農民デモをめぐる検証対象の言説"
+hi = "भारत में 2020 और 2021 के किसान आंदोलन से जुड़े दावे"
+ar = "ادعاءات حول احتجاج المزارعين في الهند عامي 2020 و2021"
+fa = "ادعاها درباره اعتراض کشاورزان در هند در سال‌های ۲۰۲۰ و ۲۰۲۱"
+
+[inleiding]
+nl = """
+In september 2020 nam het Indiase parlement drie landbouwwetten aan. Vanaf eind november 2020 kampeerden tienduizenden boeren, vooral uit Punjab, Haryana en Uttar Pradesh, aan de grenzen van Delhi om ze van tafel te krijgen. Op 26 januari 2021, de Dag van de Republiek, liep een tractorrit uit op rellen en een vlag op het Rode Fort. In november 2021 kondigde premier Narendra Modi aan dat de wetten werden ingetrokken, en in december braken de boeren hun kampen op. In dat ruime jaar ging veel rond dat redacties natrokken: oude of buitenlandse beelden van betogingen, verzonnen uitspraken van politici en bekende mensen, beweringen over Khalistan, Pakistan en buitenlands geld, en berichten over wat de wetten zouden doen. Dit dossier zet die versies op een tijdlijn. Elke factcheck zegt wat die redactie vond; Factiz voegt geen eigen oordeel toe. In de lijst staan alleen factchecks die we mogen overnemen; ze is dus niet volledig."""
+en = """
+In September 2020 India's parliament passed three farm laws. From late November 2020 tens of thousands of farmers, mostly from Punjab, Haryana and Uttar Pradesh, camped on the borders of Delhi to have them withdrawn. On 26 January 2021, Republic Day, a tractor rally ended in clashes and a flag raised at the Red Fort. In November 2021 Prime Minister Narendra Modi announced that the laws would be repealed, and in December the farmers broke up their camps. In that year and a bit, much went round that newsrooms checked: old or foreign footage of protests, invented quotes from politicians and celebrities, claims about Khalistan, Pakistan and foreign money, and reports of what the laws would do. This dossier puts those versions on a timeline. Each fact-check says what that newsroom found; Factiz adds no verdict of its own. The list holds only fact-checks we may republish, so it is not complete."""
+de = """
+Im September 2020 verabschiedete das indische Parlament drei Agrargesetze. Ab Ende November 2020 lagerten Zehntausende Bauern, vor allem aus Punjab, Haryana und Uttar Pradesh, an den Grenzen Delhis, um sie zu Fall zu bringen. Am 26. Januar 2021, dem Tag der Republik, endete eine Traktorfahrt in Ausschreitungen und einer Fahne am Roten Fort. Im November 2021 kündigte Premierminister Narendra Modi an, die Gesetze zurückzunehmen, und im Dezember bauten die Bauern ihre Lager ab. In diesem guten Jahr verbreitete sich vieles, das Redaktionen prüften: alte oder ausländische Aufnahmen von Protesten, erfundene Zitate von Politikern und Prominenten, Behauptungen über Khalistan, Pakistan und Geld aus dem Ausland sowie Meldungen darüber, was die Gesetze bewirken würden. Dieses Dossier ordnet diese Fassungen auf einer Zeitleiste. Jeder Faktencheck sagt, was die jeweilige Redaktion herausfand; Factiz fügt kein eigenes Urteil hinzu. Die Liste enthält nur Faktenchecks, die wir übernehmen dürfen; sie ist also nicht vollständig."""
+es = """
+En septiembre de 2020, el Parlamento de la India aprobó tres leyes agrarias. Desde finales de noviembre de 2020, decenas de miles de agricultores, sobre todo de Punyab, Haryana y Uttar Pradesh, acamparon en los límites de Delhi para que se retiraran. El 26 de enero de 2021, Día de la República, una marcha de tractores acabó en disturbios y con una bandera izada en el Fuerte Rojo. En noviembre de 2021, el primer ministro Narendra Modi anunció que las leyes serían derogadas, y en diciembre los agricultores levantaron sus campamentos. En ese año largo circuló mucho contenido que las redacciones verificaron: imágenes antiguas o de otros países de protestas, citas inventadas de políticos y famosos, afirmaciones sobre Jalistán, Pakistán y dinero extranjero, y noticias sobre lo que harían las leyes. Este dosier ordena esas versiones en una cronología. Cada verificación dice lo que encontró esa redacción; Factiz no añade un veredicto propio. La lista solo contiene verificaciones que podemos reproducir, así que no está completa."""
+fr = """
+En septembre 2020, le Parlement indien a adopté trois lois agricoles. À partir de fin novembre 2020, des dizaines de milliers d’agriculteurs, surtout du Pendjab, de l’Haryana et de l’Uttar Pradesh, ont campé aux portes de Delhi pour obtenir leur retrait. Le 26 janvier 2021, jour de la République, un défilé de tracteurs s’est terminé en heurts et par un drapeau hissé sur le Fort Rouge. En novembre 2021, le Premier ministre Narendra Modi a annoncé l’abrogation des lois, et en décembre les agriculteurs ont levé leurs camps. Pendant un peu plus d’un an, beaucoup de contenus ont circulé que des rédactions ont vérifiés : images anciennes ou étrangères de manifestations, citations inventées de responsables politiques et de célébrités, affirmations sur le Khalistan, le Pakistan et de l’argent étranger, et nouvelles sur ce que feraient les lois. Ce dossier place ces versions sur une chronologie. Chaque vérification dit ce que cette rédaction a trouvé ; Factiz n’ajoute aucun verdict. La liste ne contient que des vérifications que nous pouvons reprendre ; elle n’est donc pas complète."""
+pt = '''
+Em setembro de 2020, o parlamento da Índia aprovou três leis agrícolas. A partir do fim de novembro de 2020, dezenas de milhares de agricultores, a maioria de Punjab, Haryana e Uttar Pradesh, acamparam nas fronteiras de Délhi para exigir a retirada das leis. Em 26 de janeiro de 2021, o Dia da República, uma marcha de tratores terminou em confrontos e com uma bandeira hasteada no Forte Vermelho. Em novembro de 2021, o primeiro-ministro Narendra Modi anunciou que as leis seriam revogadas, e em dezembro os agricultores desfizeram os acampamentos. Nesse período de pouco mais de um ano, circulou muita coisa que as agências checaram: imagens antigas ou de outros países de protestos, falas inventadas de políticos e celebridades, alegações sobre o Khalistão, o Paquistão e dinheiro estrangeiro, e relatos sobre o que as leis fariam. Este dossiê coloca essas versões em uma linha do tempo. Cada checagem diz o que aquela agência encontrou; a Factiz não acrescenta nenhuma classificação própria. A lista inclui apenas checagens que temos permissão para republicar, então ela não está completa.'''
+ru = '''
+В сентябре 2020 года парламент Индии принял три закона о сельском хозяйстве. С конца ноября 2020 года десятки тысяч фермеров, в основном из Пенджаба, Харьяны и Уттар-Прадеша, встали лагерем на границах Дели и требовали отозвать эти законы. 26 января 2021 года, в День республики, тракторная акция закончилась столкновениями и поднятым над Красным фортом флагом. В ноябре 2021 года премьер-министр Нарендра Моди объявил, что законы будут отменены, а в декабре фермеры свернули лагеря. За этот год с небольшим распространилось много такого, что проверяли редакции: старые или иностранные кадры протестов, выдуманные цитаты политиков и знаменитостей, утверждения о Халистане, Пакистане и иностранных деньгах, а также сообщения о том, к чему приведут законы. Это досье выстраивает все эти версии по порядку на временной шкале. В каждом фактчеке написано, что обнаружила эта редакция, а Factiz не добавляет собственного вердикта. В список входят только фактчеки, которые мы вправе republish, поэтому он неполный.'''
+uk = '''
+У вересні 2020 року парламент Індії ухвалив три аграрні закони. З кінця листопада 2020 року десятки тисяч фермерів, переважно з Пенджабу, Гар'яни та Уттар-Прадешу, оселилися табором на кордонах Делі, щоб домогтися їх скасування. 26 січня 2021 року, у День Республіки, тракторний марш закінчився сутичками, а над Червоним фортом підняли прапор. У листопаді 2021 року прем'єр-міністр Нарендра Моді оголосив, що закони буде скасовано, а в грудні фермери розібрали табори. За цей трохи довший за рік період поширилося багато такого, що перевіряли редакції: старі або іноземні відео протестів, вигадані цитати політиків і знаменитостей, твердження про Халістан, Пакистан та іноземні гроші, а також повідомлення про те, що зроблять ці закони. Це досьє розміщує такі версії на часовій шкалі. Кожен фактчек показує, що з'ясувала саме ця редакція. Factiz не додає власного вердикту. У списку лише ті фактчеки, які ми маємо право перепублікувати, тому він неповний.'''
+id = '''
+Pada September 2020 parlemen India mengesahkan tiga undang-undang pertanian. Mulai akhir November 2020, puluhan ribu petani, sebagian besar dari Punjab, Haryana, dan Uttar Pradesh, berkemah di perbatasan Delhi agar undang-undang itu dicabut. Pada 26 Januari 2021, Hari Republik, sebuah pawai traktor berakhir dengan bentrokan dan sebuah bendera dikibarkan di Benteng Merah. Pada November 2021 Perdana Menteri Narendra Modi mengumumkan bahwa undang-undang itu akan dicabut, dan pada Desember para petani membubarkan kemah mereka. Dalam kurun satu tahun lebih itu, banyak kabar beredar yang diperiksa oleh organisasi pemeriksa fakta: rekaman lama atau dari luar negeri yang dipakai sebagai gambar protes, kutipan palsu dari politisi dan selebritas, klaim tentang Khalistan, Pakistan, dan dana asing, serta kabar tentang dampak undang-undang tersebut. Dosir ini menyusun kabar-kabar itu dalam sebuah lini masa. Setiap cek fakta menyampaikan apa yang ditemukan oleh organisasi pemeriksa fakta tersebut. Factiz tidak menambahkan kesimpulan sendiri. Daftar ini hanya berisi cek fakta yang boleh kami terbitkan ulang, jadi daftarnya tidak lengkap.'''
+tr = '''
+Eylül 2020'de Hindistan parlamentosu üç tarım yasasını kabul etti. Kasım 2020'nin sonundan itibaren çoğu Pencap, Haryana ve Uttar Pradeş'ten gelen on binlerce çiftçi, yasaların geri çekilmesi için Delhi sınırlarında kamp kurdu. 26 Ocak 2021'de, Cumhuriyet Bayramı'nda, bir traktör yürüyüşü çatışmalarla ve Kızıl Kale'de bir bayrağın çekilmesiyle sona erdi. Kasım 2021'de Başbakan Narendra Modi yasaların kaldırılacağını açıkladı, Aralık ayında ise çiftçiler kamplarını dağıttı. Bu bir yılı biraz aşan sürede dolaşıma giren pek çok şey kuruluşlar tarafından kontrol edildi: protestolara ait eski veya yabancı görüntüler, siyasetçilere ve ünlülere uydurma olarak atfedilen sözler, Halistan, Pakistan ve yabancı para hakkındaki iddialar ve yasaların neye yol açacağına dair haberler. Bu dosya, söz konusu anlatımları bir zaman çizelgesinde bir araya getiriyor. Her doğrulama, ilgili kuruluşun ne bulduğunu aktarır; Factiz kendi başına bir karar eklemez. Liste yalnızca yeniden yayımlamamıza izin verilen doğrulamaları içerdiği için eksiksiz değildir.'''
+zh = '''
+2020 年 9 月，印度國會通過三項農業法案。從 2020 年 11 月下旬起，數以萬計的農民聚集在德里邊界紮營，要求撤回這些法案，其中大多來自旁遮普邦、哈里亞納邦和北方邦。2021 年 1 月 26 日是共和國日，一場拖拉機遊行以衝突收場，紅堡上還升起了一面旗幟。2021 年 11 月，總理莫迪宣布將廢除這些法案，12 月農民拆除營地。在這一年多裡，網路上流傳著許多查核機構查核過的內容：舊的或來自國外的抗議影片、捏造的政治人物與名人言論、關於卡利斯坦、巴基斯坦和外國資金的說法，以及對這些法案會造成什麼影響的報導。這個專題把這些不同的說法放在時間軸上。每份查核報告都會說明該查核機構的發現，Factiz 不會自行加上查核結果。這份清單只收錄我們可以轉載的查核報告，所以並不完整。'''
+ja = '''
+2020年9月、インド議会は3つの農業関連法を可決しました。2020年11月下旬から、主にパンジャブ州、ハリヤナ州、ウッタル・プラデーシュ州の農民数万人が、法律の撤回を求めてデリーの境界付近に陣取りました。2021年1月26日の共和国記念日には、トラクターによるパレードが衝突に発展し、赤い城に旗が掲げられました。2021年11月、ナレンドラ・モディ首相は法律を廃止すると発表し、12月に農民は野営を解きました。この1年余りの間に、ファクトチェック機関が検証した情報が数多く出回りました。たとえば、古い映像や海外の映像をデモのものとして伝えるもの、政治家や著名人の発言をでっち上げたもの、カリスタン、パキスタン、外国からの資金に関する言説、法律がもたらす影響についての報道などです。この特集では、それらの情報を時系列で並べています。各ファクトチェック記事には、そのファクトチェック機関が確認した内容が書かれています。Factizが独自の判定を加えることはありません。一覧に載せているのは、転載が認められているファクトチェック記事だけです。そのため、すべてを網羅しているわけではありません。'''
+hi = '''
+सितंबर 2020 में भारत की संसद ने तीन कृषि कानून पास किए। नवंबर 2020 के अंत से हज़ारों किसान, ज़्यादातर पंजाब, हरियाणा और उत्तर प्रदेश से, इन कानूनों को वापस लेने की मांग को लेकर दिल्ली की सीमाओं पर डटे रहे। 26 जनवरी 2021 को, गणतंत्र दिवस पर, ट्रैक्टर रैली झड़पों के साथ खत्म हुई और लाल किले पर एक झंडा फहराया गया। नवंबर 2021 में प्रधानमंत्री नरेंद्र मोदी ने कानून वापस लेने की घोषणा की, और दिसंबर में किसानों ने अपने डेरे उठा लिए। इस एक साल से कुछ ज़्यादा समय में बहुत कुछ फैला, जिसकी न्यूज़रूम ने जांच की: प्रदर्शनों के पुराने या विदेशी वीडियो, नेताओं और मशहूर हस्तियों के गढ़े हुए बयान, खालिस्तान, पाकिस्तान और विदेशी पैसे से जुड़े दावे, और इन कानूनों के असर को लेकर किए गए दावे। यह डोज़ियर इन सभी दावों को एक समयरेखा में रखता है। हर फैक्ट चेक बताता है कि उस न्यूज़रूम ने क्या पाया। Factiz अपनी ओर से कोई निष्कर्ष नहीं जोड़ता। इस सूची में केवल वही फैक्ट चेक हैं जिन्हें हम दोबारा प्रकाशित कर सकते हैं, इसलिए यह सूची पूरी नहीं है।'''
+ar = '''
+في سبتمبر 2020 أقرّ البرلمان الهندي ثلاثة قوانين زراعية. ومنذ أواخر نوفمبر 2020 خيّم عشرات الآلاف من المزارعين، ومعظمهم من البنجاب وهاريانا وأوتار براديش، على حدود دلهي للمطالبة بسحبها. وفي 26 يناير 2021، يوم الجمهورية، انتهت مسيرة للجرارات باشتباكات ورفع علم في القلعة الحمراء. وفي نوفمبر 2021 أعلن رئيس الوزراء ناريندرا مودي إلغاء القوانين، وفي ديسمبر فكّ المزارعون مخيماتهم. وخلال تلك الفترة التي زادت قليلاً على عام، انتشر الكثير مما دقّقته منصات التدقيق: مقاطع قديمة أو أجنبية لاحتجاجات، وتصريحات مختلقة نُسبت إلى سياسيين ومشاهير، وادعاءات عن خالستان وباكستان والتمويل الأجنبي، وأخبار عما ستفعله القوانين. يضع هذا الملف تلك الروايات على خط زمني. يبيّن كل تقرير تدقيق ما توصلت إليه منصة التدقيق التي أعدّته، ولا يضيف Factiz أي حكم من عنده. وتضم القائمة فقط تقارير التدقيق التي يحق لنا إعادة نشرها، لذلك فهي ليست كاملة.'''
+fa = '''
+در سپتامبر ۲۰۲۰ پارلمان هند سه قانون کشاورزی را تصویب کرد. از اواخر نوامبر ۲۰۲۰ ده‌ها هزار کشاورز، بیشتر از پنجاب، هریانا و اوتار پرادش، در مرزهای دهلی چادر زدند تا این قوانین پس گرفته شود. در ۲۶ ژانویه ۲۰۲۱، روز جمهوری، یک راهپیمایی تراکتورها با درگیری و برافراشته شدن یک پرچم در قلعه سرخ پایان یافت. در نوامبر ۲۰۲۱ نارندرا مودی، نخست‌وزیر هند، اعلام کرد که این قوانین لغو می‌شود و در دسامبر کشاورزان اردوگاه‌های خود را برچیدند. در این یک سال و اندی، مطالب زیادی دست‌به‌دست شد که رسانه‌های راستی‌آزما آن‌ها را بررسی کردند: ویدیوها و عکس‌های قدیمی یا مربوط به کشورهای دیگر از اعتراضات، گفته‌های ساختگی منتسب به سیاستمداران و چهره‌های مشهور، ادعاها درباره خالستان، پاکستان و پول خارجی، و گزارش‌هایی درباره آثار این قوانین. این پرونده این روایت‌ها را روی یک خط زمانی قرار می‌دهد. هر راستی‌آزمایی نشان می‌دهد آن رسانه راستی‌آزما به چه نتیجه‌ای رسیده است؛ Factiz هیچ نتیجه‌گیری از خود اضافه نمی‌کند. این فهرست فقط شامل راستی‌آزمایی‌هایی است که اجازه انتشار دوباره آن‌ها را داریم، پس کامل نیست.'''
+
+# Las een moedertaallezer de tekst al? (B74) Geschreven door Claude; het Nederlands is de bron voor de PO.
+[nagelezen]
+nl = false
+en = false
+de = false
+es = false
+fr = false
+pt = false
+ru = false
+uk = false
+id = false
+tr = false
+zh = false
+ja = false
+hi = false
+ar = false
+fa = false
+
+[voorstel]
+woorden = [
+  "farmers protest",
+  "farmers' protest",
+  "farmer protest",
+  "farm laws",
+  "farm bills",
+  "kisan andolan",
+  "किसान आंदोलन",
+  "कृषि कानून",
+  "Singhu",
+  "Tikri",
+  "Ghazipur",
+  "Tikait",
+  "tractor rally",
+  "Disha Ravi",
+  "Deep Sidhu",
+  "farmers agitation",
+  "Delhi Chalo",
+  "Samyukt Kisan Morcha",
+  "agri laws",
+  "agriculture laws",
+  "ਕਿਸਾਨ ਅੰਦੋਲਨ",
+  "boerenprotest",
+  "Bauernproteste",
+]
+omschrijving = """
+Claims about the protest of Indian farmers against the three farm laws, from their passage in September 2020 until the protest ended in December 2021: the camps at the Delhi borders (Singhu, Tikri, Ghazipur), the Republic Day tractor rally and the Red Fort on 26 January 2021, the leaders of the farmer unions, talks with the government, the 'toolkit' and support from abroad (Rihanna, Greta Thunberg), claims that the protesters were Khalistanis, Pakistanis or paid, deaths at the protest sites, Lakhimpur Kheri when tied to the protest, the content of the laws and MSP, and the repeal of November 2021. It does not include the farmers' march of 2024, farmer protests in other countries, or Khalistan and farming claims that are not about this protest."""

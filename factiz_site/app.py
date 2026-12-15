@@ -260,6 +260,7 @@ def datum_in(taal: str, iso: str) -> str:
     return i18n.datum(taal, iso) or ""
 
 
+DOSSIERVRAGEN = (3, 5)    # Wat mensen vragen op een dossier: minstens en hoogstens zoveel (PLAN #37.33, 3b)
 TITEL_BEWERING = 45
 
 
@@ -269,6 +270,13 @@ def lokaal_eerst(checks: list[dict], taal: str, claimtaal: str) -> list[dict]:
     gegevens."""
     op_datum = sorted(checks, key=lambda k: k.get("datum") or "", reverse=True)
     return sorted(op_datum, key=lambda k: (k.get("taal") != taal, k.get("taal") != claimtaal))
+
+
+def _eerste_zin(tekst: str) -> str:
+    """De eerste zin van een tekst (PLAN #37.32): tot en met het eerste punt, uitroep- of vraagteken met witruimte erna."""
+    tekst = " ".join(tekst.split())
+    m = re.match(r"(.+?[.!?])\s", tekst + " ")
+    return m.group(1) if m else tekst
 
 
 def kopgegevens(taal: str, nummer: str, p: dict, g: dict) -> dict:
@@ -283,10 +291,11 @@ def kopgegevens(taal: str, nummer: str, p: dict, g: dict) -> dict:
     # die Google afkapt of herbouwt, toont zo nooit een kale bewering over iemand (Salumäki, Radio France)
     # sinds 2026-11-19 het stempel met wie het zegt (PLAN #34.2cc, DESIGN §4y): *Onwaar volgens Vera Files: ‘…’*
     kop = i18n.oordeel_kop(taal, p["label"], i18n.volgens_namen(p.get("volgens")))
-    # de vraag zoals een zoeker haar typt (#34.2cf, B87), alleen in haar eigen taal: dan is de titel het oordeel met de
+    # de vraag zoals een zoeker haar typt (#34.2cf, B87), in haar eigen taal of vertaald naar de taal van de site (#37.32): dan
+    # is de titel het oordeel met de
     # vraag (nooit een kale bewering, en met de namen), anders de bewering afgekapt op 45 tekens
     zv = p.get("zoekvraag")
-    vraag_kop = zv["vraag"] if zv and zv.get("taal") == taal else ""
+    vraag_kop = zv["vraag"] if zv and zv.get("taal") == taal else (p.get("zoekvraag_vertaald") or {}).get(taal, {}).get("vraag", "")
     vraag = i18n.plat(taal, vraag_kop)
     titel = (t("factcheck_titel_vraag", oordeel=kop, vraag=vraag) if vraag
              else t("factcheck_titel", oordeel=kop, bewering=_kort(getoond, TITEL_BEWERING)))
@@ -311,6 +320,14 @@ def kopgegevens(taal: str, nummer: str, p: dict, g: dict) -> dict:
         voorop = f"{label}." if label else ""
         omschrijving = next((x for x in (" ".join(y for y in (voorop, vraag, zin) if y), " ".join(y for y in (voorop, vraag) if y))
                              if len(x) <= 160), omschrijving)
+    # het waarom van de redactie zelf (PLAN #37.32, 2c): bij één check met een uitleg in de taal van de site het oordeel en de
+    # eerste zin van hun uitleg, dan wie het wanneer checkte als dat past; hun woorden, nooit een eigen (DR2)
+    reden = _eerste_zin(i18n.plat(taal, checks[0].get("uitleg") or "")) if (
+        n <= 1 and len(checks) == 1 and (checks[0].get("taal") or "").split("-")[0].lower() == taal) else ""
+    if reden:
+        voorop = f"{label}." if label else ""
+        opties = [" ".join(y for y in (voorop, reden, zin) if y), " ".join(y for y in (voorop, reden) if y)]
+        omschrijving = next((x for x in opties if len(x) <= 160), _kort(opties[1], 158))
 
     adres = i18n.BASIS + i18n.pad(taal, "fact-checks", nummer)
     claim: dict = {"@type": "Claim", "text": i18n.plat(taal, p["bewering"].strip()), "inLanguage": p["taal"]}
@@ -1049,17 +1066,60 @@ def maak_app(pad: str | Path | None = None, tellingen: str | Path | None = None)
                 "href": i18n.pad(taal, "dossiers", d["sleutel"]), "inleiding": _kort(d["inleiding"][taal], 200),
                 "aantal": i18n.tekst(taal, "lijst_een" if d["stand"]["factchecks"] == 1 else "lijst_meer",
                                      n=i18n.getal(taal, d["stand"]["factchecks"])),
-                "laatste": i18n.datum(taal, d["stand"]["laatste"]) or "", "concept": bool(d.get("concept")),
+                "laatste": i18n.datum(taal, d["stand"]["laatste"]) or "",
+                # de dag van de nieuwste check als datum, voor `lastmod` in de sitemap (PLAN #37.33, 3c)
+                "laatste_iso": (d["stand"]["laatste"] or "")[:10] or None, "concept": bool(d.get("concept")),
                 "concept_tekst": i18n.tekst(taal, "dossier_concept") if d.get("concept") else ""}
+
+    def dossierzoek(taal: str, d: dict) -> str:
+        """Waarin het zoekveld op het overzicht zoekt (#37.27): de naam, de hele inleiding en de begrippen van Verkennen,
+        in de taal van de site en in het Engels, zonder hoofdletters en accenten."""
+        delen: list[str] = []
+        for t in dict.fromkeys((taal, "en")):
+            delen += [d["naam"][t], d["inleiding"][t], *(d["begrippen"].get(t) or d["begrippen"].get("en") or [])]
+        return db._alfabet("\n".join(dict.fromkeys(x for x in delen if x)))
+
+    def terugkerend(taal: str) -> dict | None:
+        """De verhalen die blijven terugkomen (PLAN #34.2cl, SPECS E9.S7 AC13): door een mens aangewezen, en alleen met checks
+        in genoeg verschillende jaren; het verhaal met de meeste jaren eerst."""
+        lijst = i18n.terugkerend()
+        rij = []
+        for d in (x for x in pub.dossiers if x["sleutel"] in lijst["dossiers"] and not x.get("concept")):
+            jaren = list(pub.dossier_jaren(d["sleutel"]))
+            if len(jaren) >= lijst["jaren"]:
+                rij.append((-len(jaren), -d["stand"]["factchecks"], d["sleutel"], i18n.tekst(
+                    taal, "dossiers_terug_jaren", n=i18n.getal(taal, len(jaren)), van=jaren[0], tot=jaren[-1])))
+        if not rij:
+            return None
+        return {"kop": i18n.tekst(taal, "dossiers_terug"),
+                "dossiers": [{"sleutel": s, "jaren": tekst} for _, _, s, tekst in sorted(rij)]}
 
     def api_dossiers(taal: str):
         def antwoord(request: Request) -> Response:
             # Het overzicht als gegevens (PLAN #34.2s): elk dossier van de uitgave, de nieuwste aanvulling boven.
             if not pub.dossiers:
                 raise HTTPException(404)
+            # Zoeken en groepen (#37.27, SPECS E9.S7 AC11): per kaart een zoektekst voor de browser, de groepen per thema
+            # (het grootste eerst) en de vier laatst aangevulde; de vraag van een bezoeker gaat nergens heen.
+            groepen: dict[str, list[str]] = {}
+            for d in pub.dossiers:
+                groepen.setdefault(d["thema"] or "", []).append(d["sleutel"])
+            def groep(thema: str, sleutels: list[str]) -> dict:
+                th = pub.thema(thema) if thema else None
+                return {"thema": thema, "naam": th["naam"][taal] if th else "",
+                        "href": i18n.pad(taal, "themes", thema) if th else "", "dossiers": sleutels}
+            rij = sorted((groep(th, s) for th, s in groepen.items()),
+                         key=lambda g: (-len(g["dossiers"]), not g["naam"], db._alfabet(g["naam"])))
             return json_antwoord({"titel": i18n.tekst(taal, "nav_dossiers"), "inleiding": i18n.tekst(taal, "dossiers_inleiding"),
                                   "laatste_kop": i18n.tekst(taal, "dossier_laatste"),
-                                  "dossiers": [dossierkaart(taal, d) for d in pub.dossiers]})
+                                  "terug": terugkerend(taal),
+                                  "recent_kop": i18n.tekst(taal, "dossiers_recent"),
+                                  "recent": [d["sleutel"] for d in pub.dossiers[:4]], "groepen": rij,
+                                  "zoek_label": i18n.tekst(taal, "dossiers_zoek"), "zoek_hint": i18n.tekst(taal, "dossiers_zoek_hint"),
+                                  "zoek_geen": i18n.tekst(taal, "dossiers_zoek_geen"),
+                                  "zoek_archief": i18n.tekst(taal, "db_zoeken"),
+                                  "zoek_een": i18n.tekst(taal, "zoek_een"), "zoek_meer": i18n.tekst(taal, "zoek_meer"),
+                                  "dossiers": [dict(dossierkaart(taal, d), zoek=dossierzoek(taal, d)) for d in pub.dossiers]})
         return antwoord
 
     def api_dossier(taal: str):
@@ -1084,8 +1144,28 @@ def maak_app(pad: str | Path | None = None, tellingen: str | Path | None = None)
                 else:
                     regel.update({"titel": it["titel"][taal], "bron": it["bron"], "url": _link(it.get("url"))})
                 jaren[-1]["regels"].append(regel)
+            # Wat mensen vragen (PLAN #37.33, 3b): de zoekvragen van de factchecks die de meeste redacties checkten, met hun
+            # oordeel; drie tot vijf, anders niets. Het oordeel is dat van de redacties, nooit een eigen (DR2)
+            # Elke redactie hoogstens één keer (PO 2026-12-14: "We moeten oppassen met alles uit één bron geven"): een vraag
+            # komt er alleen bij als geen van haar redacties al een vraag in het blok heeft
+            vragen, gezien, gebruikt = [], set(), set()
+            bij = pub.dossiervragen(sleutel, taal)
+            items = sorted((it for it in pub.tijdlijn(sleutel, taal) if it.get("rij")),
+                           key=lambda it: (-(it["rij"].get("redacties") or 0), -(it["rij"].get("checks") or 0), it["rij"]["nummer"]))
+            for it in items:
+                r, wie = it["rij"], set(it.get("redacties") or [])
+                vraag = bij.get(r["nummer"])
+                if not vraag or vraag in gezien or wie & gebruikt:
+                    continue
+                gezien.add(vraag)
+                gebruikt |= wie
+                g = rij_gegevens(taal, r)
+                vragen.append({"vraag": vraag, "href": g["href"], "stempel": g["stempel"], "soort": g["soort"], "volgens": g["volgens"]})
+                if len(vragen) == DOSSIERVRAGEN[1]:
+                    break
             s = d["stand"]
             gegevens = {
+                "vragen": vragen if len(vragen) >= DOSSIERVRAGEN[0] else [], "vragen_kop": t("dossier_vragen"),
                 "sleutel": sleutel, "naam": d["naam"][taal], "soort": d["soort"], "soort_tekst": t("dossier_soort_" + d["soort"]),
                 "deelbeeld": {"src": f"/deelbeeld/{taal}/dossier/{sleutel}.jpg?v={pub.release}",
                               "alt": f"{t('dossier_soort_' + d['soort'])} · {d['naam'][taal]}"},
@@ -1290,7 +1370,9 @@ def maak_app(pad: str | Path | None = None, tellingen: str | Path | None = None)
                          "host": "" if b.get("prive") else _host(_link(b.get("url"))),
                          "archief": _link(b.get("archief")), "prive": bool(b.get("prive")),
                          # een post die niet meer te zien is, zonder kopie (B84), of waarvan geen kopie te maken was
-                         "weg": bool(b.get("weg")), "geen_kopie": str(b.get("geen_kopie") or "")}
+                         "weg": bool(b.get("weg")), "geen_kopie": str(b.get("geen_kopie") or ""),
+                         # achter een betaalmuur, met een label op de pagina (PO 2026-12-14)
+                         "betaalmuur": bool(b.get("betaalmuur"))}
                         for b in c["bron"]],
             "auteur": c["auteur"], "nalezer": c.get("nalezer") or "",
             # in welke taal de redactie een check in een andere taal las (B85 punt 5)
@@ -1317,7 +1399,7 @@ def maak_app(pad: str | Path | None = None, tellingen: str | Path | None = None)
                 if vraag["soort"] != "namen" or not pub.heeft_namen:
                     raise HTTPException(404)
                 return json_antwoord({"regels": [{"href": i18n.pad(taal, "names", q)} for q in pub.sitemap_namen()]})
-            if "stand" not in sleutels or sleutels - {"stand", "deel"} or vraag["stand"] not in ("1", "2", "3"):
+            if "stand" not in sleutels or sleutels - {"stand", "deel"} or vraag["stand"] not in ("1", "2", "3", "4"):
                 raise HTTPException(404)
             stand = int(vraag["stand"])
             totaal = pub.sitemap_telling(taal, stand)
@@ -1804,7 +1886,7 @@ def maak_app(pad: str | Path | None = None, tellingen: str | Path | None = None)
             ingangen = vaste_ingangen(vraag, taal) + ingangen
             # het woord dat je typt, afgemaakt (#34.2ac): op de vraag zoals getypt, dus niets na een spatie
             aanvulling = await run_in_threadpool(lambda: pub.aanvulling(ruw.lstrip()))
-            uit = await run_in_threadpool(lambda: pub.zoek_ruim(vraag, 1, taal)) if len(vraag) >= 2 else {
+            uit = await run_in_threadpool(lambda: pub.zoek_ruim(vraag, 1, taal, licht=True)) if len(vraag) >= 2 else {
                 "rijen": [], "totaal": 0, "deels": False, "facetten": {}, "termen": [], "markeer": []}
             ingangen = met_dossier(ingangen, uit.get("dossier"), taal)
             totaal = 0 if uit["deels"] else uit["totaal"]

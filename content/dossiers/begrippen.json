@@ -1,158 +1,6 @@
 {
  "toelichting": "De begrippen onder Verkennen op de pagina van een dossier (SPECS E9.S7 AC9, PLAN #37.22): waarop iemand verder zoekt. Nederlands en Engels door Claude geschreven, de andere talen met de machine. Een begrip dat minder dan twee factchecks vindt, komt niet in de uitgave. Daarachter zet de bouw de namen.",
  "begrippen": {
-  "aardbeving-verkeerde-ramp": {
-   "nl": [
-    "tsunami",
-    "aardbeving Turkije",
-    "aardbeving Syrië",
-    "aardbeving Marokko",
-    "aardbeving Myanmar",
-    "aardbeving Nepal",
-    "aardbeving Japan",
-    "aardbeving Afghanistan"
-   ],
-   "en": [
-    "tsunami",
-    "earthquake Turkey",
-    "earthquake Syria",
-    "earthquake Morocco",
-    "earthquake Myanmar",
-    "earthquake Nepal",
-    "earthquake Japan",
-    "earthquake Afghanistan"
-   ],
-   "de": [
-    "Tsunami",
-    "Erdbeben Türkei",
-    "Erdbeben Syrien",
-    "Erdbeben Marokko",
-    "Erdbeben Myanmar",
-    "Erdbeben Nepal",
-    "Erdbeben Japan",
-    "Erdbeben Afghanistan"
-   ],
-   "es": [
-    "tsunami",
-    "terremoto Turquía",
-    "terremoto Siria",
-    "terremoto Marruecos",
-    "terremoto Myanmar",
-    "terremoto Nepal",
-    "terremoto Japón",
-    "terremoto Afganistán"
-   ],
-   "fr": [
-    "tsunami",
-    "séisme Turquie",
-    "séisme Syrie",
-    "séisme Maroc",
-    "séisme Birmanie",
-    "séisme Népal",
-    "séisme Japon",
-    "séisme Afghanistan"
-   ],
-   "pt": [
-    "tsunami",
-    "terremoto Turquia",
-    "terremoto Síria",
-    "terremoto Marrocos",
-    "terremoto Mianmar",
-    "terremoto Nepal",
-    "terremoto Japão",
-    "terremoto Afeganistão"
-   ],
-   "ru": [
-    "цунами",
-    "землетрясение Турция",
-    "землетрясение Сирия",
-    "землетрясение Марокко",
-    "землетрясение Мьянма",
-    "землетрясение Непал",
-    "землетрясение Япония",
-    "землетрясение Афганистан"
-   ],
-   "uk": [
-    "цунамі",
-    "землетрус Туреччина",
-    "землетрус Сирія",
-    "землетрус Марокко",
-    "землетрус М'янма",
-    "землетрус Непал",
-    "землетрус Японія",
-    "землетрус Афганістан"
-   ],
-   "id": [
-    "tsunami",
-    "gempa Turki",
-    "gempa Suriah",
-    "gempa Maroko",
-    "gempa Myanmar",
-    "gempa Nepal",
-    "gempa Jepang",
-    "gempa Afghanistan"
-   ],
-   "tr": [
-    "tsunami",
-    "Türkiye depremi",
-    "Suriye depremi",
-    "Fas depremi",
-    "Myanmar depremi",
-    "Nepal depremi",
-    "Japonya depremi",
-    "Afganistan depremi"
-   ],
-   "zh": [
-    "海嘯",
-    "土耳其地震",
-    "敘利亞地震",
-    "摩洛哥地震",
-    "緬甸地震",
-    "尼泊爾地震",
-    "日本地震",
-    "阿富汗地震"
-   ],
-   "ja": [
-    "津波",
-    "トルコ地震",
-    "シリア地震",
-    "モロッコ地震",
-    "ミャンマー地震",
-    "ネパール地震",
-    "日本 地震",
-    "アフガニスタン地震"
-   ],
-   "hi": [
-    "सुनामी",
-    "तुर्की भूकंप",
-    "सीरिया भूकंप",
-    "मोरक्को भूकंप",
-    "म्यांमार भूकंप",
-    "नेपाल भूकंप",
-    "जापान भूकंप",
-    "अफगानिस्तान भूकंप"
-   ],
-   "ar": [
-    "تسونامي",
-    "زلزال تركيا",
-    "زلزال سوريا",
-    "زلزال المغرب",
-    "زلزال ميانمار",
-    "زلزال نيبال",
-    "زلزال اليابان",
-    "زلزال أفغانستان"
-   ],
-   "fa": [
-    "سونامی",
-    "زلزله ترکیه",
-    "زلزله سوریه",
-    "زلزله مراکش",
-    "زلزله میانمار",
-    "زلزله نپال",
-    "زلزله ژاپن",
-    "زلزله افغانستان"
-   ]
-  },
   "biolabs-oekraine": {
    "nl": [
     "biolaboratoria",
@@ -2041,6 +1889,1226 @@
     "هایگروو هاوس",
     "ثروت زلنسکی",
     "جواهرات النا زلنسکا"
+   ]
+  },
+  "chemtrails": {
+   "nl": [
+    "chemtrails",
+    "condensstrepen",
+    "HAARP",
+    "wolken bezaaien",
+    "weermanipulatie",
+    "geo-engineering"
+   ],
+   "en": [
+    "chemtrails",
+    "contrails",
+    "HAARP",
+    "cloud seeding",
+    "weather manipulation",
+    "geoengineering"
+   ],
+   "de": [
+    "Chemtrails",
+    "Kondensstreifen",
+    "HAARP",
+    "Wolkenimpfen",
+    "Wettermanipulation",
+    "Geoengineering"
+   ],
+   "es": [
+    "chemtrails",
+    "estelas de condensación",
+    "HAARP",
+    "siembra de nubes",
+    "manipulación del clima",
+    "geoingeniería"
+   ],
+   "fr": [
+    "chemtrails",
+    "traînées de condensation",
+    "HAARP",
+    "ensemencement des nuages",
+    "manipulation météo",
+    "géo-ingénierie"
+   ],
+   "pt": [
+    "chemtrails",
+    "rastros de condensação",
+    "HAARP",
+    "semeadura de nuvens",
+    "manipulação do clima",
+    "geoengenharia"
+   ],
+   "ru": [
+    "химтрейлы",
+    "инверсионные следы",
+    "HAARP",
+    "засев облаков",
+    "управление погодой",
+    "геоинженерия"
+   ],
+   "uk": [
+    "хімтрейли",
+    "інверсійні сліди",
+    "HAARP",
+    "засів хмар",
+    "керування погодою",
+    "геоінженерія"
+   ],
+   "id": [
+    "chemtrail",
+    "jejak kondensasi",
+    "HAARP",
+    "penyemaian awan",
+    "manipulasi cuaca",
+    "geoengineering"
+   ],
+   "tr": [
+    "kimyasal izler",
+    "yoğuşma izleri",
+    "HAARP",
+    "bulut tohumlama",
+    "hava manipülasyonu",
+    "jeomühendislik"
+   ],
+   "zh": [
+    "化學凝結尾",
+    "飛機凝結尾",
+    "HAARP",
+    "人工降雨",
+    "操控天氣",
+    "地球工程"
+   ],
+   "ja": [
+    "ケムトレイル",
+    "飛行機雲",
+    "HAARP",
+    "クラウドシーディング",
+    "気象操作",
+    "ジオエンジニアリング"
+   ],
+   "hi": [
+    "केमट्रेल्स",
+    "कंट्रेल्स",
+    "HAARP",
+    "क्लाउड सीडिंग",
+    "मौसम में हेरफेर",
+    "जियोइंजीनियरिंग"
+   ],
+   "ar": [
+    "الكيمتريل",
+    "آثار التكثف",
+    "هارب",
+    "استمطار السحب",
+    "التلاعب بالطقس",
+    "الهندسة الجيولوجية"
+   ],
+   "fa": [
+    "کم‌تریل",
+    "رد تراکم هواپیما",
+    "هارپ",
+    "بارورسازی ابرها",
+    "دستکاری آب‌وهوا",
+    "مهندسی اقلیم"
+   ]
+  },
+  "operation-sindoor": {
+   "nl": [
+    "Operation Sindoor",
+    "Rafale",
+    "S-400",
+    "Pakistaanse luchtmacht",
+    "Indiase luchtmacht",
+    "staakt-het-vuren"
+   ],
+   "en": [
+    "Operation Sindoor",
+    "Rafale",
+    "S-400",
+    "Pakistan Air Force",
+    "Indian Air Force",
+    "ceasefire"
+   ],
+   "de": [
+    "Operation Sindoor",
+    "Rafale",
+    "S-400",
+    "pakistanische Luftwaffe",
+    "indische Luftwaffe",
+    "Waffenruhe"
+   ],
+   "es": [
+    "Operación Sindoor",
+    "Rafale",
+    "S-400",
+    "Fuerza Aérea de Pakistán",
+    "Fuerza Aérea India",
+    "alto el fuego"
+   ],
+   "fr": [
+    "opération Sindoor",
+    "Rafale",
+    "S-400",
+    "armée de l’air pakistanaise",
+    "armée de l’air indienne",
+    "cessez-le-feu"
+   ],
+   "pt": [
+    "Operação Sindoor",
+    "Rafale",
+    "S-400",
+    "Força Aérea do Paquistão",
+    "Força Aérea Indiana",
+    "cessar-fogo"
+   ],
+   "ru": [
+    "операция «Синдур»",
+    "Rafale",
+    "С-400",
+    "ВВС Пакистана",
+    "ВВС Индии",
+    "прекращение огня"
+   ],
+   "uk": [
+    "операція «Сіндур»",
+    "Rafale",
+    "С-400",
+    "ВПС Пакистану",
+    "ВПС Індії",
+    "припинення вогню"
+   ],
+   "id": [
+    "Operasi Sindoor",
+    "Rafale",
+    "S-400",
+    "Angkatan Udara Pakistan",
+    "Angkatan Udara India",
+    "gencatan senjata"
+   ],
+   "tr": [
+    "Sindoor Operasyonu",
+    "Rafale",
+    "S-400",
+    "Pakistan Hava Kuvvetleri",
+    "Hindistan Hava Kuvvetleri",
+    "ateşkes"
+   ],
+   "zh": [
+    "朱砂行動",
+    "飆風戰機",
+    "S-400",
+    "巴基斯坦空軍",
+    "印度空軍",
+    "停火"
+   ],
+   "ja": [
+    "シンドール作戦",
+    "ラファール",
+    "S-400",
+    "パキスタン空軍",
+    "インド空軍",
+    "停戦"
+   ],
+   "hi": [
+    "ऑपरेशन सिंदूर",
+    "राफेल",
+    "एस-400",
+    "पाकिस्तानी वायुसेना",
+    "भारतीय वायुसेना",
+    "संघर्ष विराम"
+   ],
+   "ar": [
+    "عملية سيندور",
+    "رافال",
+    "إس-400",
+    "القوات الجوية الباكستانية",
+    "القوات الجوية الهندية",
+    "وقف إطلاق النار"
+   ],
+   "fa": [
+    "عملیات سیندور",
+    "رافال",
+    "اس-۴۰۰",
+    "نیروی هوایی پاکستان",
+    "نیروی هوایی هند",
+    "آتش‌بس"
+   ]
+  },
+  "turbokanker": {
+   "nl": [
+    "turbokanker",
+    "mRNA-vaccin",
+    "SV40",
+    "DNA in vaccins",
+    "covidvaccin",
+    "Moderna"
+   ],
+   "en": [
+    "turbo cancer",
+    "mRNA vaccine",
+    "SV40",
+    "DNA in vaccines",
+    "covid vaccine",
+    "Moderna"
+   ],
+   "de": [
+    "Turbokrebs",
+    "mRNA-Impfstoff",
+    "SV40",
+    "DNA in Impfstoffen",
+    "Corona-Impfung",
+    "Moderna"
+   ],
+   "es": [
+    "turbocáncer",
+    "vacuna de ARNm",
+    "SV40",
+    "ADN en vacunas",
+    "vacuna covid",
+    "Moderna"
+   ],
+   "fr": [
+    "turbo-cancer",
+    "vaccin à ARNm",
+    "SV40",
+    "ADN dans les vaccins",
+    "vaccin covid",
+    "Moderna"
+   ],
+   "pt": [
+    "turbocâncer",
+    "vacina de mRNA",
+    "SV40",
+    "DNA nas vacinas",
+    "vacina da covid",
+    "Moderna"
+   ],
+   "ru": [
+    "турборак",
+    "мРНК-вакцина",
+    "SV40",
+    "ДНК в вакцинах",
+    "вакцина от ковида",
+    "Moderna"
+   ],
+   "uk": [
+    "турборак",
+    "мРНК-вакцина",
+    "SV40",
+    "ДНК у вакцинах",
+    "вакцина від ковіду",
+    "Moderna"
+   ],
+   "id": [
+    "turbo kanker",
+    "vaksin mRNA",
+    "SV40",
+    "DNA dalam vaksin",
+    "vaksin covid",
+    "Moderna"
+   ],
+   "tr": [
+    "turbo kanser",
+    "mRNA aşısı",
+    "SV40",
+    "aşılarda DNA",
+    "covid aşısı",
+    "Moderna"
+   ],
+   "zh": [
+    "渦輪癌",
+    "mRNA疫苗",
+    "SV40",
+    "疫苗中的DNA",
+    "新冠疫苗",
+    "莫德納"
+   ],
+   "ja": [
+    "ターボがん",
+    "mRNAワクチン",
+    "SV40",
+    "ワクチン中のDNA",
+    "コロナワクチン",
+    "モデルナ"
+   ],
+   "hi": [
+    "टर्बो कैंसर",
+    "एमआरएनए वैक्सीन",
+    "SV40",
+    "वैक्सीन में डीएनए",
+    "कोविड वैक्सीन",
+    "मॉडर्ना"
+   ],
+   "ar": [
+    "السرطان التوربيني",
+    "لقاح mRNA",
+    "SV40",
+    "الحمض النووي في اللقاحات",
+    "لقاح كوفيد",
+    "موديرنا"
+   ],
+   "fa": [
+    "سرطان توربو",
+    "واکسن mRNA",
+    "SV40",
+    "دی‌ان‌ای در واکسن",
+    "واکسن کووید",
+    "مدرنا"
+   ]
+  },
+  "hindoes-bangladesh": {
+   "nl": [
+    "Chinmoy Krishna Das",
+    "ISKCON",
+    "Muhammad Yunus",
+    "Sheikh Hasina",
+    "Litton Das",
+    "tempel"
+   ],
+   "en": [
+    "Chinmoy Krishna Das",
+    "ISKCON",
+    "Muhammad Yunus",
+    "Sheikh Hasina",
+    "Litton Das",
+    "temple"
+   ],
+   "de": [
+    "Chinmoy Krishna Das",
+    "ISKCON",
+    "Muhammad Yunus",
+    "Sheikh Hasina",
+    "Litton Das",
+    "Tempel"
+   ],
+   "es": [
+    "Chinmoy Krishna Das",
+    "ISKCON",
+    "Muhammad Yunus",
+    "Sheikh Hasina",
+    "Litton Das",
+    "templo"
+   ],
+   "fr": [
+    "Chinmoy Krishna Das",
+    "ISKCON",
+    "Muhammad Yunus",
+    "Sheikh Hasina",
+    "Litton Das",
+    "temple"
+   ],
+   "pt": [
+    "Chinmoy Krishna Das",
+    "ISKCON",
+    "Muhammad Yunus",
+    "Sheikh Hasina",
+    "Litton Das",
+    "templo"
+   ],
+   "ru": [
+    "Чинмой Кришна Дас",
+    "ИСККОН",
+    "Мухаммад Юнус",
+    "Шейх Хасина",
+    "Литтон Дас",
+    "храм"
+   ],
+   "uk": [
+    "Чінмой Крішна Дас",
+    "ІСККОН",
+    "Мухаммад Юнус",
+    "Шейх Хасіна",
+    "Літтон Дас",
+    "храм"
+   ],
+   "id": [
+    "Chinmoy Krishna Das",
+    "ISKCON",
+    "Muhammad Yunus",
+    "Sheikh Hasina",
+    "Litton Das",
+    "kuil"
+   ],
+   "tr": [
+    "Chinmoy Krishna Das",
+    "ISKCON",
+    "Muhammed Yunus",
+    "Şeyh Hasina",
+    "Litton Das",
+    "tapınak"
+   ],
+   "zh": [
+    "欽莫伊·克里希納·達斯",
+    "國際奎師那知覺協會",
+    "尤努斯",
+    "哈西娜",
+    "利頓·達斯",
+    "印度教寺廟"
+   ],
+   "ja": [
+    "チンモイ・クリシュナ・ダス",
+    "ISKCON",
+    "ムハマド・ユヌス",
+    "シェイク・ハシナ",
+    "リトン・ダス",
+    "寺院"
+   ],
+   "hi": [
+    "चिन्मय कृष्ण दास",
+    "इस्कॉन",
+    "मुहम्मद यूनुस",
+    "शेख हसीना",
+    "लिटन दास",
+    "मंदिर"
+   ],
+   "ar": [
+    "تشينموي كريشنا داس",
+    "إسكون",
+    "محمد يونس",
+    "الشيخة حسينة",
+    "ليتون داس",
+    "معبد"
+   ],
+   "fa": [
+    "چینموی کریشنا داس",
+    "ایسکان",
+    "محمد یونس",
+    "شیخ حسینه",
+    "لیتون داس",
+    "معبد"
+   ]
+  },
+  "air-india-ahmedabad": {
+   "nl": [
+    "AI171",
+    "Boeing 787",
+    "Ahmedabad",
+    "Vishwash Kumar Ramesh",
+    "brandstofschakelaar",
+    "Vijay Rupani"
+   ],
+   "en": [
+    "AI171",
+    "Boeing 787",
+    "Ahmedabad",
+    "Vishwash Kumar Ramesh",
+    "fuel switch",
+    "Vijay Rupani"
+   ],
+   "de": [
+    "AI171",
+    "Boeing 787",
+    "Ahmedabad",
+    "Vishwash Kumar Ramesh",
+    "Kraftstoffschalter",
+    "Vijay Rupani"
+   ],
+   "es": [
+    "AI171",
+    "Boeing 787",
+    "Ahmedabad",
+    "Vishwash Kumar Ramesh",
+    "interruptor de combustible",
+    "Vijay Rupani"
+   ],
+   "fr": [
+    "AI171",
+    "Boeing 787",
+    "Ahmedabad",
+    "Vishwash Kumar Ramesh",
+    "interrupteur de carburant",
+    "Vijay Rupani"
+   ],
+   "pt": [
+    "AI171",
+    "Boeing 787",
+    "Ahmedabad",
+    "Vishwash Kumar Ramesh",
+    "interruptor de combustível",
+    "Vijay Rupani"
+   ],
+   "ru": [
+    "AI171",
+    "Boeing 787",
+    "Ахмадабад",
+    "Вишваш Кумар Рамеш",
+    "топливный переключатель",
+    "Виджай Рупани"
+   ],
+   "uk": [
+    "AI171",
+    "Boeing 787",
+    "Ахмадабад",
+    "Вішваш Кумар Рамеш",
+    "паливний перемикач",
+    "Віджай Рупані"
+   ],
+   "id": [
+    "AI171",
+    "Boeing 787",
+    "Ahmedabad",
+    "Vishwash Kumar Ramesh",
+    "sakelar bahan bakar",
+    "Vijay Rupani"
+   ],
+   "tr": [
+    "AI171",
+    "Boeing 787",
+    "Ahmedabad",
+    "Vishwash Kumar Ramesh",
+    "yakıt anahtarı",
+    "Vijay Rupani"
+   ],
+   "zh": [
+    "AI171",
+    "波音787",
+    "艾哈邁達巴德",
+    "維什瓦什·庫馬爾·拉梅什",
+    "燃油開關",
+    "維傑·魯帕尼"
+   ],
+   "ja": [
+    "AI171",
+    "ボーイング787",
+    "アーメダバード",
+    "ヴィシュワシュ・クマール・ラメシュ",
+    "燃料スイッチ",
+    "ヴィジャイ・ルパニ"
+   ],
+   "hi": [
+    "AI171",
+    "बोइंग 787",
+    "अहमदाबाद",
+    "विश्वास कुमार रमेश",
+    "फ्यूल स्विच",
+    "विजय रूपाणी"
+   ],
+   "ar": [
+    "AI171",
+    "بوينغ 787",
+    "أحمد آباد",
+    "فيشواش كومار راميش",
+    "مفتاح الوقود",
+    "فيجاي روباني"
+   ],
+   "fa": [
+    "AI171",
+    "بوئینگ ۷۸۷",
+    "احمدآباد",
+    "ویشواش کومار رامش",
+    "کلید سوخت",
+    "ویجی روپانی"
+   ]
+  },
+  "duterte-icc": {
+   "nl": [
+    "Rodrigo Duterte",
+    "Internationaal Strafhof",
+    "Den Haag",
+    "oorlog tegen drugs",
+    "Bato dela Rosa",
+    "Statuut van Rome"
+   ],
+   "en": [
+    "Rodrigo Duterte",
+    "International Criminal Court",
+    "The Hague",
+    "drug war",
+    "Bato dela Rosa",
+    "Rome Statute"
+   ],
+   "de": [
+    "Rodrigo Duterte",
+    "Internationaler Strafgerichtshof",
+    "Den Haag",
+    "Drogenkrieg",
+    "Bato dela Rosa",
+    "Römisches Statut"
+   ],
+   "es": [
+    "Rodrigo Duterte",
+    "Corte Penal Internacional",
+    "La Haya",
+    "guerra contra las drogas",
+    "Bato dela Rosa",
+    "Estatuto de Roma"
+   ],
+   "fr": [
+    "Rodrigo Duterte",
+    "Cour pénale internationale",
+    "La Haye",
+    "guerre contre la drogue",
+    "Bato dela Rosa",
+    "Statut de Rome"
+   ],
+   "pt": [
+    "Rodrigo Duterte",
+    "Tribunal Penal Internacional",
+    "Haia",
+    "guerra às drogas",
+    "Bato dela Rosa",
+    "Estatuto de Roma"
+   ],
+   "ru": [
+    "Родриго Дутерте",
+    "Международный уголовный суд",
+    "Гаага",
+    "война с наркотиками",
+    "Бато дела Роса",
+    "Римский статут"
+   ],
+   "uk": [
+    "Родріго Дутерте",
+    "Міжнародний кримінальний суд",
+    "Гаага",
+    "війна з наркотиками",
+    "Бато дела Роса",
+    "Римський статут"
+   ],
+   "id": [
+    "Rodrigo Duterte",
+    "Mahkamah Pidana Internasional",
+    "Den Haag",
+    "perang narkoba",
+    "Bato dela Rosa",
+    "Statuta Roma"
+   ],
+   "tr": [
+    "Rodrigo Duterte",
+    "Uluslararası Ceza Mahkemesi",
+    "Lahey",
+    "uyuşturucu savaşı",
+    "Bato dela Rosa",
+    "Roma Statüsü"
+   ],
+   "zh": [
+    "杜特爾特",
+    "國際刑事法院",
+    "海牙",
+    "掃毒戰爭",
+    "德拉羅薩",
+    "羅馬規約"
+   ],
+   "ja": [
+    "ロドリゴ・ドゥテルテ",
+    "国際刑事裁判所",
+    "ハーグ",
+    "麻薬戦争",
+    "デラロサ",
+    "ローマ規程"
+   ],
+   "hi": [
+    "रोड्रिगो दुतेर्ते",
+    "अंतरराष्ट्रीय आपराधिक न्यायालय",
+    "हेग",
+    "ड्रग युद्ध",
+    "बातो डेला रोसा",
+    "रोम संविधि"
+   ],
+   "ar": [
+    "رودريغو دوتيرتي",
+    "المحكمة الجنائية الدولية",
+    "لاهاي",
+    "الحرب على المخدرات",
+    "باتو ديلا روسا",
+    "نظام روما الأساسي"
+   ],
+   "fa": [
+    "رودریگو دوترته",
+    "دیوان کیفری بین‌المللی",
+    "لاهه",
+    "جنگ با مواد مخدر",
+    "باتو دلا روزا",
+    "اساسنامه رم"
+   ]
+  },
+  "ram-mandir": {
+   "nl": [
+    "Ayodhya",
+    "Ram Lalla",
+    "inwijding",
+    "Babri-moskee",
+    "Narendra Modi",
+    "tempeltrust"
+   ],
+   "en": [
+    "Ayodhya",
+    "Ram Lalla",
+    "consecration",
+    "Babri mosque",
+    "Narendra Modi",
+    "temple trust"
+   ],
+   "de": [
+    "Ayodhya",
+    "Ram Lalla",
+    "Einweihung",
+    "Babri-Moschee",
+    "Narendra Modi",
+    "Tempelstiftung"
+   ],
+   "es": [
+    "Ayodhya",
+    "Ram Lalla",
+    "consagración",
+    "mezquita de Babri",
+    "Narendra Modi",
+    "fideicomiso del templo"
+   ],
+   "fr": [
+    "Ayodhya",
+    "Ram Lalla",
+    "consécration",
+    "mosquée de Babri",
+    "Narendra Modi",
+    "fondation du temple"
+   ],
+   "pt": [
+    "Ayodhya",
+    "Ram Lalla",
+    "consagração",
+    "mesquita de Babri",
+    "Narendra Modi",
+    "fundação do templo"
+   ],
+   "ru": [
+    "Айодхья",
+    "Рам Лалла",
+    "освящение",
+    "мечеть Бабри",
+    "Нарендра Моди",
+    "храмовый фонд"
+   ],
+   "uk": [
+    "Айодх'я",
+    "Рам Лалла",
+    "освячення",
+    "мечеть Бабрі",
+    "Нарендра Моді",
+    "храмовий фонд"
+   ],
+   "id": [
+    "Ayodhya",
+    "Ram Lalla",
+    "pentahbisan",
+    "Masjid Babri",
+    "Narendra Modi",
+    "yayasan kuil"
+   ],
+   "tr": [
+    "Ayodhya",
+    "Ram Lalla",
+    "kutsama töreni",
+    "Babri Camii",
+    "Narendra Modi",
+    "tapınak vakfı"
+   ],
+   "zh": [
+    "阿約提亞",
+    "羅摩神像",
+    "開光儀式",
+    "巴布里清真寺",
+    "莫迪",
+    "神廟信託"
+   ],
+   "ja": [
+    "アヨーディヤー",
+    "ラーム・ララー",
+    "奉献式",
+    "バーブリー・マスジド",
+    "ナレンドラ・モディ",
+    "寺院信託"
+   ],
+   "hi": [
+    "अयोध्या",
+    "रामलला",
+    "प्राण प्रतिष्ठा",
+    "बाबरी मस्जिद",
+    "नरेंद्र मोदी",
+    "मंदिर ट्रस्ट"
+   ],
+   "ar": [
+    "أيوديا",
+    "رام لالا",
+    "التكريس",
+    "مسجد بابري",
+    "ناريندرا مودي",
+    "صندوق المعبد"
+   ],
+   "fa": [
+    "ایودیا",
+    "رام لالا",
+    "تقدیس",
+    "مسجد بابری",
+    "نارندرا مودی",
+    "بنیاد معبد"
+   ]
+  },
+  "boerenprotest-india": {
+   "nl": [
+    "landbouwwetten",
+    "Singhu",
+    "Rakesh Tikait",
+    "tractorrit",
+    "Rode Fort",
+    "Khalistan"
+   ],
+   "en": [
+    "farm laws",
+    "Singhu",
+    "Rakesh Tikait",
+    "tractor rally",
+    "Red Fort",
+    "Khalistan"
+   ],
+   "de": [
+    "Agrargesetze",
+    "Singhu",
+    "Rakesh Tikait",
+    "Traktorfahrt",
+    "Rotes Fort",
+    "Khalistan"
+   ],
+   "es": [
+    "leyes agrarias",
+    "Singhu",
+    "Rakesh Tikait",
+    "marcha de tractores",
+    "Fuerte Rojo",
+    "Jalistán"
+   ],
+   "fr": [
+    "lois agricoles",
+    "Singhu",
+    "Rakesh Tikait",
+    "défilé de tracteurs",
+    "Fort Rouge",
+    "Khalistan"
+   ],
+   "pt": [
+    "leis agrícolas",
+    "Singhu",
+    "Rakesh Tikait",
+    "marcha de tratores",
+    "Forte Vermelho",
+    "Khalistão"
+   ],
+   "ru": [
+    "аграрные законы",
+    "Сингху",
+    "Ракеш Тикаит",
+    "тракторный марш",
+    "Красный форт",
+    "Халистан"
+   ],
+   "uk": [
+    "аграрні закони",
+    "Сінгху",
+    "Ракеш Тікаїт",
+    "тракторний марш",
+    "Червоний форт",
+    "Халістан"
+   ],
+   "id": [
+    "undang-undang pertanian",
+    "Singhu",
+    "Rakesh Tikait",
+    "pawai traktor",
+    "Benteng Merah",
+    "Khalistan"
+   ],
+   "tr": [
+    "tarım yasaları",
+    "Singhu",
+    "Rakesh Tikait",
+    "traktör yürüyüşü",
+    "Kızıl Kale",
+    "Halistan"
+   ],
+   "zh": [
+    "農業法案",
+    "辛古",
+    "拉凱什·蒂凱特",
+    "拖拉機遊行",
+    "紅堡",
+    "卡利斯坦"
+   ],
+   "ja": [
+    "農業法",
+    "シングー",
+    "ラケシュ・ティカイト",
+    "トラクター行進",
+    "赤い城",
+    "カリスターン"
+   ],
+   "hi": [
+    "कृषि कानून",
+    "सिंघु",
+    "राकेश टिकैत",
+    "ट्रैक्टर रैली",
+    "लाल किला",
+    "खालिस्तान"
+   ],
+   "ar": [
+    "قوانين الزراعة",
+    "سينغو",
+    "راكيش تيكايت",
+    "مسيرة الجرارات",
+    "القلعة الحمراء",
+    "خالستان"
+   ],
+   "fa": [
+    "قوانین کشاورزی",
+    "سینگو",
+    "راکش تیکایت",
+    "راهپیمایی تراکتورها",
+    "قلعه سرخ",
+    "خالصستان"
+   ]
+  },
+  "kaliningrad-blokkade": {
+   "nl": [
+    "Kaliningrad",
+    "Litouwen",
+    "Suwałki",
+    "blokkade",
+    "NAVO-oefening",
+    "Burnham"
+   ],
+   "en": [
+    "Kaliningrad",
+    "Lithuania",
+    "Suwałki",
+    "blockade",
+    "NATO exercise",
+    "Burnham"
+   ],
+   "de": [
+    "Kaliningrad",
+    "Litauen",
+    "Suwałki",
+    "Blockade",
+    "NATO-Manöver",
+    "Burnham"
+   ],
+   "es": [
+    "Kaliningrado",
+    "Lituania",
+    "Suwałki",
+    "bloqueo",
+    "maniobras de la OTAN",
+    "Burnham"
+   ],
+   "fr": [
+    "Kaliningrad",
+    "Lituanie",
+    "Suwałki",
+    "blocus",
+    "exercice de l’OTAN",
+    "Burnham"
+   ],
+   "pt": [
+    "Kaliningrado",
+    "Lituânia",
+    "Suwałki",
+    "bloqueio",
+    "exercício da OTAN",
+    "Burnham"
+   ],
+   "ru": [
+    "Калининград",
+    "Литва",
+    "Сувалки",
+    "блокада",
+    "учения НАТО",
+    "Бёрнем"
+   ],
+   "uk": [
+    "Калінінград",
+    "Литва",
+    "Сувалки",
+    "блокада",
+    "навчання НАТО",
+    "Бернем"
+   ],
+   "id": [
+    "Kaliningrad",
+    "Lituania",
+    "Suwałki",
+    "blokade",
+    "latihan NATO",
+    "Burnham"
+   ],
+   "tr": [
+    "Kaliningrad",
+    "Litvanya",
+    "Suwałki",
+    "abluka",
+    "NATO tatbikatı",
+    "Burnham"
+   ],
+   "zh": [
+    "加里寧格勒",
+    "立陶宛",
+    "蘇瓦烏基",
+    "封鎖",
+    "北約演習",
+    "伯納姆"
+   ],
+   "ja": [
+    "カリーニングラード",
+    "リトアニア",
+    "スバウキ",
+    "封鎖",
+    "NATO演習",
+    "バーナム"
+   ],
+   "hi": [
+    "कालिनिनग्राद",
+    "लिथुआनिया",
+    "सुवाल्की",
+    "नाकाबंदी",
+    "नाटो अभ्यास",
+    "बर्नहम"
+   ],
+   "ar": [
+    "كالينينغراد",
+    "ليتوانيا",
+    "سوالكي",
+    "حصار",
+    "مناورات الناتو",
+    "بيرنهام"
+   ],
+   "fa": [
+    "کالینینگراد",
+    "لیتوانی",
+    "سووالکی",
+    "محاصره",
+    "رزمایش ناتو",
+    "برنهام"
+   ]
+  },
+  "imane-khelif": {
+   "nl": [
+    "Imane Khelif",
+    "Angela Carini",
+    "Lin Yu-ting",
+    "boksen",
+    "Olympische Spelen 2024",
+    "geslachtstest"
+   ],
+   "en": [
+    "Imane Khelif",
+    "Angela Carini",
+    "Lin Yu-ting",
+    "boxing",
+    "Paris 2024",
+    "gender test"
+   ],
+   "de": [
+    "Imane Khelif",
+    "Angela Carini",
+    "Lin Yu-ting",
+    "Boxen",
+    "Paris 2024",
+    "Geschlechtstest"
+   ],
+   "es": [
+    "Imane Khelif",
+    "Angela Carini",
+    "Lin Yu-ting",
+    "boxeo",
+    "París 2024",
+    "prueba de género"
+   ],
+   "fr": [
+    "Imane Khelif",
+    "Angela Carini",
+    "Lin Yu-ting",
+    "boxe",
+    "Paris 2024",
+    "test de genre"
+   ],
+   "pt": [
+    "Imane Khelif",
+    "Angela Carini",
+    "Lin Yu-ting",
+    "boxe",
+    "Paris 2024",
+    "teste de gênero"
+   ],
+   "ru": [
+    "Иман Хелиф",
+    "Анджела Карини",
+    "Линь Юйтин",
+    "бокс",
+    "Париж 2024",
+    "гендерный тест"
+   ],
+   "uk": [
+    "Іман Хеліф",
+    "Анджела Каріні",
+    "Лінь Юйтін",
+    "бокс",
+    "Париж 2024",
+    "гендерний тест"
+   ],
+   "id": [
+    "Imane Khelif",
+    "Angela Carini",
+    "Lin Yu-ting",
+    "tinju",
+    "Paris 2024",
+    "tes gender"
+   ],
+   "tr": [
+    "Imane Khelif",
+    "Angela Carini",
+    "Lin Yu-ting",
+    "boks",
+    "Paris 2024",
+    "cinsiyet testi"
+   ],
+   "zh": [
+    "伊曼·赫利夫",
+    "安吉拉·卡里尼",
+    "林郁婷",
+    "拳擊",
+    "2024巴黎奧運",
+    "性別檢測"
+   ],
+   "ja": [
+    "イマネ・ケリフ",
+    "アンジェラ・カリニ",
+    "林郁婷",
+    "ボクシング",
+    "パリ五輪",
+    "性別検査"
+   ],
+   "hi": [
+    "इमाने खलीफ",
+    "एंजेला कारिनी",
+    "लिन यू-टिंग",
+    "मुक्केबाज़ी",
+    "पेरिस 2024",
+    "लिंग परीक्षण"
+   ],
+   "ar": [
+    "إيمان خليف",
+    "أنجيلا كاريني",
+    "لين يو تينغ",
+    "الملاكمة",
+    "باريس 2024",
+    "اختبار الجنس"
+   ],
+   "fa": [
+    "ایمان خلیف",
+    "آنجلا کارینی",
+    "لین یو-تینگ",
+    "بوکس",
+    "پاریس ۲۰۲۴",
+    "آزمایش جنسیت"
    ]
   }
  }

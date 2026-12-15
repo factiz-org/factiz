@@ -5,7 +5,10 @@
 // Pages; een adres dat er niet is, krijgt daar deze pagina.
 import '@fontsource-variable/geist/index.css';
 import woordmerk from '../../../factiz_site/static/merk/woordmerk-inline.svg?raw';
-import corpus from '../../../factiz_site/static/beeld/corpus.webp';
+import papier from '../../../factiz_site/static/knipsels/papier-e4ddcf.webp';
+import nacht from '../../../factiz_site/static/knipsels/papier-211f1c.webp';
+import rand from '../../../factiz_site/static/knipsels/rand-voet-licht.webp';
+import randNacht from '../../../factiz_site/static/knipsels/rand-voet-donker.webp';
 import favicon from '../../../factiz_site/static/merk/favicon.ico?url';
 import logo from '../../../factiz_site/static/merk/logo.svg?url';
 import { maakT } from '../../src/lib/teksten.js';
@@ -22,12 +25,11 @@ const anderen = TALEN.filter((c) => c !== 'en' && BASIS_TALEN.includes(c)).map((
 <title>Factiz</title>
 <meta name="description" content={t('wacht_tekst')}>
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href={favicon} sizes="48x48"><link rel="icon" type="image/svg+xml" href={logo}>
 </head>
-<body>
+<body style={`--licht: url(${papier.src}); --donker: url(${nacht.src}); --rand-licht: url(${rand.src}); --rand-donker: url(${randNacht.src})`}>
 <main>
-  <img class="veld" src={corpus.src} width={corpus.width} height={corpus.height} alt="">
   <div class="binnen">
     <div class="merk"><Fragment set:html={woordmerk} /></div>
     <h1>{t('wacht_kop')}</h1>
@@ -41,24 +43,29 @@ const anderen = TALEN.filter((c) => c !== 'en' && BASIS_TALEN.includes(c)).map((
 </body>
 </html>
 <style is:global>
-  :root { color-scheme: dark; }
-  html, body { margin: 0; min-height: 100%; background: #0d0e10; color: #fff; }
-  body { font-family: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px;
+  /* wit bovenaan, en het papier van de site met een gescheurde rand eronder; in het donker omgedraaid (DESIGNSYSTEEM §3.7) */
+  :root { color-scheme: light dark; --grond: #fafafa; --inkt: #171717; --zacht: #4c4f47; --lijn: #b3aa97; }
+  html, body { margin: 0; min-height: 100%; background: var(--grond); color: var(--inkt); }
+  body { --papier: #e4ddcf var(--licht); --rand: var(--rand-licht);
+         font-family: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px;
          line-height: 1.55; -webkit-font-smoothing: antialiased; }
-  main { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; overflow: hidden; }
-  .veld { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 85%; }
-  main::before { content: ""; position: absolute; inset: 0; z-index: -1;
-                 background: linear-gradient(180deg, rgb(10 10 10 / .5), rgb(10 10 10 / .15) 40%, rgb(10 10 10 / .78)); }
-  .binnen { box-sizing: border-box; width: 100%; max-width: 46rem;
-            padding: max(2rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(2.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left)); }
+  main { box-sizing: border-box; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; padding-top: 22vh; }
+  .binnen { position: relative; box-sizing: border-box; width: 100%; min-height: 78vh; align-content: end; background: var(--papier);
+            padding: 3rem max(1.25rem, env(safe-area-inset-right)) max(2.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left)); }
+  .binnen::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 14px; background: var(--rand) left bottom / 800px 14px repeat-x; }
+  .binnen > * { max-width: 46rem; }
   @media (min-width: 48rem) { .binnen { padding: 4rem 4.5rem; } }
   .merk svg { display: block; height: 1.6rem; width: auto; }
   h1 { margin: 1rem 0 .5rem; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
-  .tekst { margin: 0; max-width: 38rem; font-size: 1.05rem; color: rgb(255 255 255 / .9); }
-  .talen { list-style: none; margin: 1.75rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid rgb(255 255 255 / .2);
-           display: grid; gap: .6rem; font-size: .875rem; color: rgb(255 255 255 / .78); }
-  .talen b { color: #fff; font-weight: 500; }
+  .tekst { margin: 0; max-width: 38rem; font-size: 1.05rem; }
+  .talen { list-style: none; margin: 1.75rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--lijn);
+           display: grid; gap: .6rem; font-size: .875rem; color: var(--zacht); }
+  .talen b { color: var(--inkt); font-weight: 500; }
   .adres { margin: 1.5rem 0 0; }
-  .adres a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-underline-offset: .2em; }
-  .adres a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 3px; }
+  .adres a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: .2em; }
+  .adres a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 3px; }
+  @media (prefers-color-scheme: dark) {
+    :root { --grond: #111111; --inkt: #ededed; --zacht: #b5b1a8; --lijn: #55504a; }
+    body { --papier: #211f1c var(--donker); --rand: var(--rand-donker); }
+  }
 </style>

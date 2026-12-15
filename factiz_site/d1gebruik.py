@@ -14,6 +14,10 @@ we dit even overleggen + oude versies weggooien om onder de 5GB te blijven"). Tw
 - Met de hand, bij groot werk: `python -m factiz_site.d1gebruik` geeft één regel in `data/bewaking/d1.jsonl` met de grootte
   van elke database en de geschreven en gelezen rijen van de laatste 24 uur (`wrangler d1 list` en `wrangler d1 info`,
   alleen lezen), naast wat inbegrepen is in de factuurperiode (van de 14e tot de 14e).
+- Sinds de factuur van 2026-12-14 ($89,92: $73 voor D1, $10,08 voor rekentijd; PO: "voor de volgende maand moeten we
+  daarop letten") ook de rekentijd en de verzoeken van alle Workers op het account, per dag uit de GraphQL Analytics API
+  van Cloudflare (`workersInvocationsAdaptive`, alleen lezen, met de aanmelding van wrangler), doorgetrokken tot het eind
+  van de periode: die gaan gelijkmatig mee met de bezoekers.
 """
 from __future__ import annotations
 
@@ -34,6 +38,10 @@ WAARSCHUW = 0.8          # vanaf 80% van wat inbegrepen is een melding
 FACTUURDAG = 14          # de periode loopt van de 14e tot de 14e
 FACTIZ_HOOGSTENS = 3     # de live uitgave, de vorige en factiz-tellingen
 RIJEN_PER_UITGAVE = 7_800_000
+
+# Workers Paid (developers.cloudflare.com/workers/platform/pricing): per maand inbegrepen, en de prijs daarboven
+WORKERS_INBEGREPEN = {"rekentijd_ms": 30_000_000, "verzoeken": 10_000_000}
+WORKERS_PRIJS = {"rekentijd_ms": 0.02 / 1e6, "verzoeken": 0.30 / 1e6}
 
 # wat vóór de eerste meting al vaststond: de periode waarin de grens al over was
 BEKEND = {"2026-11-14": {"geschreven_over": True,
@@ -60,7 +68,7 @@ def in_periode(log: list[dict], dag: date) -> list[dict]:
     return [per_dag[d] for d in sorted(per_dag)]
 
 
-def beoordeel(databases: list[dict], log: list[dict], dag: date) -> dict:
+def beoordeel(databases: list[dict], log: list[dict], dag: date, workers: dict[str, dict] | None = None) -> dict:
     """De stand nu en aan het eind van de periode, met elk probleem in gewone woorden.
 
     `databases`: [{"naam", "grootte"}] van het hele account; `log`: de dagregels met `geschreven_24h` en `gelezen_24h`."""
@@ -99,7 +107,39 @@ def beoordeel(databases: list[dict], log: list[dict], dag: date) -> dict:
                                 + max(0, opslag - INBEGREPEN["opslag"]) * PRIJS["opslag"], 2)
     if BEKEND.get(begin.isoformat(), {}).get("geschreven_over"):
         uit["kosten_boven"] = None      # wat er vóór de eerste meting geschreven werd, weet alleen Cloudflare
+    if workers is not None:
+        uit.update(beoordeel_workers(workers, dag))
+        p.extend(uit.pop("workers_problemen"))
+        if uit["kosten_boven"] is not None:
+            uit["kosten_boven"] = round(uit["kosten_boven"] + uit["workers_kosten_boven"], 2)
     uit["goed"] = not p
+    return uit
+
+
+def beoordeel_workers(per_dag: dict[str, dict], dag: date) -> dict:
+    """Rekentijd en verzoeken van alle Workers in de periode van `dag`, tegen wat inbegrepen is.
+
+    `per_dag`: {"2026-12-14": {"rekentijd_ms": ..., "verzoeken": ...}}. Doorgetrokken op de hele dagen die er al zijn
+    (vandaag is nog niet om); zonder hele dag nog niet."""
+    begin, eind = periode_begin(dag), periode_eind(periode_begin(dag))
+    dagen = {d: v for d, v in per_dag.items() if begin.isoformat() <= d <= dag.isoformat()}
+    heel = [v for d, v in dagen.items() if d < dag.isoformat()]
+    dagen_periode = (eind - begin).days
+    uit, problemen, kosten = {"workers_dagen": len(heel)}, [], 0.0
+    for soort in ("rekentijd_ms", "verzoeken"):
+        som = sum(v.get(soort, 0) for v in dagen.values())
+        prognose = round(sum(v.get(soort, 0) for v in heel) / len(heel) * dagen_periode) if heel else None
+        uit[soort], uit[f"{soort}_prognose"] = som, prognose
+        grens = WORKERS_INBEGREPEN[soort]
+        for waarde, wat in ((som, "tot nu"), (prognose, "verwacht tot het eind")):
+            if waarde is not None and waarde > grens * WAARSCHUW:
+                naam = "rekentijd (ms)" if soort == "rekentijd_ms" else "verzoeken"
+                problemen.append(f"Workers {naam} {wat} {_aantal(waarde)} van {_aantal(grens)} inbegrepen, ~$"
+                                 f"{max(0, waarde - grens) * WORKERS_PRIJS[soort]:.2f} erboven")
+                break
+        kosten += max(0, (prognose or som) - grens) * WORKERS_PRIJS[soort]
+    uit["workers_kosten_boven"] = round(kosten, 2)
+    uit["workers_problemen"] = problemen
     return uit
 
 
@@ -145,6 +185,40 @@ def meten() -> tuple[list[dict], dict]:  # pragma: no cover - het account
     return databases, regel
 
 
+GRAPHQL = """query($a: String!, $s: Date!, $e: Date!) { viewer { accounts(filter: {accountTag: $a}) {
+  workersInvocationsAdaptive(limit: 10000, filter: {date_geq: $s, date_leq: $e}) {
+    sum { requests cpuTimeUs } dimensions { date } } } } }"""
+
+
+def workers_meten(dag: date) -> dict[str, dict]:  # pragma: no cover - het account
+    """Rekentijd en verzoeken per dag van alle Workers op het account in de periode van `dag`, alleen lezen, met de
+    aanmelding van wrangler (de sleutel blijft in het geheugen en komt nergens in een log)."""
+    import os
+    import re
+    import tomllib
+    import urllib.request
+
+    wie = subprocess.run([str(WRANGLER), "whoami"], cwd=WORTEL / "site", capture_output=True, text=True, timeout=120)
+    account = re.findall(r"\b[a-f0-9]{32}\b", wie.stdout)
+    config = Path(os.path.expanduser("~/Library/Preferences/.wrangler/config/default.toml"))
+    if not account or not config.exists():
+        raise SystemExit("wrangler is niet aangemeld; `npx wrangler login` vanuit site/")
+    sleutel = tomllib.loads(config.read_text(encoding="utf-8"))["oauth_token"]
+    vraag = json.dumps({"query": GRAPHQL, "variables": {"a": account[0], "s": periode_begin(dag).isoformat(),
+                                                        "e": dag.isoformat()}}).encode()
+    verzoek = urllib.request.Request("https://api.cloudflare.com/client/v4/graphql", data=vraag, headers={
+        "Authorization": f"Bearer {sleutel}", "Content-Type": "application/json", "User-Agent": "factiz-d1gebruik"})
+    antwoord = json.load(urllib.request.urlopen(verzoek, timeout=60))
+    if antwoord.get("errors"):
+        raise SystemExit(f"Cloudflare GraphQL: {antwoord['errors'][0].get('message', '')[:200]}")
+    per_dag: dict[str, dict] = {}
+    for rij in antwoord["data"]["viewer"]["accounts"][0]["workersInvocationsAdaptive"]:
+        d = per_dag.setdefault(rij["dimensions"]["date"], {"rekentijd_ms": 0, "verzoeken": 0})
+        d["rekentijd_ms"] += round(rij["sum"]["cpuTimeUs"] / 1000)
+        d["verzoeken"] += rij["sum"]["requests"]
+    return per_dag
+
+
 def lees_log() -> list[dict]:
     if not LOG.exists():
         return []
@@ -154,16 +228,20 @@ def lees_log() -> list[dict]:
 def ronde() -> dict:  # pragma: no cover - het account
     """Meten, de dagregel bewaren en beoordelen; voor `factiz_site.bewaking` en de CLI."""
     databases, regel = meten()
+    regel["workers"] = workers_meten(date.fromisoformat(regel["dag"]))
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a", encoding="utf-8") as f:
         f.write(json.dumps(regel, ensure_ascii=False) + "\n")
-    return beoordeel(databases, lees_log(), date.fromisoformat(regel["dag"]))
+    return beoordeel(databases, lees_log(), date.fromisoformat(regel["dag"]), regel["workers"])
 
 
 def tekst(uit: dict) -> str:
     regels = [f"D1 {uit['dag']} (periode {uit['periode'][0]} tot {uit['periode'][1]}, {uit['dagen_gemeten']} dag(en) "
               f"gemeten): opslag {uit['opslag'] / 1e9:.2f} GB, geschreven {_aantal(uit['geschreven'])}, gelezen "
-              f"{_aantal(uit['gelezen'])}; verwacht boven het abonnement "
+              f"{_aantal(uit['gelezen'])}"
+              + (f"; Workers rekentijd {_aantal(uit['rekentijd_ms'])} ms, verwacht "
+                 f"{_aantal(uit['rekentijd_ms_prognose'] or uit['rekentijd_ms'])} ms" if "rekentijd_ms" in uit else "")
+              + "; verwacht boven het abonnement "
               + (f"~${uit['kosten_boven']}" if uit["kosten_boven"] is not None else "onbekend (de rekening van Cloudflare)")]
     return "\n".join(regels + [f"- {p}" for p in uit["problemen"]])
 

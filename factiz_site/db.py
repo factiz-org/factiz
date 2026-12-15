@@ -17,7 +17,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit
 
 import numpy as np
 
-SCHEMA = 22      # 22: de uitleg van de redactie bij haar oordeel (#36.6); 21: elke vertaling in het zoekregister en de woordenlijst als tabel `woord` (#37.16); 20: voorlopige vertalingen met een banner (B93); 19: de zinnen van de wereldlijst per taal (#37.12 punt 5); 18: de wereldlijst, wat de redacties vonden en waar het rondging (#37.12, B91); 17: pagina's buiten zoekmachines om een privépersoon (#34.2bw); 16: de zoekvraag per factcheck (#34.2cf, B87); 15: het adres van een eigen check met jaar en maand, en de gelezen vertalingen (#37.11); 14: de begrippen van een dossier (#34.2ca); 13: de eigen factchecks (#37.4, B82); 12: dezelfde bewering bij een andere redactie (#34.2bp); 11: een kolom per sitetaal voor vijftien talen (#34.2be, B79); 10: de soort volgens de redactie en de vorm (#34.2ak); 9: een bewering in hoofdletters in normaal schrift (#34.2ae); 6: de vertaalde woorden van een redactie en lijkt op (#34.2o, #34.2p); 7: waarom het niet klopt
+SCHEMA = 24      # 24: de factchecks die naar een dossier verwijzen zonder erin te staan (#37.34); 23: de zoekvraag in de open talen (#37.32); 22: de uitleg van de redactie bij haar oordeel (#36.6); 21: elke vertaling in het zoekregister en de woordenlijst als tabel `woord` (#37.16); 20: voorlopige vertalingen met een banner (B93); 19: de zinnen van de wereldlijst per taal (#37.12 punt 5); 18: de wereldlijst, wat de redacties vonden en waar het rondging (#37.12, B91); 17: pagina's buiten zoekmachines om een privépersoon (#34.2bw); 16: de zoekvraag per factcheck (#34.2cf, B87); 15: het adres van een eigen check met jaar en maand, en de gelezen vertalingen (#37.11); 14: de begrippen van een dossier (#34.2ca); 13: de eigen factchecks (#37.4, B82); 12: dezelfde bewering bij een andere redactie (#34.2bp); 11: een kolom per sitetaal voor vijftien talen (#34.2be, B79); 10: de soort volgens de redactie en de vorm (#34.2ak); 9: een bewering in hoofdletters in normaal schrift (#34.2ae); 6: de vertaalde woorden van een redactie en lijkt op (#34.2o, #34.2p); 7: waarom het niet klopt
 #                  (#34.2j, B77); 8: de andere schrijfwijzen van een naam volgens Wikidata, voor het zoeken (#34.2z)
 from factiz_site.i18n import TALEN as SITETALEN  # noqa: E402  de vijftien talen (B79)
 EIGEN_BRON = "factiz-redactie"   # de eigen redactie als bron van het archief (#37.4, `publiceren.EIGEN_BRON`)
@@ -231,6 +231,22 @@ def _ascii(tekst: str) -> str:
     return "".join(_ANDERS.get(t, t) for t in _indexvorm(tekst))
 
 
+def _lees_synoniemen() -> dict[str, tuple[str, ...]]:
+    """Per woord de synoniemen die een vraag erbij krijgt (PLAN #37.34), uit `teksten/synoniemen.json`: zonder bijzondere
+    letters, over alle talen samen, want een vraag zegt niet in welke taal ze is."""
+    uit: dict[str, list[str]] = {}
+    for taal, groepen in json.loads((Path(__file__).parent / "teksten" / "synoniemen.json").read_text(encoding="utf-8")).items():
+        for groep in [] if taal == "_meta" else groepen:
+            for w in [*groep["woorden"], *groep.get("ook", [])]:
+                if " " not in w:
+                    rij = uit.setdefault(_ascii(w), [])
+                    rij += [x for x in groep["woorden"] if x != w and x not in rij]
+    return {k: tuple(r) for k, r in uit.items()}
+
+
+SYNONIEMEN = _lees_synoniemen()
+
+
 def woordrij(term: str, doc: int) -> tuple[str, int, int, int, str | None]:
     """Een rij van de tabel `woord` (#37.16): het woord uit het zoekregister, in hoeveel beweringen het staat, zijn lengte,
     of het een spelfout mag verbeteren of een woord afmaken (minstens twee beweringen, alleen letters), en bij een woord
@@ -378,6 +394,24 @@ def _rij(rij: sqlite3.Row) -> dict:
     return {sleutel: schoon(rij[sleutel]) for sleutel in rij.keys()}
 
 
+
+def spreid(rijen: list[dict], een_bron: frozenset[str] | set[str]) -> list[dict]:
+    """Een blad van een lijst op datum zonder twee factchecks na elkaar die alleen EUvsDisinfo checkte (PO 2026-12-14: "We
+    moeten oppassen met alles uit één bron geven"): zo'n factcheck schuift door tot na de eerstvolgende van een andere
+    redactie; de rest houdt zijn plek. Wat aan het eind overblijft, komt achteraan. Hetzelfde als `spreid` in TypeScript."""
+    uit, wacht = [], []
+    for r in rijen:
+        if r["nummer"] in een_bron:
+            if uit and uit[-1]["nummer"] in een_bron:
+                wacht.append(r)
+            else:
+                uit.append(r)
+        else:
+            uit.append(r)
+            if wacht:
+                uit.append(wacht.pop(0))
+    return uit + wacht
+
 class Publicatie:
     def __init__(self, pad: str | Path):
         self.pad = Path(pad).resolve()
@@ -412,6 +446,9 @@ class Publicatie:
             "WHERE p.laatste_datum <> '' ORDER BY p.laatste_datum DESC, p.nummer LIMIT 50", (taal,))]
             for taal in SITETALEN}
         self._bronnen = [_rij(r) for r in c.execute("SELECT * FROM bron ORDER BY bron")]
+        # de pagina's die alleen EUvsDisinfo checkte: een lijst op datum zet er nooit twee na elkaar (`spreid`)
+        self._een_bron = frozenset(r[0] for r in c.execute(
+            "SELECT pagina FROM check_ GROUP BY pagina HAVING SUM(bron <> 'euvsdisinfo') = 0"))
         # Waarop gefilterd kan worden, met de aantallen: één keer geteld.
         self.facetten = {
             "taal": [(r[0], r[1]) for r in c.execute(
@@ -498,6 +535,9 @@ class Publicatie:
                 "SELECT i.pagina, i.dossier FROM dossier_item i JOIN dossier d ON d.sleutel = i.dossier "
                 "WHERE i.soort = 'factcheck' ORDER BY d.soort = 'netwerk', d.sleutel"):
             self._van.setdefault(nummer, []).append(sleutel)      # het verhaal eerst, dan de netwerken
+        # goedgekeurd maar niet in het dossier zelf, want dat blijft kort: de pagina verwijst er wel naar (E9.S7 AC14)
+        for nummer, sleutel in c.execute("SELECT pagina, dossier FROM dossier_ook"):
+            self._van.setdefault(nummer, []).append(sleutel)
         self._tijdlijnen: dict[tuple[str, str], list[dict]] = {}
         # Namen (PLAN #33.7): publieke personen, organisaties en plaatsen met hun nummer bij Wikidata. Eén keer gelezen;
         # het register staat per taal van de site op alfabet, zonder tellingen (SPECS E9.S11 AC5).
@@ -550,6 +590,14 @@ class Publicatie:
                 ingang(d["naam"][taal], wat)
         for redactie, n in self.facetten["redactie"]:
             ingang(redactie, {"soort": "redactie", "redactie": redactie, "naam": redactie, "aantal": n})
+        # een begrip van een dossier (#37.27, SPECS E9.S7 AC11): een ingang na de andere, nooit een doorverwijzing, dus in
+        # een eigen register; het dossier met de meeste factchecks eerst
+        self._begrip_ingang: dict[str, list[dict]] = {}
+        for d in sorted(self.dossiers, key=lambda d: -d["stand"]["factchecks"]):
+            for begrip in {b for lijst in d["begrippen"].values() for b in lijst}:
+                lijst = self._begrip_ingang.setdefault(_alfabet(" ".join(zoektermen(begrip))), [])
+                if self._dossier_ingang[d["sleutel"]] not in lijst:
+                    lijst.append(self._dossier_ingang[d["sleutel"]])
         delen: dict[str, list[dict]] = {}
         for n in self._naam.values():
             wat = {"soort": "naam", "nummer": n["nummer"], "naamsoort": n["soort"], "naam": n["naam"], "aantal": n["paginas"]}
@@ -895,6 +943,9 @@ class Publicatie:
         # de vraag zoals een zoeker haar typt (#34.2cf, B87): per pagina opgevraagd, niet in het geheugen
         vraag = c.execute("SELECT taal, vraag, onderwerp FROM zoekvraag WHERE pagina = ?", (nummer,)).fetchone()
         p["zoekvraag"] = _rij(vraag) if vraag else None
+        # dezelfde vraag in de talen waarin de pagina een vertaling heeft die zoekmachines zien (#37.32)
+        p["zoekvraag_vertaald"] = {r[0]: {"vraag": r[1], "onderwerp": r[2]} for r in c.execute(
+            "SELECT taal, vraag, onderwerp FROM zoekvraag_vertaling WHERE pagina = ? ORDER BY taal", (nummer,))}
         # maatregel 2 (#34.2bw): een privépersoon in een gevoelige context, of nog niet gelezen; nooit in een zoekmachine
         p["afgeschermd"] = c.execute("SELECT 1 FROM afscherming WHERE pagina = ?", (nummer,)).fetchone() is not None
         p["checks_lijst"] = self._checks(nummer)
@@ -929,6 +980,10 @@ class Publicatie:
         dossier. In geen stand een afgeschermde pagina (#34.2bw), en een voorlopige vertaling (B93) telt niet. `schema` is
         dat van de uitgave: IndexNow legt de vorige ernaast, en die kan ouder zijn (afscherming sinds 17, voorlopig sinds
         20); één nummer in plaats van een schakelaar per schema."""
+        if stand == 4:      # PLAN #37.31: wat stand 3 er in deze taal bij geeft boven stand 2, de vertalingen van een open taal
+            w3, a3 = Publicatie._sitemap_waar(taal, 3, schema)
+            w2, a2 = Publicatie._sitemap_waar(taal, 2, schema)
+            return f"({w3}) AND NOT ({w2})", [*a3, *a2]
         talen = list(SITETALEN)
         tl = ",".join("?" * len(talen))
         # een voorlopige vertaling (B93) telt niet: zoekmachines zien haar niet
@@ -948,7 +1003,8 @@ class Publicatie:
             args += [*talen, *talen]
         if stand == 1:
             waar = (f"({waar}) AND (p.redacties > 1 OR EXISTS (SELECT 1 FROM zelfde z WHERE z.pagina = p.nummer) "
-                    "OR EXISTS (SELECT 1 FROM dossier_item d WHERE d.pagina = p.nummer AND d.soort = 'factcheck'))")
+                    "OR EXISTS (SELECT 1 FROM dossier_item d WHERE d.pagina = p.nummer AND d.soort = 'factcheck')"
+                    + (" OR EXISTS (SELECT 1 FROM dossier_ook o WHERE o.pagina = p.nummer))" if schema >= 24 else ")"))
         if schema >= 17:
             waar = f"({waar}) AND NOT EXISTS (SELECT 1 FROM afscherming a WHERE a.pagina = p.nummer)"
         return waar, args
@@ -1152,6 +1208,18 @@ class Publicatie:
                 "redacties": redacties.get(r["nummer"], []) if factcheck else []})
         self._tijdlijnen[(sleutel, vertaal)] = items
         return items
+
+    def dossiervragen(self, sleutel: str, taal: str) -> dict[str, str]:
+        """De zoekvraag van elke factcheck van een dossier in `taal` (PLAN #37.33, 3b): haar eigen, of vertaald (#37.32).
+        Met een join en niet met een lijst nummers: D1 neemt hoogstens 100 waarden per vraag."""
+        c = self._conn()
+        uit = {r[0]: r[1] for r in c.execute(
+            "SELECT z.pagina, z.vraag FROM zoekvraag_vertaling z JOIN dossier_item i ON i.pagina = z.pagina "
+            "WHERE i.dossier = ? AND z.taal = ?", (sleutel, taal))}
+        uit.update({r[0]: r[1] for r in c.execute(
+            "SELECT z.pagina, z.vraag FROM zoekvraag z JOIN dossier_item i ON i.pagina = z.pagina "
+            "WHERE i.dossier = ? AND z.taal = ?", (sleutel, taal))})
+        return uit
 
     def kent(self, soort: str, waarde: str) -> bool:
         return waarde in self._bekend.get(soort, ())
@@ -1377,6 +1445,8 @@ class Publicatie:
         rijen = [self._bewering_rij(r) for r in c.execute(
             f"SELECT {_RIJ} FROM pagina p{_MET_VERTALING}{filter_} ORDER BY {volgorde} LIMIT ? OFFSET ?",
             (vertaal, *waarden, PER_BLAD, (blad - 1) * PER_BLAD))]
+        if sorteer in (None, "nieuw"):
+            rijen = spreid(rijen, self._een_bron)
         if len(self._lijsten) > 5000:
             self._lijsten.clear()
         self._lijsten[sleutel] = (rijen, totaal)
@@ -1427,6 +1497,7 @@ class Publicatie:
                     if links and rechts:
                         zinnen.append(f"{links[0]} {rechts[0]}")
         zinnen += namen
+        zinnen += SYNONIEMEN.get(a, ())                                # prik → vaccin (#37.34)
         zinnen += toetsenbordvormen(stuk)                              # کرونا ↔ كرونا (#34.2be)
         eigen = _indexvorm(stuk)
         andere: list[str] = []
@@ -1445,7 +1516,7 @@ class Publicatie:
                                     (_zin(begin) + "*", FAMILIE + 1)).fetchone()[0]
 
     def _zoekbron(self, delen: list[tuple[str, bool]], groepen: list[tuple] | None = None,
-                  ruim: bool = False) -> tuple[str, list[str], list, str | None, list] | None:
+                  ruim: bool = False, licht: bool = False) -> tuple[str, list[str], list, str | None, list] | None:
         """Waar de treffers van een vraag vandaan komen: het register en de voorwaarde, met de ingevulde waarden en de
         volgorde van de beste treffer. Eerst het register op woorden (elk stuk moet erin staan, in een van zijn vormen;
         accenten tellen niet), dan het register op drietallen van tekens (een deel van een woord), en bij een stuk van
@@ -1464,14 +1535,22 @@ class Publicatie:
             except sqlite3.OperationalError:
                 return None                    # een stuk dat het register niet kan lezen, is gewoon geen treffer
             if match == exact:
-                return "zoek JOIN pagina p ON p.nummer = zoek.nummer", ["zoek MATCH ?"], [match], "zoek.rank, p.nummer", []
+                return "zoek JOIN pagina p ON p.nummer = zoek.nummer", ["zoek MATCH ?"], [match], "zoek.rank, zoek.rowid", []
             return ("zoek JOIN pagina p ON p.nummer = zoek.nummer", ["zoek MATCH ?"], [match],
-                    "p.nummer NOT IN (SELECT nummer FROM zoek WHERE zoek MATCH ?), zoek.rank, p.nummer", [exact])
+                    "p.nummer NOT IN (SELECT nummer FROM zoek WHERE zoek MATCH ?), zoek.rank, zoek.rowid", [exact])
 
         if ruim:
             if len(termen) < 2:
                 return None
-            return woorden(" OR ".join(g[0] for g in groepen), " OR ".join(g[1] for g in groepen))
+            # zonder de gewone woorden (PLAN #37.29): "is" en "a" staan in bijna elke Engelse bewering, en een zoekvraag
+            # op één van de woorden las daardoor honderdduizenden rijen en legde D1 een minuut plat. Vindt de rest niets,
+            # dan het zeldzaamste van de gewone woorden
+            zeldzaam, gewoon = self._gewone_woorden(termen)
+            for plekken in (zeldzaam, gewoon[:1]):
+                if plekken and (bron := woorden(" OR ".join(groepen[i][0] for i in plekken),
+                                                " OR ".join(groepen[i][1] for i in plekken))) is not None:
+                    return bron
+            return None
         namen = [g for g in groepen if len(g) > 3]
         if namen:
             # een afkorting is een naam (#34.2ab): een pagina die het namenregister aan haar koppelt, of waar een van
@@ -1514,16 +1593,33 @@ class Publicatie:
             match = " ".join(_zin(t) for t in drie)
             try:
                 if c.execute("SELECT 1 FROM zoek3 WHERE zoek3 MATCH ? LIMIT 1", (match,)).fetchone():
-                    return "zoek3 JOIN pagina p ON p.nummer = zoek3.nummer", ["zoek3 MATCH ?"], [match], "zoek3.rank, p.nummer", []
+                    return "zoek3 JOIN pagina p ON p.nummer = zoek3.nummer", ["zoek3 MATCH ?"], [match], "zoek3.rank, zoek3.rowid", []
             except sqlite3.OperationalError:
                 pass
+            # elke tekst doorlezen kan nu niets meer vinden: daarvoor moeten de langere stukken er ook in staan, en die
+            # gaven samen niets (PLAN #37.29)
+            return None
+        if licht:                      # de suggesties, bij elke toets: nooit elke tekst doorlezen (PLAN #37.30)
+            return None
         kort = [t for t in termen if len(t) >= 2 or _ZONDER_GRENS.search(t)]
-        if kort and any(len(t) <= 2 for t in kort):
+        # en één of twee gewone letters of cijfers die geen woord zijn ("zx") staan alleen ergens midden in een woord (#37.30)
+        if kort and any(len(t) <= 2 for t in kort) and not all(t.isascii() for t in kort):
             lijkt = ["zoek3.tekst LIKE ? ESCAPE '\\'" for _ in kort]
             patronen = ["%" + t.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%" for t in kort]
             if c.execute(f"SELECT 1 FROM zoek3 WHERE {' AND '.join(lijkt)} LIMIT 1", patronen).fetchone():
                 return "zoek3 JOIN pagina p ON p.nummer = zoek3.nummer", lijkt, patronen, None, []
         return None
+
+    def _gewone_woorden(self, termen: list[str]) -> tuple[list[int], list[int]]:
+        """De plekken van de zeldzame en van de gewone woorden van een vraag; gewoon is een woord in meer dan 2% van de
+        beweringen (`BERICHT_GEWOON`), en die staan met het zeldzaamste voorop (PLAN #37.29)."""
+        grens = max(BERICHT_GEWOON * len(self._plek), 3)
+        kernen = ["".join(x for x in _indexvorm(t) if x.isalnum()) for t in termen]
+        doc = dict(self._conn().execute(
+            "SELECT term, doc FROM woord WHERE term IN (SELECT value FROM json_each(?)) AND doc > ?",
+            (json.dumps(kernen), grens)).fetchall())
+        zeldzaam = [i for i, k in enumerate(kernen) if k not in doc]
+        return zeldzaam, sorted((i for i, k in enumerate(kernen) if k in doc), key=lambda i: (doc[kernen[i]], i))
 
     def _uit_bron(self, bron, blad: int, vertaal: str, sorteer: str | None, filters: dict) -> tuple[list[dict], int]:
         van, basis, basiswaarden, rang, rangwaarden = bron
@@ -1634,13 +1730,14 @@ class Publicatie:
         return self._uit_bron(bron, blad, vertaal, sorteer, filters) if bron else ([], 0)
 
     def zoek_ruim(self, vraag: str | None, blad: int = 1, vertaal: str = VERTAALTAAL, sorteer: str | None = None,
-                  letterlijk: bool = False, bericht: bool = False, **filters) -> dict:
+                  letterlijk: bool = False, bericht: bool = False, licht: bool = False, **filters) -> dict:
         """Wat de zoekpagina nodig heeft: de treffers, hun aantal, de aantallen per filterwaarde binnen de treffers, en
         hoeveel treffers er zonder filters zijn. Staat nergens elk stuk van de vraag, dan de factchecks waarin een deel
         ervan staat, met `deels` erbij: dat zijn geen treffers en de pagina zegt dat (SPECS E9.S6 AC4). `gelezen` zegt
         welk land, welke redactie, welk thema of onderdeel een stuk verruimde (#34.2ac); `letterlijk` zet dat uit. Met
-        `bericht` zoekt een geplakt bericht op zijn opvallendste woorden (#34.2au); `bericht` in het antwoord zegt dat."""
-        bron, deels, verbeterd, delen, markeer, gelezen, is_bericht = self._keuze(vraag, letterlijk, bericht)
+        `bericht` zoekt een geplakt bericht op zijn opvallendste woorden (#34.2au); `bericht` in het antwoord zegt dat.
+        `licht` is voor de suggesties, bij elke toets: geen deel van de woorden en nooit elke tekst doorlezen (#37.30)."""
+        bron, deels, verbeterd, delen, markeer, gelezen, is_bericht = self._keuze(vraag, letterlijk, bericht, licht)
         termen = [t for t, _ in delen]
         if bron is None:
             return {"rijen": [], "totaal": 0, "deels": False, "facetten": {}, "zonder_filters": 0, "termen": termen,
@@ -1686,7 +1783,7 @@ class Publicatie:
             groepen[i] = (*groepen[i][:3], {"kenmerk": wat, "woord": delen[i][0]})
         return delen, groepen
 
-    def _keuze(self, vraag: str | None, letterlijk: bool = False, bericht: bool = False) -> tuple:
+    def _keuze(self, vraag: str | None, letterlijk: bool = False, bericht: bool = False, licht: bool = False) -> tuple:
         """Welke bron een vraag krijgt: elk stuk; anders een verbeterde spelfout (#34.2i), nooit tussen
         aanhalingstekens; en pas daarna een deel van de vraag (E9.S6 AC4). Met de stukken, wat de tekst markeert en
         welke kenmerken een stuk verruimden (alleen bij een echte treffer, #34.2ac). Met `bericht` is een vraag van meer
@@ -1700,7 +1797,7 @@ class Publicatie:
         if bericht and len(berichtwoorden) > MAX_TERMEN:
             return (*self._berichtbron(lang), [], True)
         delen, groepen = self._groepen(ruw, letterlijk)
-        bron, deels, verbeterd = self._zoekbron(delen, groepen), False, None
+        bron, deels, verbeterd = self._zoekbron(delen, groepen, licht=licht), False, None
         if bron is None:
             # eerst een naam op klank (#37.24): "elon musc" is Elon Musk, niet het woord "muss"
             naam = self.naam_op_klank([t for t, _ in ruw]) if not letterlijk and not any(p for _, p in ruw) else None
@@ -1718,7 +1815,7 @@ class Publicatie:
                     verbeterd = " ".join(f'"{t}"' if p else t for t, p in nieuw_ruw)
         if bron is None and bericht and len(berichtwoorden) >= BERICHT_WOORDEN:
             return (*self._berichtbron(lang), [], True)
-        if bron is None:
+        if bron is None and not licht:         # een deel van de woorden is geen suggestie
             bron, deels = self._zoekbron(delen, groepen, ruim=True), True
         gelezen = [] if deels or bron is None else [
             dict(g[3]["kenmerk"], woord=g[3]["woord"]) for g in groepen if len(g) > 3 and "kenmerk" in g[3]]
@@ -1839,7 +1936,7 @@ class Publicatie:
         stukken = zoektermen(vraag)
         if len(stukken) == 1 and (afkorting := self.afkorting(stukken[0])) is not None:
             uit.append(self._naam_ingang[afkorting["nummer"]])        # WHO: de Wereldgezondheidsorganisatie (#34.2ab)
-        for i in [*self._ingang.get(sleutel, []), *self._ingang_deel.get(sleutel, [])]:
+        for i in [*self._ingang.get(sleutel, []), *self._ingang_deel.get(sleutel, []), *self._begrip_ingang.get(sleutel, [])]:
             if i not in uit:
                 uit.append(i)
         return [dict(i, naam=i["naam"][taal] if isinstance(i["naam"], dict) else i["naam"]) for i in uit[:3]]
@@ -1913,7 +2010,7 @@ class Publicatie:
         for _, woord in heapq.nlargest(3, ((docs[i], woorden[i]) for i in range(van, tot))):
             heel = vraag + woord[len(w):]
             delen, groepen = self._groepen(zoekdelen(heel), False)
-            if self._zoekbron(delen, groepen) is not None:
+            if self._zoekbron(delen, groepen, licht=True) is not None:
                 return heel
         return None
 

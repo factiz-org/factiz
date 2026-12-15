@@ -252,7 +252,7 @@ def test_the_title_starts_with_the_verdict_and_quotes_the_claim_on_a_whole_word(
                                               bewering=fa._kort(getoond, fa.TITEL_BEWERING))
             assert getoond[:20] in kop["titel"]
         assert kop["titel"].startswith(g["stempel"])
-        assert bool(vraag) == ((nummer, taal) in {(nr["villa"], "en"), (nr["hindi"], "hi"), (nr["los"], "en")})
+        assert bool(vraag) == ((nummer, taal) in {(nr["villa"], "en"), (nr["hindi"], "hi"), (nr["hindi"], "en"), (nr["los"], "en")})  # hindi/en: vertaald, #37.32
         ld = json.loads(kop["ld"])
         assert ld["name"] == kop["titel"] and ld["breadcrumb"]["itemListElement"][-1]["name"] == kop["titel"]
     from factiz_site import app as fa
@@ -297,6 +297,35 @@ def test_a_check_without_a_verdict_answers_only_who_checked():
     g = {"label": "Fact-checked", "vertaling": None, "bewering": "x"}
     kop = fa.kopgegevens("en", "0123456789abcdef", p, g)
     assert kop["antwoord"]["label"] == "" and kop["omschrijving"].startswith("Snopes checked this claim on 5 March 2024.")
+
+
+def test_a_translated_search_question_becomes_the_title_in_its_language_and_nowhere_else():
+    """PLAN #37.32: op een vertaling in een open taal de vertaalde zoekvraag als titel; in een taal zonder vertaalde vraag
+    de bewering, afgekapt."""
+    from factiz_site import app as fa
+    check = {"redactie": "Snopes", "datum": "2024-03-05", "url": "https://snopes.com/x", "link": "ok", "taal": "en"}
+    p = {"label": "onwaar", "redacties": 1, "bewering": "Garlic cures covid", "taal": "en", "opgedoken": [],
+         "checks_lijst": [check], "zoekvraag": {"taal": "en", "vraag": "Does garlic cure covid?", "onderwerp": "Garlic"},
+         "zoekvraag_vertaald": {"ru": {"vraag": "Лечит ли чеснок ковид?", "onderwerp": "Чеснок"}}}
+    ru = fa.kopgegevens("ru", "0123456789abcdef", p, {"label": "x", "vertaling": {"tekst": "Чеснок лечит ковид"}, "bewering": p["bewering"]})
+    assert "Лечит ли чеснок ковид?" in ru["titel"] and ru["antwoord"]["kop"] == "Лечит ли чеснок ковид?"
+    nl = fa.kopgegevens("nl", "0123456789abcdef", p, {"label": "x", "vertaling": {"tekst": "Knoflook geneest covid"}, "bewering": p["bewering"]})
+    assert "Knoflook geneest covid" in nl["titel"]
+
+
+def test_the_description_opens_with_the_verdict_and_the_newsrooms_own_reason_in_the_site_language():
+    """PLAN #37.32 (2c): bij één check met een uitleg in de taal van de site het oordeel en de eerste zin van hun uitleg;
+    in een andere taal hun uitleg niet."""
+    from factiz_site import app as fa
+    check = {"redactie": "Snopes", "datum": "2024-03-05", "url": "https://snopes.com/x", "link": "ok", "taal": "en",
+             "uitleg": "The video is from 2019 and shows Syria. It was filmed long before."}
+    p = {"label": "onwaar", "redacties": 1, "bewering": "x", "taal": "en", "opgedoken": [], "checks_lijst": [check]}
+    g = {"label": "False", "vertaling": None, "bewering": "x"}
+    en = fa.kopgegevens("en", "0123456789abcdef", p, g)
+    assert en["omschrijving"].startswith("False. The video is from 2019 and shows Syria. Snopes checked")
+    assert "It was filmed" not in en["omschrijving"] and len(en["omschrijving"]) <= 160
+    nl = fa.kopgegevens("nl", "0123456789abcdef", p, g)
+    assert "2019" not in nl["omschrijving"]
 
 
 @pytest.mark.parametrize("taal", TALEN)
@@ -565,3 +594,14 @@ def test_a_left_out_name_is_a_sticker_in_the_data_and_plain_words_in_titles_in_p
     assert "⟦Name weggelassen⟧" in json_.dumps(lijst, ensure_ascii=False)
     adressen = [f"/api/{taal}/factcheck/{nr}" for taal in ("en", "nl", "de", "hi")] + ["/api/de/archief", "/api/en/archief"]
     assert gelijk.verschillen(client, m["bestand"], adressen) == []
+
+
+def test_a_list_by_date_never_shows_two_fact_checks_only_euvsdisinfo_checked_in_a_row():
+    """PO 2026-12-14: "We moeten oppassen met alles uit één bron geven": zo'n factcheck schuift door tot na de eerstvolgende
+    van een andere redactie, de rest houdt zijn plek, en wat overblijft komt achteraan."""
+    from factiz_site.db import spreid
+    rij = lambda n: {"nummer": n}
+    eu = {"e1", "e2", "e3"}
+    assert [r["nummer"] for r in spreid([rij(n) for n in ["e1", "e2", "a", "e3", "b", "c"]], eu)] == ["e1", "a", "e2", "b", "e3", "c"]
+    assert [r["nummer"] for r in spreid([rij(n) for n in ["a", "e1", "e2", "e3"]], eu)] == ["a", "e1", "e2", "e3"]
+    assert [r["nummer"] for r in spreid([rij(n) for n in ["a", "b"]], eu)] == ["a", "b"]

@@ -1,0 +1,253 @@
+{
+ "toelichting": "De factchecks die Claude en de PO bij dit dossier goedkeurden: Claude las elke kaart, de PO besliste over zijn twijfel (PLAN #33.6, SPECS E9.S7 AC3). Geschreven door `python -m doublecheck.dossiers goedkeuren`; de hele lezing staat in docs/steekproeven/33.6-dossier-chemtrails.json. Strenge keuze (SPECS E9.S7 AC10): de 85 beweringen die het vaakst rondgingen, hoogstens 25 per jaar, van de 118; de rest in data/dossiers/chemtrails/inkorten.json. Strenge tweede lezing door Claude op 2026-12-14 (PO: \"wees streng\"): 3 eruit, zie docs/steekproeven/33.6-dossiers-streng.json.",
+ "goedgekeurd_door": "Claude en PO",
+ "datum": "2026-12-14",
+ "factchecks": [
+  {
+   "nummer": "1140de5b0d27963d"
+  },
+  {
+   "nummer": "96b8680cd19b33ca"
+  },
+  {
+   "nummer": "58376003bd287186"
+  },
+  {
+   "nummer": "07f4d5a03b80693a"
+  },
+  {
+   "nummer": "ba5cb699276dfa17"
+  },
+  {
+   "nummer": "f1f67129d494cc8f"
+  },
+  {
+   "nummer": "1b1b4d67406b5ea3"
+  },
+  {
+   "nummer": "aa50b42db8f4adc2"
+  },
+  {
+   "nummer": "5886898951a5796f"
+  },
+  {
+   "nummer": "94d95e826cd3bfea"
+  },
+  {
+   "nummer": "59e71552626a9d64"
+  },
+  {
+   "nummer": "332bf2556d305826"
+  },
+  {
+   "nummer": "f123455275698c92"
+  },
+  {
+   "nummer": "ab38768c1c94b879"
+  },
+  {
+   "nummer": "163bdfab67ceb9c7"
+  },
+  {
+   "nummer": "1d861e7104a0a25b"
+  },
+  {
+   "nummer": "8741d3e9fdd7a6e9"
+  },
+  {
+   "nummer": "3bb443d9ce55a724"
+  },
+  {
+   "nummer": "b733a8f40c9a4f12"
+  },
+  {
+   "nummer": "cbb185b38f74ae41"
+  },
+  {
+   "nummer": "110a392e5fa8cda2"
+  },
+  {
+   "nummer": "1e2f6cf08dbc1b89"
+  },
+  {
+   "nummer": "279505ec05c40305"
+  },
+  {
+   "nummer": "3a5a476411a2e93b"
+  },
+  {
+   "nummer": "a4b6840f1093dc72"
+  },
+  {
+   "nummer": "b9fe4f35610f43d3"
+  },
+  {
+   "nummer": "9245aad9bc245577"
+  },
+  {
+   "nummer": "19a3f647196050bc"
+  },
+  {
+   "nummer": "358b75923281352a"
+  },
+  {
+   "nummer": "4ebd57d361a60054"
+  },
+  {
+   "nummer": "4279cce7bcc1205c"
+  },
+  {
+   "nummer": "659e7c52cce11b3c"
+  },
+  {
+   "nummer": "8e8947aec7ca014d"
+  },
+  {
+   "nummer": "ad198009863e15e9"
+  },
+  {
+   "nummer": "46f43d2a9de5324a"
+  },
+  {
+   "nummer": "5306d9bf8ea8855e"
+  },
+  {
+   "nummer": "6bedf98cf4b00d82"
+  },
+  {
+   "nummer": "5bb285191bcb5787"
+  },
+  {
+   "nummer": "87c5720e8d1925c0"
+  },
+  {
+   "nummer": "8cc0b6cb687ed1fe"
+  },
+  {
+   "nummer": "8e19c66a5b4d0bf3"
+  },
+  {
+   "nummer": "8e2c82c9da4bf3b5"
+  },
+  {
+   "nummer": "d67adbeb1db22d3d"
+  },
+  {
+   "nummer": "dd4c2e9dbacd0631"
+  },
+  {
+   "nummer": "e81026df98fce94e"
+  },
+  {
+   "nummer": "02818fb94f333335"
+  },
+  {
+   "nummer": "04544aac6f6be54a"
+  },
+  {
+   "nummer": "51b900d19f97f89f"
+  },
+  {
+   "nummer": "5a4905ebcf4aafb3"
+  },
+  {
+   "nummer": "73dc6e467fe2d083"
+  },
+  {
+   "nummer": "97d01a11d0ecd677"
+  },
+  {
+   "nummer": "9a6cd843c87845b0"
+  },
+  {
+   "nummer": "c6543f3558f71150"
+  },
+  {
+   "nummer": "d6dec445e31b5eb8"
+  },
+  {
+   "nummer": "f33dd9148a88bdd2"
+  },
+  {
+   "nummer": "f37e76f99134b19a"
+  },
+  {
+   "nummer": "903b32f9ee4b62d2"
+  },
+  {
+   "nummer": "51405025fe6dcddd"
+  },
+  {
+   "nummer": "87fbe4c406fda85a"
+  },
+  {
+   "nummer": "069aae94b70eb8ed"
+  },
+  {
+   "nummer": "66ff0189bb77b23f"
+  },
+  {
+   "nummer": "7c7720b1fadba15b"
+  },
+  {
+   "nummer": "e98b1550a17652ca"
+  },
+  {
+   "nummer": "eabad9ea9a6f2f63"
+  },
+  {
+   "nummer": "ff97f31a2f3d4020"
+  },
+  {
+   "nummer": "04ccf197a802961d"
+  },
+  {
+   "nummer": "0bcd3724b347f4cb"
+  },
+  {
+   "nummer": "27aad3a38a5ec7ea"
+  },
+  {
+   "nummer": "28dde3f5e7119add"
+  },
+  {
+   "nummer": "303ae7113c297495"
+  },
+  {
+   "nummer": "50c87e6eb959c49a"
+  },
+  {
+   "nummer": "5583941bef894be0"
+  },
+  {
+   "nummer": "63fe876bca101aa5"
+  },
+  {
+   "nummer": "6bb30d3cae3af131"
+  },
+  {
+   "nummer": "74ff622821b5d427"
+  },
+  {
+   "nummer": "8aa7700db423beb8"
+  },
+  {
+   "nummer": "8b31972a5d0fb6a2"
+  },
+  {
+   "nummer": "8ecdf00574c9b16c"
+  },
+  {
+   "nummer": "c62a88ba86b98415"
+  },
+  {
+   "nummer": "e8f3a3cbcf4b127d"
+  },
+  {
+   "nummer": "ec62418683e8a824"
+  },
+  {
+   "nummer": "ffbf26f1b842239b"
+  }
+ ]
+}

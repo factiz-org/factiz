@@ -1,25 +1,23 @@
 """Het deelplaatje per factcheck (PLAN #34.2aq, SPECS E9.S23, DESIGNSYSTEEM §4).
 
-Wie een factcheck deelt in een app, laat de ontvanger dit plaatje zien: bovenaan een band met het veld en de tekening van
-het thema, daaronder op een effen vlak de bewering, het oordeel als label in woorden en wie het checkte. Nooit een veld of
-tekening achter de bewering of het label (D11), nooit een eigen oordeel.
+Wie een factcheck deelt in een app, laat de ontvanger dit plaatje zien: bovenaan een band met de collage van
+het thema, daaronder op een effen vlak de bewering, het oordeel als label in woorden en wie het checkte. Nooit een collage
+achter de bewering of het label (D11), nooit een eigen oordeel.
 
 Zuinig: niets wordt vooraf gemaakt. Het platform tekent een plaatje als iemand het opvraagt (`app.deelbeeld_bytes`, met
 een geheugen voor de laatste) en het adres draagt de versie van de uitgave, zodat een cache het tot de volgende uitgave
-houdt. Getekend met Pillow, zonder iets uit `doublecheck`: het lettertype is Geist (`fonts/`), de tekeningen en de kleuren
-van de families komen uit `static/platen.json` (uitgeschreven uit de site), het woordmerk uit `static/merk/`.
+houdt. Getekend met Pillow, zonder iets uit `doublecheck`: het lettertype is Geist (`fonts/`),
+de band komt uit `static/knipsels/deel/`, het woordmerk uit `static/merk/`.
 """
 
 from __future__ import annotations
 
 import functools
 import io
-import json
 import re
 import unicodedata
 from pathlib import Path
 
-import numpy as np
 from PIL import Image, ImageColor, ImageDraw, ImageFont
 
 MAP = Path(__file__).resolve().parent
@@ -27,16 +25,14 @@ STATIC = MAP / "static"
 FONTS = MAP / "fonts"
 
 BREED, HOOG = 1200, 630
-BAND = 228                    # de hoogte van de band met het veld
+BAND = 228                    # de hoogte van de band met de collage
 MARGE = 64                    # de rand rond de tekst
 MAX_REGELS = 3                # de bewering: hoogstens zoveel regels
 GROOTTES = (52, 46, 40)       # zo groot als past
 ZIN_GROOTTE = 24
 LABEL_GROOTTE = 26
 STEMPEL_HOOGTE = 52           # het stempel even hoog als het oude label, zodat de rest op zijn plek blijft
-OVERMAAT = 3                  # de tekening zoveel groter, daarna verkleind: zachte randen
 PANEEL, INKT, ZACHT = (255, 255, 255), (23, 23, 23), (95, 100, 97)
-PAPIER = (252, 252, 251)
 
 # de kleuren van het label zoals op de site (`site.css`, de lichte tokens; `tests/test_factiz_deelbeeld.py` houdt ze gelijk)
 LABELKLEUREN = {
@@ -254,174 +250,12 @@ def regels(tekst: str, grootte: int) -> list[str]:
     return _regels(tekst, grootte, BREED - 2 * MARGE, MAX_REGELS)[0]
 
 
-@functools.cache
-def _platen() -> dict:
-    return json.loads((STATIC / "platen.json").read_text(encoding="utf-8"))
-
-
-# --- de tekening ---------------------------------------------------------------------------------------------------------
-
-_TEKENS = re.compile(r"[MLHVCSZ]|-?(?:\d+\.?\d*|\.\d+)")
-
-
-def _pad(d: str) -> list[list[tuple[float, float]]]:
-    """Een pad uit de tekeningen (alleen M, L, H, V, C, S en Z, absoluut) als lijnstukken; een kromme in 20 stappen, en Z
-    sluit het stuk naar zijn begin."""
-    stukken = _TEKENS.findall(d)
-    lijnen: list[list[tuple[float, float]]] = []
-    i, opdracht, x, y, vorige_c = 0, "", 0.0, 0.0, None
-    getal = lambda: float(stukken[i])
-    while i < len(stukken):
-        if stukken[i] == "Z":
-            x, y = lijnen[-1][0]
-            lijnen[-1].append((x, y)); opdracht, vorige_c = "", None
-            i += 1
-            continue
-        if stukken[i] in "MLHVCS":
-            opdracht = stukken[i]
-            i += 1
-            continue
-        if opdracht == "M":
-            x, y = float(stukken[i]), float(stukken[i + 1]); i += 2
-            lijnen.append([(x, y)]); opdracht, vorige_c = "L", None
-        elif opdracht == "L":
-            x, y = float(stukken[i]), float(stukken[i + 1]); i += 2
-            lijnen[-1].append((x, y)); vorige_c = None
-        elif opdracht == "H":
-            x = getal(); i += 1; lijnen[-1].append((x, y)); vorige_c = None
-        elif opdracht == "V":
-            y = getal(); i += 1; lijnen[-1].append((x, y)); vorige_c = None
-        elif opdracht in "CS":
-            if opdracht == "C":
-                c1 = (float(stukken[i]), float(stukken[i + 1])); i += 2
-            else:
-                c1 = (2 * x - vorige_c[0], 2 * y - vorige_c[1]) if vorige_c else (x, y)
-            c2 = (float(stukken[i]), float(stukken[i + 1])); eind = (float(stukken[i + 2]), float(stukken[i + 3])); i += 4
-            for s in range(1, 21):
-                t = s / 20
-                lijnen[-1].append(tuple((1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t ** 2 * p2 + t ** 3 * p3
-                                        for p0, p1, p2, p3 in zip((x, y), c1, c2, eind)))
-            x, y = eind
-            vorige_c = c2
-        else:
-            raise ValueError(f"onbekende opdracht in een pad: {opdracht}")
-    return lijnen
-
-
-def _streep(lijn: list[tuple[float, float]], streep: str | None) -> list[list[tuple[float, float]]]:
-    """Een lijn in stukjes volgens een streeppatroon (`3 3`): aan, uit, aan."""
-    if not streep:
-        return [lijn]
-    patroon = [float(s) for s in streep.split()]
-    uit, stuk, aan, k, over = [], [lijn[0]], True, 0, patroon[0]
-    for (x0, y0), (x1, y1) in zip(lijn, lijn[1:]):
-        lengte = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
-        pos = 0.0
-        while lengte - pos > over:
-            pos += over
-            punt = (x0 + (x1 - x0) * pos / lengte, y0 + (y1 - y0) * pos / lengte)
-            if aan:
-                uit.append(stuk + [punt])
-            stuk, aan = [punt], not aan
-            k = (k + 1) % len(patroon)
-            over = patroon[k]
-        over -= lengte - pos
-        stuk.append((x1, y1))
-    if aan and len(stuk) > 1:
-        uit.append(stuk)
-    return uit
-
-
-def _vormen(vormen: list[dict], maat: tuple[int, int], schaal: float, kleur: tuple[int, int, int]) -> Image.Image:
-    """De vormen van een tekening als RGBA-beeld van `maat`, met `schaal` pixels per eenheid van het raster."""
-    s = schaal * OVERMAAT
-    groot = (maat[0] * OVERMAAT, maat[1] * OVERMAAT)
-    laag = Image.new("RGBA", groot, (0, 0, 0, 0))
-
-    def leg(masker: Image.Image, rgb, dekking: float) -> None:
-        nonlocal laag
-        vlak = Image.new("RGBA", groot, tuple(rgb) + (0,))
-        vlak.putalpha(masker.point(lambda v: round(v * dekking)))
-        laag = Image.alpha_composite(laag, vlak)
-
-    def lijn_masker(lijnen, breedte) -> Image.Image:
-        masker = Image.new("L", groot, 0)
-        teken = ImageDraw.Draw(masker)
-        for lijn in lijnen:
-            punten = [(px * s, py * s) for px, py in lijn]
-            teken.line(punten, fill=255, width=max(1, round(breedte * s)), joint="curve")
-            for px, py in (punten[0], punten[-1]):    # ronde uiteinden
-                r = breedte * s / 2
-                teken.ellipse((px - r, py - r, px + r, py + r), fill=255)
-        return masker
-
-    for v in vormen:
-        masker = Image.new("L", groot, 0)
-        teken = ImageDraw.Draw(masker)
-        if v["v"] in ("regel", "blok"):
-            r = v["h"] / 2 if v["v"] == "regel" else v["r"]
-            teken.rounded_rectangle((v["x"] * s, v["y"] * s, (v["x"] + v["w"]) * s, (v["y"] + v["h"]) * s), radius=r * s, fill=255)
-            leg(masker, kleur, v["o"])
-        elif v["v"] == "stip":
-            x, y, r = v["x"] * s, v["y"] * s, v["r"] * s
-            teken.ellipse((x - r, y - r, x + r, y + r), fill=255)
-            if v.get("open"):
-                leg(masker, PAPIER, 0.8)
-                rand = Image.new("L", groot, 0)
-                ImageDraw.Draw(rand).ellipse((x - r, y - r, x + r, y + r), outline=255, width=max(1, round(0.9 * s)))
-                leg(rand, kleur, 0.45)
-            else:
-                leg(masker, kleur, v["o"])
-        elif v["v"] == "lijn":
-            lijnen = [deel for lijn in _pad(v["d"]) for deel in _streep(lijn, v.get("streep"))]
-            leg(lijn_masker(lijnen, v["w"]), kleur, v["o"])
-        elif v["v"] == "ring":
-            cirkel = [(v["x"] + v["r"] * np.cos(t), v["y"] + v["r"] * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 121)]
-            leg(lijn_masker(_streep(cirkel, v.get("streep")), v["w"]), kleur, v["o"])
-        elif v["v"] == "vlak":       # een gevuld pad: een kaart of een voorwerp (2026-11-19)
-            for stuk in _pad(v["d"]):
-                if len(stuk) > 2:
-                    teken.polygon([(px * s, py * s) for px, py in stuk], fill=255)
-            leg(masker, kleur, v["o"])
-    return laag.resize(maat, Image.LANCZOS)
-
-
 def _band(thema: str | None, dossier: str | None = None) -> Image.Image:
-    """Het veld met de tekening rechts, zoals in de kop van een thema of dossier (E9.S22): bij een dossier zijn eigen veld
-    en tekening, anders die van het thema."""
-    bronnen = [STATIC / "beeld" / f"dossier-{dossier}-band.webp"] if dossier else []
-    bronnen += [STATIC / "beeld" / f"thema-{thema}-band.webp"] if thema else []
-    bron = next((b for b in bronnen if b.exists()), STATIC / "beeld" / "delen.jpg")
-    veld = Image.open(bron).convert("RGB")
-    schaal = max(BREED / veld.width, BAND / veld.height)
-    veld = veld.resize((round(veld.width * schaal), round(veld.height * schaal)), Image.LANCZOS)
-    links, boven = (veld.width - BREED) // 2, (veld.height - BAND) // 2
-    band = veld.crop((links, boven, links + BREED, boven + BAND)).convert("RGBA")
-    # de sluier van `.kaartveld` op de site: van 0,1 bovenaan naar 0,55 onderaan
-    sluier = np.linspace(0.1, 0.55, BAND, dtype=np.float32)[:, None].repeat(BREED, 1)
-    laag = Image.new("RGBA", (BREED, BAND), (12, 13, 16, 0))
-    laag.putalpha(Image.fromarray(np.round(sluier * 255).astype(np.uint8)))
-    band = Image.alpha_composite(band, laag)
-    platen = _platen()
-    vormen = (platen["platen"].get(f"dossier:{dossier}") if dossier else None) or \
-        (platen["platen"].get(f"thema:{thema}") if thema else None)
-    if vormen:
-        familie = platen["familie"].get(thema or "")
-        kleur = ImageColor.getrgb(platen["kleur"][familie]) if familie else ZACHT
-        vak_x, vak_b = BREED // 2, BREED // 2       # de rechterhelft, zoals de kop van een thema
-        vel_schaal = max(vak_b / 160, BAND / 68)
-        vel = Image.new("RGBA", (BREED, BAND), (0, 0, 0, 0))
-        ImageDraw.Draw(vel).rounded_rectangle((vak_x + 26 * vel_schaal, 13 * vel_schaal, BREED + 40, BAND + 40),
-                                              radius=3 * vel_schaal, fill=PAPIER + (round(0.72 * 255),))
-        band = Image.alpha_composite(band, vel)
-        vorm_schaal = min(vak_b / 160, BAND / 68)
-        laag = _vormen(vormen, (vak_b, BAND), vorm_schaal, kleur)
-        vervaag = np.clip((1 - np.linspace(0, 1, BAND)) / 0.45, 0, 1).astype(np.float32)[:, None].repeat(vak_b, 1)
-        alfa = np.asarray(laag.getchannel("A"), dtype=np.float32) * vervaag
-        laag.putalpha(Image.fromarray(np.round(alfa).astype(np.uint8)))
-        band.alpha_composite(laag, (vak_x, 0))
-    # geen korrel erover: die zit al in het veld (PLAN #34.2bf)
-    return band.convert("RGB")
+    """De band met de collage (PLAN #34.2ck), kant-en-klaar uit `python -m doublecheck.knipsels maken`: die van het dossier,
+    anders die van het thema, anders die van de start."""
+    namen = ([dossier] if dossier else []) + ([f"thema-{thema}"] if thema else []) + ["start"]
+    bestand = next(p for p in (STATIC / "knipsels" / "deel" / f"{n}.jpg" for n in namen) if p.exists())
+    return Image.open(bestand).convert("RGB")
 
 
 def _stempel(teken: ImageDraw.ImageDraw, x: float, y: float, woord: str, klasse: str | None) -> float:
@@ -467,7 +301,7 @@ def _jpeg(beeld: Image.Image) -> bytes:
 
 def teken_ingang(*, kicker: str, titel: str, regel: str, thema: str | None, dossier: str | None = None) -> bytes:
     """Het plaatje van een thema, onderdeel of dossier (PLAN #34.2ar, E9.S23 AC6): de soort klein, de naam groot en het
-    aantal eronder, onder de band met het veld en de tekening."""
+    aantal eronder, onder de band met de collage."""
     beeld, merk = _basis(thema, dossier)
     teken_ = ImageDraw.Draw(beeld)
     boven = BAND + 44

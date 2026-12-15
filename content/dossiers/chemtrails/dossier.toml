@@ -1,0 +1,122 @@
+# Een dossier van het platform (PLAN #33.6, SPECS E9.S7). Een mens schrijft dit bestand; de factchecks die erbij
+# horen staan in factchecks.json en komen daar alleen na goedkeuring. `python -m doublecheck.dossiers` leest en keurt.
+# Gekozen door de PO op 2026-12-14 als eerste van drie smalle dossiers ("start with chemtrails, then sindoor, then turbo
+# cancer"; docs/voorstellen/2026-12-13-zoekverkeer-en-dossiers.md §5). De tekst is een concept van Claude.
+
+soort = "verhaal"            # verhaal of netwerk
+status = "akkoord"           # concept of akkoord; alleen akkoord gaat in een uitgave
+akkoord = '2026-12-14, PO: "Approve, start Bangladesh"'
+thema = "climate"
+verwant = ["great-reset-wef"]
+
+[naam]
+nl = "De beweringen over chemtrails"
+en = "Claims about chemtrails"
+de = "Die Behauptungen über Chemtrails"
+es = "Las afirmaciones sobre los chemtrails"
+fr = "Les affirmations sur les chemtrails"
+pt = "Alegações sobre chemtrails"
+ru = "Утверждения о химтрейлах"
+uk = "Твердження про хемтрейли"
+id = "Klaim tentang chemtrail"
+tr = "Kemtrayl iddiaları"
+zh = "關於化學凝結尾的查核內容"
+ja = "ケムトレイルに関する言説"
+hi = "केमट्रेल्स के बारे में दावे"
+ar = "ادعاءات حول الكيمتريل"
+fa = "ادعاهای مربوط به کم‌ترِیل‌ها"
+
+[inleiding]
+nl = """
+De witte strepen achter een vliegtuig zijn condensstrepen: waterdamp uit de motoren die in koude lucht bevriest. Het verhaal over chemtrails zegt dat sommige strepen iets anders zijn: stoffen die met opzet worden gesproeid, om mensen ziek te maken, het weer te sturen of de bevolking te verkleinen. Wolken bezaaien om regen te maken bestaat echt en gebeurt openlijk, maar dat is iets anders dan de strepen achter een passagiersvliegtuig. Dit dossier zet de versies die redacties hebben nagetrokken op een tijdlijn: foto's van tanks in een vliegtuig, uitspraken van politici, en storm of droogte die gemaakt zou zijn. Elke factcheck zegt wat die redactie vond; Factiz voegt geen eigen oordeel toe. In de lijst staan alleen factchecks die we mogen overnemen; ze is dus niet volledig."""
+en = """
+The white trails behind an aircraft are contrails: water vapour from the engines that freezes in cold air. The chemtrail story says some trails are something else: substances sprayed on purpose, to make people ill, to steer the weather or to reduce the population. Seeding clouds to make rain is real and done openly, but it is something else than the trails behind a passenger plane. This dossier puts the versions that newsrooms checked on a timeline: photos of tanks inside a plane, statements by politicians, and storms or droughts said to be man-made. Each fact-check says what that newsroom found; Factiz adds no verdict of its own. The list holds only fact-checks we may republish, so it is not complete."""
+de = """
+Die weißen Streifen hinter einem Flugzeug sind Kondensstreifen: Wasserdampf aus den Triebwerken, der in kalter Luft gefriert. Die Erzählung von den Chemtrails sagt, manche Streifen seien etwas anderes: Stoffe, die absichtlich versprüht werden, um Menschen krank zu machen, das Wetter zu steuern oder die Bevölkerung zu verkleinern. Wolken impfen, um Regen zu machen, gibt es wirklich, und es geschieht offen, aber das ist etwas anderes als die Streifen hinter einem Passagierflugzeug. Dieses Dossier ordnet die Fassungen, die Redaktionen geprüft haben, auf einer Zeitleiste: Fotos von Tanks in einem Flugzeug, Aussagen von Politikern und Stürme oder Dürren, die gemacht sein sollen. Jeder Faktencheck sagt, was die jeweilige Redaktion herausfand; Factiz fügt kein eigenes Urteil hinzu. Die Liste enthält nur Faktenchecks, die wir übernehmen dürfen; sie ist also nicht vollständig."""
+es = """
+Las estelas blancas que deja un avión son estelas de condensación: vapor de agua de los motores que se congela en el aire frío. La historia de los chemtrails dice que algunas estelas son otra cosa: sustancias rociadas a propósito para enfermar a la gente, dirigir el tiempo o reducir la población. Sembrar nubes para provocar lluvia existe y se hace abiertamente, pero es algo distinto de las estelas de un avión de pasajeros. Este dosier ordena en una cronología las versiones que las redacciones han verificado: fotos de tanques dentro de un avión, declaraciones de políticos y tormentas o sequías que habrían sido provocadas. Cada verificación dice lo que encontró esa redacción; Factiz no añade un veredicto propio. La lista solo contiene verificaciones que podemos reproducir, así que no está completa."""
+fr = """
+Les traînées blanches derrière un avion sont des traînées de condensation : de la vapeur d’eau des moteurs qui gèle dans l’air froid. Le récit des chemtrails affirme que certaines traînées sont autre chose : des substances répandues exprès pour rendre les gens malades, piloter la météo ou réduire la population. L’ensemencement des nuages pour faire pleuvoir existe et se fait ouvertement, mais c’est autre chose que les traînées d’un avion de ligne. Ce dossier place sur une chronologie les versions que des rédactions ont vérifiées : photos de réservoirs dans un avion, déclarations de responsables politiques, tempêtes ou sécheresses qui auraient été provoquées. Chaque vérification dit ce que cette rédaction a trouvé ; Factiz n’ajoute aucun verdict. La liste ne contient que des vérifications que nous pouvons reprendre ; elle n’est donc pas complète."""
+pt = '''
+As faixas brancas que ficam atrás de um avião são rastros de condensação: vapor de água dos motores que congela no ar frio. A história dos chemtrails diz que alguns rastros são outra coisa: substâncias lançadas de propósito, para deixar as pessoas doentes, controlar o clima ou reduzir a população. A semeadura de nuvens para provocar chuva existe e é feita às claras, mas é diferente dos rastros atrás de um avião de passageiros. Este dossiê coloca em uma linha do tempo as versões que as agências checaram: fotos de tanques dentro de um avião, declarações de políticos e tempestades ou secas que seriam provocadas pelo ser humano. Cada checagem diz o que aquela agência encontrou; o Factiz não acrescenta nenhuma classificação própria. A lista reúne apenas checagens que podemos republicar, por isso não está completa.'''
+ru = '''
+Белые следы за самолётом называются конденсационными: это водяной пар из двигателей, который замерзает в холодном воздухе. Теория о химтрейлах утверждает, что некоторые следы совсем другие: вещества, которые распыляют намеренно, чтобы люди болели, чтобы управлять погодой или чтобы сократить население. Засев облаков для вызова дождя существует на самом деле и проводится открыто, но это не то же самое, что следы за пассажирским самолётом. В этом досье на временной шкале собраны версии, которые проверяли редакции: фотографии баков внутри самолёта, заявления политиков, а также бури и засухи, которые называют делом рук человека. Каждый фактчек показывает, что нашла эта редакция; своего вердикта Factiz не добавляет. В списке только те фактчеки, которые мы вправе republish, поэтому он не полный.'''
+uk = '''
+Білі смуги за літаком це конденсаційні сліди: водяна пара з двигунів, що замерзає в холодному повітрі. Історія про хемтрейли стверджує, що деякі сліди є чимось іншим: речовинами, які розпилюють навмисно, щоб людей хворіли, керувати погодою або зменшити населення. Засівання хмар для дощу існує насправді і робиться відкрито, але це не те саме, що сліди за пасажирським літаком. Це досьє розміщує на часовій шкалі версії, які перевіряли редакції: фото цистерн всередині літака, заяви політиків, а також бурі чи посухи, нібито створені людьми. Кожен фактчек показує, що знайшла ця редакція, а Factiz не додає власного вердикту. У списку лише ті фактчеки, які ми маємо право републікувати, тому він неповний.'''
+id = '''
+Garis putih di belakang pesawat adalah contrail: uap air dari mesin yang membeku di udara dingin. Kisah chemtrail mengatakan bahwa sebagian garis itu adalah hal lain: zat yang sengaja disemprotkan untuk membuat orang sakit, mengatur cuaca, atau mengurangi jumlah penduduk. Penyemaian awan untuk membuat hujan memang nyata dan dilakukan secara terbuka, tetapi itu berbeda dari garis di belakang pesawat penumpang. Dosir ini menempatkan versi-versi klaim yang telah diperiksa oleh organisasi pemeriksa fakta dalam satu lini masa: foto tangki di dalam pesawat, pernyataan para politikus, serta badai atau kekeringan yang disebut buatan manusia. Setiap cek fakta menyampaikan apa yang ditemukan oleh organisasi pemeriksa fakta tersebut; Factiz tidak menambahkan kesimpulan sendiri. Daftar ini hanya memuat cek fakta yang boleh kami terbitkan ulang, jadi daftar ini tidak lengkap.'''
+tr = '''
+Bir uçağın arkasındaki beyaz izler yoğuşma izleridir: motorlardan çıkan su buharı soğuk havada donar. Kemtrayl hikâyesi ise bazı izlerin başka bir şey olduğunu öne sürer: insanları hasta etmek, havayı yönlendirmek ya da nüfusu azaltmak için bilerek püskürtülen maddeler. Yağmur yağdırmak için bulutlara tohumlama yapmak gerçektir ve açıkça yapılır, ancak bu, yolcu uçağının arkasındaki izlerden farklı bir şeydir. Bu dosya, kuruluşların doğruladığı farklı anlatımları bir zaman çizelgesinde sunar: uçağın içindeki tankların fotoğrafları, siyasetçilerin açıklamaları ve insan yapımı olduğu öne sürülen fırtınalar ya da kuraklıklar. Her doğrulama, ilgili kuruluşun ne bulduğunu belirtir; Factiz kendi başına bir karar eklemez. Liste yalnızca yeniden yayımlama iznimiz olan doğrulamaları içerir, bu yüzden eksiksiz değildir.'''
+zh = '''
+飛機後面的白色軌跡是凝結尾：引擎排出的水蒸氣在冷空氣中凍結而成。化學凝結尾的說法則認為，有些軌跡並不一樣，是被刻意噴灑的物質，目的是讓人生病、操控天氣或減少人口。人工增雨是真實存在的做法，也是公開進行的，但這和客機後面的軌跡是兩回事。這個專題把查核機構查核過的各種說法依時間排列：機艙內有儲罐的照片、政治人物的發言，以及被指為人為造成的風暴或乾旱。每份查核報告都會說明該查核機構的發現，Factiz 不另外加上任何查核結果。這份清單只收錄我們可以轉載的查核報告，因此並不完整。'''
+ja = '''
+飛行機の後ろに残る白い筋は飛行機雲です。エンジンから出た水蒸気が、冷たい空気の中で凍ったものです。ケムトレイルの話では、一部の筋は別のものだとされています。人を病気にするため、天候を操るため、あるいは人口を減らすために、わざとまかれた物質だというのです。雨を降らせるための雲の種まき(人工降雨)は実際に行われており、公然と実施されていますが、旅客機の後ろに残る筋とは別のものです。この特集では、ファクトチェック機関が検証した各種の言説を、時系列で並べています。機内のタンクを写したとされる写真、政治家の発言、人為的に起こされたとされる嵐や干ばつなどです。各ファクトチェック記事には、そのファクトチェック機関が確認した内容が書かれています。Factizが独自に判定を加えることはありません。一覧には、転載を許可されたファクトチェック記事だけを載せているため、すべてを網羅しているわけではありません。'''
+hi = '''
+विमान के पीछे दिखने वाली सफ़ेद लकीरें कॉन्ट्रेल्स होती हैं। ये इंजन से निकली जलवाष्प होती है, जो ठंडी हवा में जम जाती है। केमट्रेल की कहानी कहती है कि कुछ लकीरें कुछ और होती हैं: जानबूझकर छिड़के गए पदार्थ, जिनका मकसद लोगों को बीमार करना, मौसम को मोड़ना या आबादी घटाना बताया जाता है। बारिश के लिए बादलों में बीज डालना सच है और खुले तौर पर किया जाता है, लेकिन यह यात्री विमान के पीछे बनने वाली लकीरों से अलग चीज़ है। इस डोज़ियर में न्यूज़रूम द्वारा जाँचे गए अलग-अलग दावे एक टाइमलाइन पर रखे गए हैं: विमान के अंदर टैंकों की तस्वीरें, नेताओं के बयान, और तूफ़ान या सूखे, जिन्हें इंसानों का किया बताया जाता है। हर फैक्ट चेक बताता है कि उस न्यूज़रूम ने क्या पाया। Factiz अपनी ओर से कोई निष्कर्ष नहीं जोड़ता। इस सूची में सिर्फ़ वही फैक्ट चेक हैं जिन्हें हम दोबारा प्रकाशित कर सकते हैं, इसलिए यह पूरी नहीं है।'''
+ar = '''
+الخطوط البيضاء خلف الطائرة هي خطوط تكاثف: بخار ماء يخرج من المحركات ويتجمد في الهواء البارد. أما رواية الكيمتريل فتزعم أن بعض هذه الخطوط شيء آخر: مواد تُرش عمدًا لإمراض الناس، أو للتحكم في الطقس، أو لتقليل عدد السكان. أما استمطار السحب لإنزال المطر فهو أمر حقيقي ويجري بشكل علني، لكنه يختلف عن الخطوط التي تتركها طائرة ركاب. يعرض هذا الملف على جدول زمني الروايات التي دقّقتها منصات التدقيق: صور خزانات داخل طائرة، وتصريحات سياسيين، وعواصف أو موجات جفاف يُقال إنها من صنع البشر. يوضح كل تقرير تدقيق ما توصلت إليه منصة التدقيق التي أعدّته، ولا يضيف Factiz أي حكم من عنده. تضم القائمة فقط تقارير التدقيق التي يحق لنا إعادة نشرها، لذلك فهي ليست كاملة.'''
+fa = '''
+رد سفید پشت هواپیما کنتریل است: بخار آبی که از موتورها بیرون می‌آید و در هوای سرد یخ می‌زند. روایت کم‌ترِیل می‌گوید بعضی از این ردها چیز دیگری هستند: موادی که عمداً پاشیده می‌شوند تا مردم را بیمار کنند، آب‌وهوا را هدایت کنند یا جمعیت را کم کنند. بارورسازی ابرها برای ایجاد باران واقعی است و آشکارا انجام می‌شود، اما با ردهای پشت هواپیمای مسافربری فرق دارد. این پرونده روایت‌هایی را که رسانه‌های راستی‌آزما بررسی کرده‌اند روی یک خط زمانی می‌گذارد: عکس‌هایی از مخزن‌های داخل هواپیما، اظهارات سیاستمداران، و طوفان‌ها یا خشکسالی‌هایی که گفته می‌شود ساخت انسان‌اند. هر راستی‌آزمایی می‌گوید آن رسانه راستی‌آزما چه یافته است؛ Factiz نتیجه‌گیری خاص خودش را اضافه نمی‌کند. این فهرست فقط راستی‌آزمایی‌هایی را دارد که اجازه انتشار دوباره‌شان را داریم، پس کامل نیست.'''
+
+# Las een moedertaallezer de tekst al? (B74) Geschreven door Claude; het Nederlands is de bron voor de PO.
+[nagelezen]
+nl = false
+en = false
+de = false
+es = false
+fr = false
+pt = false
+ru = false
+uk = false
+id = false
+tr = false
+zh = false
+ja = false
+hi = false
+ar = false
+fa = false
+
+[voorstel]
+woorden = [
+  "chemtrail",
+  "chemtrails",
+  "chem trail",
+  "chem-trail",
+  "Chemtrails",
+  "contrail",
+  "contrails",
+  "Kondensstreifen",
+  "condensstreep",
+  "condensstrepen",
+  "estelas químicas",
+  "estela química",
+  "rastros químicos",
+  "rastro químico",
+  "traînées chimiques",
+  "химтрейлы",
+  "химтрейл",
+  "хімтрейли",
+  "geoengineering",
+  "geo-engineering",
+  "geoingeniería",
+  "géo-ingénierie",
+  "HAARP",
+  "cloud seeding",
+  "cloud-seeding",
+  "seeding clouds",
+  "siembra de nubes",
+  "semeadura de nuvens",
+  "ensemencement des nuages",
+  "weather modification",
+  "weather manipulation",
+  "weather control",
+  "Wettermanipulation",
+  "manipulación climática",
+  "manipulação climática",
+  "spraying from planes",
+  "sprayed from planes",
+  "fumigación",
+  "fumigaciones",
+]
+omschrijving = """
+Claims that the trails behind aircraft are chemicals sprayed on purpose (chemtrails), to poison people, steer the weather, reduce the population or change the climate. This includes photos or videos said to show spraying tanks or pilots, statements by officials or documents said to confirm spraying, and tests of rain, soil or blood said to prove it. It also includes claims that a storm, flood, drought, snowfall or heatwave was made on purpose by spraying, cloud seeding, geoengineering or HAARP. It does not include true reports about cloud seeding or geoengineering research that make no claim of secret or harmful spraying, ordinary crop dusting or mosquito spraying unless presented as chemtrails, or other climate claims."""

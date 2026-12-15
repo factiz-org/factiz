@@ -223,3 +223,11 @@ def test_the_button_to_search_only_these_words_is_44_px_tall_on_a_touch_screen()
     biblio = (SRC / "components" / "site" / "Bibliotheek.jsx").read_text(encoding="utf-8")
     knop = re.search(r'<button type="button" className="([^"]*)" onClick=\{\(\) => a\.zoek\(a\.vraag, undefined, true\)\}>', biblio)
     assert knop and {"pointer-coarse:py-3", "pointer-coarse:-my-3"} <= set(knop.group(1).split())
+
+
+def test_a_page_title_has_no_width_limit_of_its_own():
+    """PO 2026-12-15: de titel van de start brak af terwijl er ruimte was (PLAN #34.2cs). De leesbreedte is voor tekst."""
+    for pad in sorted((SRC / "components").rglob("*.astro")):
+        for kop in re.findall(r"<h1[^>]*>", pad.read_text(encoding="utf-8")):
+            assert "max-w-" not in kop, pad.name
+    assert "max-width" not in re.search(r"\.fz \.paginakop \{[^}]*\}", _css()).group()

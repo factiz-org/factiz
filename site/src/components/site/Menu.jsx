@@ -51,7 +51,7 @@ export default function Menu({ tekst, themas, hier, links }) {
             <li><a className="fz-keuze font-medium" href={links.verkennen}>{tekst.verkennen}</a></li>
             {links.radar && <li><a className="fz-keuze font-medium" href={links.radar}><span className="fz-radar-stip" aria-hidden="true" />{tekst.radar}</a></li>}
           </ul>
-          <div><p className="px-2 pb-1 text-[12px] font-semibold text-[var(--zwak)]">{tekst.themas}</p>{themaLinks}</div>
+          <div><p className="px-2 pb-1 vakkop">{tekst.themas}</p>{themaLinks}</div>
         </nav>
       </Lade>
     </>

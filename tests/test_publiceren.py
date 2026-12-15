@@ -203,7 +203,7 @@ def test_the_file_holds_no_fingerprints_disputes_article_text_or_anything_a_user
     tabellen = {r[0] for r in pub.execute("SELECT name FROM sqlite_master WHERE type = 'table'")
                 if not r[0].startswith(("zoek_", "zoek3_", "sqlite_"))}
     assert tabellen == {"meta", "bron", "pagina", "formulering", "check_", "verwijzing", "opgedoken", "vertaling",
-                        "thema", "land", "dossier", "dossier_item", "dossier_verwant", "naam", "pagina_naam",
+                        "thema", "land", "dossier", "dossier_item", "dossier_verwant", "dossier_ook", "naam", "pagina_naam",
                         "oordeel_glos", "lijkt_op",     # #34.2o en #34.2p: vertaalde woorden en paginanummers, geen vectoren
                         "zelfde",     # #34.2bp: paginanummers met dezelfde bewering bij een andere redactie
                         "waarom",     # #34.2j, B77: korte punten uit de weerlegging van EUvsDisinfo (CC BY), met hun link
@@ -216,6 +216,7 @@ def test_the_file_holds_no_fingerprints_disputes_article_text_or_anything_a_user
                         "dossier_begrip",     # #34.2ca: de begrippen van een dossier, gerekend uit de beweringen zelf
                         "samenvatting",       # #37.12, B91: zinnen van Factiz bij de wereldlijst, met links, nooit artikeltekst
                         "woord",              # #37.16: de woorden van het zoekregister met hun telling, uit de uitgave zelf
+                        "zoekvraag_vertaling",  # #37.32: de nagelezen zoekvraag in de open talen, vertaald door Factiz
                         "check_uitleg",       # #36.6: de zin van de redactie zelf bij haar oordeel, uit de feed (CC BY)
                         "zoek", "zoek3"}
     kolommen = {k[1] for t in tabellen for k in pub.execute(f"PRAGMA table_info({t})")}
@@ -696,6 +697,25 @@ def test_false_or_misleading_counts_both_and_disputed_names_everyone_with_a_verd
                                          _k("Y", "onbekend")]) == ["FactCheck.org", "PolitiFact"]
 
 
+def test_a_translated_search_question_goes_in_only_beside_its_source_question_and_a_translation_in_that_language(tmp_path):
+    """PLAN #37.32: de zoekvraag in een open taal alleen naast precies de vraag waaruit ze kwam, en alleen in een taal
+    waarin de pagina een vertaling heeft."""
+    lab = _lab(tmp_path)
+    a = _claim(lab, 1, "Garlic cures covid")
+    _check(lab, a, "https://snopes.com/garlic")
+    lab.commit()
+    na = pb.nummer(a)
+    vragen = {na: {"taal": "en", "bron": "Garlic cures covid", "vraag": "Does garlic cure covid?", "onderwerp": "Garlic"}}
+    vertaald = {(na, "nl"): {"van_vraag": "Does garlic cure covid?", "vraag": "Geneest knoflook covid?", "onderwerp": "Knoflook"},
+                (na, "ru"): {"van_vraag": "Does garlic cure covid?", "vraag": "Лечит ли чеснок ковид?", "onderwerp": "Чеснок"},
+                (na, "hi"): {"van_vraag": "Does garlic cure the flu?", "vraag": "क्या लहसुन फ्लू ठीक करता है?", "onderwerp": "लहसुन"}}
+    m = pb.bouw(lab, tmp_path / "uit", register=REGISTER, vaag=frozenset(), datum="2026-11-22", zoekvragen=vragen,
+                vertalingen={"nl": {na: "Knoflook geneest covid"}, "hi": {na: "लहसुन कोविड ठीक करता है"}}, zoekvraag_vertalingen=vertaald)
+    pub = sqlite3.connect(m["bestand"])
+    assert pub.execute("SELECT pagina, taal, vraag FROM zoekvraag_vertaling").fetchall() == [(na, "nl", "Geneest knoflook covid?")]
+    pb.controleer(m["bestand"])
+
+
 def test_without_a_verdict_or_a_match_every_newsroom_is_named():
     assert pb.wie_het_zegt(None, [_k("A", "onbekend"), _k("B", "onbekend")]) == ["A", "B"]
     assert pb.wie_het_zegt("waar", [_k("A", "onwaar")]) == ["A"]
@@ -714,7 +734,7 @@ def test_a_search_question_goes_in_only_with_the_exact_text_it_came_from(tmp_pat
     vragen = {na: {"taal": "en", "bron": "Garlic cures covid", "vraag": "Does garlic cure covid?", "onderwerp": "Garlic and covid"},
               nb: {"taal": "en", "bron": "Ginger cures the flu", "vraag": "Does ginger cure the flu?", "onderwerp": "Ginger"}}
     m = pb.bouw(lab, tmp_path / "uit", register=REGISTER, vaag=frozenset(), datum="2026-11-22", zoekvragen=vragen)
-    assert m["zoekvragen"] == {"mee": 1, "verouderd": 1}
+    assert m["zoekvragen"] == {"mee": 1, "verouderd": 1, "vertaald": 0}
     pub = sqlite3.connect(m["bestand"])
     assert pub.execute("SELECT pagina, taal, vraag, onderwerp FROM zoekvraag").fetchall() == [
         (na, "en", "Does garlic cure covid?", "Garlic and covid")]

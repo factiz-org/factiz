@@ -10,7 +10,6 @@ from pathlib import Path
 
 import pytest
 
-from doublecheck import velden
 
 WORTEL = Path(__file__).resolve().parent.parent
 CSS = (WORTEL / "site" / "src" / "styles" / "site.css").read_text(encoding="utf-8")
@@ -105,13 +104,12 @@ def test_no_family_looks_like_a_verdict(stand):
         assert dichtst >= 18, (stand, k, round(dichtst, 1))
 
 
-def test_every_theme_has_a_family_and_an_icon_and_its_field_belongs_to_that_family():
+def test_every_theme_has_a_family_and_an_icon():
     rijen = re.findall(r"^\s+([a-z]+): \{ familie: '([a-z]+)', icoon: '([a-z-]+)' \}", TEGEL, re.M)
     familie = {t: f for t, f, _ in rijen}
     iconen = {t: i for t, _, i in rijen}
     assert set(familie) == set(THEMAS)
     assert set(familie.values()) == set(FAMILIES)
-    assert {t: velden.THEMA_VELDEN[t][0] for t in THEMAS} == familie
     # elk icoon staat in eigen code, en de licentie van Lucide staat erbij
     for icoon in iconen.values():
         assert re.search(r"^\s+'" + re.escape(icoon) + r"': \[", TEGEL, re.M), icoon
@@ -140,10 +138,11 @@ def test_a_claim_in_a_list_stays_a_readable_line():
     """Een leesbare regel (PO 2026-11-15: "Leesbaarheid werkt volgens mij tot 55-64 characters"): de bewering en het
     origineel in een kaart hoogstens 44ch breed, in Geist (PLAN #34.2aw); in de browser gemeten op echte beweringen 50 tot
     66 tekens per volle regel, mediaan 60, in het Engels en het Nederlands. Sinds 2026-11-24 (PO: "ook hier is de minimal
-    width een beetje kort") op 17 px en de leesmaat van 48ch: ongeveer 66 tekens, nooit breder dan lopende tekst."""
+    width een beetje kort") op de leesmaat, nooit breder dan lopende tekst; sinds 2026-12-15 53ch, gemiddeld 73 tekens en
+    hoogstens 80 (#34.2cn)."""
     regel = re.search(r"\.fz \.rij-bewering, \.fz \.rij-origineel \{ max-width: (?:(\d+)ch|var\(--maat-tekst\)); \}", CSS)
-    assert regel and (regel.group(1) is None or int(regel.group(1)) <= 48)
-    assert re.search(r"--maat-tekst: (\d+)ch;", CSS) and int(re.search(r"--maat-tekst: (\d+)ch;", CSS).group(1)) <= 48
+    assert regel and (regel.group(1) is None or int(regel.group(1)) <= 53)
+    assert re.search(r"--maat-tekst: (\d+)ch;", CSS) and int(re.search(r"--maat-tekst: (\d+)ch;", CSS).group(1)) <= 53
 
 
 def test_a_stretched_bar_has_square_corners():
@@ -156,9 +155,9 @@ def test_a_stretched_bar_has_square_corners():
 
 def test_running_text_keeps_one_measure_of_about_seventy_characters():
     """De maat van een regel (PO 2026-11-20: "de ideale breedte ... zo rond de 60 characters"): lopende tekst op één maat,
-    48ch, in Geist gemeten 68 tot 73 tekens per volle regel (in de browser, op Over, een check en een dossier); een kop in
-    een lijst op 52ch, ongeveer 75; en geen pagina die een alinea weer op 62ch of breder zet."""
-    assert re.search(r"--maat-tekst: 48ch;", CSS) and re.search(r"--maat-kop: 52ch;", CSS)
+    sinds 2026-12-15 op 53ch (PO: "nog steeds erg smal"): op 48ch haalde een volle regel gemiddeld 63 tot 65 tekens, nu 68
+    tot 73 met 80 als langste (WCAG 1.4.8); Arabisch en Perzisch op 46ch, want hun letters zijn smaller; een kop op 52ch; en geen pagina die een alinea weer op 62ch of breder zet."""
+    assert re.search(r"--maat-tekst: 53ch;", CSS) and ".fz:lang(ar), .fz:lang(fa) { --maat-tekst: 46ch; }" in CSS and re.search(r"--maat-kop: 52ch;", CSS)
     for kiezer in (r"\.fz \.fz-eigen-kort", r"\.fz \.fz-eigen-tekst p", r"\.fz \.fz-eigen-uitzoeken", r"\.fz main header p",
                    r"\.fz \.fz-eigen-bronnen li"):
         assert re.search(kiezer + r"[^{]*\{[^}]*max-width: var\(--maat-tekst\)", CSS), kiezer
@@ -172,12 +171,13 @@ def test_running_text_keeps_one_measure_of_about_seventy_characters():
                 assert not re.search(r"max-w-\[(6\d|7\d)ch\]", alinea), (p.name, alinea)
 
 
-def test_reading_text_has_one_size_of_seventeen_pixels_and_the_measure_grows_with_it():
+def test_reading_text_is_eighteen_pixels_and_seventeen_on_a_phone():
     """De leesmaat (PO 2026-11-24, na een proef met 15,5, 17 en 18 pixels: "17 pixels"). Op 15,5 pixels was de regel met
     gemiddeld 67 tekens goed, maar de letter klein en de kolom 493 px; op 17 pixels telt een regel nog steeds ongeveer 66
     tekens en wordt de kolom 541 px, omdat de maat in ch staat. Eén klasse voor lopende tekst in een lang stuk (een eigen
-    check, Over, Platform, de databasepagina, de inleiding van een dossier), met de leeskop van 18 px erboven."""
-    assert re.search(r"--lees: 17px;", CSS)
+    check, Over, Platform, de databasepagina, de inleiding van een dossier), met de leeskop van 20 px erboven. Sinds
+    2026-12-15 18 px en 632 px breed, en 17 px op een telefoon, waar een regel al maar 42 tekens telt (#34.2cn)."""
+    assert re.search(r"--lees: 17px;", CSS) and "@media (min-width: 40rem) { .fz { --lees: 18px; } }" in CSS
     regel = re.search(r"\.fz \.leestekst[^{]*\{([^}]*)\}", CSS).group(1)
     assert "font-size: var(--lees)" in regel and "line-height: 1.6" in regel and "max-width: var(--maat-tekst)" in regel
     for kiezer in (r"\.fz \.fz-eigen-tekst p", r"\.fz \.fz-eigen-uitzoeken"):
@@ -224,13 +224,13 @@ def test_running_text_is_not_white_on_pitch_black_nor_black_on_white():
 def test_every_kind_of_text_follows_one_scale():
     """De volle ronde over tekst (PO 2026-11-24: "Doe maar even gewoon een full sweep op alle teksten en regels en de
     breedte van blokken tekst"), gemeten op 14 pagina's op 1440 en 390 px. Een bewering in een rij leest als titel op
-    17 px tot ongeveer 66 tekens; de inleiding van elke pagina op de leesmaat; zinnen in een kaart nooit onder 14 px en
+    de leesletter en de leesmaat; de inleiding van elke pagina op de leesmaat; zinnen in een kaart nooit onder 14 px en
     een noot nooit onder 12,5; geen blok tekst breder dan de maat (een bijschrift van 234 tekens per regel, een tijdlijn
     van 95); de bronnen van een eigen check in kolommen van de leesmaat in plaats van één smalle strook."""
     def regel(kiezer):
         return re.search(r"\.fz " + kiezer + r" \{([^}]*)\}", CSS).group(1)
     bewering = regel(r"\.rij-bewering")
-    assert "font-size: 17px" in bewering
+    assert "font-size: var(--lees)" in bewering
     assert re.search(r"\.fz \.rij-bewering, \.fz \.rij-origineel \{ max-width: var\(--maat-tekst\); \}", CSS)
     for kiezer, minimum in ((r"\.ck-zin", 14), (r"\.ck-naam", 14), (r"\.ck-namen", 14), (r"\.ck-noot", 13),
                             (r"\.filteruitleg", 12.5), (r"\.fz-eigen-zin", 16)):
@@ -246,3 +246,20 @@ def test_every_kind_of_text_follows_one_scale():
     for p in paginas.glob("*.astro"):
         tekst = p.read_text(encoding="utf-8")
         assert "text-[15.5px] leading-relaxed" not in tekst and "text-[17px] leading-relaxed" not in tekst, p.name
+
+
+def test_every_small_heading_on_the_site_looks_the_same():
+    """PO 2026-12-15: "Wil je ze overal gelijk trekken? Consistentie is beter, en leesbaarheid en duidelijkheid gaan voor"
+    (PLAN #34.2co). Twee maten, allebei vet en in de inkt: 15 px boven een deel van een pagina, 13 px in een vak. Geen
+    kop of label in mono, en geen kop die zijn eigen maat of kleur kiest."""
+    for kiezer, maat in ((r"\.fz \.sectiekop h2, \.fz \.kopje", 15), (r"\.fz \.vakkop", 13), (r"\.fz \.filterkop", 13),
+                         (r"\.fz-keuzes-kop", 13)):
+        regel = re.search(r"^" + kiezer + r" \{([^}]*)\}", CSS, re.M).group(1)
+        assert f"font-size: {maat}px" in regel and "font-weight: 600" in regel and "color: var(--inkt)" in regel, kiezer
+        assert "uppercase" not in regel and "--mono" not in regel, kiezer
+    for p in (WORTEL / "site" / "src").rglob("*"):
+        if p.suffix in (".astro", ".jsx"):
+            bron = p.read_text(encoding="utf-8")
+            for kop in re.findall(r"<(?:h[2-4]|label|legend|figcaption)\b[^>]*>", bron):
+                assert not re.search(r'class(?:Name)?="[^"]*\bmono\b', kop), (p.name, kop)
+            assert not re.search(r"text-\[1[0-3](?:\.5)?px\] font-semibold", bron), p.name

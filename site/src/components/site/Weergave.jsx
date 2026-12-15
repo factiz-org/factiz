@@ -25,7 +25,7 @@ export default function Weergave({ tekst }) {
   // De regel bij de knop zegt waar de keuze blijft (PLAN #34.2g, WP29-advies 04/2012 §3.6): alleen op dit apparaat.
   return (
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <span className="text-[12px] font-semibold" id="weergave-kop">{tekst.kop}</span>
+      <span className="vakkop" id="weergave-kop">{tekst.kop}</span>
       <SelectPrimitive.Root value={keuze} onValueChange={kies}>
         <SelectPrimitive.Trigger className="knop" aria-labelledby="weergave-kop" aria-describedby="weergave-hier">
           <Icoon soort={keuze} /><SelectPrimitive.Value>{tekst[keuze]}</SelectPrimitive.Value>

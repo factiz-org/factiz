@@ -148,12 +148,19 @@ def test_the_three_batch_steps_use_the_limit_of_the_routine_and_mark_their_batch
     """Thema's, namen (lezen en kiezen) en vertalingen: onder de routine haar ruimte, met de hand hun eigen grens."""
     from pathlib import Path
 
-    for naam in ("themas", "namen", "weergave", "privepersonen", "relevantie", "waarom"):
+    for naam in ("themas", "namen", "weergave", "privepersonen", "relevantie", "waarom", "zoekvragen", "zoekvraagvertaling"):
         bron = (Path(vv.WORTEL) / "doublecheck" / f"{naam}.py").read_text(encoding="utf-8")
         assert "if rg.uitgave():" in bron and "rg.past(" in bron and "rg.merk(" in bron, naam
     for module, indienen, ophalen, pad in vv.BATCHSTAPPEN.values():
         assert indienen[-1].endswith("indienen") and ophalen[-1].endswith("ophalen"), module
         assert pad.name.endswith("batches.jsonl"), module
+
+
+def test_a_new_page_gets_its_search_question_after_the_translations_and_before_the_rebuild():
+    """PLAN #37.28: de vraag zoals een zoeker haar typt (B87) is de kop boven een lange bewering, dus elke nieuwe pagina
+    krijgt haar elke week; na de vertalingen, want de vraag komt soms uit de Engelse vertaling."""
+    stappen = list(vv.maak_stappen("2026-11-24", 10.0, 1))
+    assert stappen.index("vertalingen") < stappen.index("zoekvragen") < stappen.index("herbouwen")
 
 
 def test_euvsdisinfo_comes_into_the_lab_before_the_build_and_its_reasons_before_the_rebuild():

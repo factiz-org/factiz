@@ -17,6 +17,16 @@ en = "The war in Ukraine: what circulated in 2025 and 2026"
 de = "Der Krieg in der Ukraine: was 2025 und 2026 kursierte"
 es = "La guerra en Ucrania: lo que circuló en 2025 y 2026"
 fr = "La guerre en Ukraine : ce qui a circulé en 2025 et 2026"
+pt = "A guerra na Ucrânia: o que circulou em 2025 e 2026"
+ru = "Война в Украине: что распространяли в 2025 и 2026 годах"
+uk = "Війна в Україні: що поширювали у 2025 і 2026 роках"
+id = "Perang di Ukraina: apa yang beredar pada 2025 dan 2026"
+tr = "Ukrayna'daki savaş: 2025 ve 2026'da neler dolaşıma girdi"
+zh = "烏克蘭戰爭:2025 與 2026 年流傳的訊息"
+ja = "ウクライナ戦争:2025年と2026年に出回った情報"
+hi = "यूक्रेन में युद्ध: 2025 और 2026 में क्या फैला"
+ar = "الحرب في أوكرانيا: ما تم تداوله في 2025 و2026"
+fa = "جنگ در اوکراین: آنچه در سال‌های ۲۰۲۵ و ۲۰۲۶ دست‌به‌دست شد"
 
 [inleiding]
 nl = """
@@ -56,6 +66,26 @@ que cela circulait en néerlandais et que personne ne l’avait encore fait ; le
 pouvons reprendre les vérifications. Chaque vérification dit qui l’a faite et ce qu’elle a trouvé. Les récits qui
 circulent depuis plus longtemps, comme les biolaboratoires, les nazis en Ukraine, l’élargissement de l’OTAN et le luxe
 de Zelensky, ont en plus leur propre dossier avec leur histoire."""
+pt = '''
+Toda semana circula algo sobre a guerra na Ucrânia que não é verdade: sobre dinheiro e gás, sobre o número de mortos, sobre Zelensky e sobre a Otan, e imagens que pertencem a outro ataque. Este dossiê coloca em uma linha do tempo o que foi checado em 2025 e 2026. Uma parte foi checada pela própria equipe da Factiz, muitas vezes porque circulou em holandês e ninguém tinha checado ainda; o resto vem de agências cujas checagens podemos republicar. Cada checagem mostra quem a fez e o que encontrou. Histórias que circulam há mais tempo, como os biolaboratórios, os nazistas na Ucrânia, a expansão da Otan e o luxo de Zelensky, também têm um dossiê próprio com sua história.'''
+ru = '''
+Каждую неделю появляется что-нибудь о войне в Украине, что не соответствует действительности: о деньгах и газе, о числе погибших, о Зеленском и о НАТО, а также изображения, которые относятся к другому нападению. Это досье выстраивает на временной шкале то, что было проверено в 2025 и 2026 годах. Часть материалов проверила собственная редакция Factiz, часто потому, что утверждение распространялось на нидерландском языке и его ещё никто не проверял. Остальное взято у редакций, чьи фактчеки мы вправе републиковать. В каждом фактчеке указано, кто его сделал и что он выяснил. Истории, которые ходят дольше, например о биолабораториях, о нацистах в Украине, о расширении НАТО и о роскоши Зеленского, имеют и собственное досье с их историей.'''
+uk = '''
+Щотижня поширюють щось неправдиве про війну в Україні: про гроші й газ, про кількість загиблих, про Зеленського і НАТО, а також зображення, які належать до іншої атаки. Це досьє розміщує на часовій шкалі те, що перевірили у 2025 і 2026 роках. Частину перевірила власна редакція Factiz, часто тому, що твердження поширювали нідерландською, а ніхто його ще не перевірив. Решта походить від редакцій, чиї фактчеки ми можемо перепубліковувати. Кожен фактчек вказує, хто його зробив і що встановив. Історії, які поширюють довше, як-от біолабораторії, нацисти в Україні, розширення НАТО і розкіш Зеленського, мають також окреме досьє з власною історією.'''
+id = '''
+Setiap minggu ada kabar tentang perang di Ukraina yang beredar tetapi tidak benar: tentang uang dan gas, tentang jumlah korban tewas, tentang Zelensky dan NATO, serta gambar yang sebenarnya berasal dari serangan lain. Dosir ini menyusun apa yang telah diperiksa pada 2025 dan 2026 dalam satu lini masa. Sebagian diperiksa oleh redaksi Factiz sendiri, sering kali karena kabar itu beredar dalam bahasa Belanda dan belum ada yang memeriksanya; sisanya berasal dari organisasi pemeriksa fakta yang cek faktanya boleh kami terbitkan ulang. Setiap cek fakta menyebutkan siapa yang membuatnya dan apa temuannya. Kisah yang sudah beredar lebih lama, seperti biolab, kaum Nazi di Ukraina, perluasan NATO, dan kemewahan Zelensky, juga memiliki dosir tersendiri yang memuat sejarahnya.'''
+tr = '''
+Her hafta Ukrayna'daki savaşla ilgili doğru olmayan bir şey dolaşıma giriyor: para ve gaz hakkında, ölü sayısı hakkında, Zelenskiy ve NATO hakkında, ayrıca başka bir saldırıya ait görüntüler. Bu dosya, 2025 ve 2026'da doğrulananları bir zaman çizelgesinde topluyor. Bir kısmı Factiz'in kendi ekibi tarafından doğrulandı; çoğu zaman bunlar Felemenkçe dolaşıma girdiği ve henüz kimse doğrulamadığı için seçildi. Geri kalanı, doğrulamalarını yeniden yayımlayabildiğimiz doğrulama kuruluşlarından geliyor. Her doğrulamada, onu kimin yaptığı ve neyi tespit ettiği yazıyor. Daha uzun süredir dolaşan hikayelerin, örneğin biyolojik laboratuvarların, Ukrayna'daki Nazilerin, NATO'nun genişlemesinin ve Zelenskiy'in lüksünün, geçmişleriyle birlikte kendi dosyaları da var.'''
+zh = '''
+每週都有關於烏克蘭戰爭的不實訊息流傳:有關金錢和天然氣、死亡人數、澤倫斯基和北約,還有屬於另一起攻擊的影像。這個追蹤專題把 2025 與 2026 年查核過的內容放在一條時間軸上。其中一部分由 Factiz 自己的編輯台查核,通常是因為這些訊息以荷蘭語流傳,而且還沒有人查核過;其餘則來自我們可以轉載其事實查核報告的查核機構。每一份事實查核報告都會註明是誰製作的,以及他們查核的結果。流傳時間更久的說法,例如生物實驗室、烏克蘭的納粹、北約東擴和澤倫斯基的奢華生活,也各有自己的追蹤專題,說明它們的來龍去脈。'''
+ja = '''
+ウクライナ戦争については、毎週のように事実でない情報が出回っています。お金やガス、死者の数、ゼレンスキー氏やNATOに関するもの、別の攻撃の映像が使われたものなどです。この特集は、2025年と2026年に検証された内容を時系列で並べています。一部はFactiz編集部が自ら検証したものです。オランダ語で出回っていて、まだ誰も検証していなかったことが理由の場合が多くあります。残りは、ファクトチェック記事の転載が認められているファクトチェック機関によるものです。各ファクトチェック記事には、誰が作成し、何が分かったかが示されています。生物兵器研究所、ウクライナのナチス、NATOの拡大、ゼレンスキー氏の贅沢といった、以前から長く出回っている話については、経緯をまとめた特集も別にあります。'''
+hi = '''
+हर हफ्ते यूक्रेन युद्ध के बारे में कुछ ऐसा फैलता है जो सच नहीं है: पैसे और गैस के बारे में, मारे गए लोगों की संख्या के बारे में, ज़ेलेंस्की और नाटो के बारे में, और ऐसी तस्वीरों के बारे में जो किसी दूसरे हमले की हैं। इस डोसियर में 2025 और 2026 में जांचे गए दावे एक टाइमलाइन में रखे गए हैं। इनमें से कुछ की जांच Factiz की अपनी डेस्क ने की, अक्सर इसलिए कि वे डच भाषा में फैल रहे थे और किसी ने उन्हें अभी तक नहीं जांचा था। बाकी उन न्यूज़रूम से आए हैं जिनके फैक्ट चेक हम दोबारा प्रकाशित कर सकते हैं। हर फैक्ट चेक में बताया गया है कि उसे किसने किया और उन्हें क्या मिला। जो कहानियां लंबे समय से फैल रही हैं, जैसे बायोलैब, यूक्रेन में नाज़ी, नाटो का विस्तार और ज़ेलेंस्की की शानो-शौकत, उनका अपना अलग डोसियर भी है, जिसमें उनका इतिहास है।'''
+ar = '''
+كل أسبوع يتم تداول شيء غير صحيح عن الحرب في أوكرانيا: عن المال والغاز، وعن عدد القتلى، وعن زيلينسكي وحلف الناتو، وصور تعود إلى هجوم آخر. يضع هذا الملف ما جرى تدقيقه في 2025 و2026 على خط زمني. جزء منه دقّقه فريق Factiz نفسه، وغالبًا لأنه تم تداوله بالهولندية ولم يدقّقه أحد بعد. أما الباقي فمصدره منصات يحق لنا إعادة نشر تدقيقاتها. يوضح كل تدقيق من أعدّه وما توصّل إليه. وهناك قصص يتواصل تداولها منذ مدة أطول، مثل المختبرات البيولوجية والنازيين في أوكرانيا وتوسع الناتو وترف زيلينسكي، ولها أيضًا ملف خاص بها يعرض تاريخها.'''
+fa = '''
+هر هفته چیزی درباره جنگ در اوکراین دست‌به‌دست می‌شود که درست نیست: درباره پول و گاز، درباره شمار کشته‌ها، درباره زلنسکی و ناتو، و تصاویری که به حمله‌ای دیگر مربوط‌اند. این پرونده آنچه را در سال‌های ۲۰۲۵ و ۲۰۲۶ بررسی شده، روی یک خط زمانی گذاشته است. بخشی از آن را میز خود Factiz بررسی کرده است، اغلب چون به زبان هلندی دست‌به‌دست می‌شد و هنوز کسی آن را بررسی نکرده بود. بقیه از رسانه‌های راستی‌آزمایی است که اجازه داریم راستی‌آزمایی‌هایشان را دوباره منتشر کنیم. هر راستی‌آزمایی می‌گوید چه کسی آن را انجام داده و به چه نتیجه‌ای رسیده است. روایت‌هایی که مدت طولانی‌تری دست‌به‌دست شده‌اند، مانند زیست‌آزمایشگاه‌ها، نازی‌ها در اوکراین، گسترش ناتو و زندگی لوکس زلنسکی، پرونده‌ای جداگانه هم دارند که تاریخچه آن‌ها را روایت می‌کند.'''
 
 [nagelezen]
 nl = false
@@ -63,6 +93,16 @@ en = false
 de = false
 es = false
 fr = false
+pt = false
+ru = false
+uk = false
+id = false
+tr = false
+zh = false
+ja = false
+hi = false
+ar = false
+fa = false
 
 # De tijdlijn naast de factchecks: besluiten, onderzoek en pers uit 2025 en 2026, elk gelezen door de onderzoekers van
 # de eigen checks (de dossiers in data/redactie/<sleutel>/).
@@ -78,6 +118,16 @@ en = "Euronews describes how fake news sites with stolen journalist bylines spre
 de = "Euronews beschreibt, wie gefälschte Nachrichtenseiten mit gestohlenen Namen von Journalisten falsche Geschichten über die Ukraine verbreiten"
 es = "Euronews describe cómo sitios de noticias falsos con firmas robadas de periodistas difunden historias falsas sobre Ucrania"
 fr = "Euronews décrit comment de faux sites d’information aux signatures volées de journalistes diffusent de fausses histoires sur l’Ukraine"
+pt = "A Euronews descreve como sites de notícias falsas com assinaturas roubadas de jornalistas espalham histórias falsas sobre a Ucrânia"
+ru = "Euronews рассказывает, как фейковые новостные сайты с украденными подписями журналистов распространяют ложные истории об Украине"
+uk = "Euronews описує, як фейкові новинні сайти з украденими підписами журналістів поширюють неправдиві історії про Україну"
+id = "Euronews menjelaskan bagaimana situs berita palsu dengan nama penulis jurnalis yang dicuri menyebarkan kabar bohong tentang Ukraina"
+tr = "Euronews, çalıntı gazeteci imzaları kullanan sahte haber sitelerinin Ukrayna hakkında yanlış hikayeleri nasıl yaydığını anlatıyor"
+zh = "Euronews 說明盜用記者署名的假新聞網站如何散布有關烏克蘭的不實故事"
+ja = "Euronewsが、記者の署名を盗用した偽のニュースサイトがウクライナに関する虚偽の話を広めている実態を解説"
+hi = "Euronews बताता है कि चुराए गए पत्रकारों के नामों वाली फ़र्ज़ी समाचार साइटें यूक्रेन के बारे में झूठी कहानियां कैसे फैलाती हैं"
+ar = "يورونيوز تشرح كيف تنشر مواقع أخبار مزيفة تحمل أسماء صحفيين مسروقة قصصًا كاذبة عن أوكرانيا"
+fa = "Euronews توضیح می‌دهد که سایت‌های خبری جعلی با نام دزدیده‌شده روزنامه‌نگاران چگونه داستان‌های نادرست درباره اوکراین را پخش می‌کنند"
 
 [[item]]
 soort = "rapport"
@@ -90,6 +140,16 @@ en = "NATO updates its page on Russian claims, including the promise that it wou
 de = "Die NATO aktualisiert ihre Seite zu russischen Behauptungen, darunter das Versprechen, sich nicht nach Osten zu erweitern"
 es = "La OTAN actualiza su página sobre afirmaciones rusas, entre ellas la promesa de no ampliarse hacia el este"
 fr = "L’OTAN met à jour sa page sur les affirmations russes, dont la promesse de ne pas s’élargir vers l’est"
+pt = "A Otan atualiza sua página sobre as alegações russas, incluindo a promessa de que não se expandiria para o leste"
+ru = "НАТО обновляет страницу о российских утверждениях, в том числе об обещании не расширяться на восток"
+uk = "НАТО оновлює свою сторінку про російські твердження, зокрема про обіцянку не розширюватися на схід"
+id = "NATO memperbarui halamannya tentang klaim Rusia, termasuk janji bahwa NATO tidak akan meluas ke timur"
+tr = "NATO, Rusya'nın iddialarına ilişkin sayfasını güncelliyor; bu iddialar arasında doğuya doğru genişlemeyeceği yönündeki söz de var"
+zh = "北約更新有關俄羅斯說法的頁面,包括北約承諾不會向東擴張的說法"
+ja = "NATOが、東方に拡大しないという約束を含む、ロシアの言説に関するページを更新"
+hi = "NATO रूसी दावों वाले अपने पेज को अपडेट करता है, जिसमें यह वादा भी शामिल है कि वह पूर्व की ओर विस्तार नहीं करेगा"
+ar = "الناتو يحدّث صفحته عن الادعاءات الروسية، ومنها الوعد بعدم التوسع شرقًا"
+fa = "ناتو صفحه خود درباره ادعاهای روسیه را به‌روز می‌کند، از جمله ادعای وعده‌ای مبنی بر اینکه به سمت شرق گسترش نمی‌یابد"
 
 [[item]]
 soort = "besluit"
@@ -102,6 +162,16 @@ en = "The Council of the EU approves a stepwise ban on imports of Russian gas"
 de = "Der Rat der EU billigt ein schrittweises Verbot von Einfuhren russischen Gases"
 es = "El Consejo de la UE aprueba una prohibición escalonada de las importaciones de gas ruso"
 fr = "Le Conseil de l’UE approuve une interdiction progressive des importations de gaz russe"
+pt = "O Conselho da UE aprova a proibição gradual das importações de gás russo"
+ru = "Совет ЕС одобряет поэтапный запрет на импорт российского газа"
+uk = "Рада ЄС ухвалює поетапну заборону імпорту російського газу"
+id = "Dewan Uni Eropa menyetujui larangan bertahap atas impor gas Rusia"
+tr = "AB Konseyi, Rus gazı ithalatına yönelik kademeli yasağı onaylıyor"
+zh = "歐盟理事會通過分階段禁止進口俄羅斯天然氣"
+ja = "EU理事会が、ロシア産ガスの輸入を段階的に禁止することを承認"
+hi = "यूरोपीय संघ की परिषद रूसी गैस के आयात पर चरणबद्ध प्रतिबंध को मंज़ूरी देती है"
+ar = "مجلس الاتحاد الأوروبي يوافق على حظر تدريجي لواردات الغاز الروسي"
+fa = "شورای اتحادیه اروپا ممنوعیت تدریجی واردات گاز روسیه را تصویب می‌کند"
 
 [[item]]
 soort = "onderzoek"
@@ -114,6 +184,16 @@ en = "CSIS estimates Russian military losses at about 1.4 million dead, wounded 
 de = "CSIS schätzt die russischen militärischen Verluste auf etwa 1,4 Millionen Tote, Verwundete und Vermisste, davon 400.000 bis 450.000 Tote"
 es = "El CSIS calcula las pérdidas militares rusas en unos 1,4 millones de muertos, heridos y desaparecidos, de los que entre 400.000 y 450.000 murieron"
 fr = "Le CSIS estime les pertes militaires russes à environ 1,4 million de morts, blessés et disparus, dont 400 000 à 450 000 morts"
+pt = "O CSIS estima as perdas militares russas em cerca de 1,4 milhão de mortos, feridos e desaparecidos, dos quais 400 mil a 450 mil mortos"
+ru = "CSIS оценивает потери российской армии примерно в 1,4 миллиона погибшими, ранеными и пропавшими без вести, из них от 400 000 до 450 000 погибшими"
+uk = "CSIS оцінює втрати російських військових приблизно в 1,4 мільйона вбитими, пораненими й зниклими безвісти, із них від 400 000 до 450 000 вбитими"
+id = "CSIS memperkirakan kerugian militer Rusia sekitar 1,4 juta orang tewas, terluka, dan hilang, dengan 400.000 hingga 450.000 di antaranya tewas"
+tr = "CSIS, Rusya'nın askeri kayıplarını ölü, yaralı ve kayıp olarak yaklaşık 1,4 milyon, bunların 400.000 ile 450.000'inin ölü olduğu şeklinde tahmin ediyor"
+zh = "CSIS 估計俄羅斯軍隊的損失約為 140 萬人死傷或失蹤,其中 40 萬至 45 萬人死亡"
+ja = "CSISが、ロシア軍の損失を死者・負傷者・行方不明者合わせて約140万人と推計。うち死者は40万人から45万人"
+hi = "CSIS का अनुमान है कि रूसी सेना के लगभग 14 लाख लोग मारे गए, घायल हुए या लापता हैं, जिनमें 4 से 4.5 लाख मारे गए हैं"
+ar = "مركز CSIS يقدّر الخسائر العسكرية الروسية بنحو 1.4 مليون بين قتيل وجريح ومفقود، منهم 400 ألف إلى 450 ألف قتيل"
+fa = "CSIS تلفات نظامی روسیه را حدود ۱٫۴ میلیون کشته، زخمی و مفقود برآورد می‌کند که ۴۰۰ هزار تا ۴۵۰ هزار نفر از آن‌ها کشته‌اند"
 
 [[item]]
 soort = "pers"
@@ -126,6 +206,16 @@ en = "Zelensky warns airlines that drones are making Russian airspace unsafe"
 de = "Selenskyj warnt Fluggesellschaften, dass Drohnen den russischen Luftraum unsicher machen"
 es = "Zelenski advierte a las aerolíneas de que los drones hacen inseguro el espacio aéreo ruso"
 fr = "Zelensky avertit les compagnies aériennes que les drones rendent l’espace aérien russe dangereux"
+pt = "Zelensky alerta as companhias aéreas de que os drones tornam o espaço aéreo russo inseguro"
+ru = "Зеленский предупреждает авиакомпании, что из-за дронов небо над Россией небезопасно"
+uk = "Зеленський попереджає авіакомпанії, що через дрони російський повітряний простір небезпечний"
+id = "Zelensky memperingatkan maskapai penerbangan bahwa drone membuat wilayah udara Rusia tidak aman"
+tr = "Zelenskiy, havayolu şirketlerini dronların Rus hava sahasını güvensiz hale getirdiği konusunda uyarıyor"
+zh = "澤倫斯基警告航空公司,無人機使俄羅斯領空不再安全"
+ja = "ゼレンスキー大統領が、ドローンのせいでロシアの領空は安全でなくなっていると航空会社に警告"
+hi = "ज़ेलेंस्की एयरलाइनों को चेतावनी देते हैं कि ड्रोन रूसी हवाई क्षेत्र को असुरक्षित बना रहे हैं"
+ar = "زيلينسكي يحذّر شركات الطيران من أن الطائرات المسيّرة تجعل المجال الجوي الروسي غير آمن"
+fa = "زلنسکی به شرکت‌های هواپیمایی هشدار می‌دهد که پهپادها حریم هوایی روسیه را ناامن کرده‌اند"
 
 [[item]]
 soort = "pers"
@@ -138,6 +228,16 @@ en = "Euronews compares the figures from Moscow and Trump with the European Comm
 de = "Euronews vergleicht die Zahlen aus Moskau und von Trump mit den Zahlen der Europäischen Kommission dazu, was die EU Russland für Energie zahlte"
 es = "Euronews compara las cifras de Moscú y de Trump con las de la Comisión Europea sobre lo que la UE pagó a Rusia por energía"
 fr = "Euronews compare les chiffres de Moscou et de Trump à ceux de la Commission européenne sur ce que l’UE a payé à la Russie pour l’énergie"
+pt = "A Euronews compara os números de Moscou e de Trump com os da Comissão Europeia sobre o que a UE pagou à Rússia por energia"
+ru = "Euronews сравнивает цифры Москвы и Трампа с данными Европейской комиссии о том, сколько ЕС заплатил России за энергоносители"
+uk = "Euronews порівнює цифри з Москви й від Трампа з даними Європейської комісії про те, скільки ЄС заплатив Росії за енергоносії"
+id = "Euronews membandingkan angka dari Moskow dan Trump dengan angka Komisi Eropa tentang jumlah yang dibayarkan UE kepada Rusia untuk energi"
+tr = "Euronews, Moskova ve Trump'ın rakamlarını, AB'nin Rusya'ya enerji karşılığında ne ödediğine dair Avrupa Komisyonu'nun rakamlarıyla karşılaştırıyor"
+zh = "Euronews 比對莫斯科與川普提出的數字,以及歐盟執行委員會提供的歐盟向俄羅斯購買能源所付金額"
+ja = "Euronewsが、モスクワとトランプ氏の示す数字を、EUがロシアにエネルギー代金として支払った額に関する欧州委員会の数字と比較"
+hi = "Euronews मॉस्को और ट्रंप के आंकड़ों की तुलना यूरोपीय आयोग के उन आंकड़ों से करता है जो बताते हैं कि EU ने ऊर्जा के लिए रूस को कितना भुगतान किया"
+ar = "يورونيوز تقارن أرقام موسكو وترامب بأرقام المفوضية الأوروبية عمّا دفعه الاتحاد الأوروبي لروسيا مقابل الطاقة"
+fa = "Euronews آمارهای مسکو و ترامپ را با آمار کمیسیون اروپا درباره پولی که اتحادیه اروپا بابت انرژی به روسیه پرداخته مقایسه می‌کند"
 
 [[item]]
 soort = "onderzoek"
@@ -150,6 +250,16 @@ en = "Mediazona and BBC Russian have counted almost 283,000 Russian military dea
 de = "Mediazona und BBC Russian haben fast 283.000 getötete russische Soldaten namentlich erfasst"
 es = "Mediazona y BBC Russian han contado por su nombre casi 283.000 militares rusos muertos"
 fr = "Mediazona et BBC Russian ont recensé nommément près de 283 000 militaires russes morts"
+pt = "Mediazona e BBC Russian contaram quase 283 mil militares russos mortos, um por um, com nome"
+ru = "Медиазона и Русская служба Би-би-си поимённо насчитали почти 283 000 погибших российских военных"
+uk = "Медіазона і BBC Russian порахували поіменно майже 283 000 загиблих російських військових"
+id = "Mediazona dan BBC Russian telah menghitung hampir 283.000 tentara Rusia yang tewas, lengkap dengan nama"
+tr = "Mediazona ve BBC Russian, yaklaşık 283.000 Rus askerinin ölümünü isim isim saydı"
+zh = "Mediazona 與 BBC Russian 已逐一查證姓名,統計出近 28.3 萬名俄羅斯軍人死亡"
+ja = "MediazonaとBBC Russianが、ロシア軍の死者約28万3000人を名前で確認"
+hi = "Mediazona और BBC Russian ने रूस के लगभग 2,83,000 सैनिकों की मौत की गिनती नाम के साथ की है"
+ar = "ميديازونا وبي بي سي الروسية أحصتا بالاسم نحو 283 ألف قتيل من العسكريين الروس"
+fa = "Mediazona و BBC Russian نزدیک به ۲۸۳ هزار کشته نظامی روسیه را با نام شمارش کرده‌اند"
 
 # Voor het voorstellen van factchecks (`python -m doublecheck.dossiers`); dit deel gaat niet in de uitgave.
 [voorstel]

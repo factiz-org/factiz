@@ -61,3 +61,43 @@ def test_the_page_for_a_failure_has_its_text_in_every_language():
     for taal in i18n.TALEN:
         lijst = json.loads((WORTEL / "factiz_site" / "teksten" / f"{taal}.json").read_text(encoding="utf-8"))["teksten"]
         assert lijst["druk_titel"] and lijst["druk_tekst"], taal
+
+
+def test_suggestions_give_way_first_when_the_database_is_busy():
+    """PO 2026-12-15: "zodat we in het vervolg geen crashes meer krijgen bij het invoeren van zoekopdrachten" (PLAN #37.30).
+    Suggesties komen bij elke toets: geen herkansing, en daarna tien seconden helemaal niet naar de database."""
+    assert _node(NEP + """
+import('./src/lib/bundel.js').then(async ({ gebundeld, wijkend, magWijken }) => {
+  let keer = 0;
+  const o = () => ({ bind: o, all: () => { keer++; return druk(); }, first: () => { keer++; return druk(); } });
+  const s = { wachtrij: [] };
+  const g = gebundeld({ prepare: o, batch: () => { keer++; return druk(); } }, () => s, [1, 1, 1]);
+  const voor = magWijken();
+  const [r] = await Promise.allSettled([wijkend(() => s, () => g.prepare('a').first())]);
+  console.log(JSON.stringify([voor, keer, r.status, magWijken(), magWijken(Date.now() + 11000)]));
+});""") == [False, 1, "rejected", True, False]
+
+
+def test_one_visitor_cannot_keep_the_database_busy_and_no_address_is_used_as_key():
+    """PLAN #37.34: een grens per bezoeker op zoeken en suggesties, nooit op het lezen van een pagina (ook niet voor robots)."""
+    uit = _node("""
+import('./src/lib/limiet.js').then(async ({ soortVan, adresdeel, teVaak }) => {
+  const sleutels = [];
+  const tel = { limit: async ({ key }) => { sleutels.push(key); return { success: sleutels.length < 3 }; } };
+  const v = (methode, ip) => ({ method: methode, headers: new Headers(ip ? { 'cf-connecting-ip': ip } : {}) });
+  const t = { LIMIET_ZOEK: tel, zout: 'x' };
+  const uit = [];
+  for (let i = 0; i < 3; i++) uit.push(await teVaak(t, v('POST', '203.0.113.7'), '/en/api/zoek'));
+  uit.push(await teVaak(t, v('GET', '203.0.113.7'), '/fact-checks/'));
+  uit.push(await teVaak({ LIMIET_ZOEK: { limit: () => Promise.reject(new Error('stuk')) } }, v('POST', '203.0.113.7'), '/en/api/zoek'));
+  uit.push(await teVaak(null, v('POST', '203.0.113.7'), '/en/api/zoek'));
+  console.log(JSON.stringify([uit, new Set(sleutels).size, sleutels[0].includes('203'),
+    [soortVan('POST', '/nl/fact-checks/'), soortVan('POST', '/nl/api/suggesties'), soortVan('POST', '/nl/api/uit/0123'), soortVan('GET', '/nl/api/zoek')],
+    adresdeel('2001:db8:0:1:aaaa::1') === adresdeel('2001:db8:0:1::2'), adresdeel('2001:db8:0:2::1') === adresdeel('2001:db8:0:1::2')]));
+});""")
+    assert uit == [[False, False, True, False, False, False], 1, False, ["zoek", "suggestie", None, None], True, False]
+
+
+def test_typing_waits_for_a_pause_and_drops_the_older_question():
+    bron = (WORTEL / "site/src/components/site/zoeken.jsx").read_text(encoding="utf-8")
+    assert "const PAUZE_MS = 200;" in bron and "signal: afbreker.signal" in bron and "afbreker.abort()" in bron

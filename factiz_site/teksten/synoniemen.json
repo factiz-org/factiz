@@ -1,0 +1,113 @@
+{
+ "_meta": {"toelichting": "Synoniemen voor het zoeken (PLAN #37.34), met de hand gekozen. woorden: wie er een typt, vindt ook de andere; wat precies zo geschreven is, staat bovenaan. ook: wie dit typt, vindt ook de woorden, maar niet andersom, want dit woord betekent ook iets anders of komt zelden voor. Alleen losse woorden als ingang, elke vorm apart. Een naam of land hoort hier niet: die komen uit het namenregister. Asielzoeker en vluchteling staan er niet als synoniem in, want dat is in het recht niet hetzelfde. Hindi niet, want het register knipt die woorden in stukken; Chinees en Japans niet, want daar zoekt de site op tekens."},
+ "alle": [
+  {"woorden": ["covid", "corona", "coronavirus"]}
+ ],
+ "en": [
+  {"woorden": ["vaccine", "vaccines", "vaccination", "vaccinations"], "ook": ["jab", "jabs", "inoculation", "immunization", "immunisation"]},
+  {"woorden": ["flu", "influenza"]},
+  {"woorden": ["migrant", "migrants", "immigrant", "immigrants"]},
+  {"woorden": ["doctor", "doctors", "physician", "physicians"], "ook": ["medic", "medics"]},
+  {"woorden": ["movie", "movies", "film", "films"]},
+  {"woorden": ["plane", "planes", "airplane", "airplanes", "aircraft"], "ook": ["aeroplane", "aeroplanes"]},
+  {"woorden": ["child", "children"], "ook": ["kid", "kids"]},
+  {"woorden": ["police"], "ook": ["cops"]},
+  {"woorden": ["nuclear weapon", "nuclear weapons", "atomic bomb", "nuclear bomb"], "ook": ["nuke", "nukes"]},
+  {"woorden": ["pedophile", "pedophiles", "paedophile", "paedophiles", "pedophilia"], "ook": ["paedophilia", "pedo", "pedos"]},
+  {"woorden": ["car", "cars"]},
+  {"woorden": ["phone", "phones", "smartphone", "smartphones"], "ook": ["cellphone", "cellphones"]}
+ ],
+ "nl": [
+  {"woorden": ["vaccin", "vaccins", "vaccinatie", "vaccinaties", "inenting"], "ook": ["prik", "prikken", "coronaprik", "spuitje", "inentingen"]},
+  {"woorden": ["griep"], "ook": ["influenza"]},
+  {"woorden": ["migrant", "migranten", "immigrant", "immigranten"]},
+  {"woorden": ["artsen", "dokter", "dokters"], "ook": ["huisarts"]},
+  {"woorden": ["vliegtuig", "vliegtuigen"], "ook": ["vliegmachine"]},
+  {"woorden": ["kernwapen", "kernwapens", "atoombom", "kernbom"], "ook": ["atoombommen", "kernbommen"]},
+  {"woorden": ["pedofiel", "pedofielen", "pedofilie"], "ook": ["pedo", "pedos"]},
+  {"woorden": ["verkiezing", "verkiezingen"], "ook": ["stembusgang"]},
+  {"woorden": ["politie"], "ook": ["politieagent", "politieagenten"]}
+ ],
+ "de": [
+  {"woorden": ["Impfung", "Impfungen", "Impfstoff", "Impfstoffe"], "ook": ["Impfe", "Pieks", "Vakzin", "Coronaimpfung"]},
+  {"woorden": ["Grippe"], "ook": ["Influenza"]},
+  {"woorden": ["Migrant", "Migranten", "Einwanderer", "Zuwanderer"]},
+  {"woorden": ["Flüchtling", "Flüchtlinge", "Geflüchtete"]},
+  {"woorden": ["Arzt", "Ärzte"], "ook": ["Doktor", "Mediziner"]},
+  {"woorden": ["Flugzeug", "Flugzeuge"], "ook": ["Flieger"]},
+  {"woorden": ["Atomwaffe", "Atomwaffen", "Atombombe", "Atombomben"]},
+  {"woorden": ["Auto", "Autos"], "ook": ["PKW"]},
+  {"woorden": ["Polizei"], "ook": ["Polizist", "Polizisten"]},
+  {"woorden": ["Handy", "Handys", "Smartphone", "Smartphones"]}
+ ],
+ "es": [
+  {"woorden": ["vacuna", "vacunas", "vacunación"], "ook": ["pinchazo", "inmunización"]},
+  {"woorden": ["gripe"], "ook": ["influenza"]},
+  {"woorden": ["migrante", "migrantes", "inmigrante", "inmigrantes"]},
+  {"woorden": ["médico", "médicos", "doctor", "doctores"], "ook": ["doctora", "médica"]},
+  {"woorden": ["avión", "aviones"]},
+  {"woorden": ["coche", "coches", "automóvil"], "ook": ["carro", "carros", "auto", "autos"]},
+  {"woorden": ["arma nuclear", "armas nucleares", "bomba atómica", "bomba nuclear"]},
+  {"woorden": ["móvil", "celular", "teléfono"], "ook": ["celulares", "móviles"]},
+  {"woorden": ["policía"], "ook": ["policías"]}
+ ],
+ "fr": [
+  {"woorden": ["vaccin", "vaccins", "vaccination"], "ook": ["piqûre"]},
+  {"woorden": ["grippe"], "ook": ["influenza"]},
+  {"woorden": ["migrant", "migrants", "immigré", "immigrés"]},
+  {"woorden": ["médecin", "médecins", "docteur"], "ook": ["toubib"]},
+  {"woorden": ["avion", "avions"]},
+  {"woorden": ["voiture", "voitures"], "ook": ["bagnole"]},
+  {"woorden": ["arme nucléaire", "armes nucléaires", "bombe atomique", "bombe nucléaire"]},
+  {"woorden": ["police", "policiers"], "ook": ["flic", "flics"]}
+ ],
+ "pt": [
+  {"woorden": ["vacina", "vacinas", "vacinação"], "ook": ["imunizante"]},
+  {"woorden": ["gripe"], "ook": ["influenza"]},
+  {"woorden": ["migrante", "migrantes", "imigrante", "imigrantes"]},
+  {"woorden": ["médico", "médicos"], "ook": ["doutor", "doutores"]},
+  {"woorden": ["avião", "aviões"]},
+  {"woorden": ["carro", "carros"], "ook": ["automóvel", "automóveis"]},
+  {"woorden": ["arma nuclear", "armas nucleares", "bomba atômica", "bomba nuclear"]},
+  {"woorden": ["celular", "celulares", "smartphone"]},
+  {"woorden": ["polícia"], "ook": ["policial", "policiais"]}
+ ],
+ "ru": [
+  {"woorden": ["вакцина", "вакцины", "вакцинация", "прививка", "прививки"], "ook": ["прививку", "прививок", "вакцину"]},
+  {"woorden": ["коронавирус", "ковид", "covid"]},
+  {"woorden": ["мигрант", "мигранты", "мигрантов", "иммигранты"]},
+  {"woorden": ["самолёт", "самолет", "самолёты", "самолеты"]},
+  {"woorden": ["врач", "врачи"], "ook": ["доктор"]},
+  {"woorden": ["ядерное оружие", "атомная бомба", "ядерная бомба"]}
+ ],
+ "uk": [
+  {"woorden": ["вакцина", "вакцини", "вакцинація", "щеплення"], "ook": ["вакцину"]},
+  {"woorden": ["коронавірус", "ковід", "covid"]},
+  {"woorden": ["мігрант", "мігранти", "мігрантів"]},
+  {"woorden": ["літак", "літаки"]},
+  {"woorden": ["лікар", "лікарі"]},
+  {"woorden": ["ядерна зброя", "атомна бомба"]}
+ ],
+ "ar": [
+  {"woorden": ["لقاح", "اللقاح", "لقاحات", "اللقاحات", "تطعيم", "التطعيم"], "ook": ["تلقيح"]},
+  {"woorden": ["كورونا", "كوفيد"]},
+  {"woorden": ["مهاجر", "مهاجرين", "المهاجرين"]}
+ ],
+ "fa": [
+  {"woorden": ["واکسن", "واکسیناسیون"]},
+  {"woorden": ["کرونا", "کووید"]},
+  {"woorden": ["مهاجر", "مهاجران"]},
+  {"woorden": ["هواپیما", "هواپیمای"]}
+ ],
+ "he": [
+  {"woorden": ["חיסון", "חיסונים", "החיסון"]}
+ ],
+ "tr": [
+  {"woorden": ["aşı", "aşısı", "aşılar", "aşılama"]},
+  {"woorden": ["koronavirüs", "corona", "covid", "korona"]},
+  {"woorden": ["göçmen", "göçmenler"]},
+  {"woorden": ["doktor", "hekim"]},
+  {"woorden": ["uçak", "uçağı"]},
+  {"woorden": ["nükleer silah", "atom bombası"]}
+ ]
+}

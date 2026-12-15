@@ -23,7 +23,13 @@ export const Loep = ({ className = 'size-4' }) => (
   <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5 14 14" strokeLinecap="round" /></svg>
 );
 
-// De suggesties bij wat er nu in het veld staat, met een korte pauze na het typen; een ouder antwoord telt niet meer.
+// De suggesties bij wat er nu in het veld staat (PLAN #37.34): pas na een korte pauze in het typen, en een ouder verzoek
+// wordt afgebroken. Wat op deze pagina al gevraagd is (een letter terug), komt uit het geheugen van de pagina. Zegt de site
+// dat het te druk is (429 of 503), dan vraagt dit veld tien seconden niets; zoeken zelf werkt gewoon door.
+const PAUZE_MS = 200;
+const RUST_MS = 10_000;
+const eerder = new Map();
+let rustTot = 0;
 // `stil` slaat één keer ophalen over: na een overgenomen suggestie (#369) blijft de lijst staan.
 export function useSuggesties(taal, vraag) {
   const [s, zetS] = useState(null);
@@ -31,15 +37,24 @@ export function useSuggesties(taal, vraag) {
   const stil = useRef(false);
   useEffect(() => {
     if (stil.current) { stil.current = false; return undefined; }
-    if (vraag.trim().length < 2) { volg.current += 1; zetS(null); return undefined; }
     const nummer = ++volg.current;
+    if (vraag.trim().length < 2) { zetS(null); return undefined; }
+    const sleutel = `${taal} ${vraag}`;
+    if (eerder.has(sleutel)) { zetS(eerder.get(sleutel)); return undefined; }
+    const afbreker = new AbortController();
     const wacht = setTimeout(async () => {
+      if (Date.now() < rustTot) return;
       try {
-        const r = await fetch(`/${taal}/api/suggesties`, { method: 'POST', body: new URLSearchParams([['q', vraag]]) });
-        if (r.ok && nummer === volg.current) zetS({ ...(await r.json()), voor: vraag });
+        const r = await fetch(`/${taal}/api/suggesties`, { method: 'POST', body: new URLSearchParams([['q', vraag]]), signal: afbreker.signal });
+        if (r.status === 429 || r.status === 503) rustTot = Date.now() + RUST_MS;
+        if (!r.ok) return;
+        const nieuw = { ...(await r.json()), voor: vraag };
+        if (eerder.size >= 50) eerder.delete(eerder.keys().next().value);
+        eerder.set(sleutel, nieuw);
+        if (nummer === volg.current) zetS(nieuw);
       } catch { /* geen suggesties: het veld werkt gewoon als formulier */ }
-    }, 110);
-    return () => clearTimeout(wacht);
+    }, PAUZE_MS);
+    return () => { clearTimeout(wacht); afbreker.abort(); };
   }, [vraag, taal]);
   return { s, stil };
 }

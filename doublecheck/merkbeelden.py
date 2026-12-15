@@ -25,7 +25,7 @@ MERK = WORTEL / "factiz_site" / "static" / "merk"
 LOGO = MERK / "logo.svg"           # van de PO, 2026-11-09; ook het icoon van de site
 WOORDMERK = MERK / "woordmerk.svg"  # van de PO, 2026-11-09: het logo met "factiz" erachter, de letters zwart
 INLINE = WORTEL / "factiz_site" / "static" / "merk" / "woordmerk-inline.svg"  # voor kop en voet: de letters in de tekstkleur
-DEELBASIS = WORTEL / "factiz_site" / "static" / "beeld" / "delen.jpg"  # de uitsnede van corpus (`velden`), zonder tekst
+KNIPSELS = WORTEL / "factiz_site" / "static" / "knipsels"                     # de collage en het papier van de start (`knipsels`)
 ORANJE = "#FF5900"
 CORPUS = WORTEL / "factiz_site" / "static" / "beeld" / "corpus.webp"  # het veld corpus van `velden`, 2000×900
 GEIST = WORTEL / "factiz_site" / "fonts" / "geist-latin-wght-normal.woff2"  # de letter van de site (SIL OFL)
@@ -147,12 +147,17 @@ def favicon_ico() -> bytes:
 
 
 def deelbeeld() -> bytes:
-    """Het beeld bij delen: de uitsnede van corpus met een zachte sluier en het woordmerk in wit, in het midden."""
-    basis = Image.open(DEELBASIS).convert("RGB")
-    sluier = Image.new("RGB", basis.size, (12, 13, 16))
-    basis = Image.blend(basis, sluier, 0.25)
-    merk = teken(WOORDMERK.read_text(encoding="utf-8"), 160, letters="white")
-    basis.paste(merk, ((basis.width - merk.width) // 2, (basis.height - merk.height) // 2), merk)
+    """Het beeld bij delen: het papier van de start met haar collage rechts en het woordmerk links (PLAN #34.2ck)."""
+    papier = Image.open(KNIPSELS / "papier-e4ddcf.webp").convert("RGB")
+    basis = Image.new("RGB", (1200, 630))
+    for x in range(0, basis.width, papier.width):
+        for y in range(0, basis.height, papier.height):
+            basis.paste(papier, (x, y))
+    collage = Image.open(KNIPSELS / "start-kop-licht.webp").convert("RGBA")
+    collage = collage.resize((round(collage.width * 630 / collage.height), 630), Image.LANCZOS)
+    basis.paste(collage, (basis.width - collage.width, 0), collage)
+    merk = teken(WOORDMERK.read_text(encoding="utf-8"), 112)
+    basis.paste(merk, (64, (basis.height - merk.height) // 2), merk)
     buf = io.BytesIO()
     basis.save(buf, "JPEG", quality=88, optimize=True, progressive=True)
     return buf.getvalue()

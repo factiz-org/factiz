@@ -115,8 +115,8 @@ def test_the_label_has_the_colours_of_the_site():
 def test_the_field_stays_in_the_band_and_the_claim_stands_on_a_plain_surface(client):
     c, nr = client
     _, beeld = _beeld(c, "nl", nr["villa"])
-    band = [beeld.getpixel((x, 40)) for x in range(0, 1200, 40)]
-    assert sum(1 for p in band if min(p) < 200) > len(band) / 2          # het veld, donker
+    band = [beeld.getpixel((x, 100)) for x in range(620, 1200, 20)]
+    assert sum(1 for p in band if min(p) < 170) > len(band) / 3          # de collage, rechts
     for x, y in ((24, dl.BAND + 24), (1180, 610), (24, 610)):
         assert min(beeld.getpixel((x, y))) > 245, (x, y)                    # het effen vlak
     _, zonder = _beeld(c, "nl", nr["birmaans"])
@@ -127,21 +127,17 @@ def test_the_field_stays_in_the_band_and_the_claim_stands_on_a_plain_surface(cli
     assert min(laag for laag, _ in vlak.getextrema()) < 100                 # het Hindi staat erop (#34.2as)
 
 
-def test_the_band_lays_only_the_veil_over_the_field_and_no_second_grain():
-    """De korrel komt van het veld (PLAN #34.2bf, SPECS E9.S22 AC2): links in de band, waar geen tekening staat, is het
-    plaatje het veld met de sluier van de site, zonder ruis erover."""
-    import numpy as np
-
-    veld = Image.open(dl.STATIC / "beeld" / "thema-war-band.webp").convert("RGB")
-    schaal = max(dl.BREED / veld.width, dl.BAND / veld.height)
-    veld = veld.resize((round(veld.width * schaal), round(veld.height * schaal)), Image.LANCZOS)
-    links, boven = (veld.width - dl.BREED) // 2, (veld.height - dl.BAND) // 2
-    veld = np.asarray(veld.crop((links, boven, links + dl.BREED, boven + dl.BAND)), dtype=np.float32)
-    sluier = np.linspace(0.1, 0.55, dl.BAND, dtype=np.float32)[:, None, None]
-    verwacht = veld * (1 - sluier) + np.array([12, 13, 16], dtype=np.float32) * sluier
-    band = np.asarray(dl._band("war"), dtype=np.float32)
-    helft = dl.BREED // 2
-    assert np.abs(band[:, :helft] - verwacht[:, :helft]).max() <= 2
+def test_the_band_is_the_collage_of_the_dossier_or_else_the_theme_or_else_the_start():
+    """PLAN #34.2ck: een dossier zonder eigen collage krijgt die van zijn thema; de band is altijd 1200 bij 228 en loopt
+    onderaan met een gescheurde rand in het wit over."""
+    deel = dl.STATIC / "knipsels" / "deel"
+    for thema, dossier, naam in (("war", "kaliningrad-blokkade", "kaliningrad-blokkade"), ("war", "bestaat-niet", "thema-war"),
+                                 ("war", None, "thema-war"), (None, None, "start")):
+        assert dl._band(thema, dossier).tobytes() == Image.open(deel / f"{naam}.jpg").convert("RGB").tobytes(), naam
+    for p in deel.glob("*.jpg"):
+        beeld = Image.open(p).convert("RGB")
+        assert beeld.size == (dl.BREED, dl.BAND), p.name
+        assert min(beeld.getpixel((x, dl.BAND - 1))[2] for x in range(0, dl.BREED, 50)) > 225, p.name
 
 
 def test_a_second_request_is_not_drawn_again_and_a_cache_may_keep_it(client, monkeypatch):

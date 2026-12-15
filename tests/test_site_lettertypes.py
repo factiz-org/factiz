@@ -83,6 +83,10 @@ def test_only_the_heading_of_a_fact_check_is_set_in_newsreader():
     eigen = [(n, r) for n, r in gebruik if n == "EigenCheck.astro" and r.startswith("<blockquote data-nosnippet class=")]
     gebruik = [g for g in gebruik if g not in eigen]
     assert len(eigen) == 1
+    # een lange bewering onder de zoekvraag (#37.28, DESIGN §4x2): wat een ander zei, als citaat in de serif
+    citaat = [(n, r) for n, r in gebruik if n == "Factcheck.astro" and r.startswith("<blockquote data-nosnippet class=")]
+    gebruik = [g for g in gebruik if g not in citaat]
+    assert len(citaat) == 1
     assert len(gebruik) == 2 and all(naam == "Factcheck.astro" and re.search(r"<h1 (data-nosnippet )?class=", regel)
                                      for naam, regel in gebruik), gebruik
     # de lijst is Geist, iets zwaarder dan de tekst eromheen

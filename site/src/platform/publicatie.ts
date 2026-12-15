@@ -7,7 +7,7 @@ import { TALEN } from './i18n.ts';
 import { alfabet, schoon, schoneRij, vergelijk } from './tekst.ts';
 import { Voorraad } from './verzoek.ts';
 
-export const SCHEMA = 22;            // 22: de uitleg van de redactie bij haar oordeel (#36.6); 21: elke vertaling in het zoekregister en de woordenlijst als tabel `woord` (#37.16); 20: voorlopige vertalingen met een banner (B93); 19: de zinnen van de wereldlijst per taal (#37.12 punt 5); 18: de wereldlijst, wat de redacties vonden en waar het rondging (#37.12, B91); 17: pagina's buiten zoekmachines om een privépersoon (#34.2bw); 16: de zoekvraag per factcheck (#34.2cf, B87); 15: het adres van een eigen check met jaar en maand, en de gelezen vertalingen (#37.11); 14: de begrippen van een dossier (#34.2ca); 13: de eigen factchecks (#37.4, B82); 12: dezelfde bewering bij een andere redactie (#34.2bp)
+export const SCHEMA = 24;            // 24: de factchecks die naar een dossier verwijzen zonder erin te staan (#37.34); 23: de zoekvraag in de open talen (#37.32); 22: de uitleg van de redactie bij haar oordeel (#36.6); 21: elke vertaling in het zoekregister en de woordenlijst als tabel `woord` (#37.16); 20: voorlopige vertalingen met een banner (B93); 19: de zinnen van de wereldlijst per taal (#37.12 punt 5); 18: de wereldlijst, wat de redacties vonden en waar het rondging (#37.12, B91); 17: pagina's buiten zoekmachines om een privépersoon (#34.2bw); 16: de zoekvraag per factcheck (#34.2cf, B87); 15: het adres van een eigen check met jaar en maand, en de gelezen vertalingen (#37.11); 14: de begrippen van een dossier (#34.2ca); 13: de eigen factchecks (#37.4, B82); 12: dezelfde bewering bij een andere redactie (#34.2bp)
 export const PER_BLAD = 25;
 // Een sitemap noemt hoogstens 50.000 adressen (sitemaps.org; `db.SITEMAP_DEEL`, PLAN #34.2bt).
 export const SITEMAP_DEEL = 50000;
@@ -40,11 +40,13 @@ type Kolommen = {
   n: number; nummer: string[]; plek: Map<string, number>; redacties: Int32Array;
   kolom: Record<string, Int32Array>; code: Record<string, Map<string, number>>; waarde: Record<string, string[]>;
   redactiePlek: Int32Array; redactieCode: Int32Array; volgorde: Map<string, Int32Array>;
+  // het rijnummer van elke plek (de zoekregisters geven alleen rijnummers, PLAN #37.30), en de plek bij een rijnummer
+  rij: Int32Array; vanRij: Int32Array;
 };
 // Wat ervan bewaard wordt (`kolommen:kern`): de nummers als één tekst van 16 tekens per pagina, en de drie volgordes van de
 // lijst al gesorteerd. Een nieuwe Worker las de kolommen als 13 MB JSON met 106.073 nummers, evenveel datums en een tabel
 // van nummer naar plek (in Cloudflare ~250 ms CPU); de lijst en de tabel maken uit deze kern is veel goedkoper (stap 8).
-type Kern = Omit<Kolommen, 'nummer' | 'plek'> & { nummers: string };
+type Kern = Omit<Kolommen, 'nummer' | 'plek' | 'vanRij'> & { nummers: string };
 const NUMMERLENGTE = 16;
 
 const rijVan = (w: Filterwaarde): string[] => (Array.isArray(w) ? w : w ? [w] : []);
@@ -77,6 +79,22 @@ export class Ongeldig extends Error {}
 
 // Waar het vooraf berekende geheugen van een uitgave staat (`geheugen.ts`): per stuk de bewaarde tekst, of niets.
 export type Geheugen = (naam: string) => Promise<string | null>;
+
+// Een blad van een lijst op datum zonder twee factchecks na elkaar die alleen EUvsDisinfo checkte (`db.spreid`).
+export function spreid(nummers: string[], eenBron: Set<string>): string[] {
+  const uit: string[] = [];
+  const wacht: string[] = [];
+  for (const n of nummers) {
+    if (eenBron.has(n)) {
+      if (uit.length && eenBron.has(uit[uit.length - 1])) wacht.push(n);
+      else uit.push(n);
+    } else {
+      uit.push(n);
+      if (wacht.length) uit.push(wacht.shift()!);
+    }
+  }
+  return [...uit, ...wacht];
+}
 
 export class Publicatie {
   readonly db: Db;
@@ -256,6 +274,13 @@ export class Publicatie {
   // vertaling in een sitetaal. Stand 2: elke pagina één keer, in de taal van haar bewering als dat een sitetaal is, anders
   // waar `x_default` heen wijst. Stand 1: zoals 2, alleen de kern.
   private sitemapWaar(taal: string, stand: number): [string, string[]] {
+    // stand 4 (PLAN #37.31): wat stand 3 er in deze taal bij geeft boven stand 2, de vertalingen van een open taal, in een eigen
+    // sitemap na de pagina's in de taal van hun bewering (`db._sitemap_waar`)
+    if (stand === 4) {
+      const [w3, a3] = this.sitemapWaar(taal, 3);
+      const [w2, a2] = this.sitemapWaar(taal, 2);
+      return [`(${w3}) AND NOT (${w2})`, [...a3, ...a2]];
+    }
     const talen = [...TALEN];
     const vragen = (n: number) => Array.from({ length: n }, () => '?').join(',');
     // een voorlopige vertaling (B93) telt niet: zoekmachines zien haar niet (`db._sitemap_waar`)
@@ -280,16 +305,30 @@ export class Publicatie {
     // stand 1, de kern (B73 punt 5): meer dan één redactie, Ook gecheckt door, of in een dossier
     if (stand === 1) {
       waar = `(${waar}) AND (p.redacties > 1 OR EXISTS (SELECT 1 FROM zelfde z WHERE z.pagina = p.nummer) `
-        + "OR EXISTS (SELECT 1 FROM dossier_item d WHERE d.pagina = p.nummer AND d.soort = 'factcheck'))";
+        + "OR EXISTS (SELECT 1 FROM dossier_item d WHERE d.pagina = p.nummer AND d.soort = 'factcheck') "
+        + 'OR EXISTS (SELECT 1 FROM dossier_ook o WHERE o.pagina = p.nummer))';
     }
     // in geen stand een afgeschermde pagina (maatregel 2, #34.2bw)
     waar = `(${waar}) AND NOT EXISTS (SELECT 1 FROM afscherming a WHERE a.pagina = p.nummer)`;
     return [waar, args];
   }
 
+  // Elke telling loopt het hele archief door (~215.000 rijen, 0,3 s in D1), en de index van de sitemaps vraagt er 21: dat
+  // legde op 2026-12-15 de database stil voor iedereen (PLAN #37.35). Daarom één stuk met alle aantallen, vooraf in het
+  // geheugen van de uitgave (`scripts/geheugen-nodig.mjs`), per taal op volgorde van stand 1 tot en met 4.
   async sitemapTelling(taal: string, stand: number): Promise<number> {
-    const [waar, args] = this.sitemapWaar(taal, stand);
-    return (await eerste<{ n: number }>(this.db, `SELECT COUNT(*) AS n FROM pagina p WHERE ${waar}`, ...args))?.n ?? 0;
+    const alle = await this.eens('sitemap:tellingen', async () => {
+      const uit: Record<string, number[]> = {};
+      for (const t of TALEN) {
+        uit[t] = [];
+        for (const s of [1, 2, 3, 4]) {
+          const [waar, args] = this.sitemapWaar(t, s);
+          uit[t].push((await eerste<{ n: number }>(this.db, `SELECT COUNT(*) AS n FROM pagina p WHERE ${waar}`, ...args))?.n ?? 0);
+        }
+      }
+      return uit;
+    });
+    return alle[taal]?.[stand - 1] ?? 0;
   }
 
   // Het deel van de factchecks voor de sitemap, op nummer: [nummer, de datum van de nieuwste check].
@@ -327,16 +366,18 @@ export class Publicatie {
     return this.eens('kolommen', async () => {
       const { nummers, ...rest } = await this.kolomkern();
       const nummer = Array.from({ length: rest.n }, (_, i) => nummers.slice(i * NUMMERLENGTE, (i + 1) * NUMMERLENGTE));
-      return { ...rest, nummer, plek: new Map(nummer.map((nr, i) => [nr, i])) };
+      const vanRij = new Int32Array(rest.rij.reduce((a, b) => Math.max(a, b), 0) + 1).fill(-1);
+      for (let i = 0; i < rest.n; i++) vanRij[rest.rij[i]] = i;
+      return { ...rest, nummer, vanRij, plek: new Map(nummer.map((nr, i) => [nr, i])) };
     });
   }
 
   private kolomkern(): Promise<Kern> {
     return this.eens('kolommen:kern', async () => {
       const ruw = await rijen<{ nummer: string; taal: string; jaar: string; oordeel: string; land: string; thema: string;
-                                tweede: string; onderdeel: string; datum: string; redacties: number }>(this.db,
+                                tweede: string; onderdeel: string; datum: string; redacties: number; rij: number }>(this.db,
         "SELECT nummer, taal, substr(laatste_datum, 1, 4) AS jaar, COALESCE(label, 'geen') AS oordeel, land, "
-        + "COALESCE(thema, '') AS thema, tweede, onderdeel, laatste_datum AS datum, redacties FROM pagina ORDER BY nummer");
+        + "COALESCE(thema, '') AS thema, tweede, onderdeel, laatste_datum AS datum, redacties, rowid AS rij FROM pagina ORDER BY nummer");
       const n = ruw.length;
       const kenmerk = await this.kenmerkVan();
       const code: Record<string, Map<string, number>> = {};
@@ -384,7 +425,7 @@ export class Publicatie {
       ]);
       if (ruw.some((r) => r.nummer.length !== NUMMERLENGTE)) throw new Ongeldig(`een nummer zonder ${NUMMERLENGTE} tekens`);
       return {
-        n, nummers: ruw.map((r) => r.nummer).join(''), redacties: redactieAantal, kolom, code, waarde, volgorde,
+        n, nummers: ruw.map((r) => r.nummer).join(''), rij: Int32Array.from(ruw, (r) => r.rij), redacties: redactieAantal, kolom, code, waarde, volgorde,
         redactiePlek: Int32Array.from(paren_, (r) => plek.get(r.pagina)!),
         redactieCode: Int32Array.from(paren_, (r) => code.redactie.get(schoon(r.redactie))!),
       };
@@ -488,7 +529,7 @@ export class Publicatie {
   }
 
   // De plekken in de volgorde van een lijst (`VOLGORDES`): nieuw, oud of redacties, vooraf gesorteerd in de kolommen.
-  private async orde(volgorde: string): Promise<Int32Array> {
+  async orde(volgorde: string): Promise<Int32Array> {
     const uit = (await this.kolommen()).volgorde.get(volgorde);
     if (!uit) throw new Error(`geen volgorde ${volgorde}`);
     return uit;
@@ -531,7 +572,14 @@ export class Publicatie {
       totaal++;
     }
     const rijen_ = await this.beweringen(gekozen, vertaal);
-    return { rijen: gekozen.map((n) => rijen_.get(n)!), totaal };
+    const nieuw = !sorteer || sorteer === 'nieuw';
+    return { rijen: nieuw ? spreid(gekozen, await this.eenBron()).map((n) => rijen_.get(n)!) : gekozen.map((n) => rijen_.get(n)!), totaal };
+  }
+
+  // De pagina's die alleen EUvsDisinfo checkte (`Publicatie._een_bron`), één keer per isolate.
+  eenBron(): Promise<Set<string>> {
+    return this.eens('eenBron', async () => new Set((await rijen<{ p: string }>(this.db,
+      "SELECT pagina AS p FROM check_ GROUP BY pagina HAVING SUM(bron <> 'euvsdisinfo') = 0")).map((r) => r.p)));
   }
 
   // Het register per taal en soort, op alfabet, gegroepeerd per letter (`Publicatie._register`).
@@ -566,6 +614,14 @@ export class Publicatie {
 
   async registerVan(taal: string, soort: string, letter: string): Promise<NaamDing[]> {
     return (await this.register()).get(`${taal}\u0000${soort}`)?.get(letter) ?? [];
+  }
+
+  // De zoekvraag van elke factcheck van een dossier in `taal`, eigen of vertaald (#37.33, `Publicatie.dossiervragen`).
+  async dossiervragen(sleutel: string, taal: string): Promise<Map<string, string>> {
+    const [vertaald, eigen] = await Promise.all(['zoekvraag_vertaling', 'zoekvraag'].map((tabel) => rijen<{ pagina: string; vraag: string }>(this.db,
+      `SELECT z.pagina AS pagina, z.vraag AS vraag FROM ${tabel} z JOIN dossier_item i ON i.pagina = z.pagina WHERE i.dossier = ? AND z.taal = ?`,
+      sleutel, taal)));
+    return new Map([...vertaald, ...eigen].map((r): [string, string] => [r.pagina, r.vraag]));
   }
 
   // De items van een dossier in de volgorde van het bestand; een factcheck draagt de rij van zijn pagina (`tijdlijn`).

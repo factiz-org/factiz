@@ -16,6 +16,16 @@ en = "Migration to Europe: numbers, routes and policy"
 de = "Migration nach Europa: Zahlen, Routen und Politik"
 es = "La migración a Europa: cifras, rutas y políticas"
 fr = "La migration vers l’Europe : chiffres, routes et politiques"
+pt = "Migração para a Europa: números, rotas e política"
+ru = "Миграция в Европу: цифры, маршруты и политика"
+uk = "Міграція до Європи: цифри, маршрути та політика"
+id = "Migrasi ke Eropa: jumlah, rute, dan kebijakan"
+tr = "Avrupa'ya göç: rakamlar, güzergâhlar ve politika"
+zh = "前往歐洲的移民：數字、路線與政策"
+ja = "欧州への移民:数字、ルート、政策"
+hi = "यूरोप में प्रवासन: आंकड़े, रास्ते और नीति"
+ar = "الهجرة إلى أوروبا: الأرقام والمسارات والسياسات"
+fa = "مهاجرت به اروپا: آمار، مسیرها و سیاست‌ها"
 
 [inleiding]
 nl = """
@@ -66,6 +76,40 @@ place sur une chronologie les vérifications sur les chiffres, les routes et les
 rapports qui font partie du récit. Chaque vérification dit qui l’a faite et ce qu’elle a trouvé. La liste ne contient
 que des vérifications que nous pouvons reprendre ; elle n’est donc pas complète. Les messages qui accusent les
 migrants de délits, de violences ou de troubles, ou qui disent qu’ils sont favorisés, ont leur propre dossier."""
+pt = '''
+Desde 2015, ano em que muitos refugiados chegaram à Europa, os mesmos tipos de publicações sobre migração continuam circulando: quantas
+pessoas chegam, barcos no Mediterrâneo, no Canal da Mancha e nas Ilhas Canárias, a fronteira com a Bielorrússia, navios
+de resgate administrados por ONGs e os acordos da UE com a Turquia e a Líbia. Algumas dizem que governos, a UE, a ONU ou George Soros
+trazem migrantes para a Europa ou pagam para eles virem, ou que a população está sendo substituída de propósito, a história da
+"grande substituição". Este dossiê coloca em uma linha do tempo as checagens sobre números, rotas e política, ao lado de
+decisões e relatórios que fazem parte da história. Cada checagem mostra quem a fez e o que encontrou. A lista reúne
+apenas checagens que podemos republicar, por isso não está completa. Publicações que culpam migrantes por crime, violência ou desordem, ou
+dizem que eles recebem tratamento especial, têm um dossiê próprio.'''
+ru = '''
+С 2015 года, когда в Европу приехало много беженцев, в сети снова и снова появляются однотипные публикации о миграции: сколько людей приезжает, лодки в Средиземном море, в Ла-Манше и у Канарских островов, граница с Беларусью, спасательные суда НКО, сделки ЕС с Турцией и Ливией. Одни утверждают, что правительства, ЕС, ООН или Джордж Сорос привозят мигрантов в Европу или платят им за приезд. Другие говорят, что население заменяют намеренно, это история про «великую замену». В этом досье фактчеки о цифрах, маршрутах и политике расположены на временной шкале рядом с решениями и докладами, которые относятся к этой истории. В каждом фактчеке указано, кто его сделал и к чему пришёл. В списке только те фактчеки, которые мы вправе republish, поэтому он неполный. У публикаций, которые обвиняют мигрантов в преступности, насилии или беспорядках либо утверждают, что они получают особые условия, есть отдельное досье.'''
+uk = '''
+Відколи у 2015 році до Європи прибуло багато біженців, продовжують поширюватися дописи про міграцію одного й того самого типу: скільки людей прибуває, човни в Середземному морі, в Ла-Манші та біля Канарських островів, кордон з Білоруссю, рятувальні судна, якими керують НУО, та угоди ЄС з Туреччиною і Лівією. Одні кажуть, що уряди, ЄС, ООН або Джордж Сорос привозять мігрантів до Європи чи платять їм за приїзд, або що населення замінюють навмисно, це історія про «великий обмін». Це досьє розміщує фактчеки про цифри, маршрути та політику на часовій шкалі поруч із рішеннями й звітами, які стосуються цієї теми. Кожен фактчек показує, хто його зробив і що він виявив. У списку лише фактчеки, які ми маємо право републікувати, тож він не повний. Дописи, що звинувачують мігрантів у злочинах, насильстві чи заворушеннях або стверджують, що вони отримують особливе ставлення, мають окреме досьє.'''
+id = '''
+Sejak 2015, tahun ketika banyak pengungsi datang ke Eropa, unggahan yang sejenis tentang migrasi terus beredar: berapa banyak
+orang yang tiba, perahu di Laut Mediterania, di Selat Inggris, dan di lepas pantai Kepulauan Canary, perbatasan dengan Belarus, kapal
+penyelamat yang dijalankan LSM, serta kesepakatan Uni Eropa dengan Turki dan Libya. Ada yang mengatakan bahwa pemerintah, Uni Eropa, PBB atau George Soros
+membawa migran ke Eropa atau membayar mereka untuk datang, atau bahwa penduduk sengaja digantikan, yaitu kisah
+"penggantian besar" (great replacement). Dosir ini menempatkan cek fakta tentang jumlah, rute, dan kebijakan dalam satu lini masa, di samping
+keputusan dan laporan yang berkaitan dengan kisah ini. Setiap cek fakta menyebutkan siapa yang membuatnya dan apa yang mereka temukan. Daftar ini hanya memuat
+cek fakta yang boleh kami terbitkan ulang, jadi daftar ini tidak lengkap. Unggahan yang menyalahkan migran atas kejahatan, kekerasan atau kerusuhan, atau
+mengatakan mereka mendapat perlakuan istimewa, punya dosir tersendiri.'''
+tr = '''
+Birçok mültecinin Avrupa'ya geldiği 2015'ten bu yana göçle ilgili aynı türden paylaşımlar dolaşıp duruyor: kaç kişinin geldiği, Akdeniz'deki, Manş'taki ve Kanarya Adaları açıklarındaki tekneler, Belarus sınırı, sivil toplum kuruluşlarının işlettiği kurtarma gemileri ve AB'nin Türkiye ve Libya ile yaptığı anlaşmalar. Bazıları hükümetlerin, AB'nin, BM'nin ya da George Soros'un göçmenleri Avrupa'ya getirdiğini veya gelmeleri için onlara para ödediğini söylüyor. Bazıları da nüfusun bilerek değiştirildiğini, yani "büyük yer değiştirme" anlatısını öne sürüyor. Bu dosya, rakamlar, güzergâhlar ve politika hakkındaki doğrulamaları, hikâyenin parçası olan kararlar ve raporlarla birlikte bir zaman çizelgesine yerleştiriyor. Her doğrulama, kimin yaptığını ve neyi bulduğunu gösteriyor. Liste yalnızca yeniden yayımlamamıza izin verilen doğrulamaları içerdiği için eksiksiz değildir. Göçmenleri suçtan, şiddetten ya da huzursuzluktan sorumlu tutan veya onlara özel muamele yapıldığını söyleyen paylaşımların ayrı bir dosyası var.'''
+zh = '''
+自從 2015 年大批難民來到歐洲以來，關於移民的同類貼文一直不斷流傳：有多少人抵達、地中海、英吉利海峽和加那利群島外海的船隻、與白俄羅斯的邊界、非政府組織經營的救援船，以及歐盟與土耳其、利比亞達成的協議。有人說，政府、歐盟、聯合國或喬治·索羅斯把移民帶到歐洲，或付錢要他們來，也有人說人口正被刻意取代，也就是所謂的「大取代」說法。這個追蹤專題把關於數字、路線與政策的事實查核報告放在時間軸上，並列出與這個故事有關的決定和報告。每一篇事實查核報告都會註明是誰做的，以及查核後發現了什麼。這份清單只收錄我們獲准轉載的事實查核報告，因此並不完整。指責移民犯罪、暴力或製造動亂，或說他們受到特殊待遇的貼文，另有專屬的追蹤專題。'''
+ja = '''
+多くの難民が欧州に来た2015年以降、移民をめぐる同じような投稿が出回り続けています。到着する人の数、地中海、英仏海峡、カナリア諸島沖の船、ベラルーシとの国境、NGOが運航する救助船、EUとトルコやリビアとの取り決めなどです。政府、EU、国連、ジョージ・ソロス氏が移民を欧州に連れてくる、または来るようにお金を払っている、あるいは人口がわざと入れ替えられているという「グレート・リプレイスメント(大置換)」の話もあります。この特集では、数字、ルート、政策についてのファクトチェック記事を年表にまとめ、この話に関わる決定や報告書も並べています。各ファクトチェック記事には、作成したファクトチェック機関と、その結果を示しています。一覧に載せているのは、転載が認められているファクトチェック記事だけなので、すべてを網羅しているわけではありません。移民を犯罪、暴力、騒乱の原因だとする投稿や、移民が特別扱いを受けているとする投稿については、別の特集があります。'''
+hi = '''
+2015 में कई शरणार्थी यूरोप आए थे। तब से प्रवासन के बारे में एक जैसी पोस्ट बार-बार फैलती रहती हैं: कितने लोग आते हैं, भूमध्य सागर, इंग्लिश चैनल और कैनरी द्वीप के पास नावें, बेलारूस की सीमा, NGO के बचाव जहाज़, और तुर्की और लीबिया के साथ EU के समझौते। कुछ पोस्ट में कहा जाता है कि सरकारें, EU, संयुक्त राष्ट्र या जॉर्ज सोरोस प्रवासियों को यूरोप लाते हैं या उन्हें आने के लिए पैसे देते हैं, या कि आबादी जान-बूझकर बदली जा रही है। यह "ग्रेट रिप्लेसमेंट" की कहानी है। इस डोसियर में आंकड़ों, रास्तों और नीति से जुड़े फैक्ट चेक एक टाइमलाइन पर रखे गए हैं, साथ में वे फ़ैसले और रिपोर्ट भी हैं जो इस कहानी का हिस्सा हैं। हर फैक्ट चेक बताता है कि उसे किसने किया और उन्हें क्या मिला। सूची में केवल वे फैक्ट चेक हैं जिन्हें हम दोबारा प्रकाशित कर सकते हैं, इसलिए यह पूरी नहीं है। जो पोस्ट प्रवासियों पर अपराध, हिंसा या अशांति का दोष डालती हैं, या कहती हैं कि उन्हें खास सुविधाएँ मिलती हैं, उनके लिए अलग डोसियर है।'''
+ar = '''
+منذ عام 2015، وهو العام الذي وصل فيه كثير من اللاجئين إلى أوروبا، ما زالت أنواع المنشورات نفسها عن الهجرة تتداول: كم عدد الوافدين، والقوارب في البحر المتوسط وفي بحر المانش وقبالة جزر الكناري، والحدود مع بيلاروس، وسفن الإنقاذ التي تديرها منظمات غير حكومية، واتفاقات الاتحاد الأوروبي مع تركيا وليبيا. ويزعم بعضها أن الحكومات أو الاتحاد الأوروبي أو الأمم المتحدة أو جورج سوروس يجلبون المهاجرين إلى أوروبا أو يدفعون لهم مقابل المجيء، أو أن السكان يُستبدلون عمدًا، وهي رواية «الاستبدال العظيم». يضع هذا الملف التدقيقات المتعلقة بالأرقام والمسارات والسياسات على خط زمني، إلى جانب قرارات وتقارير تتصل بالقصة. يذكر كل تدقيق من أعدّه وماذا وجد. تضم القائمة التدقيقات التي يحق لنا إعادة نشرها فقط، لذلك فهي غير كاملة. أما المنشورات التي تحمّل المهاجرين مسؤولية الجريمة أو العنف أو الاضطرابات، أو تقول إنهم يحظون بمعاملة خاصة، فلها ملف خاص بها.'''
+fa = '''
+از سال ۲۰۱۵، سالی که بسیاری از پناهجویان به اروپا آمدند، پست‌هایی از همان نوع درباره مهاجرت همچنان دست‌به‌دست می‌شود: اینکه چند نفر وارد می‌شوند، قایق‌ها در مدیترانه، در کانال مانش و در آب‌های جزایر قناری، مرز با بلاروس، کشتی‌های نجات که سازمان‌های مردم‌نهاد آن‌ها را اداره می‌کنند، و توافق‌های اتحادیه اروپا با ترکیه و لیبی. برخی می‌گویند دولت‌ها، اتحادیه اروپا، سازمان ملل یا جورج سوروس مهاجران را به اروپا می‌آورند یا برای آمدنشان به آن‌ها پول می‌دهند، یا اینکه جمعیت عمداً در حال جایگزین شدن است، یعنی همان روایت «جایگزینی بزرگ». این پرونده راستی‌آزمایی‌های مربوط به آمار، مسیرها و سیاست‌ها را روی یک خط زمانی و در کنار تصمیم‌ها و گزارش‌هایی قرار می‌دهد که بخشی از این ماجرا هستند. هر راستی‌آزمایی نشان می‌دهد چه کسی آن را انجام داده و به چه نتیجه‌ای رسیده است. این فهرست فقط شامل راستی‌آزمایی‌هایی است که اجازه داریم دوباره منتشر کنیم، پس کامل نیست. پست‌هایی که مهاجران را مقصر جرم، خشونت یا ناآرامی می‌دانند، یا می‌گویند آن‌ها رفتار ویژه‌ای می‌بینند، پرونده‌ای جداگانه دارند.'''
 
 [nagelezen]
 nl = false
@@ -73,6 +117,16 @@ en = false
 de = false
 es = false
 fr = false
+pt = false
+ru = false
+uk = false
+id = false
+tr = false
+zh = false
+ja = false
+hi = false
+ar = false
+fa = false
 
 # De tijdlijn naast de factchecks: besluiten, onderzoek en rapporten, elk zelf geopend op 2026-11-19.
 
@@ -87,6 +141,16 @@ en = "The EU and Turkey agree that irregular arrivals on the Greek islands are r
 de = "Die EU und die Türkei vereinbaren, dass irregulär auf den griechischen Inseln Ankommende in die Türkei zurückgehen und für jeden zurückgeschickten Syrer ein anderer in der EU aufgenommen wird"
 es = "La UE y Turquía acuerdan que quien llegue de forma irregular a las islas griegas sea devuelto a Turquía y que por cada sirio devuelto otro sea reasentado en la UE"
 fr = "L’UE et la Turquie conviennent que les arrivées irrégulières sur les îles grecques sont renvoyées en Turquie et que, pour chaque Syrien renvoyé, un autre est réinstallé dans l’UE"
+pt = "A UE e a Turquia acordam que as chegadas irregulares às ilhas gregas sejam devolvidas à Turquia e que, para cada sírio devolvido, outro sírio seja reassentado na UE"
+ru = "ЕС и Турция договариваются, что нелегальных мигрантов, прибывших на греческие острова, возвращают в Турцию, а за каждого возвращённого сирийца другого сирийца переселяют в ЕС"
+uk = "ЄС і Туреччина домовляються, що нелегальних мігрантів, які прибули на грецькі острови, повертатимуть до Туреччини, а за кожного повернутого сирійця до ЄС переселятимуть іншого сирійця"
+id = "UE dan Turki sepakat bahwa pendatang tidak resmi di pulau-pulau Yunani dikembalikan ke Turki, dan untuk setiap warga Suriah yang dikembalikan, satu warga Suriah lainnya dimukimkan kembali di UE"
+tr = "AB ile Türkiye, Yunan adalarına düzensiz yollarla gelenlerin Türkiye'ye geri gönderilmesi ve geri gönderilen her Suriyeli karşılığında bir başka Suriyeli'nin AB'ye yerleştirilmesi konusunda anlaşıyor"
+zh = "歐盟與土耳其同意，經由非正規方式抵達希臘島嶼的人將被遣返土耳其，且每遣返一名敘利亞人，就由歐盟重新安置另一名敘利亞人"
+ja = "EUとトルコが、ギリシャの島々に不正規に到着した人をトルコに送還し、送還されるシリア人1人につき別のシリア人1人をEUで再定住させることで合意する"
+hi = "EU और तुर्की सहमत होते हैं कि यूनानी द्वीपों पर अनियमित तरीके से आने वालों को तुर्की वापस भेजा जाएगा, और वापस भेजे गए हर सीरियाई के बदले एक और सीरियाई को EU में बसाया जाएगा"
+ar = "الاتحاد الأوروبي وتركيا يتفقان على إعادة الوافدين بصورة غير نظامية إلى الجزر اليونانية إلى تركيا، وعلى إعادة توطين سوري واحد في الاتحاد الأوروبي مقابل كل سوري يُعاد"
+fa = "اتحادیه اروپا و ترکیه توافق می‌کنند که ورودهای غیرقانونی به جزایر یونان به ترکیه بازگردانده شوند و در ازای هر سوری که بازگردانده می‌شود، یک سوری دیگر در اتحادیه اروپا اسکان داده شود"
 
 [[item]]
 soort = "besluit"
@@ -99,6 +163,16 @@ en = "The UN General Assembly adopts the Marrakesh migration compact, a framewor
 de = "Die UN-Generalversammlung nimmt den Migrationspakt von Marrakesch an, einen rechtlich nicht bindenden Rahmen für Zusammenarbeit"
 es = "La Asamblea General de la ONU aprueba el pacto migratorio de Marrakech, un marco de cooperación que no es jurídicamente vinculante"
 fr = "L’Assemblée générale de l’ONU adopte le pacte sur les migrations de Marrakech, un cadre de coopération juridiquement non contraignant"
+pt = "A Assembleia Geral da ONU adota o Pacto de Marrakech sobre migração, um marco de cooperação que não é juridicamente vinculante"
+ru = "Генеральная Ассамблея ООН принимает Марракешский договор о миграции, рамку для сотрудничества, не имеющую обязательной юридической силы"
+uk = "Генеральна Асамблея ООН ухвалює Марракеський міграційний договір, рамки співпраці, які не є юридично обов'язковими"
+id = "Majelis Umum PBB mengadopsi kesepakatan migrasi Marrakesh, kerangka kerja sama yang tidak mengikat secara hukum"
+tr = "BM Genel Kurulu, hukuken bağlayıcı olmayan bir iş birliği çerçevesi olan Marakeş göç mutabakatını kabul ediyor"
+zh = "聯合國大會通過《馬拉喀什移民契約》，這是一份不具法律約束力的合作架構"
+ja = "国連総会が、法的拘束力のない協力の枠組みであるマラケシュ移住協定を採択する"
+hi = "संयुक्त राष्ट्र महासभा मराकेश प्रवासन समझौते को अपनाती है, जो सहयोग का एक ढाँचा है और कानूनी रूप से बाध्यकारी नहीं है"
+ar = "الجمعية العامة للأمم المتحدة تعتمد ميثاق مراكش للهجرة، وهو إطار للتعاون غير ملزم قانونيًا"
+fa = "مجمع عمومی سازمان ملل میثاق مهاجرت مراکش را تصویب می‌کند، چارچوبی برای همکاری که از نظر قانونی الزام‌آور نیست"
 
 [[item]]
 soort = "onderzoek"
@@ -111,6 +185,16 @@ en = "ISD describes how the 'great replacement' story became more common through
 de = "Das ISD beschreibt, wie die Erzählung vom „großen Austausch“ über soziale Medien und die Sprache etablierter Politiker in Europa und Nordamerika alltäglicher wurde"
 es = "El ISD describe cómo el relato del «gran reemplazo» se volvió más común a través de las redes sociales y del lenguaje de políticos convencionales en Europa y Norteamérica"
 fr = "L’ISD décrit comment le récit du « grand remplacement » s’est banalisé via les réseaux sociaux et le langage de responsables politiques classiques en Europe et en Amérique du Nord"
+pt = "O ISD descreve como a história da \"grande substituição\" se tornou mais comum por meio das redes sociais e da linguagem de políticos tradicionais na Europa e na América do Norte"
+ru = "ISD описывает, как история о «великой замене» стала чаще встречаться благодаря соцсетям и языку обычных политиков в Европе и Северной Америке"
+uk = "ISD описує, як історія про «великий обмін» стала поширенішою через соціальні мережі та мову провідних політиків у Європі та Північній Америці"
+id = "ISD menjelaskan bagaimana kisah \"penggantian besar\" (great replacement) menjadi lebih umum lewat media sosial dan bahasa para politikus arus utama di Eropa dan Amerika Utara"
+tr = "ISD, 'büyük yer değiştirme' anlatısının Avrupa ve Kuzey Amerika'da sosyal medya ve ana akım siyasetçilerin diliyle nasıl daha yaygın hâle geldiğini anlatıyor"
+zh = "ISD 說明「大取代」說法如何透過社群媒體，以及歐洲和北美主流政治人物的用語而變得更常見"
+ja = "ISDが、「グレート・リプレイスメント」という説が、ソーシャルメディアや、欧州と北米の主流派の政治家の言葉づかいを通じて広まった経緯を説明する"
+hi = "ISD बताता है कि यूरोप और उत्तरी अमेरिका में सोशल मीडिया और मुख्यधारा के नेताओं की भाषा के ज़रिए \"ग्रेट रिप्लेसमेंट\" की कहानी कैसे ज़्यादा आम हो गई"
+ar = "يصف ISD كيف صارت رواية «الاستبدال العظيم» أكثر انتشارًا عبر وسائل التواصل الاجتماعي وعبر لغة سياسيين من التيار السائد في أوروبا وأمريكا الشمالية"
+fa = "ISD توضیح می‌دهد که روایت «جایگزینی بزرگ» چگونه از راه شبکه‌های اجتماعی و زبان سیاستمداران جریان اصلی در اروپا و آمریکای شمالی رایج‌تر شد"
 
 [[item]]
 soort = "rapport"
@@ -123,6 +207,16 @@ en = "Frontex counts just over 239,000 irregular border crossings into the EU in
 de = "Frontex zählt 2024 etwas mehr als 239.000 irreguläre Grenzübertritte in die EU, 38 Prozent weniger als 2023, aber mehr Ankünfte auf den Kanarischen Inseln"
 es = "Frontex cuenta en 2024 algo más de 239.000 cruces irregulares de fronteras hacia la UE, un 38 % menos que en 2023, pero más llegadas a las islas Canarias"
 fr = "Frontex compte en 2024 un peu plus de 239 000 franchissements irréguliers des frontières de l’UE, 38 % de moins qu’en 2023, mais davantage d’arrivées aux Canaries"
+pt = "A Frontex contabiliza pouco mais de 239 mil travessias irregulares de fronteira para a UE em 2024, 38% a menos do que em 2023, mas mais chegadas às Ilhas Canárias"
+ru = "Frontex насчитывает чуть более 239 000 нелегальных пересечений границы ЕС в 2024 году, на 38 процентов меньше, чем в 2023 году, но на Канарских островах прибытий стало больше"
+uk = "Frontex нарахував у 2024 році трохи більше 239 000 нелегальних перетинів кордону ЄС, на 38 відсотків менше, ніж у 2023 році, але на Канарських островах прибуттів стало більше"
+id = "Frontex mencatat lebih dari 239.000 penyeberangan perbatasan tidak resmi ke Uni Eropa pada 2024, 38 persen lebih sedikit daripada 2023, tetapi kedatangan di Kepulauan Canary bertambah"
+tr = "Frontex, 2024'te AB'ye yaklaşık 239.000 düzensiz sınır geçişi sayıyor; bu rakam 2023'e göre yüzde 38 daha az, ancak Kanarya Adaları'na gelişler artıyor"
+zh = "Frontex 統計，2024 年進入歐盟的非正規越境人次略高於 239,000，比 2023 年少 38%，但加那利群島的抵達人數增加"
+ja = "Frontexが、2024年のEUへの不正規な国境越えは23万9千件余りで、2023年より38%少ないが、カナリア諸島への到着は増えたと集計する"
+hi = "Frontex के अनुसार 2024 में EU में अनियमित सीमा पार करने के 2,39,000 से कुछ ज़्यादा मामले हुए, जो 2023 से 38 प्रतिशत कम हैं, लेकिन कैनरी द्वीप पर आने वाले लोग बढ़े"
+ar = "تسجل Frontex أكثر بقليل من 239 ألف عبور غير نظامي للحدود إلى الاتحاد الأوروبي في عام 2024، بانخفاض قدره 38 في المئة عن عام 2023، لكن مع وصول المزيد إلى جزر الكناري"
+fa = "فرانتکس در سال ۲۰۲۴ کمی بیش از ۲۳۹٬۰۰۰ عبور غیرقانونی از مرزهای اتحادیه اروپا را ثبت می‌کند، ۳۸ درصد کمتر از ۲۰۲۳، اما با ورودهای بیشتر به جزایر قناری"
 
 [[item]]
 soort = "besluit"
@@ -135,6 +229,16 @@ en = "The rules of the EU migration pact take effect: screening of every irregul
 de = "Die Regeln des EU-Migrationspakts gelten: Überprüfung jeder irregulären Ankunft, ein Grenzverfahren und verpflichtende Solidarität zwischen den Mitgliedstaaten"
 es = "Entran en aplicación las normas del pacto migratorio de la UE: control de cada llegada irregular, un procedimiento fronterizo y solidaridad obligatoria entre Estados miembros"
 fr = "Les règles du pacte de l’UE sur la migration s’appliquent : filtrage de chaque arrivée irrégulière, une procédure à la frontière et une solidarité obligatoire entre États membres"
+pt = "As regras do pacto migratório da UE entram em vigor: triagem de toda chegada irregular, um procedimento de fronteira e solidariedade obrigatória entre os Estados-membros"
+ru = "Вступают в силу правила Пакта ЕС о миграции: проверка каждого нелегально прибывшего, пограничная процедура и обязательная солидарность между странами-членами"
+uk = "Набувають чинності правила міграційного пакту ЄС: перевірка кожного нелегального прибульця, прикордонна процедура та обов'язкова солідарність між державами-членами"
+id = "Aturan pakta migrasi Uni Eropa mulai berlaku: pemeriksaan setiap pendatang tidak resmi, prosedur perbatasan, dan solidaritas wajib antarnegara anggota"
+tr = "AB göç paktının kuralları yürürlüğe giriyor: her düzensiz girişin taranması, sınır prosedürü ve üye devletler arasında zorunlu dayanışma"
+zh = "歐盟移民公約的規則開始生效：對每一名非正規入境者進行篩查、實施邊境程序，並要求成員國之間履行強制性的團結責任"
+ja = "EUの移民・難民協定のルールが適用され始め、不正規に到着した全員の審査、国境手続き、加盟国間の義務的な連帯が定められる"
+hi = "EU प्रवासन समझौते के नियम लागू होते हैं: हर अनियमित रूप से आने वाले की जाँच, सीमा प्रक्रिया और सदस्य देशों के बीच अनिवार्य एकजुटता"
+ar = "تدخل قواعد ميثاق الاتحاد الأوروبي للهجرة حيز التنفيذ: فحص كل وافد بصورة غير نظامية، وإجراء حدودي، وتضامن إلزامي بين الدول الأعضاء"
+fa = "قوانین پیمان مهاجرت اتحادیه اروپا اجرایی می‌شود: بررسی اولیه هر ورودی غیرقانونی، رویه مرزی و همبستگی اجباری میان کشورهای عضو"
 
 # Voor het voorstellen van factchecks (`python -m doublecheck.dossiers`); dit deel gaat niet in de uitgave.
 [voorstel]
