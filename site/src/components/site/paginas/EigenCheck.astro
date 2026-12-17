@@ -14,6 +14,8 @@ import Rij from '../Rij.jsx';
 import ThemaTegel from '../ThemaTegel.jsx';
 import LijnIcoon from '../LijnIcoon.jsx';
 import ContextKaarten from '../ContextKaarten.astro';
+import Factsheet from '../Factsheet.astro';
+import FactsheetKnop from '../FactsheetKnop.astro';
 import { haal } from '../../../lib/platform.js';
 import { maakT } from '../../../lib/teksten.js';
 import { BASIS, BCP47, pad } from '../../../lib/talen.js';
@@ -25,6 +27,8 @@ const REDACTIE = 'De redactie van Factiz';
 // de kleur van het oordeel uit het archief (geen rood, geen stoplicht); de vorm draagt het onderscheid (D12)
 const KLEUR = { onwaar: 'onwaar', misleidend: 'misleidend', context: 'deels-waar', grotendeels: 'deels-waar', klopt: 'waar', onbewezen: 'onbewezen' };
 const kleur = KLEUR[e.oordeel] ?? 'onbewezen';
+// de redactie in de taal van de site, ook bij een vertaalde check; een andere nalezer bij naam
+const nagelezen = e.nalezer === REDACTIE ? t(e.nagelezen_in ? `eigen_nagelezen_redactie_${e.nagelezen_in}` : 'eigen_nagelezen_redactie') : t('eigen_nagelezen', { naam: e.nalezer || t('eigen_nog_niemand') });
 const meta = [t('eigen_vanaf', { datum: e.eerst_gezien }), e.posts_tekst, e.bereik].filter(Boolean).join(' · ');
 const platte = (s) => s.map((d) => d.t ?? '').join('').replace(/\s+/g, ' ').trim();
 // haar adres met jaar en maand (PLAN #37.11), in deze taal
@@ -55,6 +59,12 @@ const inhoud = [['bewering', t('bewering_kop')], ['wat-we-weten', t('eigen_weten
   e.niet_weten.length > 0 && ['niet-weten', t('eigen_niet_weten')],
   e.nog_uitzoeken.length > 0 && ['nog-uitzoeken', t('eigen_nog_uitzoeken')], e.tijdlijn.length > 0 && ['tijdlijn', t('eigen_tijdlijn')],
   ['bronnen', t('eigen_bronnen')], verbanden && ['verbanden', t('verbanden_kop')]].filter(Boolean);
+// de factsheet om in te sluiten (PLAN #24.11, SPECS E10.S7): Factiz is hier de afzender; een vertaling zegt dat ze er een is
+const blad = e.concept ? null : {
+  kop: e.kop, bron: adres, oordeel: { woord: e.oordeel_tekst, soort: kleur, volgens: t('stempel_volgens', { wie: 'Factiz' }) },
+  zin: platte(e.oordeel_zin), lees: t('factsheet_lees'), datum: e.gepubliceerd,
+  voet: [t('eigen_geschreven', { naam: e.auteur }), nagelezen, e.vertaling?.tekst],
+};
 // ClaimReview alleen bij een gepubliceerde check: dan is Factiz de redactie die oordeelt (B82)
 const ld = e.concept ? '' : JSON.stringify({
   '@context': 'https://schema.org', '@type': 'ClaimReview', url: adres, inLanguage: BCP47[taal], claimReviewed: e.bewering,
@@ -109,6 +119,7 @@ const ld = e.concept ? '' : JSON.stringify({
                 <p class="fz-eigen-zin"><Stukken s={e.oordeel_zin} taal={taal} /></p>
               </div>
               {meta && <p class="zacht text-[13px]">{meta}</p>}
+              {blad && <p><FactsheetKnop taal={taal} /></p>}
             </section>
           </div>
           <p class="fz-eigen-kort"><Stukken s={e.kort} taal={taal} /></p>
@@ -209,6 +220,8 @@ const ld = e.concept ? '' : JSON.stringify({
           </ol>
         </section>
 
+        {blad && <Factsheet taal={taal} gegevens={blad} eigen />}
+
         {verbanden && (
           <section id="verbanden" class="mt-10">
             <div class="sectiekop"><h2 class="leeskop">{t('verbanden_kop')}</h2></div>
@@ -245,8 +258,7 @@ const ld = e.concept ? '' : JSON.stringify({
           )}
           <div class="fz-eigen-voet">
             <span>{t('eigen_geschreven', { naam: e.auteur })}</span>
-            {/* de redactie in de taal van de site, ook bij een vertaalde check; een andere nalezer bij naam */}
-            <span>{e.nalezer === REDACTIE ? t(e.nagelezen_in ? `eigen_nagelezen_redactie_${e.nagelezen_in}` : 'eigen_nagelezen_redactie') : t('eigen_nagelezen', { naam: e.nalezer || t('eigen_nog_niemand') })}</span>
+            <span>{nagelezen}</span>
             {e.gepubliceerd && <span>{t('eigen_gepubliceerd', { datum: e.gepubliceerd })}</span>}
           </div>
         </section>

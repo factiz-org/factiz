@@ -18269,6 +18269,31 @@ verslechteren. De naam van het labeltje is een kleine naamsessie vóór 24.3.
       marketing van de kaart zelf: dat noemt ons als infrastructuur, niet
       als afzender, en past dus bij B18. Een kale link, zonder
       trackingparameters en zonder pixel: ook de plakvorm volgt geen lezers.*
+      *Terug op tafel 2026-12-17 (PO: "het embedden van een 'factsheet - by Factiz' zoals we van plan waren", zodat mensen
+      er in hun eigen blogpost naar verwijzen). Voorstel, nog geen
+      akkoord: op de site in plaats van in Ask, onder elke factcheck en elk dossier een knop, eerst de plakvorm (gewone
+      HTML, geen script, geen kader), want een link in een kader (iframe) staat niet in de pagina van de schrijver, en de
+      site verbiedt kaders nu (`X-Frame-Options`, `frame-ancestors`). Let op het spambeleid van Google: links met zoekwoorden in wijd
+      verspreide blokjes gelden als linkspam. Dus de linktekst is de naam Factiz, nooit de bewering of een zoekwoord, en de
+      winst moet komen van schrijvers die zelf naar ons verwijzen.*
+      *Eerste ontwerp 2026-12-17 (PO: "Ja, maak ontwerp"): een intern stuk, een eigen check, een
+      check van Deutsche Welle en het dossier over Zelensky en luxe, als de HTML die een schrijver plakt. Wacht op de PO.*
+      *Derde ontwerp 2026-12-17 (PO: de stempel schuin, *Fact sheet* als label op de rand, het logo rechtsonder als afzender, en
+      "kijk ook goed naar de manier waarop het oude Twitter zijn embeds deed"). Van Twitter (documentatie 2012, en de code van
+      hun oEmbed nu): de code is een `blockquote` met eerst de gewone tekst, de afzender en de datum als vaste link, zodat het
+      zonder opmaak of script blijft staan (in 2022 maakte Twitter verwijderde tweets leeg en draaide dat na kritiek terug);
+      een vaste breedte van 550; een venster met code en link. Niet overgenomen: hun script, want dat laadt bij elke lezer van
+      hun server (B78). Later, stap 2: alleen een link plakken (oEmbed). WordPress laat dat van een onbekende site alleen toe
+      met een kader, en dat verbiedt de site nu.*
+      *Vierde ontwerp 2026-12-17 (PO: "nog één variatie waarbij het fact sheet op zijn kant geschreven staat in een oranje
+      zijkant"): beide labels naast elkaar, met een schakelaar. De PO koos de oranje zijkant ("Goed"), met het label als één woord in hoofdletters en
+      ruimte tussen de letters: FACTSHEET.*
+      *Gebouwd 2026-12-17 (PO: "Ja, bouw in preview") en diezelfde dag live ("Ja, zet live", Worker-versie 3784de0e, terug: d047f3a9; zelfde uitgave en database): SPECS E10.S7, `site/src/lib/factsheet.js`,
+      `Factsheet.astro` en `FactsheetKnop.astro`, bij de eigen checks en de dossiers, in vijftien talen; *Powered by* en het logo
+      op hetzelfde midden. Geplakt in een tijdelijke WordPress op de Mac: zonder merkteken maakt de editor er een kaal citaat van,
+      dus de code staat tussen `<!-- wp:html -->`, en dan komt de hele kaart over. Een gewone auteur verliest alleen het logo
+      (WordPress weigert een beeld in de code); daar staat dan *Factiz* als tekst. Open: Substack en andere editors (een account
+      nodig), tellen hoe vaak er gekopieerd wordt, en de knop bij de checks van andere redacties.*
 - [ ] **24.12 De uitlegzin** *(PO 2026-10-15, B31)* — één zin uitleg bij
       een bewering, en dan het bewijs: "Het Lugar-centrum in Tbilisi
       bestaat; het is een volksgezondheidslab. Dat er biowapens worden

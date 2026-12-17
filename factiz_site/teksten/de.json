@@ -558,6 +558,18 @@
   "meten_aanpassen": "Messen: Auswahl ändern",
   "voet_meten": "Cookies und Messen nur mit deinem Ja.",
   "over_privacy_p1_meten": "Ohne dein Ja setzt die Seite keine Cookies, verfolgt dich nicht und lädt nichts von anderen Anbietern. Es gibt keine Konten. Eine Suchanfrage wird auf unserem Server nicht protokolliert. Wir zählen sie nur anonym, wie unten beschrieben.",
-  "over_privacy_meten": "Sagst du Ja zur Frage unten auf der Seite, misst Google Analytics, wie du die Seite nutzt: welche Seiten du ansiehst, wie du gekommen bist (etwa über Google oder einen Link), mit welcher Art von Gerät und aus welchem Land, und eine kurze Suchanfrage, die du tippst. Dafür setzt Google Cookies, und die Daten gehen an Google, auch in die USA. Wir nutzen das, damit die Faktenchecks leichter zu finden sind. Google Signals und Werbung sind aus, wir teilen nichts mit anderen Diensten von Google, und die Daten bleiben zwei Monate. Eine eingefügte Nachricht, eine lange Suchanfrage oder etwas mit einer E-Mail-Adresse oder Telefonnummer geht nie an Google. Sagst du Nein, lädt die Seite nichts von Google. Deine Auswahl kannst du unten auf jeder Seite ändern."
+  "over_privacy_meten": "Sagst du Ja zur Frage unten auf der Seite, misst Google Analytics, wie du die Seite nutzt: welche Seiten du ansiehst, wie du gekommen bist (etwa über Google oder einen Link), mit welcher Art von Gerät und aus welchem Land, und eine kurze Suchanfrage, die du tippst. Dafür setzt Google Cookies, und die Daten gehen an Google, auch in die USA. Wir nutzen das, damit die Faktenchecks leichter zu finden sind. Google Signals und Werbung sind aus, wir teilen nichts mit anderen Diensten von Google, und die Daten bleiben zwei Monate. Eine eingefügte Nachricht, eine lange Suchanfrage oder etwas mit einer E-Mail-Adresse oder Telefonnummer geht nie an Google. Sagst du Nein, lädt die Seite nichts von Google. Deine Auswahl kannst du unten auf jeder Seite ändern.",
+  "factsheet_label": "Factsheet",
+  "factsheet_knop": "Factsheet einbetten",
+  "factsheet_kop": "Nutzen Sie dieses Factsheet in Ihrem Artikel",
+  "factsheet_tekst": "Sie schreiben darüber? Setzen Sie diese Karte in Ihren Artikel oder Newsletter. Ihre Leser laden dabei nichts von unserer Website.",
+  "factsheet_kopieer": "Factsheet kopieren",
+  "factsheet_code": "Code kopieren",
+  "factsheet_link": "Link kopieren",
+  "factsheet_gekopieerd": "Kopiert. Fügen Sie es in Ihren Artikel ein.",
+  "factsheet_mislukt": "Kopieren fehlgeschlagen. Markieren Sie den Code unten und kopieren Sie ihn.",
+  "factsheet_lees": "Faktencheck mit Quellen lesen",
+  "factsheet_lees_dossier": "Dossier lesen",
+  "factsheet_door": "Von {logo}"
  }
 }

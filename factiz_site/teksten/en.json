@@ -558,6 +558,18 @@
   "meten_aanpassen": "Measuring: change your choice",
   "voet_meten": "Cookies and measuring only with your yes.",
   "over_privacy_p1_meten": "Without your yes, the site sets no cookies, does not follow you and loads nothing from other parties. There are no accounts. A search is not logged on our server. We only count it anonymously, as described below.",
-  "over_privacy_meten": "If you say yes to the question at the bottom of the page, Google Analytics measures how you use the site: which pages you view, how you arrived (through Google or a link, for example), on what kind of device and in which country, and a short search you type. For this, Google sets cookies and the data goes to Google, including in the US. We use it to make the fact-checks easier to find. Google signals and advertising are off, we share nothing with other Google services and the data is kept for two months. A pasted message, a long search or anything with an email address or phone number never goes to Google. If you say no, the site loads nothing from Google. You can change your choice at the bottom of every page."
+  "over_privacy_meten": "If you say yes to the question at the bottom of the page, Google Analytics measures how you use the site: which pages you view, how you arrived (through Google or a link, for example), on what kind of device and in which country, and a short search you type. For this, Google sets cookies and the data goes to Google, including in the US. We use it to make the fact-checks easier to find. Google signals and advertising are off, we share nothing with other Google services and the data is kept for two months. A pasted message, a long search or anything with an email address or phone number never goes to Google. If you say no, the site loads nothing from Google. You can change your choice at the bottom of every page.",
+  "factsheet_label": "Factsheet",
+  "factsheet_knop": "Embed factsheet",
+  "factsheet_kop": "Use this factsheet in your article",
+  "factsheet_tekst": "Writing about this? Put this card in your article or newsletter. Your readers load nothing from our site.",
+  "factsheet_kopieer": "Copy factsheet",
+  "factsheet_code": "Copy code",
+  "factsheet_link": "Copy link",
+  "factsheet_gekopieerd": "Copied. Paste it into your article.",
+  "factsheet_mislukt": "Copying failed. Select the code below and copy it.",
+  "factsheet_lees": "Read the fact-check with its sources",
+  "factsheet_lees_dossier": "Read the dossier",
+  "factsheet_door": "By {logo}"
  }
 }

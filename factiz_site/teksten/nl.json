@@ -558,6 +558,18 @@
   "meten_aanpassen": "Meten: je keuze aanpassen",
   "voet_meten": "Cookies en meten alleen met je ja.",
   "over_privacy_p1_meten": "Zonder je ja plaatst de site geen cookies, volgt ze je niet en laadt ze niets van andere partijen. Er zijn geen accounts. Een zoekvraag wordt op onze server niet gelogd. We tellen haar alleen anoniem, zoals hieronder staat.",
-  "over_privacy_meten": "Zeg je ja op de vraag onderaan de pagina, dan meet Google Analytics hoe je de site gebruikt: welke pagina's je bekijkt, hoe je binnenkwam (bijvoorbeeld via Google of een link), op wat voor apparaat en in welk land, en een korte zoekvraag die je typt. Google zet daarvoor cookies en de gegevens gaan naar Google, ook in de VS. We gebruiken het om de factchecks beter vindbaar te maken. Google signals en advertenties staan uit, we delen niets met andere diensten van Google en de gegevens blijven twee maanden. Een geplakt bericht, een lange zoekvraag of iets met een e-mailadres of telefoonnummer gaat nooit naar Google. Zeg je nee, dan laadt de site niets van Google. Je kunt je keuze onderaan elke pagina aanpassen."
+  "over_privacy_meten": "Zeg je ja op de vraag onderaan de pagina, dan meet Google Analytics hoe je de site gebruikt: welke pagina's je bekijkt, hoe je binnenkwam (bijvoorbeeld via Google of een link), op wat voor apparaat en in welk land, en een korte zoekvraag die je typt. Google zet daarvoor cookies en de gegevens gaan naar Google, ook in de VS. We gebruiken het om de factchecks beter vindbaar te maken. Google signals en advertenties staan uit, we delen niets met andere diensten van Google en de gegevens blijven twee maanden. Een geplakt bericht, een lange zoekvraag of iets met een e-mailadres of telefoonnummer gaat nooit naar Google. Zeg je nee, dan laadt de site niets van Google. Je kunt je keuze onderaan elke pagina aanpassen.",
+  "factsheet_label": "Factsheet",
+  "factsheet_knop": "Factsheet insluiten",
+  "factsheet_kop": "Gebruik deze factsheet in je artikel",
+  "factsheet_tekst": "Schrijf je hierover? Zet deze kaart in je artikel of nieuwsbrief. Je lezers laden niets van onze site.",
+  "factsheet_kopieer": "Kopieer factsheet",
+  "factsheet_code": "Kopieer code",
+  "factsheet_link": "Kopieer link",
+  "factsheet_gekopieerd": "Gekopieerd. Plak het in je artikel.",
+  "factsheet_mislukt": "Kopiëren lukte niet. Selecteer de code hieronder en kopieer die.",
+  "factsheet_lees": "Lees de factcheck met de bronnen",
+  "factsheet_lees_dossier": "Lees het dossier",
+  "factsheet_door": "Door {logo}"
  }
 }

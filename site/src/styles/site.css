@@ -951,3 +951,24 @@ html.fz-meten-open body.fz { padding-bottom: var(--fz-meten-ruimte, 0px); }
   .fz .fz-heel > summary::-webkit-details-marker { display: none; }
   .fz .fz-heel[open] .fz-heel-dicht, .fz .fz-heel:not([open]) .fz-heel-open { display: none; }
 }
+
+/* De factsheet om in te sluiten (PLAN #24.11, SPECS E10.S7): de kaart draagt haar opmaak zelf, want ze is van een ander artikel;
+   hier alleen het blok eromheen en het venster. */
+@layer components {
+  .fz .fz-factsheet-kaart { margin: 1rem 0; }
+  .fz .fz-factsheet blockquote { margin: 0 !important; }
+  .fz-factsheet-venster { width: min(38rem, calc(100vw - 2rem)); max-height: min(88dvh, 52rem); margin: auto; padding: 0;
+    background: var(--paneel); color: var(--inkt); border: 1px solid var(--lijn); border-radius: 12px; box-shadow: var(--schaduw-hoog); }
+  .fz-factsheet-venster::backdrop { background: rgb(0 0 0 / .35); }
+  .fz-factsheet-balk { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between;
+    gap: .75rem; padding: .5rem .5rem .5rem 1.25rem; background: var(--paneel); border-bottom: 1px solid var(--lijn); }
+  [dir="rtl"] .fz-factsheet-balk { padding: .5rem 1.25rem .5rem .5rem; }
+  .fz-factsheet-in { display: grid; gap: .75rem; padding: 1.25rem; }
+  .fz-factsheet-in > * { min-width: 0; }
+  .fz-factsheet-stand { min-height: 1.4em; font-size: 14px; color: var(--zacht); }
+  .fz-factsheet-in textarea { width: 100%; padding: .6rem .75rem; border: 1px solid var(--lijn-sterk); border-radius: 8px;
+    background: var(--grond); color: var(--inkt); font: 13px/1.5 var(--mono, ui-monospace, monospace); resize: vertical; }
+  @media (pointer: coarse) { .fz-factsheet-in textarea { font-size: 16px; } }
+  html:has(.fz-factsheet-venster[open]) { overflow: hidden; }
+  @media print { .fz .fz-factsheet, .fz .fz-insluitknop { display: none; } }
+}

@@ -583,6 +583,18 @@
     "meten_aanpassen": "Ölçüm: tercihinizi değiştirin",
     "voet_meten": "Çerezler ve ölçüm yalnızca sizin onayınızla.",
     "over_privacy_p1_meten": "Siz evet demezseniz site çerez bırakmaz, sizi izlemez ve başka taraflardan hiçbir şey yüklemez. Hesap yoktur. Yapılan bir arama sunucumuzda kayda geçirilmez. Yalnızca aşağıda anlatıldığı gibi anonim olarak sayılır.",
-    "over_privacy_meten": "Sayfanın altındaki soruya evet derseniz Google Analytics siteyi nasıl kullandığınızı ölçer: hangi sayfalara baktığınızı, siteye nasıl geldiğinizi (örneğin Google üzerinden veya bir bağlantıyla), hangi tür cihazla ve hangi ülkeden bağlandığınızı ve yazdığınız kısa bir aramayı. Bunun için Google çerez bırakır ve veriler ABD dahil olmak üzere Google'a gider. Bunu doğrulamaları daha kolay bulunur hale getirmek için kullanıyoruz. Google sinyalleri ve reklamcılık kapalıdır, hiçbir şeyi diğer Google hizmetleriyle paylaşmıyoruz ve veriler iki ay saklanır. Yapıştırılmış bir mesaj, uzun bir arama veya e-posta adresi ya da telefon numarası içeren hiçbir şey Google'a gitmez. Hayır derseniz site Google'dan hiçbir şey yüklemez. Tercihinizi her sayfanın altından değiştirebilirsiniz."
+    "over_privacy_meten": "Sayfanın altındaki soruya evet derseniz Google Analytics siteyi nasıl kullandığınızı ölçer: hangi sayfalara baktığınızı, siteye nasıl geldiğinizi (örneğin Google üzerinden veya bir bağlantıyla), hangi tür cihazla ve hangi ülkeden bağlandığınızı ve yazdığınız kısa bir aramayı. Bunun için Google çerez bırakır ve veriler ABD dahil olmak üzere Google'a gider. Bunu doğrulamaları daha kolay bulunur hale getirmek için kullanıyoruz. Google sinyalleri ve reklamcılık kapalıdır, hiçbir şeyi diğer Google hizmetleriyle paylaşmıyoruz ve veriler iki ay saklanır. Yapıştırılmış bir mesaj, uzun bir arama veya e-posta adresi ya da telefon numarası içeren hiçbir şey Google'a gitmez. Hayır derseniz site Google'dan hiçbir şey yüklemez. Tercihinizi her sayfanın altından değiştirebilirsiniz.",
+    "factsheet_label": "Bilgi notu",
+    "factsheet_knop": "Bilgi notunu yerleştir",
+    "factsheet_kop": "Bu bilgi notunu yazınızda kullanın",
+    "factsheet_tekst": "Bu konuda mı yazıyorsunuz? Bu kartı yazınıza veya bülteninize ekleyin. Okurlarınız sitemizden hiçbir şey yüklemez.",
+    "factsheet_kopieer": "Bilgi notunu kopyala",
+    "factsheet_code": "Kodu kopyala",
+    "factsheet_link": "Bağlantıyı kopyala",
+    "factsheet_gekopieerd": "Kopyalandı. Yazınıza yapıştırın.",
+    "factsheet_mislukt": "Kopyalanamadı. Aşağıdaki kodu seçip kopyalayın.",
+    "factsheet_lees": "Doğrulamayı kaynaklarıyla okuyun",
+    "factsheet_lees_dossier": "Dosyayı okuyun",
+    "factsheet_door": "Hazırlayan: {logo}"
   }
 }

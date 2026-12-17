@@ -583,6 +583,18 @@
     "meten_aanpassen": "Pengukuran: ubah pilihan Anda",
     "voet_meten": "Cookie dan pengukuran hanya dengan persetujuan Anda.",
     "over_privacy_p1_meten": "Tanpa persetujuan Anda, situs ini tidak memasang cookie, tidak melacak Anda, dan tidak memuat apa pun dari pihak lain. Tidak ada akun. Pencarian tidak dicatat di server kami. Kami hanya menghitungnya secara anonim, seperti dijelaskan di bawah.",
-    "over_privacy_meten": "Jika Anda menjawab ya pada pertanyaan di bagian bawah halaman, Google Analytics mengukur cara Anda menggunakan situs: halaman mana yang Anda buka, bagaimana Anda sampai di sini (misalnya lewat Google atau sebuah tautan), dengan perangkat apa dan dari negara mana, serta pencarian singkat yang Anda ketik. Untuk itu Google memasang cookie dan datanya dikirim ke Google, termasuk ke Amerika Serikat. Kami memakainya agar cek fakta lebih mudah ditemukan. Sinyal Google dan iklan dimatikan, kami tidak membagikan apa pun ke layanan Google lainnya, dan data disimpan selama dua bulan. Pesan yang ditempelkan, pencarian yang panjang, atau apa pun yang berisi alamat email atau nomor telepon tidak pernah dikirim ke Google. Jika Anda menjawab tidak, situs ini tidak memuat apa pun dari Google. Anda dapat mengubah pilihan Anda di bagian bawah setiap halaman."
+    "over_privacy_meten": "Jika Anda menjawab ya pada pertanyaan di bagian bawah halaman, Google Analytics mengukur cara Anda menggunakan situs: halaman mana yang Anda buka, bagaimana Anda sampai di sini (misalnya lewat Google atau sebuah tautan), dengan perangkat apa dan dari negara mana, serta pencarian singkat yang Anda ketik. Untuk itu Google memasang cookie dan datanya dikirim ke Google, termasuk ke Amerika Serikat. Kami memakainya agar cek fakta lebih mudah ditemukan. Sinyal Google dan iklan dimatikan, kami tidak membagikan apa pun ke layanan Google lainnya, dan data disimpan selama dua bulan. Pesan yang ditempelkan, pencarian yang panjang, atau apa pun yang berisi alamat email atau nomor telepon tidak pernah dikirim ke Google. Jika Anda menjawab tidak, situs ini tidak memuat apa pun dari Google. Anda dapat mengubah pilihan Anda di bagian bawah setiap halaman.",
+    "factsheet_label": "Lembar fakta",
+    "factsheet_knop": "Sematkan lembar fakta",
+    "factsheet_kop": "Gunakan lembar fakta ini di artikel Anda",
+    "factsheet_tekst": "Menulis tentang hal ini? Pasang kartu ini di artikel atau buletin Anda. Pembaca Anda tidak memuat apa pun dari situs kami.",
+    "factsheet_kopieer": "Salin lembar fakta",
+    "factsheet_code": "Salin kode",
+    "factsheet_link": "Salin tautan",
+    "factsheet_gekopieerd": "Tersalin. Tempelkan di artikel Anda.",
+    "factsheet_mislukt": "Gagal menyalin. Pilih kode di bawah lalu salin.",
+    "factsheet_lees": "Baca cek fakta beserta sumbernya",
+    "factsheet_lees_dossier": "Baca dosir",
+    "factsheet_door": "Oleh {logo}"
   }
 }

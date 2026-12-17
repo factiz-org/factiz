@@ -6,6 +6,10 @@ import Site from '../../../layouts/Site.astro';
 import Kruimel from '../Kruimel.astro';
 import Rij, { Bronrij } from '../Rij.jsx';
 import ThemaTegel from '../ThemaTegel.jsx';
+import Factsheet from '../Factsheet.astro';
+import FactsheetKnop from '../FactsheetKnop.astro';
+import { haal } from '../../../lib/platform.js';
+import { kiesVoorbeelden } from '../../../lib/factsheet.js';
 import { collageVan } from '../../../lib/fotos.js';
 import { maakT } from '../../../lib/teksten.js';
 import { TALEN, BASIS, BCP47, adresSite, pad, naarSite, richting } from '../../../lib/talen.js';
@@ -17,6 +21,19 @@ const lijst = pad(taal, 'fact-checks');
 // gestructureerde gegevens (#34.2bq): een verzameling met de factchecks van het dossier als lijst (hoogstens 100)
 const fcs = d.jaren.flatMap((j) => j.regels.filter((r) => r.rij).map((r) => r.rij)).slice(0, 100);
 const adres = adresSite(taal, 'dossiers', d.sleutel);
+// de factsheet om in te sluiten (PLAN #24.11, SPECS E10.S7): geen oordeel van Factiz, wel de cijfers en drie beweringen met
+// hun redactie. Checkte één redactie haar, dan gaat de link naar haar artikel; anders naar de factcheck op Factiz.
+const gekozen = d.concept ? [] : kiesVoorbeelden(d);
+const checks = await Promise.all(gekozen.map((v) => haal(`/api/${taal}/factcheck/${v.nummer}`)));
+const blad = d.concept ? null : {
+  kop: d.naam, bron: adres, lees: t('factsheet_lees_dossier'), datum: `${t('dossier_laatste')}: ${s.laatste}`,
+  cijfers: [[t('nav_lijst'), s.factchecks], [t('nav_redacties'), s.redacties], [t('dossier_talen'), s.talen]].map((x) => x.join(': ')).join(' · '),
+  voorbeelden: gekozen.map((v, i) => {
+    const k = checks[i]?.checks?.length === 1 ? checks[i].checks[0] : null;
+    const url = k && (k.offline ? k.archief : k.url);
+    return url ? { ...v, wie: v.volgens.includes(k.redactie) ? k.redactie : undefined, url } : { ...v, url: BASIS + v.href };
+  }),
+};
 const ld = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': adres, url: adres, name: d.naam,
   description: kort(d.inleiding, 300), inLanguage: BCP47[taal],
@@ -45,6 +62,7 @@ const ld = JSON.stringify({
           {[[t('dossier_eerste'), s.eerste], [t('nav_lijst'), s.factchecks], [t('nav_redacties'), s.redacties], [t('dossier_talen'), s.talen], [t('dossier_laatste'), s.laatste]].map(([k, w]) => (
             <div class="paneel px-3 py-2.5"><dt class="text-[12px] text-[var(--zacht)]">{k}</dt><dd class="getal mt-0.5 text-[15px] font-medium">{w}</dd></div>))}
         </dl>
+        {blad && <p class="mt-4"><FactsheetKnop taal={taal} /></p>}
         {/* Wat mensen vragen (PLAN #37.33, 3b; DESIGNSYSTEEM §3.4): één vlak in de groene tint van het merk, met de vraag eerst
             en het oordeel van de redacties eronder als antwoord, zodat het niet leest als nog een rij factchecks (PO 2026-12-14);
             de kleur zit op het vlak, nooit op een kaart: kleur draagt in een kaart alleen het oordeel (D5) */}
@@ -67,6 +85,7 @@ const ld = JSON.stringify({
               : <Bronrij soort={r.soort_tekst} bron={r.bron} datum={r.datum} titel={r.titel} url={r.url} />))}</ol>
           </section>
         ))}
+        {blad && <Factsheet taal={taal} gegevens={blad} />}
       </div>
       {/* de zijkolom met dezelfde contextkaarten als een factcheck en de Radar (PO 2026-11-21: "gelijk trekken"); ze blijft op
           een breed scherm naast de tijdlijn staan (PO 2026-12-15: "moet deze op een gegeven moment op de pagina ook sticky worden") */}

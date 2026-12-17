@@ -1683,6 +1683,22 @@ oordeel (DR2): de eigen checks staan erin als één redactie tussen de andere.
 - AC8: elke vindbare check en elk Radar-overzicht met een gepubliceerde check staat in de sitemap, en een uitrol meldt
   nieuwe en gewijzigde checks bij IndexNow.
 
+**E10.S7 — De factsheet om in te sluiten.** *(PO 2026-12-17: "Ja, bouw in preview"; PLAN #24.11)* *Als* schrijver *wil ik*
+een factcheck in mijn artikel zetten, *zodat* mijn lezers zien wat er klopt en waar het vandaan komt.
+- AC1: elke gepubliceerde eigen check en elk gepubliceerd dossier heeft een knop bovenaan en een blok onderaan met de kaart;
+  beide openen een venster met de kaart, *Kopieer factsheet*, *Kopieer code* en *Kopieer link*. Een concept heeft dat niet.
+- AC2: de code is gewone HTML: een `blockquote` met opmaak in attributen, zonder script, kader of iets dat van een server
+  laadt (het logo zit in de code, B78). Zonder opmaak blijft het leesbare tekst met werkende links.
+- AC3: de links naar factiz.org hebben geen zoekwoord of de bewering als tekst: alleen het logo, de datum en *Lees de
+  factcheck*, want Google ziet zoekwoorden in verspreide blokjes als linkspam.
+- AC4: bij een eigen check staat *Door Factiz*, met wie schreef en nalas, en bij een vertaling dat ze er een is. Bij een
+  dossier geen oordeel van Factiz (DR2): de cijfers en drie beweringen, elk met het oordeel van haar redactie en een link
+  naar haar artikel, en *Powered by Factiz*.
+- AC5: in alle sitetalen, ook van rechts naar links; het label op zijn kant in een oranje zijkant, in hoofdletters met
+  ruimte waar het schrift dat toelaat.
+- AC6: alles uit een factcheck is in de code onschadelijk gemaakt: een bewering kan geen HTML in het artikel van een ander
+  zetten.
+
 **E10.S5 — Het bewijs voor de aanvraag.**
 - AC1: per maand het aantal gepubliceerde eigen factchecks, nagelezen, en het logboek van correcties; de etappepoort is
   twaalf maanden met gemiddeld vier per maand.

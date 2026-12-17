@@ -558,6 +558,18 @@
   "meten_aanpassen": "Mesure : modifier votre choix",
   "voet_meten": "Cookies et mesure seulement avec votre accord.",
   "over_privacy_p1_meten": "Sans votre accord, le site ne dépose aucun cookie, ne vous suit pas et ne charge rien d’autres entreprises. Il n’y a pas de comptes. Une recherche n’est pas journalisée sur notre serveur. Nous la comptons seulement de façon anonyme, comme expliqué plus bas.",
-  "over_privacy_meten": "Si vous dites oui à la question en bas de page, Google Analytics mesure la façon dont vous utilisez le site : les pages que vous consultez, comment vous êtes arrivé (par exemple via Google ou un lien), avec quel type d’appareil et depuis quel pays, et une courte recherche que vous tapez. Pour cela, Google dépose des cookies et les données vont chez Google, y compris aux États-Unis. Nous l’utilisons pour que les fact-checks soient plus faciles à trouver. Google Signals et la publicité sont désactivés, nous ne partageons rien avec d’autres services de Google et les données sont conservées deux mois. Un message collé, une longue recherche ou tout ce qui contient une adresse e-mail ou un numéro de téléphone ne va jamais chez Google. Si vous dites non, le site ne charge rien de Google. Vous pouvez modifier votre choix en bas de chaque page."
+  "over_privacy_meten": "Si vous dites oui à la question en bas de page, Google Analytics mesure la façon dont vous utilisez le site : les pages que vous consultez, comment vous êtes arrivé (par exemple via Google ou un lien), avec quel type d’appareil et depuis quel pays, et une courte recherche que vous tapez. Pour cela, Google dépose des cookies et les données vont chez Google, y compris aux États-Unis. Nous l’utilisons pour que les fact-checks soient plus faciles à trouver. Google Signals et la publicité sont désactivés, nous ne partageons rien avec d’autres services de Google et les données sont conservées deux mois. Un message collé, une longue recherche ou tout ce qui contient une adresse e-mail ou un numéro de téléphone ne va jamais chez Google. Si vous dites non, le site ne charge rien de Google. Vous pouvez modifier votre choix en bas de chaque page.",
+  "factsheet_label": "Fiche info",
+  "factsheet_knop": "Intégrer la fiche",
+  "factsheet_kop": "Utilisez cette fiche dans votre article",
+  "factsheet_tekst": "Vous écrivez sur ce sujet ? Placez cette fiche dans votre article ou votre newsletter. Vos lecteurs ne chargent rien depuis notre site.",
+  "factsheet_kopieer": "Copier la fiche",
+  "factsheet_code": "Copier le code",
+  "factsheet_link": "Copier le lien",
+  "factsheet_gekopieerd": "Copié. Collez-le dans votre article.",
+  "factsheet_mislukt": "La copie a échoué. Sélectionnez le code ci-dessous et copiez-le.",
+  "factsheet_lees": "Lire la vérification et ses sources",
+  "factsheet_lees_dossier": "Lire le dossier",
+  "factsheet_door": "Par {logo}"
  }
 }

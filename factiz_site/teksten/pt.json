@@ -583,6 +583,18 @@
     "meten_aanpassen": "Medição: mude sua escolha",
     "voet_meten": "Cookies e medição somente com o seu sim.",
     "over_privacy_p1_meten": "Sem o seu sim, o site não define cookies, não segue você e não carrega nada de terceiros. Não há contas. Uma busca não é registrada em nosso servidor. Só a contamos de forma anônima, como explicado abaixo.",
-    "over_privacy_meten": "Se você disser sim à pergunta no fim da página, o Google Analytics mede como você usa o site: quais páginas você vê, como chegou (pelo Google ou por um link, por exemplo), em que tipo de aparelho e em qual país, e uma busca curta que você digitar. Para isso, o Google define cookies e os dados vão para o Google, inclusive nos EUA. Usamos isso para tornar as checagens mais fáceis de encontrar. Os sinais do Google e a publicidade estão desativados, não compartilhamos nada com outros serviços do Google e os dados são guardados por dois meses. Uma mensagem colada, uma busca longa ou qualquer texto com endereço de e-mail ou número de telefone nunca vai para o Google. Se você disser não, o site não carrega nada do Google. Você pode mudar sua escolha no fim de qualquer página."
+    "over_privacy_meten": "Se você disser sim à pergunta no fim da página, o Google Analytics mede como você usa o site: quais páginas você vê, como chegou (pelo Google ou por um link, por exemplo), em que tipo de aparelho e em qual país, e uma busca curta que você digitar. Para isso, o Google define cookies e os dados vão para o Google, inclusive nos EUA. Usamos isso para tornar as checagens mais fáceis de encontrar. Os sinais do Google e a publicidade estão desativados, não compartilhamos nada com outros serviços do Google e os dados são guardados por dois meses. Uma mensagem colada, uma busca longa ou qualquer texto com endereço de e-mail ou número de telefone nunca vai para o Google. Se você disser não, o site não carrega nada do Google. Você pode mudar sua escolha no fim de qualquer página.",
+    "factsheet_label": "Ficha",
+    "factsheet_knop": "Incorporar ficha",
+    "factsheet_kop": "Use esta ficha no seu artigo",
+    "factsheet_tekst": "Está escrevendo sobre isso? Coloque esta ficha no seu artigo ou newsletter. Seus leitores não carregam nada do nosso site.",
+    "factsheet_kopieer": "Copiar ficha",
+    "factsheet_code": "Copiar código",
+    "factsheet_link": "Copiar link",
+    "factsheet_gekopieerd": "Copiado. Cole no seu artigo.",
+    "factsheet_mislukt": "Não foi possível copiar. Selecione o código abaixo e copie.",
+    "factsheet_lees": "Leia a checagem com as fontes",
+    "factsheet_lees_dossier": "Leia o dossiê",
+    "factsheet_door": "Por {logo}"
   }
 }

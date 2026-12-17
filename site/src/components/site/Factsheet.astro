@@ -1,0 +1,74 @@
+---
+// De factsheet onder een eigen check of een dossier (PLAN #24.11, SPECS E10.S7): de kaart zoals ze in het artikel van een
+// schrijver komt, en het venster om haar mee te nemen. De code staat één keer in de pagina, in het codeveld.
+import woordmerk from '../../../../factiz_site/static/merk/woordmerk.svg?raw';
+import { factsheet, logoInCode, omPlakken } from '../../lib/factsheet.js';
+import { maakT } from '../../lib/teksten.js';
+import { BASIS, BCP47, pad, richting } from '../../lib/talen.js';
+import FactsheetKnop from './FactsheetKnop.astro';
+const { taal, gegevens, eigen = false } = Astro.props;
+const t = maakT(taal);
+// *Powered by Factiz* is een vaste regel in elke taal (PO 2026-10-15): wij zijn daar niet de afzender
+const maak = (logo) => factsheet({ taal, lang: BCP47[taal], dir: richting(taal), logo, basis: BASIS + pad(taal),
+  teksten: { label: t('factsheet_label'), door: eigen ? t('factsheet_door', { logo: '{logo}' }) : 'Powered by {logo}' }, ...gegevens });
+const code = omPlakken(maak(logoInCode(woordmerk)));
+// op onze eigen pagina komt het logo van de site zelf (de beveiligingsregels staan geen beeld in de code toe)
+const kaart = maak('/static/merk/woordmerk.svg');
+---
+<section id="factsheet" class="fz-factsheet mt-10" aria-labelledby="factsheet-kop" data-nosnippet>
+  <div class="sectiekop"><h2 class="leeskop" id="factsheet-kop">{t('factsheet_kop')}</h2></div>
+  <p class="zacht max-w-[var(--maat-tekst)] text-[14px]">{t('factsheet_tekst')}</p>
+  <div class="fz-factsheet-kaart" set:html={kaart} />
+  <FactsheetKnop taal={taal} />
+  <dialog class="fz-factsheet-venster" aria-labelledby="factsheet-titel">
+    <div class="fz-factsheet-balk"><h3 id="factsheet-titel" class="kaartkop">{t('factsheet_knop')}</h3>
+      <button type="button" class="knop knop-stil" data-sluit aria-label={t('sluiten')}><svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" /></svg></button></div>
+    <div class="fz-factsheet-in">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" class="knop knop-primair knop-groot" data-kopieer="kaart" autofocus>{t('factsheet_kopieer')}</button>
+        <button type="button" class="knop knop-groot" data-kopieer="code">{t('factsheet_code')}</button>
+        <button type="button" class="knop knop-groot" data-kopieer="link">{t('factsheet_link')}</button>
+      </div>
+      <p role="status" class="fz-factsheet-stand" data-gelukt={t('factsheet_gekopieerd')} data-mislukt={t('factsheet_mislukt')}></p>
+      <div data-voorbeeld inert></div>
+      <label class="vakkop" for="factsheet-code">HTML</label>
+      <textarea id="factsheet-code" readonly rows="4" dir="ltr" spellcheck="false" data-link={gegevens.bron}>{code}</textarea>
+    </div>
+  </dialog>
+</section>
+<script>
+  const venster = document.querySelector<HTMLDialogElement>('.fz-factsheet-venster');
+  if (venster) {
+    const code = venster.querySelector('textarea')!;
+    const stand = venster.querySelector<HTMLElement>('[role="status"]')!;
+    for (const knop of document.querySelectorAll('[data-factsheet-open]')) {
+      knop.setAttribute('role', 'button');
+      knop.addEventListener('click', (e) => {
+        e.preventDefault();
+        const plek = venster.querySelector('[data-voorbeeld]')!;
+        if (!plek.firstChild) plek.append(document.querySelector('.fz-factsheet-kaart')!.firstElementChild!.cloneNode(true));
+        stand.textContent = '';
+        venster.showModal();
+      });
+      knop.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === ' ') { e.preventDefault(); (knop as HTMLElement).click(); } });
+    }
+    venster.querySelector('[data-sluit]')!.addEventListener('click', () => venster.close());
+    // een klik naast het venster sluit het
+    venster.addEventListener('click', (e) => { if (e.target === venster) venster.close(); });
+    for (const knop of venster.querySelectorAll<HTMLElement>('[data-kopieer]')) {
+      knop.addEventListener('click', async () => {
+        const tekst = knop.dataset.kopieer === 'link' ? code.dataset.link! : code.value;
+        try {
+          // de kaart als opgemaakte tekst én als code: een gewone editor plakt het blok, een codeveld de HTML
+          if (knop.dataset.kopieer === 'kaart' && typeof ClipboardItem !== 'undefined' && navigator.clipboard.write) {
+            await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([tekst], { type: 'text/html' }), 'text/plain': new Blob([tekst], { type: 'text/plain' }) })]);
+          } else await navigator.clipboard.writeText(tekst);
+          stand.textContent = stand.dataset.gelukt!;
+        } catch {
+          stand.textContent = stand.dataset.mislukt!;
+          code.focus(); code.select();
+        }
+      });
+    }
+  }
+</script>

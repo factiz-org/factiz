@@ -1,0 +1,7 @@
+---
+// De knop die de factsheet opent (PLAN #24.11, SPECS E10.S7): rustig, nooit de primaire knop. Zonder script springt hij naar
+// het blok onderaan, waar de kaart staat.
+import { maakT } from '../../lib/teksten.js';
+const t = maakT(Astro.props.taal);
+---
+<a class="knop fz-insluitknop" href="#factsheet" data-factsheet-open><svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5 1.5 8 5 11.5M11 4.5 14.5 8 11 11.5M9.2 3 6.8 13" /></svg>{t('factsheet_knop')}</a>

@@ -558,6 +558,18 @@
   "meten_aanpassen": "Medición: cambiar tu elección",
   "voet_meten": "Cookies y medición solo con tu sí.",
   "over_privacy_p1_meten": "Sin tu sí, el sitio no instala cookies, no te sigue y no carga nada de otras empresas. No hay cuentas. Una búsqueda no se registra en nuestro servidor. Solo la contamos de forma anónima, como se explica más abajo.",
-  "over_privacy_meten": "Si dices que sí a la pregunta al pie de la página, Google Analytics mide cómo usas el sitio: qué páginas ves, cómo llegaste (por ejemplo, por Google o un enlace), con qué tipo de dispositivo y desde qué país, y una búsqueda corta que escribas. Para ello Google instala cookies y los datos van a Google, también en EE. UU. Lo usamos para que los fact-checks sean más fáciles de encontrar. Google Signals y la publicidad están desactivados, no compartimos nada con otros servicios de Google y los datos se guardan dos meses. Un mensaje pegado, una búsqueda larga o algo con un correo electrónico o un número de teléfono nunca va a Google. Si dices que no, el sitio no carga nada de Google. Puedes cambiar tu elección al pie de cada página."
+  "over_privacy_meten": "Si dices que sí a la pregunta al pie de la página, Google Analytics mide cómo usas el sitio: qué páginas ves, cómo llegaste (por ejemplo, por Google o un enlace), con qué tipo de dispositivo y desde qué país, y una búsqueda corta que escribas. Para ello Google instala cookies y los datos van a Google, también en EE. UU. Lo usamos para que los fact-checks sean más fáciles de encontrar. Google Signals y la publicidad están desactivados, no compartimos nada con otros servicios de Google y los datos se guardan dos meses. Un mensaje pegado, una búsqueda larga o algo con un correo electrónico o un número de teléfono nunca va a Google. Si dices que no, el sitio no carga nada de Google. Puedes cambiar tu elección al pie de cada página.",
+  "factsheet_label": "Ficha",
+  "factsheet_knop": "Insertar ficha",
+  "factsheet_kop": "Usa esta ficha en tu artículo",
+  "factsheet_tekst": "¿Escribes sobre esto? Pon esta ficha en tu artículo o boletín. Tus lectores no cargan nada de nuestro sitio.",
+  "factsheet_kopieer": "Copiar ficha",
+  "factsheet_code": "Copiar código",
+  "factsheet_link": "Copiar enlace",
+  "factsheet_gekopieerd": "Copiado. Pégalo en tu artículo.",
+  "factsheet_mislukt": "No se pudo copiar. Selecciona el código de abajo y cópialo.",
+  "factsheet_lees": "Lee la verificación con sus fuentes",
+  "factsheet_lees_dossier": "Lee el dosier",
+  "factsheet_door": "Por {logo}"
  }
 }

@@ -583,6 +583,18 @@
     "meten_aanpassen": "測量設定：更改你的選擇",
     "voet_meten": "只有在你同意後，才會使用 cookie 與進行測量。",
     "over_privacy_p1_meten": "沒有你的同意，本網站不會設定 cookie，不會追蹤你，也不會從其他第三方載入任何內容。本站沒有帳號。搜尋內容不會記錄在我們的伺服器上。我們只以匿名方式計算，詳見下方說明。",
-    "over_privacy_meten": "如果你在頁面底部的詢問中選擇同意，Google Analytics 會測量你如何使用本網站：你瀏覽哪些頁面、你是如何來到這裡的（例如透過 Google 或連結）、使用哪一類裝置、來自哪個國家，以及你輸入的簡短搜尋字詞。為此，Google 會設定 cookie，資料會傳送給 Google，包括傳送到美國。我們用這些資料，讓事實查核報告更容易被找到。Google 信號與廣告功能已關閉，我們不會與其他 Google 服務分享任何資料，資料保存期限為兩個月。貼上的訊息、較長的搜尋內容，或任何含有電子郵件地址或電話號碼的內容，都絕不會傳送給 Google。如果你選擇不同意，本網站不會從 Google 載入任何內容。你可以在每一頁的底部更改你的選擇。"
+    "over_privacy_meten": "如果你在頁面底部的詢問中選擇同意，Google Analytics 會測量你如何使用本網站：你瀏覽哪些頁面、你是如何來到這裡的（例如透過 Google 或連結）、使用哪一類裝置、來自哪個國家，以及你輸入的簡短搜尋字詞。為此，Google 會設定 cookie，資料會傳送給 Google，包括傳送到美國。我們用這些資料，讓事實查核報告更容易被找到。Google 信號與廣告功能已關閉，我們不會與其他 Google 服務分享任何資料，資料保存期限為兩個月。貼上的訊息、較長的搜尋內容，或任何含有電子郵件地址或電話號碼的內容，都絕不會傳送給 Google。如果你選擇不同意，本網站不會從 Google 載入任何內容。你可以在每一頁的底部更改你的選擇。",
+    "factsheet_label": "事實摘要",
+    "factsheet_knop": "嵌入事實摘要",
+    "factsheet_kop": "在你的文章中使用這張事實摘要",
+    "factsheet_tekst": "正在寫這個主題嗎?把這張卡片放進你的文章或電子報。你的讀者不會從我們的網站載入任何內容。",
+    "factsheet_kopieer": "複製事實摘要",
+    "factsheet_code": "複製程式碼",
+    "factsheet_link": "複製連結",
+    "factsheet_gekopieerd": "已複製。請貼到你的文章中。",
+    "factsheet_mislukt": "無法複製。請選取下方的程式碼並複製。",
+    "factsheet_lees": "閱讀事實查核報告與來源",
+    "factsheet_lees_dossier": "閱讀專題",
+    "factsheet_door": "製作:{logo}"
   }
 }
