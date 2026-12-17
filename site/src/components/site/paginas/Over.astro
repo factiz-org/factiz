@@ -1,30 +1,75 @@
 ---
-// De site, Over Factiz (PLAN #34.2t): wat we doen en niet doen, hoe je een fout meldt en wat de site van een bezoeker
+// De site, Over Factiz (PLAN #34.2t; sinds 2026-12-17 alles over Factiz bij elkaar, PLAN #34.2db, SPECS E9.S38): bovenaan dat we
+// onafhankelijk zijn, dan de weg naar elke pagina over Factiz, en onderaan wat er veranderde. Wat we doen en niet doen, hoe je een fout meldt en wat de site van een bezoeker
 // ziet. De tekst staat in de woordenlijsten van het platform, in vijf talen; het adres staat er als tekst, zoals op het
 // platform. De ankers #corrections en #privacy blijven, want andere pagina's wijzen ernaar.
 import Site from '../../../layouts/Site.astro';
 import Kruimel from '../Kruimel.astro';
 import { maakT } from '../../../lib/teksten.js';
-import { TALEN, pad } from '../../../lib/talen.js';
-import { CONTACT } from '../../../lib/platform.js';
+import { BCP47, TALEN, adresSite, pad } from '../../../lib/talen.js';
+import { CONTACT, haal } from '../../../lib/platform.js';
+import { organisatie } from '../../../lib/organisatie.js';
+import { REPO, VERSIES, WIJZIGINGEN, versiesleutel } from '../../../lib/versies.js';
+import { datum } from '../../../platform/i18n.ts';
 import { meetId } from '../../../lib/meetid.js';
 const { taal } = Astro.props;
 const t = maakT(taal);
 // meten na een ja (B88): de privacypagina zegt wat er gemeten wordt, alleen als er gemeten kan worden
 const ga = meetId();
+const basis = await haal(`/api/${taal}/archief`);
+const nu = basis?.actueel;
+const hier = adresSite(taal, 'about');
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+  { '@type': 'AboutPage', '@id': hier, url: hier, name: t('nav_over'), inLanguage: BCP47[taal], about: { '@id': 'https://factiz.org/#factiz' } },
+  organisatie(taal, t('over_inleiding')) ] }).replaceAll('<', '\\u003c');
+// alles over Factiz op één plek (PO 2026-12-17): wat er al in de voet stond, met één zin erbij
+const wegen = [
+  [t('nav_redacties'), t('redacties_inleiding'), pad(taal, 'newsrooms')],
+  [t('nav_bronnen'), t('platform_documentatie_tekst'), pad(taal, 'sources')],
+  [t('platform_motorkap'), t('platform_motorkap_tekst'), `${pad(taal, 'platform')}#how-it-works`],
+  basis?.radar && [t('nav_radar'), t('over_weg_radar'), pad(taal, 'radar')],
+  [t('voet_broncode'), t('over_weg_code'), REPO],
+  [t('over_versies_kop'), t('over_weg_versies'), '#versions'],
+  [t('over_fout_kop'), t('over_weg_fout'), '#corrections'],
+  [t('over_privacy_kop'), t('over_weg_privacy'), '#privacy'],
+].filter(Boolean);
 ---
-<Site titel={t('nav_over')} omschrijving={t('over_inleiding')} taal={taal} delen={['about']} aangeboden={TALEN}>
+<Site titel={t('nav_over')} omschrijving={t('over_inleiding')} taal={taal} delen={['about']} aangeboden={TALEN} ld={ld}>
   <div class="baan pt-4">
     <Kruimel taal={taal} stappen={[[t('nav_over')]]} />
     <header class="paginakop">
       <h1 class="groot-kop">{t('nav_over')}</h1>
-      <p class="leestekst">{t('over_inleiding')}</p>
     </header>
+    {/* helemaal bovenaan (PO 2026-12-17): wie betaalt; nooit een naam */}
+    <section id="independent" aria-labelledby="k-onafhankelijk" class="paneel mt-6 grid max-w-[42rem] gap-2 border-s-4 border-s-[var(--accent)] p-5">
+      <h2 id="k-onafhankelijk" class="leeskop">{t('over_onafhankelijk_kop')}</h2>
+      <p class="leestekst">{t('over_onafhankelijk')}</p>
+    </section>
+    <p class="leestekst mt-8 max-w-[42rem]">{t('over_inleiding')}</p>
+    <nav class="mt-10" aria-labelledby="k-alles">
+      <h2 id="k-alles" class="leeskop">{t('over_alles_kop')}</h2>
+      <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {wegen.map(([naam, zin, href]) => (
+          <li><a class="kaart grid h-full content-start gap-1 p-4" href={href} rel={href.startsWith('https:') ? 'noopener' : undefined}><span class="flex items-start justify-between gap-3"><span class="font-semibold">{naam}</span>
+            {/* een pijl zegt dat je het blokje kunt openen (PO 2026-12-17); omlaag als het op deze pagina staat */}
+            <svg class:list={['kaartpijl', !href.startsWith('#') && 'kaartpijl-uit']} viewBox="0 0 24 24" aria-hidden="true"><path d={href.startsWith('#') ? 'M12 5v14M5 12l7 7 7-7' : 'M7 17 17 7M8 7h9v9'} /></svg></span><span class="zacht text-[13.5px]">{zin}</span></a></li>
+        ))}
+      </ul>
+    </nav>
     <article class="mt-10 grid max-w-[42rem] gap-10">
       <section id="wat" aria-labelledby="k-wat" class="grid gap-3">
         <h2 id="k-wat" class="leeskop">{t('over_wat_kop')}</h2>
         <p class="leestekst">{t('over_wat_p1')}</p>
         <p class="leestekst">{t('over_wat_p2')}</p>
+      </section>
+      <section id="newsrooms" aria-labelledby="k-keuze" class="grid gap-3">
+        <h2 id="k-keuze" class="leeskop">{t('over_keuze_kop')}</h2>
+        <p class="leestekst">{t('over_keuze')}</p>
+        <p class="leestekst">{t('over_keuze_niet')}</p>
+      </section>
+      <section id="radar" aria-labelledby="k-radar" class="grid gap-3">
+        <h2 id="k-radar" class="leeskop">{t('over_radar_kop')}</h2>
+        <p class="leestekst">{t('over_radar')}</p>
       </section>
       <!-- waarom we gevonden willen worden, ook door AI (B95) -->
       <section id="found" aria-labelledby="k-gevonden" class="grid gap-3">
@@ -45,6 +90,17 @@ const ga = meetId();
         <p class="leestekst">{t('over_privacy_factsheet')}</p>
         <p class="leestekst">{t('over_privacy_weergave')}</p>
         <p class="leestekst">{t('over_privacy_herkomst')}</p>
+      </section>
+      <section id="versions" aria-labelledby="k-versies" class="grid gap-3">
+        <h2 id="k-versies" class="leeskop">{t('over_versies_kop')}</h2>
+        <p class="leestekst">{t('over_versies')}</p>
+        {nu?.uitgave_tekst && nu?.factcheck_tekst && <p class="mono" data-nosnippet>{t('voet_actueel', { uitgave: nu.uitgave_tekst, factcheck: nu.factcheck_tekst })}</p>}
+        <ol class="grid divide-y divide-[var(--lijn)] border-y border-[var(--lijn)]">
+          {VERSIES.map((dag) => (
+            <li class="grid grid-cols-1 gap-x-6 gap-y-1 py-3 sm:grid-cols-[10rem_1fr]"><time class="mono" datetime={dag}>{datum(taal, dag)}</time><span class="leestekst">{t(versiesleutel(dag))}</span></li>
+          ))}
+        </ol>
+        <p><a class="link" href={WIJZIGINGEN} rel="noopener">{t('over_versies_alle')}</a></p>
       </section>
     </article>
   </div>

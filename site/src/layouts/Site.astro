@@ -19,6 +19,7 @@ import { zoektekst } from '../lib/tekstset.js';
 import { TALEN, KIESVOLGORDE, EIGEN_NAAM, BCP47, OG_LOCALE, BASIS, pad, naamIn, richting } from '../lib/talen.js';
 import { KOPSCRIPT } from '../lib/weergave.js';
 import { kort } from '../platform/tekst.ts';
+import { REPO } from '../lib/versies.js';
 import { stand } from '../lib/vindbaar.js';
 import { FOTOS_OPEN } from '../lib/fotos.js';
 
@@ -64,7 +65,6 @@ const menu = { menu_naam: t('menu_naam'), menu: t('menu_knop'), start: t('nav_st
 const palet = zoektekst(taal, { knop: t('held_label', { n: tk.paginas ?? '' }), kort: t('zoek_knop') });
 // de maker in de zin van de taal (de plek van de naam verschilt per taal) en het repo (PLAN #34.2bk)
 const maker = t('voet_maker', { maker: '\u0001' }).split('\u0001');
-const REPO = 'https://github.com/factiz-org/factiz';
 // Het repo is openbaar sinds 2026-11-24 (PLAN #34.2bl, SPECS E9.S30 AC3, PO: "Zet het repo maar openbaar"): de link naar de
 // broncode en het woord Open source staan in de voet. Weer privé: hier false.
 const BRONCODE_OPENBAAR = true;

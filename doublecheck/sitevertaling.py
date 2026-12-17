@@ -75,7 +75,7 @@ def kernwoorden(client, taal: str) -> dict[str, str]:
         messages=[{"role": "user", "content": json.dumps(KERNWOORDEN, ensure_ascii=False)}])
     tekst = next(b.text for b in antwoord.content if b.type == "text").strip()
     with _slot:
-        _woorden.setdefault(taal, json.loads(tekst[tekst.find("{"):tekst.rfind("}") + 1]))
+        _woorden.setdefault(taal, json.JSONDecoder().raw_decode(tekst[tekst.find("{"):])[0])
         return _woorden[taal]
 
 

@@ -2155,6 +2155,13 @@ dan een commit. Niets gaat live zonder een ja van de PO.
       - Op factiz.org gemeten: de grens telt bij Cloudflare met vertraging. Honderd snelle zoekvragen gaan er nog door; bij 700
         achter elkaar wordt vanaf ~200 steeds meer geweigerd, aan het eind ~80%. Goed tegen wie doorgaat, niet tegen een korte piek.
       - De eerste vraag naar `/sitemap.xml` na een uitrol was zwaar (één keer 503 na 9 s): #37.35.
+- [x] **34.2db Alles over Factiz op één pagina** *(PO 2026-12-17: "we kunnen het wel makkelijker maken voor bezoekers en voor
+      Google om alles op één pagina bij elkaar te hebben"; "helemaal bovenaan: we zijn 100% onafhankelijk en onafhankelijk
+      gefinancierd")*: SPECS E9.S38, in vijftien talen, de tien van B79 vertaald door Sonnet en niet nagelezen door een
+      moedertaallezer. Live sinds 2026-12-17 (PO: "Ja, zet live"),
+      Worker `fd4aba2b-0417-4299-b726-58412be4cebe` (terug: `71c4d880-cef5-493d-930c-52abdf068f81`).
+      Een pijl in elk blokje (PO 2026-12-17: "rechtsboven een pijltje zetten, zodat je weet dat je ze kan openen"). De link
+      naar Ideelab in de voet blijft (PO 2026-12-17: "Dat is Ideelab als bouwer, niet zozeer als beheerder van de website").
 - [x] **34.2cs Op een telefoon de foto bovenaan** *(PO 2026-12-15: "Mobiel graag de columns wisselen, dus de foto
       bovenaan")*: op de start, een thema en een dossier, tot 1024 px; in de code blijft de tekst eerst.
       En een titel breekt pas af als het moet *(PO: "deze titel [neemt] niet de ruimte in die hij krijgt op één regel")*: geen vaste

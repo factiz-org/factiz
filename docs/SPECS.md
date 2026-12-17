@@ -1630,6 +1630,17 @@ aan zijn knipsels, en kan ik van elke foto zien wie haar maakte en of ik haar ma
   scherm; de tekst staat op dezelfde lijn als de rest van de pagina, en onderaan ligt een gescheurde rand. De strook onder
   het menu staat alleen op pagina's zonder zo'n kop.
 
+**E9.S38 — Alles over Factiz op één pagina.** *(PO 2026-12-17; PLAN #34.2db)* Als bezoeker of zoekmachine zie ik op Over Factiz
+wie betaalt, hoe redacties gekozen worden en wat er veranderde.
+- AC1: direct onder de titel staat dat Factiz 100% onafhankelijk is en alles zelf betaalt. Komt er ooit geld van buiten, dan
+  verandert deze tekst vóór het geld binnen is.
+- AC2: kaarten leiden naar elke andere pagina over Factiz; wat daar al staat, staat hier niet nog eens.
+  Rechtsboven een pijl: schuin omhoog naar een andere pagina, omlaag naar een deel van deze pagina.
+- AC3: nergens de naam van een persoon, ook niet in de gegevens voor zoekmachines.
+- AC4: *Versies* noemt wat een bezoeker merkt, de nieuwste eerst, met de dag (`site/src/lib/versies.js`, tekst `versie_<dag>` in
+  elke taal). Elke uitrol die een bezoeker merkt, krijgt er een regel bij. Daaronder de link naar alle wijzigingen op GitHub.
+- AC5: de start en Over Factiz geven zoekmachines dezelfde organisatie (`site/src/lib/organisatie.js`).
+
 **E9.S9 — Uitgeven.**
 - AC1: elke publicatie is een release met een manifest en een kaart: wat erin
   staat, wat veranderde, wat slechter werd *(naar B22)*.

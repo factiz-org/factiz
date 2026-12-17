@@ -452,6 +452,10 @@ a.fz-keuze:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 
 .fz .kaart { display: block; border: 1px solid var(--lijn); border-radius: var(--r-groot); background: var(--paneel); transition: border-color .15s, box-shadow .15s; }
 .fz .kaart:hover { border-color: var(--lijn-sterk); box-shadow: var(--schaduw); }
+/* de pijl rechtsboven in een kaart; van rechts naar links wijst hij naar linksboven */
+.fz .kaartpijl { width: 18px; height: 18px; flex: none; margin-top: 1px; fill: none; stroke: var(--zacht); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: stroke .15s; }
+.fz .kaart:hover .kaartpijl, .fz .kaart:focus-visible .kaartpijl { stroke: var(--accent); }
+[dir="rtl"] .fz .kaartpijl-uit, .fz[dir="rtl"] .kaartpijl-uit { transform: scaleX(-1); }
 /* waarom het niet klopt (PLAN #34.2j): korte punten onder elkaar, leesbaar, zonder kleur die iets zegt */
 .fz .waarom { display: grid; gap: .45rem; margin: 0; padding-inline-start: 1.15rem; list-style: disc; font-size: 14.5px; line-height: 1.5; }
 .fz .waarom li::marker { color: var(--zwak); }

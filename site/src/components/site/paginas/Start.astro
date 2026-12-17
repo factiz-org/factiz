@@ -7,6 +7,7 @@ import Rij from '../Rij.jsx';
 import ThemaTegel from '../ThemaTegel.jsx';
 import Zoekveld from '../Zoekveld.jsx';
 import { zoektekst } from '../../../lib/tekstset.js';
+import { organisatie } from '../../../lib/organisatie.js';
 import { maakT } from '../../../lib/teksten.js';
 import { TALEN, BASIS, BCP47, adresSite, pad, naarSite } from '../../../lib/talen.js';
 import Pijl from '../Pijl.astro';
@@ -26,8 +27,7 @@ const ld = JSON.stringify({
   '@graph': [
     { '@type': 'WebSite', '@id': `${BASIS}/#site`, url: adresSite(taal), name: 'Factiz', inLanguage: BCP47[taal],
       description: kernzin, publisher: { '@id': `${BASIS}/#factiz` } },
-    { '@type': 'Organization', '@id': `${BASIS}/#factiz`, name: 'Factiz', url: `${BASIS}/`, description: kernzin,
-      logo: { '@type': 'ImageObject', url: `${BASIS}/static/merk/avatar.png` } },
+    organisatie(taal, kernzin),
   ],
 }).replaceAll('<', '\\u003c');
 ---
