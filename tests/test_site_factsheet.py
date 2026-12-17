@@ -133,3 +133,40 @@ def test_a_dead_article_links_to_its_archive_and_more_newsrooms_give_at_most_thr
     assert [x["url"] for x in dood["lezen"]] == ["https://web.archive.org/a"]
     meer = _van(volgens="according to 5", checks=[{**CHECK, "redactie": r} for r in ("A", "A", "B", "C", "D")])
     assert [x["tekst"][-1] for x in meer["lezen"]] == ["A", "B", "C"] and "url" not in meer["oordeel"] and "woorden" not in meer
+
+
+def test_a_copy_is_counted_per_kind_of_page_without_anything_about_the_reader_or_the_factsheet(tmp_path):
+    from factiz_site import tellen
+    route = (SITE / "src" / "pages" / "[taal]" / "api" / "kopie" / "[soort].js").read_text(encoding="utf-8")
+    assert "=== 'same-origin'" in route and "status: 204" in route
+    assert not re.search(r"cookie'|forwarded|connecting-ip|referer", route, re.I)
+    blok = (SITE / "src" / "components" / "site" / "Factsheet.astro").read_text(encoding="utf-8")
+    gelukt = blok.index("stand.textContent = stand.dataset.gelukt!")
+    assert gelukt < blok.index("if (!geteld)") < blok.index("} catch {", gelukt)       # alleen een gelukte kopie, één keer per pagina
+    assert "data-tel={`/${taal}/api/kopie/${soort}`}" in blok
+    for naam, soort in (("Factcheck", "factcheck"), ("EigenCheck", "eigen"), ("Dossier", "dossier")):
+        pagina = (SITE / "src" / "components" / "site" / "paginas" / f"{naam}.astro").read_text(encoding="utf-8")
+        assert f'soort="{soort}" />' in pagina
+        assert f"kopie-{soort}" in tellen.WAT and f"'kopie-{soort}'" in (SITE / "src" / "platform" / "gedeeld.ts").read_text(encoding="utf-8")
+    t = tellen.Teller(tmp_path / "t.db", interval=0)
+    for wat in ("kopie-eigen", "kopie-eigen", "kopie-factcheck", "factcheck"):
+        t.tel(wat, "en")
+    t.wegschrijven()
+    tekst = tellen.overzicht(tmp_path / "t.db")
+    assert "factsheets gekopieerd 3: factcheck 1, eigen 2" in tekst and "bezoeken 1:" in tekst       # een kopie is geen bezoek
+
+
+def test_about_says_that_copies_are_counted_in_every_language():
+    from factiz_site import i18n
+    assert "t('over_privacy_factsheet')" in (SITE / "src" / "components" / "site" / "paginas" / "Over.astro").read_text(encoding="utf-8")
+    zinnen = [i18n.tekst(t, "over_privacy_factsheet") for t in i18n.TALEN]
+    assert len(set(zinnen)) == len(i18n.TALEN) and not any("!" in z or "\u2014" in z for z in zinnen)
+
+
+def test_links_to_factiz_are_nofollow_and_a_link_to_a_newsroom_is_not():
+    blad = _blad(voorbeelden=[{"tekst": "a", "woord": "False", "soort": "onwaar", "volgens": "according to PolitiFact", "wie": "PolitiFact", "url": "https://politifact.com/a"},
+                              {"tekst": "b", "woord": "False", "soort": "onwaar", "volgens": "according to 2", "url": "https://factiz.org/fact-checks/1/"}])
+    links = re.findall(r'<a href="([^"]*)" rel="([^"]*)"', blad + _van()["html"])
+    assert len(links) == blad.count("<a ") + _van()["html"].count("<a ")
+    assert {r for u, r in links if u.startswith("https://factiz.org")} == {"noopener nofollow"}
+    assert {r for u, r in links if not u.startswith("https://factiz.org")} == {"noopener"}

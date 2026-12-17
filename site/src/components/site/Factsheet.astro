@@ -6,7 +6,8 @@ import { factsheet, logoInCode, omPlakken } from '../../lib/factsheet.js';
 import { maakT } from '../../lib/teksten.js';
 import { BASIS, BCP47, pad, richting } from '../../lib/talen.js';
 import FactsheetKnop from './FactsheetKnop.astro';
-const { taal, gegevens, eigen = false } = Astro.props;
+const { taal, gegevens, soort } = Astro.props;   // soort: `factcheck`, `eigen` of `dossier`, ook voor het tellen
+const eigen = soort === 'eigen';
 const t = maakT(taal);
 // *Powered by Factiz* is een vaste regel in elke taal (PO 2026-10-15): wij zijn daar niet de afzender
 const maak = (logo) => factsheet({ taal, lang: BCP47[taal], dir: richting(taal), logo, basis: BASIS + pad(taal),
@@ -20,7 +21,7 @@ const kaart = maak('/static/merk/woordmerk.svg');
   <p class="zacht max-w-[var(--maat-tekst)] text-[14px]">{t('factsheet_tekst')}</p>
   <div class="fz-factsheet-kaart" set:html={kaart} />
   <FactsheetKnop taal={taal} />
-  <dialog class="fz-factsheet-venster" aria-labelledby="factsheet-titel">
+  <dialog class="fz-factsheet-venster" data-tel={`/${taal}/api/kopie/${soort}`} aria-labelledby="factsheet-titel">
     <div class="fz-factsheet-balk"><h3 id="factsheet-titel" class="kaartkop">{t('factsheet_knop')}</h3>
       <button type="button" class="knop knop-stil" data-sluit aria-label={t('sluiten')}><svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round" /></svg></button></div>
     <div class="fz-factsheet-in">
@@ -39,6 +40,7 @@ const kaart = maak('/static/merk/woordmerk.svg');
 <script>
   const venster = document.querySelector<HTMLDialogElement>('.fz-factsheet-venster');
   if (venster) {
+    let geteld = false;
     const code = venster.querySelector('textarea')!;
     const stand = venster.querySelector<HTMLElement>('[role="status"]')!;
     for (const knop of document.querySelectorAll('[data-factsheet-open]')) {
@@ -64,6 +66,8 @@ const kaart = maak('/static/merk/woordmerk.svg');
             await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([tekst], { type: 'text/html' }), 'text/plain': new Blob([tekst], { type: 'text/plain' }) })]);
           } else await navigator.clipboard.writeText(tekst);
           stand.textContent = stand.dataset.gelukt!;
+          // anoniem, één keer per geopende pagina (SPECS E10.S7 AC8); na het kopiëren, dus het kopiëren wacht nergens op
+          if (!geteld) { geteld = true; navigator.sendBeacon?.(venster.dataset.tel!); }
         } catch {
           stand.textContent = stand.dataset.mislukt!;
           code.focus(); code.select();

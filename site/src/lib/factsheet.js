@@ -24,8 +24,11 @@ const LETTER = "font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif
 const ZACHT = 'font-size:13px;line-height:1.5;color:#5f6461;';
 const TEKST = 'font-size:15px;line-height:1.55;color:#262626;';
 const p = (html, stijl) => `<p style="margin:0;padding:0;border:0;${LETTER}${stijl}">${html}</p>`;
+// een link naar Factiz telt voor een zoekmachine niet als aanbeveling (`nofollow`): dat raadt Google aan voor blokjes op andere
+// sites (PO 2026-12-17: "Ja, nofollow"); een link naar een redactie blijft gewoon
+const rel = (url) => (/^https:\/\/(www\.)?factiz\.org(\/|$)/.test(url ?? '') ? 'noopener nofollow' : 'noopener');
 const link = (url, tekst, kleur = '#171717') => (adres(url)
-  ? `<a href="${adres(url)}" rel="noopener" style="color:${kleur};text-decoration:underline;text-underline-offset:2px">${veilig(tekst)}</a>` : veilig(tekst));
+  ? `<a href="${adres(url)}" rel="${rel(url)}" style="color:${kleur};text-decoration:underline;text-underline-offset:2px">${veilig(tekst)}</a>` : veilig(tekst));
 
 // Het woordmerk als adres in de code, zo kort als het scherp blijft (één decimaal).
 export function logoInCode(svg) {
@@ -49,7 +52,7 @@ function oordeel({ woord, soort, volgens, wie, url }, taal) {
    redactie zelf) en `lezen` (de links naar haar artikel) bij een factcheck van een ander; `datum` (de tekst van de vaste link) en `voet` erachter. */
 export function factsheet({ taal, lang, dir, teksten, logo, kop, bron, basis, oordeel: o, zin, lees, cijfers, voorbeelden = [], datum, voet = [], kopTaal, woorden, lezen = [] }) {
   const label = GEWOON.has(taal) ? '' : 'text-transform:uppercase;letter-spacing:.16em;';
-  const merk = `<a href="${adres(basis)}" rel="noopener" style="display:inline-block;color:#171717;text-decoration:none"><img src="${veilig(logo)}" alt="Factiz" width="72" height="22" style="display:block;width:72px;height:22px;max-width:none;margin:0;padding:0;border:0;box-shadow:none;border-radius:0;font-size:14px;line-height:22px;font-weight:700;color:#171717"></a>`;
+  const merk = `<a href="${adres(basis)}" rel="${rel(basis)}" style="display:inline-block;color:#171717;text-decoration:none"><img src="${veilig(logo)}" alt="Factiz" width="72" height="22" style="display:block;width:72px;height:22px;max-width:none;margin:0;padding:0;border:0;box-shadow:none;border-radius:0;font-size:14px;line-height:22px;font-weight:700;color:#171717"></a>`;
   // haalt een blog het logo weg (WordPress bij een gewone auteur), dan staat er *Factiz* in leesbare letters;
   // de tekst en het logo op hetzelfde midden (PO 2026-12-17)
   const afzender = teksten.door.split('{logo}').map((s) => veilig(s.trim())).map((s) => s && `<span>${s}</span>`);

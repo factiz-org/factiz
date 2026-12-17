@@ -1690,7 +1690,8 @@ een factcheck in mijn artikel zetten, *zodat* mijn lezers zien wat er klopt en w
 - AC2: de code is gewone HTML: een `blockquote` met opmaak in attributen, zonder script, kader of iets dat van een server
   laadt (het logo zit in de code, B78). Zonder opmaak blijft het leesbare tekst met werkende links.
 - AC3: de links naar factiz.org hebben geen zoekwoord of de bewering als tekst: alleen het logo, de datum en *Lees de
-  factcheck*, want Google ziet zoekwoorden in verspreide blokjes als linkspam.
+  factcheck*, want Google ziet zoekwoorden in verspreide blokjes als linkspam. Ze staan op *nofollow* (PO 2026-12-17: "Ja, nofollow"), zoals Google voor zulke
+  blokjes aanraadt; een link naar een redactie blijft een gewone link.
 - AC4: bij een eigen check staat *Door Factiz*, met wie schreef en nalas, en bij een vertaling dat ze er een is. Bij een
   dossier geen oordeel van Factiz (DR2): de cijfers en drie beweringen, elk met het oordeel van haar redactie en een link
   naar haar artikel, en *Powered by Factiz*.
@@ -1701,6 +1702,10 @@ een factcheck in mijn artikel zetten, *zodat* mijn lezers zien wat er klopt en w
   haar eigen zin over waarom als die er in de taal van de kaart is, een link naar haar artikel (bij meer redacties hoogstens
   drie) en *Powered by Factiz*. Geen kaart op een afgeschermde pagina (een privépersoon), bij een weggelaten naam, bij een
   voorlopige vertaling en bij een eigen check in het archief.
+- AC8: hoe vaak een factsheet gekopieerd wordt, telt de site per dag, soort pagina (factcheck, eigen check, dossier) en taal
+  *(PO 2026-12-17: "Ja, bouw het")*: één getal in de tabel van E9.S26, hoogstens één keer per geopende pagina, alleen als het
+  kopiëren lukte, nooit een robot of een melding van een andere site. Niet welke factsheet, geen IP-adres, geen cookie (B78).
+  *Over Factiz* zegt het. `python -m factiz_site.tellen` toont het per dag.
 - AC6: alles uit een factcheck is in de code onschadelijk gemaakt: een bewering kan geen HTML in het artikel van een ander
   zetten.
 

@@ -251,6 +251,7 @@
     "over_privacy_p1": "Site çerez kullanmaz, ziyaretçileri izlemez, başka taraflardan hiçbir şey yüklemez ve hesap sistemi yoktur. Arama sorgusu kayda geçirilmez. Yalnızca aşağıda anlatıldığı gibi anonim olarak sayılır.",
     "over_privacy_tellen": "Günlük olarak her türden kaç sayfanın görüntülendiğini, kaç aramanın sonuçsuz kaldığını ve neyin arandığını sayarız: en fazla sekiz kelimelik, e-posta adresi ya da telefon numarası içermeyen, yazılmış bir arama, anonim olarak toplanır. Bir haftada üç kereden az aranan şeyleri sileriz. IP adresinizi, bir çerezi ya da hangi doğrulamayı okuduğunuzu saklamayız.",
     "over_privacy_doorklik": "Okurların bir düğme aracılığıyla bir kuruluşun makalesine gitme sayısını da sayıyoruz: gün, kuruluş ve dil başına tek bir sayı. Kimin tıkladığını ya da hangi makaleye gidildiğini asla kaydetmiyoruz.",
+    "over_privacy_factsheet": "Bir bilgi notunun kaç kez kopyalandığını da sayıyoruz: gün, sayfa türü ve dil başına tek bir sayı. Kimin kopyaladığını ya da hangi bilgi notunun kopyalandığını asla kaydetmiyoruz.",
     "maanden": [
       "Ocak",
       "Şubat",

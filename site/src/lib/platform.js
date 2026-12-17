@@ -53,6 +53,13 @@ export function tel(soort, taal, request) {
   try { telBezoek(robot ? 'robot' : soort, taal); } catch { /* onbekend: niet tellen */ }
 }
 
+// Een gekopieerde factsheet (PLAN #24.11, SPECS E10.S7 AC8): bij welke soort pagina en in welke taal; een robot telt niet.
+export function telKopie(soort, taal, request) {
+  gegevens();
+  if (ROBOT.test(request.headers.get('user-agent') ?? '')) return;
+  try { telBezoek(`kopie-${soort}`, taal); } catch { /* onbekend: niet tellen */ }
+}
+
 // Wat mensen zoeken (B94, PLAN #37.17): na het antwoord van het platform, alleen een gewone getypte vraag van een mens
 // (`zoekvraagVoorTellen`); de user-agent alleen om een robot over te slaan, en die gaat niet mee. Nooit wachten, nooit
 // een pagina breken.

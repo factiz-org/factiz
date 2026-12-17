@@ -274,7 +274,9 @@ export async function filterdelen(pub: Publicatie, taal: string, gekozen: Filter
 export const SOORTEN = new Set(['start', 'lijst', 'factcheck', 'dossiers', 'dossier', 'namen', 'naam', 'redacties', 'bronnen', 'fotos',
   'over', 'platform', 'themas', 'thema', 'verkennen', 'netwerk', 'fout', 'eigens', 'eigen']);
 // `storing`: een antwoord van 500 of hoger (PLAN #34.2bv), geteld door de middleware van de site
-const WAT = new Set([...SOORTEN, 'robot', 'zoek', 'zoek-zonder', 'zoek-bericht', 'storing']);
+// `kopie-...`: een gekopieerde factsheet, per soort pagina (PLAN #24.11)
+const WAT = new Set([...SOORTEN, 'robot', 'zoek', 'zoek-zonder', 'zoek-bericht', 'storing', 'kopie-factcheck', 'kopie-eigen',
+  'kopie-dossier']);
 export type Teller = (dag: string, wat: string, taal: string) => void;
 let teller: Teller = () => {};
 const TALEN_SET = new Set(TALEN);

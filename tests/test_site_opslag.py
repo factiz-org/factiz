@@ -18,7 +18,11 @@ def test_the_site_keeps_nothing_in_the_browser_but_a_setting_the_visitor_chose()
     assert CODE
     for pad in CODE:
         tekst = pad.read_text(encoding="utf-8")
-        assert not re.search(r"sessionStorage|indexedDB|caches\.open|sendBeacon|serviceWorker", tekst), pad
+        assert not re.search(r"sessionStorage|indexedDB|caches\.open|serviceWorker", tekst), pad
+        # een gekopieerde factsheet (PLAN #24.11, SPECS E10.S7 AC8, PO 2026-12-17: "Ja, bouw het"): alleen daar, één melding
+        # zonder gegevens erin; *Over Factiz* zegt het
+        if "sendBeacon" in tekst:
+            assert pad.name == "Factsheet.astro" and re.findall(r"sendBeacon[^;]*;", tekst) == ["sendBeacon?.(venster.dataset.tel!);"], pad
         # B88: de keuze over meten (`meten.js`, `Meten.jsx`), en alleen `meten.js` raakt cookies aan: om die van Analytics
         # te wissen als iemand na ja nee zegt
         if "document.cookie" in tekst:

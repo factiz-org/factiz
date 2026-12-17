@@ -18293,10 +18293,16 @@ verslechteren. De naam van het labeltje is een kleine naamsessie vóór 24.3.
       op hetzelfde midden. Geplakt in een tijdelijke WordPress op de Mac: zonder merkteken maakt de editor er een kaal citaat van,
       dus de code staat tussen `<!-- wp:html -->`, en dan komt de hele kaart over. Een gewone auteur verliest alleen het logo
       (WordPress weigert een beeld in de code); daar staat dan *Factiz* als tekst. Open: Substack en andere editors (een account
-      nodig) en tellen hoe vaak er gekopieerd wordt.*
+      nodig).*
       *Ook bij de checks van andere redacties, gebouwd 2026-12-17 (PO: "Zet de knop ook bij checks van andere redacties, dat mag
       toch wel?") en diezelfde dag live ("Ja, zet live", Worker-versie 795d80b6, terug: 3784de0e): `bladVan` in `site/src/lib/factsheet.js`, SPECS E10.S7 AC7. De redactie is de afzender van het
       oordeel; niet op een afgeschermde pagina, bij een weggelaten naam of bij een voorlopige vertaling.*
+      *Kopieën tellen, gebouwd 2026-12-17 (PO: "Ja, bouw het") en diezelfde dag live ("Ja, zet live", Worker-versie 2cb3cb1e, terug: 795d80b6; de eerste telling
+      is een controlekopie van Claude, nl, factcheck): `kopie-factcheck`, `kopie-eigen` en
+      `kopie-dossier` in de tabel `telling`, gemeld met `sendBeacon` aan `/<taal>/api/kopie/<soort>` (SPECS E10.S7 AC8). Een
+      ondergrens: sommige blokkers houden de melding tegen, en waar de kaart geplakt wordt zien we niet.*
+      *De links naar Factiz op nofollow, gebouwd 2026-12-17 (PO: "Ja, nofollow") en diezelfde dag live ("Ja, beide", Worker-versie
+      71c4d880, terug: 2cb3cb1e).*
 - [ ] **24.12 De uitlegzin** *(PO 2026-10-15, B31)* — één zin uitleg bij
       een bewering, en dan het bewijs: "Het Lugar-centrum in Tbilisi
       bestaat; het is een volksgezondheidslab. Dat er biowapens worden

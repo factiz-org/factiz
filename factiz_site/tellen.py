@@ -8,7 +8,7 @@
 De site op factiz.org (de Worker, PLAN #34.2bo stap 8) telt in een eigen D1-database met dezelfde tabel; `--d1` leest die
 met wrangler, alleen lezen.
 
-Per dag (UTC), per wat (een soort pagina, `robot`, `zoek`, `zoek-zonder`, `zoek-bericht`) en per taal één getal. Meer
+Per dag (UTC), per wat (een soort pagina, `robot`, `zoek`, `zoek-zonder`, `zoek-bericht`, `kopie-…` voor een gekopieerde factsheet) en per taal één getal. Meer
 niet: geen IP-adres, geen cookie, geen zoektekst, geen adres of nummer van een pagina, geen user-agent, geen tijd fijner
 dan een dag. Het geheugen telt; elke minuut en bij het stoppen gaat het opgetelde naar SQLite, met een upsert, zodat
 meerdere serverprocessen in hetzelfde bestand optellen. Zonder bestand telt niets.
@@ -39,7 +39,8 @@ from factiz_site.i18n import TALEN
 SOORTEN = frozenset({"start", "lijst", "factcheck", "dossiers", "dossier", "namen", "naam", "redacties", "bronnen", "fotos", "over",
                      "platform", "themas", "thema", "verkennen", "netwerk", "fout", "eigens", "eigen"})
 ZOEK = ("zoek", "zoek-zonder", "zoek-bericht")
-WAT = SOORTEN | {"robot", *ZOEK, "storing"}     # storing: een antwoord van 500 of hoger (PLAN #34.2bv)
+KOPIE = ("kopie-factcheck", "kopie-eigen", "kopie-dossier")     # een gekopieerde factsheet, per soort pagina (PLAN #24.11)
+WAT = SOORTEN | {"robot", *ZOEK, *KOPIE, "storing"}     # storing: een antwoord van 500 of hoger (PLAN #34.2bv)
 WRANGLER = Path(__file__).resolve().parent.parent / "site" / "node_modules" / ".bin" / "wrangler"
 LEES = ("SELECT dag, wat, taal, n FROM telling WHERE dag IN "
         "(SELECT DISTINCT dag FROM telling ORDER BY dag DESC LIMIT {dagen}) ORDER BY dag")
@@ -218,6 +219,9 @@ def _regels(rijen: list[tuple]) -> str:
         regels.append(f"{dag}  bezoeken {sum(n for _, n in paginas)}: " + ", ".join(f"{w} {n}" for w, n in paginas))
         regels.append(f"{'':10}  zoekvragen {zoek}, zonder resultaat {zonder}{aandeel}, geplakte berichten "
                       f"{per['zoek-bericht']}; robots {per['robot']}; storingen {per['storing']}")
+        kopie = [(w.removeprefix("kopie-"), per[w]) for w in KOPIE if per[w]]
+        if kopie:
+            regels.append(f"{'':10}  factsheets gekopieerd {sum(n for _, n in kopie)}: " + ", ".join(f"{w} {n}" for w, n in kopie))
     return "\n".join(regels) or "nog geen tellingen"
 
 

@@ -85,7 +85,7 @@ const ld = JSON.stringify({
               : <Bronrij soort={r.soort_tekst} bron={r.bron} datum={r.datum} titel={r.titel} url={r.url} />))}</ol>
           </section>
         ))}
-        {blad && <Factsheet taal={taal} gegevens={blad} />}
+        {blad && <Factsheet taal={taal} gegevens={blad} soort="dossier" />}
       </div>
       {/* de zijkolom met dezelfde contextkaarten als een factcheck en de Radar (PO 2026-11-21: "gelijk trekken"); ze blijft op
           een breed scherm naast de tijdlijn staan (PO 2026-12-15: "moet deze op een gegeven moment op de pagina ook sticky worden") */}
