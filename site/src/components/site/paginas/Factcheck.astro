@@ -11,9 +11,12 @@ import Rij from '../Rij.jsx';
 import ThemaTegel from '../ThemaTegel.jsx';
 import LijnIcoon from '../LijnIcoon.jsx';
 import ContextKaarten from '../ContextKaarten.astro';
+import Factsheet from '../Factsheet.astro';
+import FactsheetKnop from '../FactsheetKnop.astro';
+import { bladVan } from '../../../lib/factsheet.js';
 import { haal } from '../../../lib/platform.js';
 import { maakT } from '../../../lib/teksten.js';
-import { TALEN, pad, naarSite } from '../../../lib/talen.js';
+import { BASIS, TALEN, pad, naarSite } from '../../../lib/talen.js';
 import { aanbodFactcheck } from '../../../lib/vindbaar.js';
 import { MetWeg } from '../../../lib/weggelaten.jsx';
 import Pijl from '../Pijl.astro';
@@ -58,6 +61,8 @@ const maxPerJaar = o ? Math.max(1, ...o.jaren.map((j) => j.aantal)) : 1;
 // het dossier staat op een breed scherm in de zijkolom, in het blok dat blijft staan; op een telefoon onder het artikel
 const overige = (p.context ?? []).filter((k) => k.soort !== 'dossier');
 const hetDossier = (p.context ?? []).filter((k) => k.soort === 'dossier');
+// de factsheet om in te sluiten (PLAN #24.11, SPECS E10.S7 AC7): het oordeel van de redactie, of niets
+const blad = bladVan(p, { taal, t, bron: BASIS + pad(taal, 'fact-checks', p.nummer) });
 const inhoud = [['bewering', t('bewering_kop')], p.checks.length > 1 && ['bronnen', t('bronnen_kop')],
   s && ['samenvatting', s.kop],
   p.ook_gecheckt && ['ook-gecheckt', t('ook_gecheckt_kop')], p.lijkt_op && ['lijkt-op', t('lijkt_op_kop')],
@@ -176,6 +181,7 @@ const inhoud = [['bewering', t('bewering_kop')], p.checks.length > 1 && ['bronne
               ))}
             </ol>
             {!enkel && <p class="zacht text-[13px]">{p.telregel}</p>}
+            {blad && <p><FactsheetKnop taal={taal} /></p>}
           </section>
           </div>
           {/* einde antwoord */}
@@ -295,6 +301,8 @@ const inhoud = [['bewering', t('bewering_kop')], p.checks.length > 1 && ['bronne
             {p.formuleringen.length > 0 && <ul class="mt-3 grid gap-1.5">{p.formuleringen.map((f) => <li class="zacht text-[14px]" lang={f.taal} dir={f.richting}>“<MetWeg tekst={f.tekst} ster={p.weggelaten} />”</li>)}</ul>}
           </section>
         )}
+
+        {blad && <Factsheet taal={taal} gegevens={blad} />}
 
         <section id="verbanden" class="mt-10">
           <div class="sectiekop"><h2>{t('verbanden_kop')}</h2></div>

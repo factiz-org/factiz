@@ -1696,6 +1696,11 @@ een factcheck in mijn artikel zetten, *zodat* mijn lezers zien wat er klopt en w
   naar haar artikel, en *Powered by Factiz*.
 - AC5: in alle sitetalen, ook van rechts naar links; het label op zijn kant in een oranje zijkant, in hoofdletters met
   ruimte waar het schrift dat toelaat.
+- AC7: bij een factcheck van een andere redactie staat de knop ook *(PO 2026-12-17: "Zet de knop ook bij checks van andere
+  redacties")*: de vraag als kop (zonder vraag de bewering tussen aanhalingstekens), het oordeel en de naam van de redactie,
+  haar eigen zin over waarom als die er in de taal van de kaart is, een link naar haar artikel (bij meer redacties hoogstens
+  drie) en *Powered by Factiz*. Geen kaart op een afgeschermde pagina (een privépersoon), bij een weggelaten naam, bij een
+  voorlopige vertaling en bij een eigen check in het archief.
 - AC6: alles uit een factcheck is in de code onschadelijk gemaakt: een bewering kan geen HTML in het artikel van een ander
   zetten.
 

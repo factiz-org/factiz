@@ -33,6 +33,9 @@ export function logoInCode(svg) {
   return `data:image/svg+xml,${kort.replaceAll('%', '%25').replaceAll('#', '%23').replaceAll('<', '%3C').replaceAll('>', '%3E')}`;
 }
 
+// een tekst in een andere taal dan de kaart zegt welke, met haar schrijfrichting
+const anders = (x) => (x?.lang ? ` lang="${veilig(x.lang)}" dir="${x.dir === 'rtl' ? 'rtl' : x.dir === 'ltr' ? 'ltr' : 'auto'}"` : '');
+
 // Een oordeel met wie het gaf: het stempel schuin, en *volgens <wie>* in de woorden van de taal, met een link als die er is.
 function oordeel({ woord, soort, volgens, wie, url }, taal) {
   const [rand, inkt] = KLEUREN[soort] ?? KLEUREN.onbewezen;
@@ -42,8 +45,9 @@ function oordeel({ woord, soort, volgens, wie, url }, taal) {
 }
 
 /* De hele factsheet. `teksten`: label, door (met {logo}); `kop`; `bron` (het adres op factiz.org); `oordeel`, `zin` en `lees` bij
-   een eigen check; `cijfers` en `voorbeelden` bij een dossier; `datum` (de tekst van de vaste link) en `voet` erachter. */
-export function factsheet({ taal, lang, dir, teksten, logo, kop, bron, basis, oordeel: o, zin, lees, cijfers, voorbeelden = [], datum, voet = [] }) {
+   een eigen check; `cijfers` en `voorbeelden` bij een dossier; `kopTaal`, `woorden` (van de
+   redactie zelf) en `lezen` (de links naar haar artikel) bij een factcheck van een ander; `datum` (de tekst van de vaste link) en `voet` erachter. */
+export function factsheet({ taal, lang, dir, teksten, logo, kop, bron, basis, oordeel: o, zin, lees, cijfers, voorbeelden = [], datum, voet = [], kopTaal, woorden, lezen = [] }) {
   const label = GEWOON.has(taal) ? '' : 'text-transform:uppercase;letter-spacing:.16em;';
   const merk = `<a href="${adres(basis)}" rel="noopener" style="display:inline-block;color:#171717;text-decoration:none"><img src="${veilig(logo)}" alt="Factiz" width="72" height="22" style="display:block;width:72px;height:22px;max-width:none;margin:0;padding:0;border:0;box-shadow:none;border-radius:0;font-size:14px;line-height:22px;font-weight:700;color:#171717"></a>`;
   // haalt een blog het logo weg (WordPress bij een gewone auteur), dan staat er *Factiz* in leesbare letters;
@@ -53,9 +57,11 @@ export function factsheet({ taal, lang, dir, teksten, logo, kop, bron, basis, oo
     `<blockquote cite="${adres(bron)}" lang="${veilig(lang)}" dir="${dir}" style="quotes:none;font-style:normal;display:flex;overflow:hidden;max-width:550px;margin:24px 0;padding:0;box-sizing:border-box;background:#ffffff;border:1px solid #d9dbd9;border-radius:8px;text-align:start">`,
     p(`<strong>${veilig(teksten.label)}</strong>`, `flex:0 0 auto;box-sizing:border-box;writing-mode:vertical-rl;${strook(taal)}background:#ff5900;color:#171717;font-size:13px;line-height:20px;font-weight:700;${label}padding:18px 9px;`),
     '<div style="flex:1 1 0;min-width:0;padding:16px 20px;overflow-wrap:anywhere">',
-    p(`<strong>${veilig(kop)}</strong>`, 'margin:0 0 12px;font-size:19px;line-height:1.35;color:#171717;'),
+    p(`<strong${anders(kopTaal)}>${veilig(kop)}</strong>`, 'margin:0 0 12px;font-size:19px;line-height:1.35;color:#171717;'),
     o && p(oordeel(o, taal), TEKST),
     zin && p(veilig(zin), `${TEKST}margin:10px 0 0;`),
+    woorden && p(`<span${anders(woorden)}>“${veilig(woorden.tekst)}”</span>`, `${TEKST}margin:10px 0 0;`),
+    ...lezen.map((l) => p(link(l.url, l.tekst), `${TEKST}margin:10px 0 0;`)),
     cijfers && p(veilig(cijfers), TEKST),
     voorbeelden.length > 0 && `<ul style="margin:12px 0 0;padding:0;list-style:none">\n${voorbeelden.map((v) => (
       `<li style="margin:0;padding:10px 0;border-top:1px solid #ebebeb;list-style:none;${LETTER}${TEKST}"><span style="display:block;margin:0 0 4px">${veilig(v.tekst)}</span> ${oordeel(v, taal)}</li>`)).join('\n')}\n</ul>`,
@@ -86,4 +92,43 @@ export function kiesVoorbeelden(d, n = 3) {
     }
   }
   return uit;
+}
+
+// Een lange tekst op een heel woord afgekapt (Chinees en Japans hebben geen spaties).
+export function knip(tekst, n) {
+  const s = (tekst ?? '').replace(/\s+/g, ' ').trim();
+  if ([...s].length <= n) return s;
+  const kort = [...s].slice(0, n).join('');
+  const spatie = kort.lastIndexOf(' ');
+  return `${(spatie > n * 0.6 ? kort.slice(0, spatie) : kort).replace(/[\s.,;:!?…-]+$/, '')}…`;
+}
+
+// De factsheet van een factcheck van een andere redactie (PO 2026-12-17: "Zet de knop ook bij checks van andere redacties"): haar
+// oordeel, haar naam en de link naar haar artikel; Factiz geeft alleen door. Geen kaart, dus ook geen knop, waar Factiz de
+// pagina afschermt (een privépersoon) of een naam weglaat, waar de vertaling nog opnieuw gemaakt wordt, en bij een eigen check
+// (die heeft haar eigen kaart op haar eigen pagina). De kop is de vraag, want een onware bewering los als kop leest als nieuws;
+// zonder vraag is het de bewering tussen aanhalingstekens.
+export function bladVan(p, { taal, t, bron }) {
+  if (p.weggelaten || p.voorlopig || p.vindbaar?.afgeschermd || !p.stempel || !p.volgens) return null;
+  const artikelen = [];
+  for (const k of p.checks) {
+    const url = k.offline ? k.archief : k.url;
+    if (adres(url) && !artikelen.some((a) => a.redactie === k.redactie)) artikelen.push({ ...k, url });
+  }
+  if (!artikelen.length) return null;
+  const enkel = p.checks.length === 1 ? artikelen[0] : null;
+  const vraag = p.kop.antwoord.kop !== t('antwoord_kop') ? p.kop.antwoord.kop : '';
+  const tekst = p.vertaling?.tekst ?? p.bewering;
+  const inTaal = p.vertaling?.taal ?? p.taal;
+  // haar eigen zin over waarom, alleen in de taal van de kaart
+  const uitleg = enkel?.uitleg && enkel.oordeel_taal === taal ? knip(enkel.uitleg, 240) : '';
+  return {
+    kop: vraag || `“${knip(tekst, 200).replace(/^["“”„«»']+|["“”„«»']+$/g, '')}”`,
+    kopTaal: !vraag && inTaal !== taal ? { lang: inTaal, dir: p.vertaling ? 'auto' : p.richting } : undefined,
+    oordeel: { woord: p.stempel, soort: p.label_klasse, volgens: p.volgens,
+      ...(enkel && p.volgens.includes(enkel.redactie) ? { wie: enkel.redactie, url: enkel.url } : {}) },
+    zin: p.kop.antwoord.zin, woorden: uitleg ? { tekst: uitleg } : undefined,
+    lezen: artikelen.slice(0, 3).map((a) => ({ tekst: t('lees_bij', { redactie: a.redactie }), url: a.url })),
+    bron, datum: t('factsheet_factiz'), voet: [p.vertaling && t('eigen_machinevertaling')],
+  };
 }

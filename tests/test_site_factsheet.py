@@ -91,3 +91,45 @@ def test_a_concept_has_no_factsheet_and_both_pages_have_the_button_and_the_block
 def test_the_copied_code_is_marked_as_an_html_block_so_wordpress_keeps_the_card():
     assert _node("console.log(JSON.stringify(f.omPlakken('<p>x</p>')));") == "<!-- wp:html -->\n<p>x</p>\n<!-- /wp:html -->"
     assert "omPlakken(maak(" in (SITE / "src" / "components" / "site" / "Factsheet.astro").read_text(encoding="utf-8")
+
+
+CHECK = {"redactie": "Facta", "url": "https://facta.news/a", "offline": False, "archief": "", "uitleg": "Too good to be true.", "oordeel_taal": "en"}
+FACTCHECK = {"nummer": "03", "taal": "it", "richting": "ltr", "bewering": "Una foto mostra", "vertaling": {"tekst": "A photo shows it", "taal": "en"},
+             "voorlopig": "", "weggelaten": False, "vindbaar": {"afgeschermd": False}, "stempel": "False", "label_klasse": "onwaar",
+             "volgens": "according to Facta", "kop": {"antwoord": {"kop": "Does this photo show it?", "zin": "Facta checked this claim."}}, "checks": [CHECK]}
+
+
+def _van(**anders):
+    """De gegevens van de kaart en haar HTML; `t` geeft de sleutel met wat erin ging."""
+    p = json.dumps({**FACTCHECK, **anders})
+    return _node("const t = (k, x) => x ? `${k}:${x.redactie}` : k;"
+                 f"const b = f.bladVan({p}, {{ taal: 'en', t, bron: 'https://factiz.org/fact-checks/03/' }});"
+                 "console.log(JSON.stringify(b && { ...b, html: f.factsheet({ taal: 'en', lang: 'en', dir: 'ltr', basis: 'https://factiz.org/',"
+                 "logo: '/x.svg', teksten: { label: 'Factsheet', door: 'Powered by {logo}' }, ...b }) }));")
+
+
+def test_a_card_of_another_newsroom_gives_its_verdict_its_own_words_and_a_link_to_its_article():
+    b = _van()
+    assert b["kop"] == "Does this photo show it?" and "“Too good to be true.”" in b["html"]
+    assert re.search(r'according to <a href="https://facta\.news/a"[^>]*>Facta</a>', b["html"])
+    assert ">lees_bij:Facta</a>" in b["html"] and "eigen_machinevertaling" in b["html"]
+    assert not any("photo" in x for x in re.findall(r'<a href="https://factiz\.org[^>]*>(.*?)</a>', b["html"], re.S))
+
+
+def test_without_a_question_the_claim_stands_between_quotes_in_its_own_language_and_cut_at_a_word():
+    b = _van(kop={"antwoord": {"kop": "antwoord_kop", "zin": "z"}}, vertaling=None, taal="ar", richting="rtl", bewering='"' + "woord " * 100 + '"')
+    assert b["kop"].startswith("“woord") and b["kop"].endswith("woord…”") and len(b["kop"]) < 210
+    assert '<strong lang="ar" dir="rtl">“woord' in b["html"]
+
+
+@pytest.mark.parametrize("anders", [{"weggelaten": True}, {"voorlopig": "wacht"}, {"vindbaar": {"afgeschermd": True}}, {"stempel": ""},
+                                    {"checks": [{**CHECK, "url": "/radar/2026/11/x/"}]}])
+def test_no_card_where_factiz_shields_a_person_the_translation_waits_or_the_check_is_our_own(anders):
+    assert _van(**anders) is None
+
+
+def test_a_dead_article_links_to_its_archive_and_more_newsrooms_give_at_most_three_links():
+    dood = _van(checks=[{**CHECK, "offline": True, "archief": "https://web.archive.org/a"}])
+    assert [x["url"] for x in dood["lezen"]] == ["https://web.archive.org/a"]
+    meer = _van(volgens="according to 5", checks=[{**CHECK, "redactie": r} for r in ("A", "A", "B", "C", "D")])
+    assert [x["tekst"][-1] for x in meer["lezen"]] == ["A", "B", "C"] and "url" not in meer["oordeel"] and "woorden" not in meer
